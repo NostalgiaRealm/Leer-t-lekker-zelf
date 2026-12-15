@@ -34,6 +34,6 @@ try {
     measurements.push({rate,...result});
     console.log(rate,'main thread median',result.main.median,'dedicated worker median',result.worker.median);
   }
-  mkdirSync('work/android',{recursive:true});
-  writeFileSync('work/android/calibration.json',JSON.stringify(measurements,null,2));
+  mkdirSync('work/oneclick/web',{recursive:true});
+  writeFileSync('work/oneclick/web/calibration.json',JSON.stringify(measurements,null,2));
 } finally { await link.close(); }

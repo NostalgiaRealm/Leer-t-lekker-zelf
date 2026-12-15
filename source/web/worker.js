@@ -1,6 +1,5 @@
 // Adapted from RedCat Kleuter's Win32 worker. The original executable owns its event loop.
 import { fontRevision, fontCellScale, fontFamily } from '../content/fonts.js';
-import { restoreModule } from '../content/restore.js';
 import { createGame } from '../host/runtime.js';
 import { prepareBrowserRelease } from '../content/browser.js';
 import { stageSize } from '../host/stage.js';
@@ -90,30 +89,27 @@ async function start(init) {
     xhr.responseType='arraybuffer';
     xhr.send();
     if (xhr.status!==200) throw Error(path+' HTTP '+xhr.status);
-    return restoreModule(meta,init.media,path,new Uint8Array(xhr.response));
+    return new Uint8Array(xhr.response);
   };
   const meta=await resource(base,dir+'game.meta.json','json');
   const player=meta.modules[0];
   const playerPath=player.wasm??dir+'game.wasm';
   const playerUrl=moduleUrl(playerPath);
   requested.add(playerPath);
-  const executable=meta.localData || init.media ?
-    resource(base,playerUrl,'arrayBuffer').then(bytes=>WebAssembly.compile(restoreModule(meta,init.media,playerPath,new Uint8Array(bytes)))) :
-    resource(base,playerUrl,'wasm');
+  const executable=resource(base,playerUrl,'wasm');
   // A verified, staged edition loads the plug-ins in its own XTRAS directory
   // on startup. Overlap their network round trips. The original LoadLibrary
   // still controls activation, relocation, DllMain and order of all effects.
   // Leave optional helpers (including printing) to their original callers.
   async function preparePlugins() {
-    if (!meta.localData || !init.media) return;
+    if (!init.profile.packs) return;
     const queue=meta.modules.slice(1).filter(mod=>mod.wasm && /^XTRAS\/[^/]+\.X32$/i.test(mod.path||''));
     const next=async()=>{
       while (queue.length) {
         const mod=queue.shift();
         try {
           const [image,map]=await Promise.all([mod.wasm,mod.codeMap].map(path=>resource(base,moduleUrl(path),'arrayBuffer')));
-          const restored=restoreModule(meta,init.media,mod.wasm,new Uint8Array(image));
-          const binary=await WebAssembly.compile(restored);
+          const binary=await WebAssembly.compile(image);
           prefetched.set(mod.wasm,binary);
           prefetched.set(mod.codeMap,new Uint8Array(map));
           requested.add(mod.wasm);
@@ -129,7 +125,7 @@ async function start(init) {
   const [wasm,codeMap,mount]=await Promise.all([
     executable,
     resource(base,moduleUrl(player.codeMap??dir+'game.codemap.bin'),'arrayBuffer'),
-    prepareBrowserRelease(init.profile,{media:init.media,objectBase:init.objectBase,guest:init.guest}),
+    prepareBrowserRelease(init.profile,{ahead:init.ahead,objectBase:init.objectBase,guest:init.guest}),
     preparePlugins()
   ]);
   let origin=performance.now(), idleMs=0, statsAt=-Infinity, game, media;

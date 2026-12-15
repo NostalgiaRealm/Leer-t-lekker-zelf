@@ -1,41 +1,42 @@
 # Learning Land · Leer ’t lekker zelf
 
-Play De Agostini’s educational CD-ROM series in one searchable launcher. Choose a language, find an issue by number or title, and open the matching original disc image or folder. Files stay on the device. The launcher checks the media before starting the game.
+[Play in your browser](https://games.nostalgiarealm.com/leertlekkerzelf/) · [Ready to Play](https://www.nostalgiarealm.com/ready-to-play/) · [GitHub downloads](https://github.com/NostalgiaRealm/Leer-t-lekker-zelf/releases) · [GitLab downloads](https://gitlab.com/Nostalgia_Realm/Leer-t-lekker-zelf/-/releases) · [Release notes](RELEASES.md)
 
-[Browser edition](https://games.nostalgiarealm.com/leertlekkerzelf/) · [GitHub downloads](https://github.com/NostalgiaRealm/Leer-t-lekker-zelf/releases) · [GitLab downloads](https://gitlab.com/Nostalgia_Realm/Leer-t-lekker-zelf/-/releases) · [Release notes](RELEASES.md)
+Pick a language and click an issue to play De Agostini’s educational CD-ROM series. Search by original number, local title or English topic. All game data loads automatically. The website works without downloading the desktop collection. No discs, file selection or account are required.
 
-## Play
+## Playing offline
 
-1. Use a current desktop browser or Chrome on Android, or unpack the [desktop application](docs/desktop-builds.md) for Windows x64, Linux x64, Intel Mac or Apple silicon. Keep the application files together.
-2. Select your spoken language. Search by original number, local title or English topic. Pick the edition matching your own media. A star identifies the preferred copy. Choose an ISO, a data BIN or an extracted issue folder. Extract ZIP, RAR, 7z and NRG containers first.
-3. Start the issue. Choose a player or enter a name when prompted. Progress is local to this browser or app, language, issue and disc identity. Guest mode discards changes. Reopen the same edition to continue. Keep the media accessible while playing.
-4. Click, tap or drag in the original scene. Press **E**, the gamepad’s **Square / X** button or tap the stage once to advance a playing introduction or voice cue. Release before skipping again. During a spoken prompt, a touch skips it. Tap again to select the answer. The toolbar provides pause, sound, fullscreen and Home. Home returns to the language and issue chooser.
+Choose the single [ZIP for your computer](docs/desktop-builds.md). Extract the complete folder and open the application. Each ZIP includes the whole collection for offline play, even on first launch. Allow space for both the download and the extracted folder until you remove the ZIP.
 
-The collection needs local game media. No game downloads, personal profiles or registration keys are included. See [verified inputs and common import problems](docs/runtime-data.md).
+## Controls and progress
 
-## What was checked
+Click, tap or drag in the original scene. Press **E**, the gamepad’s **Square / X** button or tap once to advance a playing introduction or voice cue. Release before skipping again. During a spoken prompt a touch skips it. Tap again to select an answer. The toolbar provides pause, sound, fullscreen and Home. Home returns to the chooser.
 
-The catalog identifies 541 pressings and folders. **524 passed a screen and audio startup check**. These represent 333 numbered language-and-issue combinations and one English Christmas special. One additional damaged copy is selectable with a warning. Sixteen incomplete copies are inventory-only. The [full matrix](docs/coverage.md) and [per-copy startup results](evidence/startups.json) distinguish these cases.
+Choose a player or enter a name inside the game. Progress stays local to the same browser or app, language, issue and edition. Reopen that edition to continue. Guest mode discards changes.
 
-| Menu | Numbered issues with a passing startup | Notes |
+## Included editions
+
+The [complete matrix](docs/coverage.md) lists 335 language and issue combinations, including the English Christmas special. All 541 editions and alternate copies include their game files. Some restorations use speech in a different language. See the [repair notes](docs/repairs.md) and [per-copy startup results](evidence/startups.json).
+
+| Menu | Numbered issues | Notes |
 | --- | ---: | --- |
-| Nederlands | 58 | All five compilation discs. For 39 use the separate issue disc. |
-| English | 26 | Plus Christmas. Only incomplete material for 12. Issue 55 also needs four files from 56. |
-| Español | 32 | 1–32. Choose the complete pressing of 17. |
-| Русский | 52 | 1024 × 768. Mixed English audio in 3 and 20. Damaged media in 16. |
-| Português (Portugal) | 58 | Damaged media in 3. The spelling of the launcher differs in 33. |
+| Nederlands | 58 | All five compilation discs. Issue 39 includes the restored recordings. |
+| English | 27 | Plus Christmas. Issue 12 has English, Dutch and Greek recordings. |
+| Español | 32 | Issues 1–32. |
+| Русский | 52 | 1024 × 768. English clips in 3 and 20. |
+| Português (Portugal) | 58 | Includes the unusual executable spelling for 33. |
 | Português (Brasil) | 1 | Issue 3 only. |
 | Italiano | 58 | Issue 28 restores its cursor module in memory. |
 | Polski | 2 | Issues 1 and 2. |
-| Ελληνικά | 46 | Six gaps through 52. Some recordings in 7 and 29 are damaged. |
+| Ελληνικά | 46 | Six gaps through 52. Some replacement clips in 7 and 29 are in Dutch or Spanish. |
 
 The focused [original-player comparison](docs/retail.md) and [port checks](docs/validation.md) follow the playground letter game through feedback, three rounds, a puzzle reward and reload. All nine menus were exercised in Chrome. Most other issues have startup checks only. Further branches can encounter unsupported routines or damaged original files. Printers, optional extensions, separate Windows utilities and completion of the full series remain only partially covered. Native Windows and macOS gameplay have not been tested.
 
 ## Build and research
 
-The browser and desktop hosts run the original Authorware interpreter, translated from x86 to WebAssembly at build time. The selected original media supply the issue program, data, speech, fonts, video and resources. No install to a Windows system is required.
+The browser and desktop hosts run the original Authorware interpreter, translated from x86 to WebAssembly at build time. The runtime includes the issue programs, data, speech, fonts, video and resources. The browser requests ranges for the selected game. The desktop app reads those same ranges directly from its installation.
 
-- [Build a selected edition from an extracted disc](docs/source-restore.md)
+- [Storage and verification](docs/storage.md) · [Build the complete runtime](docs/runtime-data.md) and [restore private research](docs/source-restore.md)
 - [Native compiler, addresses, coverage and unresolved code](docs/recompiler.md)
 - [Web runtime and testing](docs/frontend.md) and [desktop build and Wine instructions](docs/desktop-builds.md)
 - [Research guide](original-game-decompiled/LLM_GUIDE.md) and [release procedure](docs/publishing.md)

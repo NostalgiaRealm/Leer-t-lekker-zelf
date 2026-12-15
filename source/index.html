@@ -30,27 +30,22 @@
           <div id="pages"></div>
           <button id="next" class="arrow"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
         </nav>
+        <label id="guestMode"><input type="checkbox" id="guest"><span id="guestLabel"></span></label>
       </section>
     </div>
     <noscript>Learning Land requires JavaScript.</noscript>
   </main>
-  <dialog id="picker" aria-labelledby="selected">
+  <dialog id="editionList" aria-labelledby="selected">
     <button id="dismiss" class="arrow"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6"/></svg></button>
     <div id="number"></div><h2 id="selected"></h2>
-    <select id="variants"></select>
-    <div id="status"></div>
-    <p id="details"></p>
-    <p id="how"></p>
-    <div id="import">
-      <input id="folder" type="file" webkitdirectory multiple hidden>
-      <input id="disc" type="file" accept=".iso,.bin" multiple hidden>
-      <button id="pickFolder"></button>
-      <button id="pickDisc"></button>
+    <div id="variants"></div>
+  </dialog>
+  <dialog id="failure" aria-labelledby="failed" aria-describedby="feedback">
+    <h2 id="failed"></h2><p id="feedback"></p>
+    <div class="actions">
+      <button id="dismissError"></button>
+      <button id="retry" class="primary"></button>
     </div>
-    <progress id="progress" max="1" hidden></progress>
-    <p id="feedback" aria-live="polite"></p>
-    <label id="guestMode"><input type="checkbox" id="guest"><span id="guestLabel"></span></label>
-    <button class="primary" id="start" disabled><svg viewBox="0 0 24 24"><path d="M6 3l14 9-14 9Z" fill="currentColor"/></svg><span></span></button>
   </dialog>
   <div id="game" hidden>
     <canvas id="screen" width="640" height="480" tabindex="0"></canvas>
@@ -62,7 +57,15 @@
       <button id="full"><svg viewBox="0 0 24 24"><path d="M3 10V3h7m4 0h7v7m0 4v7h-7m-4 0H3v-7"/></svg></button>
       <button id="skip" disabled><svg viewBox="0 0 24 24"><path d="M4 4l12 8-12 8zM20 5v14"/></svg></button>
     </div>
-    <div id="loading" role="status"></div>
+    <div id="waiting">
+      <strong id="nowPlaying"></strong>
+      <div id="loading" role="status"></div>
+      <div id="editionTip" hidden></div>
+    </div>
+    <button id="unlock" class="primary" hidden>
+      <svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 4q7 8 0 16"/></svg>
+      <span></span>
+    </button>
   </div>
   <dialog id="message" aria-labelledby="caption">
     <h2 id="caption"></h2><p id="body"></p><div id="answers"></div>

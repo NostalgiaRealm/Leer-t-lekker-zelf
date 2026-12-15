@@ -5,8 +5,8 @@ import fs from 'node:fs';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
 const address=new URL(process.env.LEARNING_LAND_URL||'http://127.0.0.1:8641/');
 assert(['localhost','127.0.0.1','[::1]'].includes(address.hostname));
-address.search='?release=483&debug=1';
-const dir='work/web-build/skip';
+address.search='?lang=nl&guest=1&debug=1';
+const dir='work/oneclick/web/skip';
 fs.mkdirSync(dir,{recursive:true});
 const browser=await chromium.launch({executablePath:process.env.CHROME});
 const report=[];
@@ -25,8 +25,7 @@ try {
     try {
       page.on('pageerror',e=>console.error(e.message));
       await page.goto(address.href);
-      await page.click('#guest');
-      await page.click('#start');
+      await page.click('.issue[data-release="483"]');
       const start=Date.now();
       const state=()=>page.evaluate(()=>window.__game.state());
       const wait=async predicate=>{

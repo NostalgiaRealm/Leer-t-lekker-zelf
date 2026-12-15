@@ -12,17 +12,34 @@ from Xlib import display, X, XK
 from Xlib.ext import xtest
 
 
-base=Path(Path('work/desktop/last-wine').read_text().strip()).resolve()
-assert base.parent==Path('work/desktop').resolve() and base.name.startswith('wine-')
+args=sys.argv[1:]
+platform=args.pop(0) if args and args[0] in ('linux','wine') else 'wine'
+scratch=Path('work/oneclick/desktop').resolve()
+base=Path((scratch/f'last-{platform}').read_text().strip()).resolve()
+assert base.parent==scratch and base.name.startswith(platform+'-')
 os.environ.update(DISPLAY=(base/'display').read_text().strip(),XAUTHORITY=str(base/'xauth'))
 d=display.Display()
 screen=d.screen()
 root=screen.root
 assert (screen.width_in_pixels,screen.height_in_pixels)==(1280,900)
+def is_game(w):
+    if w.get_wm_name()=='Learning Land':
+        return True
+    prop=w.get_full_property(d.intern_atom('_NET_WM_NAME'),X.AnyPropertyType)
+    return prop is not None and prop.value==b'Learning Land'
+
+
 window=next(w for w in root.query_tree().children
-            if w.get_attributes().map_state==X.IsViewable and w.get_wm_name()=='Learning Land')
+            if w.get_attributes().map_state==X.IsViewable and is_game(w))
 g=window.get_geometry()
-assert (g.x,g.y,g.width,g.height)==(84,80,1112,766)
+assert 800<=g.width<=1280 and 600<=g.height<=900
+# source/web/protocol.js fit(), devicePixelRatio 1, no safe-area insets.
+side=g.width*3>g.height*4
+unit=min((g.width-(104 if side else 0))//4,(g.height-(0 if side else 104))//3)
+sw,sh=unit*4,unit*3
+left=g.x+(g.width-sw)//2
+top=g.y+(g.height-sh)//2
+assert 0<=left<=1280-sw and 0<=top<=900-sh
 shots=base/'state/shots'
 shots.mkdir(exist_ok=True,parents=True)
 
@@ -42,7 +59,7 @@ def key(name):
 def point(coords):
     x,y=map(int,coords.split(','))
     assert 0<=x<640 and 0<=y<480
-    return round(g.x+52+x*1.575),round(g.y+5+y*1.575)
+    return round(left+x*sw/640),round(top+y*sh/480)
 
 
 def move(x,y):
@@ -50,7 +67,7 @@ def move(x,y):
     d.sync()
 
 
-for arg in sys.argv[1:]:
+for arg in args:
     if arg=='close':
         event(X.KeyPress,key('Alt_L'))
         event(X.KeyPress,key('F4'))
@@ -59,8 +76,8 @@ for arg in sys.argv[1:]:
     elif arg.startswith('shot='):
         name=arg[5:]
         assert re.fullmatch('[a-zA-Z0-9._-]+',name)
-        frame=root.get_image(g.x+52,g.y+5,1006,756,X.ZPixmap,0xffffffff)
-        pixels=Image.frombytes('RGB',(1006,756),frame.data,'raw','BGRX')
+        frame=root.get_image(left,top,sw,sh,X.ZPixmap,0xffffffff)
+        pixels=Image.frombytes('RGB',(sw,sh),frame.data,'raw','BGRX')
         pixels.save(shots/(name+'.png'))
         print(name,hashlib.sha256(pixels.tobytes()).hexdigest())
     elif arg.startswith('key='):

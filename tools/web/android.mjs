@@ -13,8 +13,8 @@ const sdk=process.env.ANDROID_SDK_ROOT||process.env.ANDROID_HOME||path.join(os.h
 // QEMU treats commas in absolute paths as drive-option separators. Use
 // this launcher's cwd alias for the lifetime of the attached child process.
 const root=process.platform==='linux' && process.cwd().includes(',')?
-  '/proc/'+process.pid+'/cwd/work/android':path.resolve('work/android');
-const name='LearningLandTest35';
+  '/proc/'+process.pid+'/cwd/work/oneclick/web/device':path.resolve('work/oneclick/web/device');
+const name='LearningLandReady35';
 const avd=path.join(root,'avd'),config=path.join(avd,name+'.avd'),port=5588;
 const serial='emulator-'+port, adbPort='5047';
 const adbExe=path.join(sdk,'platform-tools/adb');
@@ -76,7 +76,7 @@ async function boot() {
   const deadline=Date.now()+150000;
   try {
     while (Date.now()<deadline) {
-      if (child.exitCode!==null || child.signalCode) throw Error('Emulator exited. See work/android/emulator.log');
+      if (child.exitCode!==null || child.signalCode) throw Error('Emulator exited. See work/oneclick/web/device/emulator.log');
       let ready=false;
       try {ready=call('devices').includes(serial+'\tdevice') && adb('shell','getprop','sys.boot_completed')==='1';}
       catch { /* adb reconnects once during boot */ }
@@ -156,29 +156,4 @@ export async function tapControl(page,cdp,selector) {
   const r=await button.boundingBox();
   assert(r && r.width && r.height,selector+' unavailable');
   await touch(cdp,r.x+r.width/2,r.y+r.height/2);
-}
-export function tapAndroidLabel(label) {
-  checkDevice();
-  const tree=adb('exec-out','uiautomator','dump','/dev/tty');
-  const items=tree.match(/<node [^>]+>/g)||[];
-  const item=items.find(n=>n.includes('text="'+label+'"')||n.includes('content-desc="'+label+'"'));
-  if (!item) throw Error('Missing '+label+' in '+tree.match(/(?:text|content-desc)="[^"]+"/g)?.join(' '));
-  const box=item.match(/bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/);
-  assert(box);
-  const [x,y,a,b]=box.slice(1).map(Number);
-  adb('shell','input','tap',String((x+a)>>1),String((y+b)>>1));
-}
-export async function importDisc(page,cdp) {
-  await tapControl(page,cdp,'#pickDisc');
-  await delay(700);
-  let downloads=false;
-  try {tapAndroidLabel('Show roots');}
-  catch (e) {if (e.message.includes('LLZ1.bin')) downloads=true;else throw e;}
-  if (!downloads) {
-    await delay(450);tapAndroidLabel('Downloads');
-    await delay(450);
-  }
-  tapAndroidLabel('LLZ1.bin');
-  await page.waitForFunction(()=>document.querySelector('#feedback.ok') || (document.getElementById('progress').hidden && document.getElementById('feedback').textContent.length>0),null,{timeout:120000});
-  assert(await page.isEnabled('#start'),await page.textContent('#feedback'));
 }

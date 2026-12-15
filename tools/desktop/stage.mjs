@@ -1,14 +1,22 @@
 // Runtime-only staging for web and desktop. No upload or deployment.
 import assert from 'node:assert/strict';
 import {
-  existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync
+  linkSync, copyFileSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync
 } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
-import { stripImage, stripVariant, verifyVariant, hash, imagePath } from './local-data.mjs';
+import {createHash} from 'node:crypto';
+import {createReadStream} from 'node:fs';
+import {addresses, BLOCK} from '../../source/content/blocks.js';
+const hash=data=>createHash('sha256').update(data).digest('hex');
+async function hashFile(file){
+  const sha=createHash('sha256');
+  for await (const bytes of createReadStream(file,{highWaterMark:2**21})) sha.update(bytes);
+  return sha.digest('hex');
+}
 import { checkProfile } from '../../source/content/mount.js';
-import { requiredInput } from '../../source/content/restore.js';
+
 
 const root = fileURLToPath(new URL('../..',import.meta.url));
 process.chdir(root);
@@ -16,11 +24,11 @@ const load = path => JSON.parse(readFileSync(path));
 const json = value => JSON.stringify(value) + '\n';
 const version = load('package.json').version;
 assert(/^\d+\.\d+\.\d+(?:-[a-zA-Z0-9.-]+)?$/.test(version));
-const dest = 'work/release/' + version;
+const dest = process.env.LEARNING_LAND_STAGE || 'work/release/' + version;
 mkdirSync(dest,{recursive:true});
 const next = mkdtempSync(dest+'/candidate-');
 const files = {}, compiled='work/recomp/all/';
-const summary = { images:0, variants:0, bindings:0, zeroedBytes:0, overlayBytes:0, supplements:[] };
+const summary = { images:0, variants:0, bindings:0, packs:0, objects:0, profiles:0, paths:0, repaired:0, supplements:[] };
 function write(path, data) {
   assert(/^[a-zA-Z0-9_.\/-]+$/.test(path) && !path.includes('..') && !path.startsWith('/'));
   assert(!Object.hasOwn(files,path),'Two inputs for '+path);
@@ -36,14 +44,14 @@ function copy(file) {
 }
 function runtimeSources() {
   copy('index.html');
-  for (const name of ['ansi','browser','disc','fonts','mount','restore']) copy('content/'+name+'.js');
+  for (const name of ['ansi','blocks','browser','fonts','mount','packed']) copy('content/'+name+'.js');
   copy('recomp/modules.js');
   for (const dir of ['host','web','web/codecs']) {
     for (const file of readdirSync('source/'+dir).sort()) {
-      if (dir==='web' && file==='codecs') continue;
+      if (dir==='web' && (file==='codecs'||file==='import-worker.js')) continue;
       const path=dir+'/'+file;
       if (dir==='web/codecs') {
-        assert(['legacy-avi.wasm','FFmpeg-license.txt','LGPL-2.1.txt','NOTICE.txt',
+        assert(['blocks.wasm','Zstandard-BSD.txt','legacy-avi.wasm','FFmpeg-license.txt','LGPL-2.1.txt','NOTICE.txt',
           'Zig-WASI-licenses.txt'].includes(file),'Review before packaging '+path);
       } else {
         assert(/^[a-zA-Z0-9-]+\.js$/.test(file) ||
@@ -57,72 +65,115 @@ function runtimeSources() {
   assert(WebAssembly.validate(readFileSync(join(next,'web/codecs/legacy-avi.wasm'))));
 }
 function mapReleases() {
+  const bundle='work/oneclick/', packed=bundle+'packs/', fixed=bundle+'repairs/';
+  const packageIndex=load(packed+'index.json');
+  const {locations,packs,shared={}}=packageIndex;
+  assert.equal(packageIndex.blockSize,BLOCK);
+  const repairs=load(fixed+'repairs.json');
+  const startup=existsSync(bundle+'startup.json')?load(bundle+'startup.json'):{};
+  const ahead=existsSync(bundle+'ahead.json')?load(bundle+'ahead.json'):{};
   const catalog=load('work/content/catalog.json');
-  const plan=load(compiled+'plan.json');
-  const variants = new Map(), used = new Set();
-  const compiledIds = [];
-  for (const row of catalog.releases) {
-    const name=row.id+'/game.meta.json';
-    const meta=load(compiled+name);
-    const profile=load('work/content/'+row.id+'.json');
-    assert.equal(meta.release,row.id);
-    assert.equal(profile.id,row.id);
-    checkProfile(profile);
+  const used=new Set(),variants=new Set(),seen=new Set(),ids=[];
+  const excluded=/(?:^|[\\/])(?:desktop (?:db|df)|finder\.dat|desktop\.ini|thumbs\.db|\.ds_store|file_id\.diz|mycode\.txt|ll7 original\.dat|(?:player\d+|issuelog)\.ini|[^\\/]*\.(?:gid|reg|lld|tmp|zip|rar|7z|lnk|iso|nrg|mdf))$/i;
+  for(const row of catalog.releases) {
+    const id=row.id;
+    assert.equal(id,ids.length);
+    const info=repairs[id];
+    const meta=load((info?fixed+'recomp/':compiled)+id+'/game.meta.json');
+    const profile=load((info?fixed:'work/')+'content/'+id+'.json');
+    assert.equal(meta.release,id);
+    assert.equal(profile.id,id);
+    assert.equal(profile.language,row.language);
+    assert.equal(profile.issue,row.issue);
     assert.equal(meta.modules[0].sha256,profile.player_sha256);
-    const permitted = new Set(profile.files.map(f=>f.sha256));
-    for (const m of meta.modules) {
-      assert(permitted.has(m.sha256),'Unknown input for '+m.file);
-      assert.equal(m.wasm,'images/'+m.image+'/game.wasm');
-      assert.equal(m.codeMap,'images/'+m.image+'/game.codemap.bin');
-      used.add(m.image);
-      if (m.patches) variants.set(m.sha256,m);
-      if (m.expandedSha256) {
-        assert.equal(row.id,159);
-        assert(files['host/xcursor.js'],'Missing Italian cursor decoder');
-        assert.equal(m.sha256,'d2ec62089c28968d949b777f9d6c9ed91566bc83cc14474d3e044ef8ca34df0f');
-        assert.equal(m.expandedSha256,'8312d6f36eae26e093661c22bfbb6bad43a175c50ce18f149bcceaea54c66844');
-        assert.equal(lstatSync(imagePath(plan.images[m.image])).size,99840);
-        profile.xcursor={packed:m.sha256,expanded:m.expandedSha256};
+    assert(profile.launchable,'Unresolved issue '+id);
+    profile.files=profile.files.filter(f=>!excluded.test(f.path));
+    profile.packs={};
+    for (const f of profile.files){
+      const ext=locations[f.sha256];
+      assert(ext||shared[f.sha256],'Missing packed resource '+id+' '+f.path+' '+f.sha256);
+      seen.add(f.sha256);
+      delete f.blocks;
+      if (ext) {
+        f.packed=ext;
+        profile.packs[ext[0]]=packs[ext[0]];
+      } else {
+        const a=f.shared=shared[f.sha256];
+        for(let i=0;i<a.length;i+=4)profile.packs[a[i]]=packs[a[i]];
       }
-      if (m.repair) {
-        const sha256=requiredInput(m);
-        const spec=plan.images[m.image];
-        assert.equal(sha256,spec.sha256);
-        const name=m.file;
-        const extra={ name, sha256, size:lstatSync(imagePath(spec)).size };
-        (profile.supplements ||= []).push(extra);
-        summary.supplements.push({ id:row.id,...extra });
-      }
+    }
+    const hashes=new Set(profile.files.map(f=>f.sha256));
+    for (const mod of meta.modules) {
+      assert(hashes.has(mod.sha256) || (mod.repair && hashes.has(mod.repair.sha256)),'Unknown input for '+id+' '+mod.file);
+      assert.equal(mod.wasm,'images/'+mod.image+'/game.wasm');
+      assert.equal(mod.codeMap,'images/'+mod.image+'/game.codemap.bin');
+      used.add(mod.image);
+      if(mod.patches) variants.add(mod.sha256);
       summary.bindings++;
     }
-    meta.modules=meta.modules.map(stripVariant);
-    meta.localData=1;
-    const text=json(meta);
-    assert(!text.includes('"patches":') && !text.includes('/home/'));
-    write('recomp/'+name,text);
-    write('content/'+row.id+'.json',json(profile));
-    compiledIds.push(row.id);
-  }
-  assert.equal(compiledIds.length,catalog.releases.length);
-  assert.equal(new Set(compiledIds).size,catalog.releases.length);
-  write('content/catalog.json',json({...catalog,compiled:compiledIds,version}));
-  for (const image of [...used].sort()) {
-    const stem='images/'+image+'/game.';
-    const meta=load(compiled+stem+'meta.json');
-    const wasm=readFileSync(compiled+stem+'wasm');
-    const {input,removed,map}=stripImage(plan.images[image],meta,wasm);
-    summary.images++;
-    summary.zeroedBytes+=removed;
-    for (const mod of variants.values()) {
-      if (mod.image!==image) continue;
-      verifyVariant(mod,input,map,wasm);
-      summary.overlayBytes += mod.patches.reduce((n,[,b])=>n+Buffer.from(b,'base64').length,0);
-      summary.variants++;
+    profile.bytes=profile.files.reduce((sum,f)=>sum+f.size,0);
+    if(info){
+      profile.repaired=true;profile.repairNote=info.note;
+      summary.repaired++;
     }
-    write('recomp/'+stem+'wasm',input);
-    write('recomp/'+stem+'codemap.bin',readFileSync(compiled+stem+'codemap.bin'));
+    if(id===404&&!info) {
+      profile.repaired=true;profile.repairNote='Four startup helpers restored from English issue 56.';
+      profile.status='indexed';profile.notes=[profile.repairNote];summary.repaired++;
+    }
+    if(profile.repaired) for (const target of [profile,row]) {
+      for(const field of ['inventoryReason','alternate','launchWarning','requiresIssue'])delete target[field];
+      target.launchable=true;
+    }
+    for (const k of ['notes','status','repairNote','repaired','player_sha256','launchable','bytes']) row[k]=profile[k];
+    row.files=profile.files.length;
+    summary.paths+=row.files;
+    delete profile.blockSize;
+    if(startup[id]) {
+      const byName=new Map(Object.entries(profile.packs).map(([k,[h]])=>[h,+k]));
+      for(const [field,rows] of [['startup',startup[id]],['ahead',ahead[id]||[]]]) {
+        profile[field]=rows.map(([h,a,n])=>{
+          assert(byName.has(h));
+          const slot=byName.get(h);
+          assert(a>=0 && n>0 && n<=1048576 && a+n<=profile.packs[slot][1]);
+          return [slot,a,n];
+        });
+      }
+    }
+    checkProfile(profile);
+    addresses(profile);
+    assert(!meta.localData);
+    const metadata=json(meta);
+    assert(!metadata.includes('/home/'));
+    write('recomp/'+id+'/game.meta.json',metadata);
+    write('content/'+id+'.json',json(profile));
+    ids.push(id);
   }
-  assert.equal(summary.variants,variants.size);
+  assert.equal(ids.length,541);
+  summary.profiles=ids.length;
+  summary.objects=seen.size;
+  assert.equal(seen.size,Object.keys(locations).length+Object.keys(shared).length,'Reassemble packs to drop unused media');
+  write('content/catalog.json',json({...catalog,compiled:ids,version,bundled:true}));
+  for(const image of [...used].sort()){
+    const stem='images/'+image+'/game.';
+    const wasm=readFileSync(compiled+stem+'wasm');
+    assert(WebAssembly.validate(wasm));
+    write('recomp/'+stem+'wasm',wasm);
+    write('recomp/'+stem+'codemap.bin',readFileSync(compiled+stem+'codemap.bin'));
+    summary.images++;
+  }
+  summary.variants=variants.size;
+  mkdirSync(join(next,'content/packs'),{recursive:true});
+  for(const [sha256,size] of packs){
+    assert(/^[a-f0-9]{64}$/.test(sha256));
+    const input=packed+sha256+'.llp';
+    const name='content/packs/'+sha256+'.llp';
+    const target=join(next,name);
+    assert(lstatSync(input).isFile() && lstatSync(input).size===size);
+    try { linkSync(input,target); }
+    catch (err) { if(err.code!=='EXDEV')throw err;copyFileSync(input,target); }
+    files[name]={size,sha256};
+    summary.packs++;
+  }
 }
 try {
   runtimeSources();
@@ -131,7 +182,7 @@ try {
     .filter(p=>lstatSync(join(next,p)).isFile()).sort();
   assert.deepEqual(paths,Object.keys(files).sort());
   for (const file of paths) {
-    assert.equal(hash(readFileSync(join(next,file))),files[file].sha256);
+    assert.equal(await hashFile(join(next,file)),files[file].sha256,file);
   }
   const treeSha256=hash(json(paths.map(p=>[p,files[p].size,files[p].sha256])));
   const git=spawnSync('git',['rev-parse','--show-toplevel'],{encoding:'utf8'});

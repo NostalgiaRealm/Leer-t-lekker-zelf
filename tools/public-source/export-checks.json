@@ -1,12 +1,12 @@
 {
   "files": {
     "docs/recompiler.md": [
-      7399,
-      "3ad00dc71af6018f0629f943b889b507b0127095942404b7c28d5ea53be8b2fd"
+      7366,
+      "e20c314f5f53f8ef6cd7943605ca3478800888017b26d5571d4346d571fc8ca2"
     ],
     "docs/source-restore.md": [
-      11541,
-      "09fca6d59896eb12c00f6fca4807abb0d7841899cff91b0c5e80b74e78f190b0"
+      7595,
+      "95414722e91cd8a78a3f9d40d8c47b0e0b6d040eaaeae5fb32a1af127ab2e0a7"
     ],
     "tools/decompile/authorware/bytecode.py": [
       14194,

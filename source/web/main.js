@@ -1,19 +1,19 @@
-import { languages } from './languages.js';
+import { languages,translateNote,audioCaveat } from './languages.js';
 
 const $=id=>document.getElementById(id);
 const query=new URLSearchParams(location.search);
 const local=['localhost','127.0.0.1','[::1]'].includes(location.hostname);
 const debug=local && query.get('debug')==='1';
 const pageSize=6;
-let importing;
-let releases=[], groups=[], compiled, objectBase=null, selected, imported, lang, t, page=0, revision=0, currentProfile;
+let releases=[],groups=[],compiled,objectBase=null,lang,t,page=0,session;
 const compiledFor=r=>!compiled || compiled.has(r.id);
 const canPlay=r=>r.launchable && compiledFor(r);
 const readPreference=()=>{try{return localStorage.getItem('ll-language');}catch{return null;}};
 const savePreference=()=>{try{localStorage.setItem('ll-language',lang);}catch{}};
 const fold=s=>String(s??'').normalize('NFD').replace(/\p{M}/gu,'').replace(/ł/gi,'l').toLowerCase().replace(/ς/g,'σ');
 const label=n=>Number.isInteger(n)? t.issue+' '+n : n;
-const setLabel=(el,value)=>{el.title=value; el.setAttribute('aria-label',value);};
+const title=r=>r.title||r.topic||label(r.issue);
+const setLabel=(node,value)=>{node.title=value;node.setAttribute('aria-label',value);};
 const el=(tag,cls,text)=>{
   const out=document.createElement(tag);
   if (cls) out.className=cls;
@@ -25,8 +25,8 @@ const button=(cls,text,click)=>{
   node.onclick=click;
   return node;
 };
-async function json(url) {
-  const res=await fetch(url);
+async function json(url,signal) {
+  const res=await fetch(url,{signal});
   if (!res.ok) throw Error(url+' HTTP '+res.status);
   return res.json();
 }
@@ -38,14 +38,15 @@ function chooseLanguage(next) {
   $('language').value=lang;
   $('flag').className='flag '+lang;
   for (const b of $('languages').children) b.setAttribute('aria-pressed',String(b.lang===lang));
-  for (const [id,key] of Object.entries({search:'search',language:'language',back:'previous',next:'next',dismiss:'close',variants:'edition'})) setLabel($(id),t[key]);
+  for (const [id,key] of Object.entries({search:'search',language:'language',back:'previous',next:'next',dismiss:'close',home:'home'}))
+    setLabel($(id),t[key]);
   $('series').textContent=t.series;
   $('search').placeholder=t.search;
   $('search').value='';
-  $('pickFolder').textContent=t.folder;
-  $('pickDisc').textContent=t.disc+' (ISO / BIN)';
   $('guestLabel').textContent=t.guest;
-  $('start').querySelector('span').textContent=t.play;
+  $('unlock').querySelector('span').textContent=t.unlock;
+  $('dismissError').textContent=t.close;
+  $('retry').textContent=t.retry;
   const list=new Map();
   for (const r of releases) if (r.language===lang) {
     if (!list.has(r.issue)) list.set(r.issue,[]);
@@ -56,6 +57,40 @@ function chooseLanguage(next) {
   page=0;
   render();
 }
+function status(r) {
+  if (!r.launchable) return t.unavailable;
+  if (!compiledFor(r)) return t.unbuilt;
+  if (audioCaveat(r)) return audioCaveat(r);
+  if (r.repaired) return t.restored;
+  return t[r.status]||'';
+}
+function notes(r) {
+  const raw=[r.repairNote,!r.repaired && r.launchWarning,!r.repaired && r.inventoryReason,...(r.notes||[])].filter(Boolean);
+  return [...new Set(raw.map(text=>translateNote(r,text)).filter(Boolean))];
+}
+function tile(group) {
+  const r=group[0],wrap=el('div','tile');
+  const card=button('issue','',()=>launch(r));
+  card.dataset.issue=r.issue;
+  card.dataset.release=r.id;
+  const badge=el('span','playmark'),details=el('span','summary');
+  details.append(el('small','',label(r.issue)),el('b','',title(r)));
+  if (status(r)) details.append(el('i',r.repaired && !audioCaveat(r)?'restored':'',status(r)));
+  card.append(badge,details);
+  card.disabled=!canPlay(r);
+  wrap.append(card);
+  if (group.length>1 || status(r) || notes(r).length) {
+    const many=group.length>1;
+    const more=button('editions',null,()=>showEditions(group));
+    more.dataset.issue=r.issue;
+    more.dataset.label=many?t.editions:t.details;
+    more.append(el('span',many?'layers':'info',many?String(group.length):'i'));
+    more.setAttribute('aria-haspopup','dialog');
+    setLabel(more,[label(r.issue),title(r),many?t.editions+' ('+group.length+')':t.details].join(' · '));
+    wrap.append(more);
+  }
+  return wrap;
+}
 function render() {
   const q=fold($('search').value.trim());
   const found=groups.filter(g=>!q || g.some(r=>/^\d+$/.test(q)? r.issue===Number(q) :
@@ -65,15 +100,7 @@ function render() {
   $('count').textContent=t.issues+' · '+(q?found.length+' / ':'')+groups.length;
   $('notice').hidden=found.length>0;
   $('notice').textContent=found.length?'':t.none;
-  $('issues').replaceChildren(...found.slice(page*pageSize,page*pageSize+pageSize).map(group=>{
-    const r=group[0], card=button('issue','',()=>openIssue(group,r));
-    card.dataset.issue=r.issue;
-    const disk=el('span','disk'), details=el('span');
-    details.append(el('small','',label(r.issue)),el('b','',r.title||r.topic||label(r.issue)));
-    if (!r.launchable || t[r.status]) details.append(el('i','',r.launchable?t[r.status]:t.unavailable));
-    card.append(disk,details);
-    return card;
-  }));
+  $('issues').replaceChildren(...found.slice(page*pageSize,page*pageSize+pageSize).map(tile));
   $('nav').hidden=pages<2;
   $('back').disabled=page===0;
   $('next').disabled=page>=pages-1;
@@ -84,121 +111,113 @@ function render() {
     return b;
   }));
 }
-function stopImport() {
-  revision++;
-  importing?.terminate();
-  importing=null;
-}
-function refreshPicker() {
-  stopImport();
-  currentProfile=null;
-  selected=releases.find(r=>r.id===Number($('variants').value));
-  const r=selected, matched=imported?.id===r.id;
-  $('number').textContent=label(r.issue);
-  $('selected').textContent=r.title||r.topic||label(r.issue);
-  const secondary=r.requiresIssue?'Select both disc images. Issue '+r.issue+' also needs files from issue '+r.requiresIssue+'.':'';
-  $('status').textContent=[t[r.status],!r.launchable?t.unavailable:!compiledFor(r)?t.unbuilt:null,
-    r.inventoryReason,r.launchWarning,secondary].filter(Boolean).join(' · ');
-  $('details').textContent=(r.bytes/1048576).toLocaleString(lang,{maximumFractionDigits:1})+' MiB · '+r.files.toLocaleString(lang)+' '+t.files;
-  $('details').title=r.notes.join('\n');
-  $('how').textContent=t.choose;
-  $('feedback').textContent=matched?t.verified:'';
-  $('feedback').className=matched?'ok':'';
-  $('progress').hidden=true;
-  $('pickDisc').disabled=$('pickFolder').disabled=!r.launchable;
-  $('start').disabled=!canPlay(r) || !(objectBase || matched);
-  $('folder').value=$('disc').value='';
-}
-function openIssue(group,r) {
-  $('variants').replaceChildren(...group.map(a=>{
-    const name=a.release.replace(/^Edition\b/,t.edition);
-    const kind=a.mediaType==='collection'?t.collection+(a.disc?' '+a.disc:''):a.mediaType==='folder'?t.directory:t.cd;
-    const option=new Option([name,'·',kind,a.preferred?'★':'',t[a.status],!a.launchable?t.unavailable:''].filter(Boolean).join(' '),a.id);
-    return option;
+function showEditions(group) {
+  $('number').textContent=label(group[0].issue);
+  $('selected').textContent=title(group[0]);
+  $('variants').replaceChildren(...group.map(r=>{
+    const edition=r.release.replace(/^Edition\b/,t.edition);
+    const kind=r.mediaType==='collection'?t.collection+(r.disc?' '+r.disc:''):r.mediaType==='folder'?t.digital:t.cd;
+    const box=el('div','variant');
+    const start=button('version','',()=>launch(r));
+    start.dataset.release=r.id;
+    start.disabled=!canPlay(r);
+    const info=el('span');
+    info.append(el('strong','',[edition,kind].join(' · ')));
+    const detail=[r.preferred && group.length>1?t.recommended:'',status(r)].filter(Boolean);
+    if (detail.length) info.append(el('small','',detail.join(' · ')));
+    start.append(info);
+    if (canPlay(r)) start.append(el('span','playmark'));
+    box.append(start);
+    const messages=notes(r);
+    if (messages.length) {
+      const description=el('p','',messages.join('\n'));
+      description.id='notes-'+r.id;
+      start.setAttribute('aria-describedby',description.id);
+      box.append(description);
+    }
+    return box;
   }));
-  $('variants').value=String(r.id);
-  refreshPicker();
-  $('picker').showModal();
+  $('editionList').showModal();
 }
-async function profileFor(r) {
-  if (currentProfile?.id===r.id) return currentProfile;
-  const profile=await json('content/'+r.id+'.json');
-  if (profile.id!==r.id || profile.player_sha256!==r.player_sha256 || profile.language!==r.language) throw Error('CD profile mismatch');
-  if (selected===r) currentProfile=profile;
+function report(message,retry) {
+  $('failed').textContent=t.problem;
+  $('feedback').textContent=message;
+  $('retry').hidden=!retry;
+  $('retry').onclick=()=>{$('failure').close();retry?.();};
+  $('failure').showModal();
+}
+function address(r) {
+  const url=new URL(location.href);
+  if (r) url.searchParams.set('release',r.id);
+  else url.searchParams.delete('release');
+  url.searchParams.delete('issue');
+  url.searchParams.set('lang',lang);
+  if (/^#(?:release[=:/-]?)?\d+$/.test(url.hash)) url.hash='';
+  history.replaceState(null,'',url);
+}
+async function profileFor(r,signal) {
+  const profile=await json('content/'+r.id+'.json',signal);
+  if (profile.id!==r.id || profile.player_sha256!==r.player_sha256 || profile.language!==r.language)
+    throw Error('Edition mismatch ('+r.id+')');
   return profile;
 }
-async function verify(event) {
-  const files=Array.from(event.target.files);
-  if (!files.length) return;
-  event.target.value='';
-  stopImport();
-  const rev=revision,r=selected;
-  imported=null;
-  $('start').disabled=true;
-  $('feedback').className='';
-  $('feedback').textContent=t.checking;
-  $('progress').hidden=false;
-  $('progress').value=0;
-  const finish=message=>{
-    if (rev!==revision) return;
-    $('progress').hidden=true;
-    $('feedback').textContent=message;
-    stopImport();
-  };
-  try {
-    const worker=importing=new Worker(new URL('./import-worker.js',import.meta.url),{type:'module'});
-    worker.onerror=e=>finish(e.message||t.unavailable);
-    worker.onmessage=({data})=>{
-      if (rev!==revision) return;
-      if (data.error) {finish(data.error);return;}
-      if (data.media) {
-        imported=data.media;
-        $('feedback').className='ok';
-        $('start').disabled=!canPlay(r);
-        finish(t.verified);
-        return;
-      }
-      const {checked,total,bytes,totalBytes}=data;
-      $('progress').value=totalBytes?bytes/totalBytes:checked/total;
-      $('feedback').textContent=t.checking+' '+checked+' / '+total;
-    };
-    const profile=await profileFor(r);
-    if (rev!==revision) return;
-    worker.postMessage({profile,files});
-    // Load only the shared UI support modules while the selected CD is being verified.
-    import('./player.js').catch(()=>{});
-  } catch(e) {finish(e.message);}
-}
-
-async function launch() {
-  if ($('start').disabled) return;
-  const r=selected, media=imported?.id===r.id?imported:null;
-  $('start').disabled=true;
-  const context=new AudioContext();
-  context.resume().catch(()=>{});
-  $('picker').close();
-  $('chooser').hidden=true;
-  $('game').hidden=false;
-  $('loading').textContent=t.loading;
-  $('loading').hidden=false;
+async function launch(r) {
+  if (session) return;
+  if (!canPlay(r)) {
+    address(null);
+    showEditions(groups.find(g=>g.includes(r)));
+    return;
+  }
+  $('editionList').close();
+  const task=session=new AbortController();
+  const {signal}=task;
+  let context;
   const done=error=>{
-    context.close().catch(()=>{});
+    if (session!==task) return;
+    session=null;
+    task.abort();
+    context?.close().catch(()=>{});
+    $('unlock').hidden=true;
     $('game').hidden=true;
     $('chooser').hidden=false;
-    const card=Array.from($('issues').children).find(el=>el.dataset.issue===String(r.issue));
+    address(null);
+    const card=Array.from(document.querySelectorAll('#issues .issue')).find(node=>node.dataset.issue===String(r.issue));
     card?.focus({preventScroll:true});
     if (error) {
       console.error(error);
-      openIssue(groups.find(g=>g.includes(r)),r);
-      $('feedback').className='';
-      $('feedback').textContent=error.message||String(error);
+      report([title(r),error.message||String(error)].join('\n'),()=>launch(r));
     }
   };
+  const cancel=()=>done();
   try {
-    if (!crossOriginIsolated || typeof SharedArrayBuffer==='undefined') throw Error('Learning Land requires cross-origin isolation (COOP / COEP).');
-    const [profile,{play},{prepareCodecs}]=await Promise.all([profileFor(r),import('./player.js'),import('./codecs.js')]);
+    address(r);
+    $('chooser').hidden=true;
+    $('game').hidden=false;
+    $('game').classList.add('starting');
+    $('loading').textContent=t.loading;
+    $('loading').hidden=false;
+    $('nowPlaying').textContent=label(r.issue)+' · '+title(r);
+    $('editionTip').textContent=[status(r),!r.repaired && r.launchWarning].filter(Boolean).join(' · ');
+    $('editionTip').hidden=!$('editionTip').textContent;
+    $('home').addEventListener('click',cancel,{signal});
+    window.addEventListener('learningland-close',cancel,{signal});
+    if (!globalThis.crossOriginIsolated || typeof SharedArrayBuffer==='undefined') throw Error('Learning Land requires cross-origin isolation (COOP / COEP).');
+    // Call resume in the original activation task, before the first fetch.
+    // Deep links can load and run while the browser waits for one gesture.
+    context=new AudioContext();
+    const unlock=()=>context.resume().then(()=>{if (!signal.aborted) $('unlock').hidden=true;}).catch(()=>{});
+    unlock();
+    $('unlock').addEventListener('click',unlock,{signal});
+    context.addEventListener('statechange',()=>{if (context.state==='running') $('unlock').hidden=true;},{signal});
+    const [profile,{play},{prepareCodecs}]=await Promise.all([profileFor(r,signal),import('./player.js'),import('./codecs.js')]);
+    if (signal.aborted) return;
     await prepareCodecs(profile);
-    play({profile,media,objectBase,context,t,debug,guest:$('guest').checked,done});
+    if (signal.aborted) return;
+    $('unlock').hidden=context.state==='running';
+    $('home').removeEventListener('click',cancel);
+    window.removeEventListener('learningland-close',cancel);
+    $('game').classList.remove('starting');
+    play({profile,objectBase,context,t,debug,guest:$('guest').checked,done});
   } catch(e) {done(e);}
 }
 async function init() {
@@ -208,7 +227,7 @@ async function init() {
   const available=dev?.compiled??catalog.compiled;
   if (available) compiled=new Set(available);
   if (local && dev?.objectBase) objectBase=dev.objectBase;
-  const switchTo=k=>{chooseLanguage(k);savePreference();};
+  const switchTo=k=>{chooseLanguage(k);savePreference();address(null);};
   for (const [key,label] of Object.entries(languages)) {
     const langButton=button('',label.name,()=>switchTo(key));
     langButton.lang=key;
@@ -222,23 +241,27 @@ async function init() {
   $('search').oninput=()=>{page=0;render();};
   $('back').onclick=()=>{page--;render();};
   $('next').onclick=()=>{page++;render();};
-  $('dismiss').onclick=()=>$('picker').close();
-  $('picker').onclose=()=>{if (!$('picker').open) stopImport();};
-  $('variants').onchange=refreshPicker;
-  $('pickFolder').onclick=()=>$('folder').click();
-  $('pickDisc').onclick=()=>$('disc').click();
-  $('folder').onchange=$('disc').onchange=verify;
-  $('start').onclick=launch;
-  const r=query.has('release')?releases.find(rec=>String(rec.id)===query.get('release')):null;
+  $('dismiss').onclick=()=>$('editionList').close();
+  $('guest').checked=query.get('guest')==='1';
+  const id=query.get('release')??location.hash.match(/^#(?:release[=:/-]?)?(\d+)$/)?.[1];
+  const r=releases.find(rec=>String(rec.id)===id);
   const initial=[r?.language,query.get('lang'),readPreference(),navigator.language,navigator.language.split('-')[0],'nl'].find(k=>Object.hasOwn(languages,k));
   chooseLanguage(initial);
   const issue=r?.issue??query.get('issue');
-  const index=groups.findIndex(([a])=>String(a.issue)===String(issue));
-  if (index!==-1) {
+  if (id!=null && !r) {address(null);report(t.absent);return;}
+  if (issue!=null) {
+    const index=groups.findIndex(([a])=>String(a.issue)===String(issue) || Number(a.issue)===Number(issue));
+    if (index<0) {address(null);report(t.absent);return;}
     page=Math.floor(index/pageSize);render();
-    const group=groups[index];
-    openIssue(group,r||group[0]);
-    if (local && query.get('autostart')==='1') launch();
+    launch(r||groups[index][0]);
   }
 }
-init().catch(e=>{console.error(e);$('notice').hidden=false;$('notice').textContent=e.message;});
+$('dismissError').onclick=()=>$('failure').close();
+init().catch(e=>{
+  console.error(e);
+  t=languages[navigator.language.split('-')[0]]||languages.en;
+  $('dismissError').textContent=t.close;
+  $('retry').textContent=t.retry;
+  $('notice').textContent=e.message;
+  report(e.message,()=>location.reload());
+});

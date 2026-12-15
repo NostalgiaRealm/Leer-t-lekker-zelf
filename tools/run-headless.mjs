@@ -110,7 +110,7 @@ const platform = {
   },
   audio: {
     open: (h, fmt) => { audioFmt = fmt; },
-    submit: (h, pcm) => { stats.audioBytes += pcm.length; stats.audioSubmits++; if (stats.audioBytes <= 64 << 20) audioChunks.push(Buffer.from(pcm)); },   // audio.pcm keeps the first 64 MB (~50 min)
+    submit: (h, pcm) => { stats.audioBytes += pcm.length; stats.audioSubmits++; if (!args.includes('--no-pcm') && stats.audioBytes <= 64 << 20) audioChunks.push(Buffer.from(pcm)); },   // audio.pcm keeps the first 64 MB (~50 min)
     reset: () => {}, close: () => {}, setVolume: () => {},
   },
   text,
@@ -145,8 +145,10 @@ const platform = {
   hideDialog: (hwnd) => console.log(`[dialog] closed ${hwnd.toString(16)}`),
   cursorChanged: (c, visible) => { stats.cursor = c ? (c.css || c.key) : null; if (trace.has('win')) console.log(`[cursor] ${stats.cursor} visible=${visible}`); },
 };
-const all=path.join(ROOT,'work/recomp/all');
-const gameDir = path.resolve(opt('game', path.join(fs.existsSync(path.join(all, String(release),'game.meta.json'))?all:path.join(ROOT,'work/recomp'), String(release))));
+const stageDir=opt('runtime',null), recordRanges=args.includes('--ranges'), ranges=[];
+const {packedDrive}=stageDir?await import('./packs/node-reader.mjs'):{};
+const all=stageDir?path.join(stageDir,'recomp'):path.join(ROOT,'work/recomp/all');
+const gameDir = path.resolve(opt('game', path.join(stageDir||fs.existsSync(path.join(all, String(release),'game.meta.json'))?all:path.join(ROOT,'work/recomp'), String(release))));
 const readModule = file => new Uint8Array(fs.readFileSync(path.join(path.dirname(gameDir),file)));
 platform.readModule=readModule;
 const meta = JSON.parse(fs.readFileSync(path.join(gameDir,'game.meta.json')));
@@ -160,8 +162,9 @@ platform.consumeSkip = n => {
   const time=skips.shift();return vt-time<250;
 };
 platform.video = event => { if(trace.has('video')) platform.log('video '+JSON.stringify({...event,bytes:event.bytes?.length})); };
-const game=await createGame({wasm, meta, codeMap, platform, options:{readModule,disabled:new Set(opt('disable','').toUpperCase().split(','))}, mount:vfs=>mountNodeRelease(vfs,release,{guest:!args.includes('--persist'),saveDir:savedDir})});
+const game=await createGame({wasm, meta, codeMap, platform, options:{readModule,disabled:new Set(opt('disable','').toUpperCase().split(','))}, mount:vfs=>stageDir?packedDrive(vfs,stageDir,release,recordRanges?(h,off,n)=>ranges.push([Math.round(vt),h,off,n]):null):mountNodeRelease(vfs,release,{guest:!args.includes('--persist'),saveDir:savedDir})});
 const {m,host,drives} = game;
+if(stageDir && !drives.profile.packs)throw Error('Missing content packs');
 console.log('release',release,drives.profile.player,'total thunks',Object.keys(meta.thunks).length,'missing',host.unbound.length);
 fs.writeFileSync(path.join(outDir,'unbound.json'),JSON.stringify(host.unbound.sort(),null,2));
 for(const flag of ['Files','Win','Audio','Msg','Mci','Blt','Eh','Mem','Palette']) host['trace'+flag]=trace.has(flag.toLowerCase());
@@ -196,7 +199,8 @@ try {
   }
 } finally {
   statsHook();
-  const report={complete,exitCode,release,elapsed:performance.now()-started,...heapStats(),...stats,io:drives.stats(),api:Object.fromEntries([...counts.entries()].sort((a,b)=>b[1]-a[1]))};
+  if(recordRanges)fs.writeFileSync(path.join(outDir,'ranges.json'),JSON.stringify(ranges));
+  const report={packReads:ranges.length,bundled:!!drives.profile.packs,complete,colors:new Set(pixels).size,exitCode,release,elapsed:performance.now()-started,...heapStats(),...stats,io:drives.stats(),api:Object.fromEntries([...counts.entries()].sort((a,b)=>b[1]-a[1]))};
   fs.writeFileSync(path.join(outDir,'result.json'),JSON.stringify(report,null,2));
   if(!args.includes('--no-final'))saveShot('final');
   if(audioChunks.length)fs.writeFileSync(path.join(outDir,'audio.pcm'),Buffer.concat(audioChunks));

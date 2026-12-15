@@ -1,6 +1,6 @@
 # Native recompilation
 
-[Build with your own media](source-restore.md) from a release checkout. The compiler runs before the game starts. It translates the original 32-bit Windows players and their native extensions to WebAssembly. The translated player interprets its own Authorware documents. JavaScript implements the operating system interface. The original C sources and the authoring environment were unavailable.
+[Build the runtime](runtime-data.md) from a release checkout. The compiler runs before the game starts. It translates the original 32-bit Windows players and their native extensions to WebAssembly. The translated player interprets its own Authorware documents. JavaScript implements the operating system interface. The original C sources and the authoring environment were unavailable.
 
 ## From PE to Wasm
 
@@ -9,13 +9,13 @@
 3. Capstone decodes direct flow, additional function pointers and callback targets. The compiler recognizes Delphi cleanup continuations and SEH thunks and checks x87 stack depth and flag use. [lift.py](../tools/recomp/lift.py) lowers instructions. [replacements.py](../tools/recomp/replacements.py) handles compiler helpers with special calling conventions. [wasmgen.py](../tools/recomp/wasmgen.py) writes Wasm modules. Each module passes `wasm-validate` before linking.
 4. [link.py](../tools/recomp/link.py) verifies variants against the family representative. It rejects data patches that overlap instructions, relocations or import slots. Per-release metadata selects the media paths, entry points, module table offsets, variant data and DLL dependencies. The parser requires matching executable-section hashes for any alternative main image. A subset may use a locally supplied member of the proven player family when the representative is absent.
 5. [modules.js](../source/recomp/modules.js) activates a side module on demand. After `Machine.instantiate`, `attachModules(machine, read)` accepts a synchronous reader of translation-relative paths. The returned function looks up each module by path, base or descriptor. It installs the code map, applies local data, activates dependencies and binds native import slots. Win32 loader code owns entry-point notifications. The process shares a Wasm table and one linear memory.
-6. [Runtime staging](../tools/desktop/stage.mjs) removes active PE data and variant bytes, records offset and relocation metadata, and tests reconstruction with local inputs. Keep `work/recomp` private. The staged launcher still requires the matching game media, including the authored content and assets.
+6. [Runtime staging](../tools/desktop/stage.mjs) packages translated modules, variant data and every selected file in independently addressable, compressed ranges. [Runtime build instructions](runtime-data.md) describe the checks for all 541 editions. Keep intermediate compilation files private.
 
 The compiler started from the RedCat Kleuter and A2 Racer 4 static translators. The old diagnostic five-module build with no collection plan has a smaller layout and lacks the full CD bindings. Use the collection command below for current checks.
 
 ## Rebuild in a complete research workspace
 
-A source checkout uses [the separate local media procedure](source-restore.md). The following commands assume the full frozen tree, acquisition inventory, PE inputs, expanded cursor analysis image and private review files already exist. Run these commands from the project root using an environment with Capstone and WABT.
+A source checkout uses [the developer build recipe](runtime-data.md). The following commands assume the full frozen tree, acquisition inventory, PE inputs, expanded cursor analysis image and private review files already exist. Run these commands from the project root using an environment with Capstone and WABT.
 
 ```sh
 python3 -B tools/content/build.py --check-objects
@@ -50,4 +50,4 @@ The complete 15 December 2026 run checked 477 raw PE variants across 541 release
 
 Static translation still reports 1,572 unsupported bodies, 311 decode failures, two unresolved candidates and 5,679 undiscovered candidates across the full native inventory. Entries include internal helpers, ambiguous boundaries and unreferenced procedures. Direct paths to unsupported bodies remain in JS32, AWIML32, MSVCRT and DVD. A marked path may never execute. Unsupported instructions or an unrecognized indirect transfer can still trap. Non-local exception recovery, including unusual longjmp paths, needs extra runtime checks. The eight main player groups have no blocked public entry or missing interpreter target in the table audit. The 16-bit companions and installers remain research material.
 
-Damaged inputs retain their original identities. The linker checks the complete surviving prefix or all bytes outside the known zeroed ranges before using a supplied donor. The physical CD data stays unchanged. See [the import guide](source-restore.md) for affected editions.
+Damaged inputs retain their original identities. The linker checks the complete surviving prefix or all bytes outside the known zeroed ranges before using a supplied donor. The physical CD data stays unchanged. See [restoration details](repairs.md) for affected editions.

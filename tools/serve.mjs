@@ -76,6 +76,7 @@ function serve(req,res){
   const info=file&&fs.lstatSync(file,{throwIfNoEntry:false});
   if(!info?.isFile())return finish(404);
   const size=info.size;
+  if(net.revalidated?.(req,res,url,info))return finish(304);
   let start=0,end=size-1;
   const range=req.headers.range;
   res.setHeader('Accept-Ranges','bytes');

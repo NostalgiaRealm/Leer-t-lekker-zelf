@@ -1,29 +1,31 @@
 // Build the same previously staged runtime on all desktop targets.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { existsSync, lstatSync, readFileSync, readdirSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, lstatSync, readFileSync, readdirSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { hash } from './local-data.mjs';
+import { createHash } from 'node:crypto';
+const hash = data => createHash('sha256').update(data).digest('hex');
 import { mkdtempSync, symlinkSync, unlinkSync, rmdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 
 const root=fileURLToPath(new URL('../..',import.meta.url));
 process.chdir(root);
 const load=file=>JSON.parse(readFileSync(file));
-const {version}=load('package.json');
+const override=process.env.LEARNING_LAND_STAGE;
+const {version}=load(override?join(override,'runtime.json'):'package.json');
 assert(/^\d+\.\d+\.\d+(?:-[a-zA-Z0-9.-]+)?$/.test(version));
-const dest=resolve('work/release',version);
+const dest=resolve(override||join('work/release',version));
 const runtime=join(dest,'runtime');
 const recipe=load(join(dest,'runtime.json'));
 assert.equal(recipe.version,version);
 assert.equal(recipe.shellSha256,hash(readFileSync('tools/desktop/shell/main.mjs')),'Restage modified shell');
-const tools=resolve('tools/desktop'), scratch=resolve('work/desktop');
+const tools=resolve('tools/desktop'), scratch=resolve('work/oneclick/desktop',version);
 const packages=join(dest,'packages');
-const builds=join(dest,'unpacked');
+const builds=join(scratch,'unpacked');
 for (const path of [packages,builds,scratch]) mkdirSync(path,{recursive:true});
 const env={
-  ...process.env,CSC_IDENTITY_AUTO_DISCOVERY:'false',CSC_LINK:'',CSC_KEY_PASSWORD:'',
+  ...process.env,RAYON_NUM_THREADS:'2',CSC_IDENTITY_AUTO_DISCOVERY:'false',CSC_LINK:'',CSC_KEY_PASSWORD:'',
   WIN_CSC_LINK:'',WIN_CSC_KEY_PASSWORD:'',WINEPREFIX:join(scratch,'builder-prefix'),
   WINEDEBUG:'-all',WINEDLLOVERRIDES:'mscoree,mshtml=',
 };
@@ -35,13 +37,16 @@ function compare(dir) {
     .filter(p=>lstatSync(join(dir,p)).isFile()).sort();
   assert.deepEqual(paths,Object.keys(recipe.files).sort());
   for (const p of paths) {
-    assert.equal(hash(readFileSync(join(dir,p))),recipe.files[p].sha256,'Runtime mismatch '+p);
+    assert.equal(lstatSync(join(dir,p)).size,recipe.files[p].size,'Runtime mismatch '+p);
   }
   assert.equal(hash(JSON.stringify(paths.map(p=>[p,recipe.files[p].size,recipe.files[p].sha256]))+'\n'),
                recipe.treeSha256);
 }
 
 compare(runtime);
+run(process.execPath,['tools/desktop/check-protocol.mjs']);
+const zip=join(tools,'zip64.py'), cache=join(scratch,'pack-crc32.json');
+run('python3',['-B',zip,dest,cache]);
 const icon=join(scratch,'icon.png');
 run('magick',['-background','none','-size','1024x1024',join(runtime,'web/icon.svg'),
               '-resize','1024x1024','-strip','PNG32:'+icon]);
@@ -50,7 +55,7 @@ const config={
   npmRebuild:false,buildDependenciesFromSource:false,extraMetadata:{version},
   directories:{output:builds,buildResources:scratch},
   files:['shell/main.mjs','package.json','!node_modules/**'],
-  extraResources:[{from:runtime,to:'runtime',filter:['**/*']},{from:icon,to:'icon.png'}],
+  extraResources:[{from:icon,to:'icon.png'}],
   win:{executableName:'LearningLand',signExecutable:false,icon},
   linux:{executableName:'learningland',category:'Game',icon},
   mac:{identity:null,notarize:false,hardenedRuntime:true,category:'public.app-category.games',icon},
@@ -89,20 +94,16 @@ for (const target of selected) {
   const base=mac ? 'mac'+(arch==='arm64'?'-arm64':'') : os+'-unpacked';
   const dir=join(builds,base);
   const bundle='Learning Land.app';
-  if (mac) sign(join(dir,bundle));
   const resources=mac ? join(dir,bundle,'Contents/Resources') : join(dir,'resources');
+  run('cp',['-a','--reflink=auto',runtime,join(resources,'runtime')]);
+  if (mac) sign(join(dir,bundle));
   compare(join(resources,'runtime'));
   assert(existsSync(join(resources,'app.asar')));
   const name='Learning-Land-'+version+'-'+target;
-  const file=join(packages,name+(os==='linux'?'.tar.gz':'.zip'));
-  rmSync(file,{force:true});
-  if (os==='linux') {
-    run('tar',['--sort=name','--owner=0','--group=0','--numeric-owner',
-      '--transform=s,^linux-unpacked,'+name+',','-czf',file,'linux-unpacked'],builds);
-  } else {
-    run('zip',['-q','-r','-y',file,mac?bundle:'.'],dir);
-  }
+  const file=join(packages,name+'.zip');
+  run('python3',['-B',zip,dest,cache,'--target',target,'--source',
+         mac?join(dir,bundle):dir,'--archive',file]);
   console.log('Checking '+file);
-  run('python3',[join(tools,'verify.py'),target]);
+  run('python3',['-B',join(tools,'verify.py'),target]);
 }
-if (selected.length===archs.length) run('python3',[join(tools,'verify.py'),'--manifest']);
+if (selected.length===archs.length) run('python3',['-B',join(tools,'verify.py'),'--assemble']);

@@ -1,19 +1,12 @@
-# Runtime media, profiles and saves
+# Learning Land 1.1.0 runtime data
 
-## Playing from an original copy
+Choose a language, then an issue or edition. The browser reads the selected game from the hosted collection. Every [desktop download](desktop-builds.md) contains the whole collection for offline use. Players need no disc, installation of the original game or file picker. Guest mode skips the persistent save store.
 
-1. Choose the spoken language and issue in the launcher. If several editions appear, select the one matching your disc or extracted folder. The star marks the preferred copy. A compilation disc may contain several issues. Choose the issue first.
-2. Select a folder containing the complete issue tree, or choose the ISO or BIN image. For a BIN/CUE set, select the BIN containing the ISO9660 data track. The reader accepts 2048-byte ISO blocks and 2352-byte raw mode 1 or 2 sectors with a data track at the start. It uses Joliet when available. For MDF, NRG, a multi-track dump, or a ZIP, RAR or 7z archive, first extract the issue files and select the folder.
-3. Wait for verification to finish. A mismatched file name, size or digest prevents import. Check the edition and the folder structure if a mismatch appears. A damaged or incomplete copy remains marked as such. Matching an incomplete release cannot supply its missing speech.
-4. Start the issue. Media stay on the device. Keep the files available and unchanged while playing. Pick them again after reloading the launcher. To play without loading or keeping saved progress, enable guest mode before starting.
+## Edition map
 
-The supplied Dutch compilation spans issues 1–15, 16–27, 28–38, 39–48 and 49–58. Dutch issue 39 defaults to the intact standalone CD, release 351. If using the fourth compilation disc, select its separate edition of issue 39, which retains the original damage.
+Each release ID selects one player, its original virtual CD layout and its own save identity. The catalogue has 541 releases and 335 distinct language and issue combinations. The preferred pressing is the default for each combination. The English count includes the Christmas special. See [edition coverage](coverage.md) for missing regional issues and [repairs](repairs.md) for the precise donor IDs and mixed recordings.
 
-The public runtime contains translated Wasm instructions, file manifests and the media import code. It omits the original disc objects. A release must have verified media before its program and resources can load. The local development server has a separate loopback-only object reader for a private checkout.
-
-## Coverage
-
-| Locale | Catalogued releases | Preferred issues |
+| Locale | Releases | Preferred issues |
 | --- | ---: | ---: |
 | Dutch | 115 | 58 |
 | Italian | 65 | 58 |
@@ -26,64 +19,82 @@ The public runtime contains translated Wasm instructions, file manifests and the
 | Portuguese, Brazil | 1 | 1 |
 | Total | 541 | 335 |
 
-The English count includes the Christmas special. Each preferred issue represents a distinct language and issue pair. Variants remain listed. The runtime catalog records 506 indexed releases, 31 partial releases and 4 needing review. The extra partial flag reflects the missing helpers in English 55. Sixteen entries are inventory-only after startup failures. These are IDs 76, 92, 96, 104, 315 and 472–482. Each points to an alternative for that issue except English 12, for which the single surviving loose copy lacks required media. The other 525 entries are selectable. This flag does not certify gameplay.
+Dutch compilation IDs 483–540 correspond to issues 1–58. The five discs cover 1–15, 16–27, 28–38, 39–48 and 49–58. The preferred Dutch issue 39 is the standalone release 351. Compilation release 521 gets its damaged audio from 351. English issue 12, ID 475, retains the English program and uses a mixed soundtrack. Greek 7 and 29 also have foreign-language replacement clips.
 
-The private profile generator counted 544,134 mounted CD paths, 221,104 distinct object hashes and 3,241 authored activity branch entries across these releases. Their logical size is 124,744,825,674 bytes, including shared content multiple times and the four helper references for English 55. It excludes 192 entries such as historical player saves, registration files, system metadata, unrelated compressed archives and an original backup data file.
+## Build inputs for developers
 
-## Verification and mounting
-
-Run these checks in a private checkout with the verified input tree available. Use Node 24, Python 3 and Chrome. Set `CHROME_BIN` if needed.
+Run these commands from the root of a fresh source checkout. Use Linux with a filesystem that supports large files and hard links, Python 3.11 or later, Node 24, WABT including `wasm-validate`, a C compiler and GNU coreutils. Keep the build tree private. Allow space for roughly 58 GB of verified objects, 40 GB of compression cache, 29 GB of packs, and additional compiler, validation and packaging outputs. Previously extracted media and desktop downloads need separate space. A filesystem with copy-on-write can reduce physical duplication.
 
 ```sh
-python3 tools/content/build.py --check-objects
-node tools/content/check.mjs --discs --english55 --regions
-node tools/content/font-check.mjs
-node tools/content/browser-test.mjs --fonts
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install capstone==5.0.9 zstandard==0.25.0
+python -B tools/public-source/check.py
+python -B tools/public-source/prepare.py --list
+```
+
+The source projection contains the verified profile index. Building the entire playable collection requires the matching extracted editions or the complete object store from a [private research restoration](source-restore.md). Point `MEDIA` at the root of the extracted files. Repeat `--media` for additional directories in both commands below. The importer hashes file contents and ignores unrelated files. It expects ordinary directories and files. Extract archives, nested game folders and disc images before running it.
+
+```sh
+MEDIA=/path/to/extracted-collection
+python -B tools/public-source/prepare.py --all --media "$MEDIA"
+python -B tools/content/repair-inputs.py --media "$MEDIA"
+export LEARNING_LAND_OBJECTS="$PWD/work/private/objects"
+```
+
+The first command using `--all` validates the research projection, writes `work/content/catalog.json` and `work/content/<id>.json`, imports all 477 original PE inputs, and expands the packed Italian issue 28 cursor for recompilation. The second command completes the object store with the audio, graphics, projects, libraries and other game files. It verifies existing files, reports missing digests and can resume after interruption. Passing `--check-only` to this second command validates availability without copying.
+
+A developer with an independent complete restoration can avoid the second copy. In a fresh checkout set `MEDIA=/path/to/restore/original-game-decompiled/inputs/objects`, run the same `prepare.py --all --media "$MEDIA"` step, then `export LEARNING_LAND_OBJECTS="$MEDIA"`. This option reads the restored bytes directly. A research workspace that already contains verified `work/content` profiles, the expanded cursor and `original-game-decompiled/inputs/objects` can use the existing inputs with `LEARNING_LAND_OBJECTS` unset.
+
+## Compile, repair and pack
+
+Keep the same shell and environment throughout. The compiler builds native code once per compatible image family and links the proper player data and plug-ins per edition. See [native recompilation](recompiler.md).
+
+```sh
+python -B tools/recomp/collection.py --local-media --out work/recomp/all --jobs 4
+node --expose-gc tools/recomp/check.mjs work/recomp/all
+python -B tools/content/repair.py
+python -B tools/content/repair-check.py --jobs 4
+python -B tools/content/repair-audit.py --relink
+```
+
+In a complete research workspace with the default object directory, omit `--local-media`. The 38 replacement profiles under `work/oneclick/repairs/` override the original profile and module map only for their own IDs. Release 404 already has its four English issue 56 helpers in the base profile. The stager marks all 39 repairs. The original bindings and source files stay unchanged.
+
+The release includes the block decoder in `source/web/codecs/blocks.wasm`. To rebuild that codec use `bash tools/packs/build.sh` with Zig 0.17.1 on the executable path or set `ZIG` to the Zig executable. The script verifies the Zstandard 1.5.7 archive by SHA-256. It reuses `work/oneclick/zstd/zstd-1.5.7.tar.gz` if available. The included AVI decoder has its own license notices.
+
+```sh
+python -B tools/packs/encode.py --jobs 12
+python -B tools/packs/share.py 11
+python -B tools/packs/assemble.py
+python -B tools/content/repair-audit.py --relink --packs
+python -B tools/packs/startup.py
+```
+
+1. `encode.py` confirms input SHA-256 while reading each object into independent blocks up to 128 KiB. It records frame lengths and positions in `work/oneclick/cache-v2/objects.jsonl`. The corresponding bytes are in `objects.pack`. Use a fresh cache when changing the codec or wire format. The encoder can resume with the same format.
+2. `share.py 11` splits large players and Authorware files at boundaries determined by the content. Matching pieces share storage even at different file offsets. Consecutive pieces that always occur together form a single independently readable frame. The argument selects the boundary mask used for `shared11`.
+3. `assemble.py` writes immutable SHA-256-named `.llp` packs and `work/oneclick/packs/index.json`. The `locations` table holds direct block sequences. The `shared` table reconstructs objects from shared extents. The audit checks that the two sets are disjoint and together cover every needed object.
+4. `startup.py` converts the measured cold-start byte reads in `tools/packs/boot.json.gz` into ranges for the current pack offsets. Each trace row records milliseconds, original object hash, first 128 KiB block and block count. The planner groups adjacent reads up to 1 MiB and writes `startup.json` and `ahead.json` for bounded initial and follow-up reads. Recompute these after changing the packs. A trace controls prefetching only. The original program still requests data and runs interactions live.
+
+The frame tag selects plain Zstandard (0), reversible second differences plus Zstandard (1), or a lossless linear predictor and Rice-coded residuals (2). The encoder compares the two audio formats and keeps the shorter valid frame. Tag 2 includes checksums for both compressed payload and uncompressed bytes. The browser decoder uses at most 4 MiB of Wasm memory. The independent pre-sharing check reconstructed 220,895 object hashes from 562,169 frames and rejected 14,203 malformed inputs. The improved audio encoding saved 3,614,893,071 bytes before shared resource extraction.
+
+The measured pack set maps 556,391 virtual paths totaling 127,457,284,906 logical bytes onto 220,895 distinct objects occupying 58,241,873,340 bytes before compression. Of those objects, 220,107 use direct blocks and 788 use shared extents. The 73 data packs occupy 29,094,282,427 bytes. The launcher, translated modules, profiles and platform shells add to the final size.
+
+## Stage and verify
+
+```sh
 node tools/desktop/stage.mjs
-node tools/content/browser-test.mjs --staged --xcursor
+stage=work/release/1.1.0
+node tools/packs/verify.mjs "$stage" work/oneclick/verified.json
+python -B tools/packs/probe.py "$stage" --out work/oneclick/probes --jobs 5
+STAGED=1 PORT=8661 node tools/serve.mjs
 ```
 
-The font and staging commands require a linked build under `work/recomp/all/`. The image checks use the five available compilation images under `work/nl/iso/` and the separate Dutch 39 BIN. The general checks mount all 541 releases, compare each profile with its paths and object sizes, probe the player header lazily, and check case handling, ANSI round trips, read-only media and save isolation. The image tests verified all 58 Dutch compilation entries and the separate intact 39 using the same importer as the launcher. The regional tests verified 16,836 paths from 17 first and last numeric issues in the nine locales, using extracted folders plus eight matching ISO or BIN images. These checks cover file identity and mapping. Actual gameplay results belong in the separate validation records.
+Open the [local launcher](http://127.0.0.1:8661/) in a fresh browser profile. The server supplies cross-origin isolation headers and byte-range responses. The stager writes `runtime/` and `runtime.json` under the versioned directory. The website serves only `runtime/`. Desktop packages consume the same verified tree. Changing the compiled code, packs, profiles or shell requires staging and verification again.
 
-`work/content/catalog.json` lists all releases. A profile at `work/content/<id>.json` supplies its CD paths, exact player, save paths, activity labels and source hashes. `tools/content/build.py` joins the original inventory, issue bindings, activities and object index. It checks full SHA-256 for files over 4 MiB while generating block hashes. Smaller files use the digest from the verified index. The interactive importer checks small files individually and verifies each 4 MiB block of large files with WebCrypto. It resolves the player directory first and bounds batches at eight simultaneous files and 8 MiB of pending read data. Records for equal digests share the verified copy.
+The verifier reconstructs each original game object with the shipped decoder and checks its SHA-256, pack coverage and catalogue references. The probe starts the actual translated player for each edition for 68 virtual seconds and requires pack reads, visible frames, audio and no dialog. Add `--only 483 475 521` for a focused rerun. Startup does not certify every activity or physical printing. See the [focused checks](validation.md) and [desktop build procedure](desktop-builds.md).
 
-`source/content/browser.js` passes verified local Blob slices to the game worker. `prepareBrowserRelease` prepares the persistent store, and the returned mount callback supplies synchronous reads to the translated game. `source/content/node.js` implements the same interface with file descriptors. Both use a shared per-release cache of 96 blocks of 128 KiB, at most 12 MiB. The Chrome worker probe checked a real player data signature through a local Blob and a private loopback HTTP 206 response. A repeated read hit the cache without another request. Launcher styles, video/audio buffers and WebAssembly memory are separate allocations.
+## Virtual drives, saves and fonts
 
-The virtual CD is read-only drive `D:\`. It preserves original file spelling for directory enumeration and performs case-insensitive lookup. Windows code pages are 1250 for Polish, 1251 for Russian, 1253 for Greek and 1252 for the other editions. The virtual `C:\` drive supplies Windows, system, font, temporary and authored save directories. It never writes to the original disc image or installation.
+The mounted `D:\` drive exposes original file spelling and case-insensitive lookup. The virtual `C:\` drive supplies Windows directories, temporary files, fonts and authored save paths. The original program uses code page 1250 for Polish, 1251 for Russian, 1253 for Greek and 1252 elsewhere. The translated font module reads `LL_fonts.fdf` into temporary virtual files and GDI makes the fonts available in memory.
 
-## Local module restoration
-
-The build-time linker generates translated Wasm once per executable family. Before release, `tools/desktop/stage.mjs` zeroes every active Wasm data segment, stores offset tables and precomputed import and relocation addresses, and replaces every inline PE resource difference with an address and length. It verifies the complete canonical bytes after restoring each template from its matching original. It separately checks every alternate resource range and resulting segment against compiler output. Two executable variants need their own resource section lengths.
-
-At launch, `source/content/restore.js` copies verified local bytes into the designated data ranges before the browser compiles each Wasm module. It applies the already recorded import addresses and relocations. All x86 translation happened at build time. Original Authorware overlays remain on the virtual CD and load on demand. No player PE, original CD objects or extracted fonts are part of the deployable runtime. The optional AV decoder and its license notices are separate.
-
-Italian issue 28 has a packed cursor plug-in. The importer verifies its 43,008 original bytes, expands it in memory and checks the 99,840-byte result against the expected SHA-256 before making it available to the translated module. The original file remains on the virtual CD. The Chrome worker test recovered the same 230,012-byte Wasm module as the private compiler build.
-
-Four release manifests identify an extra file for a specific optional module. If that module is loaded, the importer needs the exact matching supplementary file. Choose a directory containing the issue tree and the supplementary file under its own name, outside the original issue path. The original file remains untouched. Choosing an intact variant is simpler when offered.
-
-| ID | Issue | Supplement |
-| ---: | --- | --- |
-| 96, 104 | Portuguese 20, 27 | Intact `TMS_MP.DLL` |
-| 315 | English 3 | Intact `a4vfw32.xmo`, damaged player remains disabled |
-| 395 | Spanish 24 | Intact `wmfview.x32` |
-
-## Saves and fonts
-
-The save namespace combines language, issue and the SHA-256 identity of the complete original file set. Exact mirrors can share a save. Other issues and variants remain separate. Only valid authored `C:\` save paths persist. Guest mode opens no save store. Temporary resources, installer files and scratch writes are discarded on close. Browser storage uses IndexedDB `learning-land-v1`, with preferences in the local origin. Normal exit waits for queued writes. A direct Node mount can specify `saveDir` or use the default `learning-land/saves` under `XDG_DATA_HOME` or `~/.local/share`. The desktop shell has its own persistent application profile.
-
-The game’s translated `MFONT.U32` reads `LL_fonts.fdf` and creates temporary files on virtual drive C. GDI exposes only the resulting in-memory font resources. The Chrome test loaded the regular and bold faces and measured distinct text widths in an OffscreenCanvas, then removed them and verified the fallback widths. Node checks installation metadata and native callback results without rendering the font. The profiles contain 505 copies of the font archive and 536 copies of the module, with 504 releases carrying both. Missing fonts use the available system fallback. The port does not run a font installer on the host.
-
-Progress and diagnostics from these checks stay in `work/content/`. Relevant files include `checks.json`, `disc-checks.json`, `fonts.json` and `staged-checks.json`.
-
-## English issue 55
-
-The recovered disc lacks four runtime helpers. Select the English issue 55 and 56 ISO images together, in either order. Alternatively select a folder containing both extracted issues. The importer takes `COVER.U32`, `Mfont.u32`, `a4vfw32.xmo` and `a5vfw32.xmo` by exact digest from release 405. These 129,536 bytes are additional virtual entries tagged `donor: 405` in the release 404 profile. The original data remain unchanged. The importer accepts the ISO9660 underscore spellings of spaces and ampersands only with matching digests.
-
-The two-image test found precisely these four missing files on 55 alone, then verified all 1,205 paths and 1,188 unique objects in either image order. Use this control to repeat the incomplete startup, then launch with the verified helpers.
-
-```sh
-LEARNING_LAND_UNSUPPLEMENTED=1 node tools/run-headless.mjs --release 404 --seconds 24 --trace files,audio --out work/content/en55/control --disable COVER.U32,MFONT.U32,A4VFW32.XMO,A5VFW32.XMO
-node tools/run-headless.mjs --release 404 --seconds 65 --shots 10,30,55 --trace files,audio --out work/content/en55/fixed
-```
-
-The control reached an Authorware user-code error and produced one changed frame in 24 seconds. The supplemented player reached the name-entry screen. Its captured PCM contained the complete samples for nine English disc clips, from `L55_0020.wav` through `L55_0048.wav`. This check covers startup and speech only.
+The save namespace combines language, issue and the original file-set identity. Exact mirrors can share progress. Distinct editions keep separate records. The browser stores game files in IndexedDB `learning-land-v1`. The desktop uses its own persistent application profile. Exit normally to let pending writes finish. Historical player saves, temporary files, credentials, disc containers and unrelated archives stay outside the runtime.

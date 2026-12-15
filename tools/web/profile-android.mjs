@@ -1,19 +1,27 @@
 // Run from the project root after node tools/web/android.mjs start.
-// This measures the staged runtime, including restoration from the imported CD.
+// This measures the staged runtime, without providing any local game files.
 import fs from 'node:fs';
+import {availableParallelism,loadavg} from 'node:os';
 import {spawn} from 'node:child_process';
 import assert from 'node:assert/strict';
 import {once} from 'node:events';
 import {setTimeout as delay} from 'node:timers/promises';
-import {adb,checkDevice,connect,importDisc,rotate,tapControl,touch} from './android.mjs';
+import {adb,checkDevice,connect,rotate,tapControl,touch} from './android.mjs';
 
 checkDevice();
 const mbps=Number(process.env.MBPS||4),latency=Number(process.env.LATENCY_MS||100),cpu=Number(process.env.CPU||8);
 const cache=process.env.CACHE==='1',runs=Number(process.env.RUNS||2),port=Number(process.env.PORT||8647);
 const label=process.argv[2]||String(Date.now());
 assert(/^[a-zA-Z0-9._-]+$/.test(label) && !label.startsWith('.'));
-const root='work/android/'+label;
+const root='work/oneclick/web/'+label;
 fs.mkdirSync(root,{recursive:true});
+const release=JSON.parse(fs.readFileSync('package.json','utf8')).version;
+const manifest='work/release/'+release+'/runtime.json';
+const stage=()=>JSON.parse(fs.readFileSync(manifest,'utf8')).treeSha256;
+const result={mbps,latency,cpu,cache,release,stage:stage(),hostCpus:availableParallelism(),hostLoad:loadavg(),
+  build:adb('shell','getprop','ro.build.fingerprint'),
+  chrome:adb('shell','dumpsys','package','com.android.chrome').match(/versionName=[\d.]+/)?.[0],
+  runs:[]};
 const records=[];
 const server=spawn(process.execPath,['tools/serve.mjs'],{env:{...process.env,PORT:String(port),
     STAGED:'1',PROFILE:'1',MBPS:String(mbps),LATENCY_MS:String(latency),CACHE:cache?'1':'0'},
@@ -25,10 +33,6 @@ server.stdout.on('data',chunk=>{
   for (const line of lines) if (line.startsWith('{')) records.push(JSON.parse(line));
 });
 await Promise.race([once(server.stdout,'data'),once(server,'exit').then(()=>{throw Error('Server exited');})]);
-const result={mbps,latency,cpu,cache,
-  build:adb('shell','getprop','ro.build.fingerprint'),
-  chrome:adb('shell','dumpsys','package','com.android.chrome').match(/versionName=[\d.]+/)?.[0],
-  runs:[]};
 let link;
 const save=()=>fs.writeFileSync(root+'/profile.json',JSON.stringify(result,null,2));
 try {
@@ -38,6 +42,18 @@ try {
   page.on('pageerror',e=>console.error('page error',e.message));
   page.on('console',m=>{if (m.type()==='error') console.error(m.text().slice(0,320));});
   await cdp.send('Network.clearBrowserCache');
+  await page.addInitScript(()=>{
+    const trace=window.launchProbe={};
+    const stamp=key=>{trace[key]=performance.now();};
+    for (const kind of ['pointerdown','pointerup','click'])
+      addEventListener(kind,()=>stamp(kind),{capture:true,once:true});
+    document.addEventListener('DOMContentLoaded',()=>stamp('dom'),{once:true});
+    if (PerformanceObserver.supportedEntryTypes.includes('longtask'))
+      new PerformanceObserver(set=>{
+        for (const task of set.getEntries()) if (task.startTime<12000)
+          (trace.longTasks??=[]).push([task.startTime,task.duration]);
+      }).observe({type:'longtask',buffered:true});
+  });
   const calibrate=()=>page.evaluate(()=>{
     const samples=[];
     let x=123;
@@ -68,7 +84,7 @@ try {
     };
     const shot=async n=>page.screenshot({path:root+'/'+name+'-'+n+'.png',timeout:30000});
     const state=()=>page.evaluate(()=>({state:window.__game?.state(),memory:window.__game?.memory?.(),
-      error:window.__game?.lastError||document.querySelector('#picker[open] #feedback')?.textContent,
+      error:window.__game?.lastError||document.querySelector('#failure[open] #feedback')?.textContent,
       width:innerWidth,height:innerHeight,dpr:devicePixelRatio,now:performance.now()}));
     const point=async key=>{
       const info=await state();
@@ -77,22 +93,27 @@ try {
       if (info.error && !info.state?.running) throw Error(info.error);
       return info;
     };
-    await page.goto(ip+'?lang=nl&debug=1&run='+run,{waitUntil:'domcontentloaded'});
-    await page.waitForSelector('[data-issue="1"]');
+    await page.goto(ip+'?lang=nl&debug=1&guest=1&run='+run,{waitUntil:'domcontentloaded'});
+    const issue='.issue[data-release="483"]';
+    await page.waitForSelector(issue);
+    mark('tile-in-dom');
+    // On a fresh software-rendered AVD the DOM is often ready well before
+    // the first frame reaches the screen. Do not count this as game loading.
+    await page.waitForFunction(()=>performance.getEntriesByName('first-contentful-paint').length>0);
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+    assert.equal(await page.locator('input[type=file]').count(),0);
+    assert(await page.isChecked('#guest'));
     mark('chooser');
-    await tapControl(page,cdp,'[data-issue="1"]');
-    await page.waitForSelector('#picker[open]');
-    assert.equal(await page.inputValue('#variants'),'483');
-    mark('picker');
-    await importDisc(page,cdp);
-    mark('imported');
-    if (await page.isChecked('#guest')===false) {
-      await delay(400);
-      await tapControl(page,cdp,'#guestMode');
-      await page.waitForFunction(()=>document.querySelector('#guest').checked,null,{timeout:5000});
-    }
-    await tapControl(page,cdp,'#start');
+    // Read the already visible tile directly. Playwright's first accessibility
+    // scroll can spend seconds setting up on a throttled Android Chromium.
+    const [x,y]=await page.evaluate(selector=>{
+      const r=document.querySelector(selector).getBoundingClientRect();
+      return [r.x+r.width/2,r.y+r.height/2];
+    },issue);
     mark('start');
+    await touch(cdp,x,y);
+    mark('tap-end');
+    await page.waitForSelector('#game');
     const waitFor=async(condition,timeout=120000)=>{
       const deadline=Date.now()+timeout;
       while (Date.now()<deadline) {
@@ -105,8 +126,15 @@ try {
     };
     await waitFor(s=>s.state?.running);
     await point('worker');
+    report.launchProbe=await page.evaluate(()=>({
+      ...window.launchProbe,
+      paints:performance.getEntriesByType('paint').map(e=>[e.name,e.startTime]),
+      profileRequest:performance.getEntriesByType('resource').find(e=>e.name.endsWith('/content/483.json'))?.startTime
+    }));
+    if (await page.isVisible('#unlock')) await tapControl(page,cdp,'#unlock');
     const firstLine=await waitFor(s=>s.state?.talk);
-    await point('intro');
+    const intro=await point('intro');
+    assert.equal(intro.state.audio.context,'running');
     await delay(650);
     await shot('portrait');
     const sceneTap=async(x,y)=>{
@@ -123,7 +151,8 @@ try {
     await shot('landscape');
     if (!await page.evaluate(()=>!!document.fullscreenElement)) await tapControl(page,cdp,'#full');
     await delay(1000);
-    await point('fullscreen');
+    const full=await point('fullscreen');
+    if (full.width!==800 || full.height!==360 || full.dpr!==2) console.warn('Unexpected fullscreen viewport',full.width,full.height,full.dpr);
     await shot('fullscreen');
     const route=process.argv[3]?JSON.parse(fs.readFileSync(process.argv[3])):[['wait',5000]];
     let measuring,currentRate=cpu;
@@ -152,6 +181,31 @@ try {
           await delay(Math.max(0,1000/60-(performance.now()-start-elapsed)));
         }
         report.motion=(report.motion||[]).concat({events,ms:performance.now()-start,rate:currentRate,target:w});
+      }
+      if (action==='visible') {
+        // On slower connections speech arrives at different times. Check the
+        // actual blue choice or white card faces before sending a scene tap.
+        const deadline=Date.now()+45000;
+        const probes=v==='difficulty'?[[225,170]]:[[178,45],[276,45],[376,45],[474,45],[571,45]];
+        let last=0;
+        for (;;) {
+          const s=await state();
+          const seen=await page.evaluate(({probes,view})=>{
+            const c=document.querySelector('#screen'),g=c.getContext('2d');
+            return probes.every(([x,y])=>{
+              const [r,gc,b]=g.getImageData(view.x+x*view.sw/view.stageWidth,view.y+y*view.sh/view.stageHeight,1,1).data;
+              return probes.length===1 ? r<95 && gc<105 && b>180 : Math.min(r,gc,b)>240;
+            });
+          },{probes,view:s.state.view});
+          if (seen && !s.state.talk) break;
+          if (Date.now()>deadline) throw Error('Timed out waiting for '+v);
+          if (s.state.talk && s.state.talk!==last) {
+            last=s.state.talk;
+            await sceneTap(300,190);
+            (report.speechSkips??=[]).push([last,Date.now()-begin]);
+          }
+          await delay(400);
+        }
       }
       if (action==='inspect') {
         // Board order is randomized by the original. Use three observed,
@@ -230,7 +284,7 @@ try {
         const gaps=timings.filter(([time])=>time>=start.now && time<end.now).map(([time])=>time);
         const dt=gaps.slice(1).map((t,i)=>t-gaps[i]).sort((a,b)=>a-b);
         report.frameStats={samples:gaps.length,elapsed:end.now-start.now,
-          key:w||'sample',rate:currentRate,
+          key:w||'sample',rate:currentRate,hostLoad:loadavg(),
           viewport:[start.width,start.height,start.dpr,start.state.view.w,start.state.view.h],
           rendererHz:1000*paints.length/(end.now-start.now),rendererP50:delta[Math.floor(delta.length*.50)],
           rendererP95:delta[Math.floor(delta.length*.95)],rendererMax:delta.at(-1),
@@ -250,6 +304,21 @@ try {
     await page.evaluate(()=>window.dispatchEvent(new Event('learningland-close')));
     await page.waitForSelector('#chooser',{timeout:15000});
     mark('returned');
+    const packs=report.requests.filter(r=>/\.llp$/.test(r.url));
+    assert(!report.requests.some(r=>r.url.startsWith('/objects/')),'Development objects in release');
+    assert(packs.every(r=>r.status===206 || r.status===304 || (r.status===200 && !r.bytes)),'Whole or broken pack response');
+    if (!run) assert(packs.some(r=>r.status===206 && r.bytes>0),'No packaged media ranges read');
+    const ms=key=>report.markers.find(m=>m.event===key).ms;
+    const profile=report.requests.find(r=>r.url==='/content/483.json');
+    assert(profile,'Missing issue profile timing');
+    report.timingMs={chooser:ms('chooser'),tap:ms('start'),firstProfileRequest:profile.begin-begin,
+      tapToIntro:ms('intro')-ms('start'),profileToIntro:ms('intro')-(profile.begin-begin)};
+    if (report.markers.some(m=>m.event==='first-letter'))
+      report.timingMs.skipToFirstLetter=ms('first-letter')-ms('intro-skip');
+    report.packSummary={requests:packs.length,bytes:packs.reduce((n,r)=>n+r.bytes,0)};
+    report.finalStage=stage();
+    if (report.finalStage!==result.stage) console.warn('Runtime changed during profile');
+    save();
     rotate('portrait');
     await delay(700);
   }

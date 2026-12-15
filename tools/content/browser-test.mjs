@@ -15,7 +15,7 @@ const source = staged ? 'work/release/' + version + '/runtime' : 'source';
 const compiled = staged ? source + '/recomp/' : 'work/recomp/all/';
 const page = `<!doctype html><meta charset="utf-8"><title>Local media test</title>
 <script type="module">
-import {prepareMedia} from '/content/browser.js';
+import {prepareMedia} from '/content/import-check.js';
 function finish(report) {
   return fetch('/done', { method:'POST', body:JSON.stringify(report) });
 }
@@ -104,7 +104,7 @@ async function run({media,small,full}) {
     report.localData=!!meta.localData;
     if (${xcursor}) {
       const {mod,hash,profile}=await fetch('/cursor.json').then(r=>r.json());
-      const {prepareMedia}=await import('/content/browser.js');
+      const {prepareMedia}=await import('/content/import-check.js');
       const packed=await fetch('/cursor-input').then(r=>r.blob());
       const staged=await fetch('/cursor-wasm').then(r=>r.arrayBuffer());
       const digest=async input=>{

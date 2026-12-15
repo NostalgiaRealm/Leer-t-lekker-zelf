@@ -3,7 +3,7 @@ Adapted from tools/validation/retail-speech.py. Normalized coefficients are for 
 """
 from pathlib import Path
 import numpy as np, wave, json, hashlib, sys, re
-base=Path(sys.argv[1]) if len(sys.argv)>1 else Path(Path('work/desktop/last-wine').read_text().strip())
+base=Path(sys.argv[1]) if len(sys.argv)>1 else Path(Path('work/oneclick/desktop/last-wine').read_text().strip())
 record=base/'route.pcm'
 rate=22050;step=6;sec=rate//step
 def reduce_rate(samples):

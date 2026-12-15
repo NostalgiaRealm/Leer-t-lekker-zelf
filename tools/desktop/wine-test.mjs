@@ -3,11 +3,19 @@
 import { spawn, execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import { setTimeout as wait } from 'node:timers/promises';
-const args=['E:\\LearningLand.exe','--release=483','--remote-debugging-port=9330',
-  '--enable-logging=stderr','--enable-features=NetworkServiceInProcess2',
-  '--disable-direct-composition','--disable-gpu','--no-sandbox'];
+const platform=process.argv[2],wine=platform==='wine';
+const smoke=process.argv.includes('--smoke');
+const release=process.argv.find(arg=>/^--release=\d{1,4}$/.test(arg));
+const args=['--remote-debugging-port=9330','--enable-logging=stderr'];
+if(release)args.push(release);
+if(wine){
+  args.unshift('E:\\LearningLand.exe');
+  args.push('--enable-features=NetworkServiceInProcess2','--disable-direct-composition',
+    '--disable-gpu','--no-sandbox');
+}else args.push('--ozone-platform=x11');
+const bin=wine?'wine':'/app/learningland';
 const log=fs.openSync('application.log','a');
-const report={args,checks:[]};
+const report={platform,args,checks:[],externalRequests:[]};
 let child, socket, sequence=0;
 const calls=new Map();
 async function send(method,params={}) {
@@ -31,8 +39,8 @@ async function capture(name) {
   console.log(name);
 }
 async function openGame() {
-  console.log('wine',args.join(' '));
-  child=spawn('wine',args,{stdio:['ignore',log,log]});
+  console.log(bin,args.join(' '));
+  child=spawn(bin,args,{stdio:['ignore',log,log]});
   let tab;
   for (let i=0;i<60;i++) {
     await wait(1000);
@@ -47,46 +55,57 @@ async function openGame() {
   socket=new WebSocket(tab.webSocketDebuggerUrl);
   await new Promise((ok,fail)=>{socket.onopen=ok;socket.onerror=fail;});
   socket.onmessage=event=>{
-    const {id,result,error}=JSON.parse(event.data), call=calls.get(id);
+    const {id,result,error,method,params}=JSON.parse(event.data), call=calls.get(id);
+    if(method==='Network.requestWillBeSent' && /^https?:/.test(params.request.url))
+      report.externalRequests.push(params.request.url.split('?')[0]);
     if (call) { calls.delete(id); if(error)call.fail(Error(error.message));else call.ok(result); }
   };
+  await send('Network.enable');
   await wait(1200);
-  const state=await inspect("({isolation:crossOriginIsolated,lang:document.documentElement.lang,issues:document.querySelectorAll('.issue').length,open:!!document.querySelector('#picker[open]')})");
+  const state=await inspect("({isolation:crossOriginIsolated,lang:document.documentElement.lang,issues:document.querySelectorAll('.issue').length,import:!!document.querySelector('input[type=file]'),playing:!document.getElementById('game').hidden})");
   console.log(state);
-  if (!state.isolation || !state.open) throw Error('Launcher did not initialize');
+  if (!state.isolation || state.import || !state.issues) throw Error('Launcher did not initialize');
   report.launch=state;
-  await capture('launcher');
-  const {root}=await send('DOM.getDocument');
-  const {nodeId}=await send('DOM.querySelector',{nodeId:root.nodeId,selector:'#disc'});
-  await send('DOM.setFileInputFiles',{nodeId,files:['D:\\LL01.iso']});
-  let feedback;
-  for (let i=0;i<90;i++) {
-    await wait(500);
-    feedback=await inspect("({disabled:document.getElementById('start').disabled,text:document.getElementById('feedback').textContent})");
-    if (i%10===0 || !feedback.disabled) console.log(feedback);
-    if (!feedback.disabled) break;
+  if (!release) {
+    await capture('launcher');
+    await send('Runtime.evaluate',{expression:"document.querySelector('#languages button[lang=nl]').click()",userGesture:true});
+    await capture('dutch');
+    const card=await inspect(`document.querySelector('.issue[data-release="483"]').getBoundingClientRect().toJSON()`);
+    const x=card.x+card.width/2,y=card.y+card.height/2;
+    for(const type of ['mousePressed','mouseReleased'])
+      await send('Input.dispatchMouseEvent',{type,button:'left',clickCount:1,x,y});
   }
-  await capture('import');
-  if (feedback.disabled) throw Error('Disc rejected');
-  await send('Runtime.evaluate',{expression:"document.getElementById('start').click()",userGesture:true});
-  await wait(3500);
-  await capture('intro');
-  const status=await inspect("({playing:!document.getElementById('game').hidden,error:document.getElementById('feedback').textContent,canvas:document.getElementById('screen').getBoundingClientRect().toJSON()})");
-  console.log(status);
-  if (!status.playing) throw Error('Launch failed');
-  return status.canvas;
+  for(let i=0;i<120;i++){
+    await wait(500);
+    const status=await inspect("({playing:!document.getElementById('game').hidden,ready:document.getElementById('loading').hidden,error:document.getElementById('feedback').textContent,canvas:document.getElementById('screen').getBoundingClientRect().toJSON(),release:new URL(location.href).searchParams.get('release')})");
+    if(!status.playing || i===119) throw Error('Launch failed '+JSON.stringify(status));
+    if(status.ready){
+      report.game=status;
+      console.log(status);
+      await capture('intro');
+      return;
+    }
+  }
 }
 try {
-  const view=await openGame();
+  await openGame();
   for(let i=0;i<1200;i++){
-    await wait(1000);
     if(child.exitCode!==null)break;
     if(i===20)await capture('menu');
-    if(fs.existsSync('finish')) {fs.unlinkSync('finish');break;}
+    if((smoke&&i>=21) || fs.existsSync('finish')){
+      fs.rmSync('finish',{force:true});
+      await send('Runtime.evaluate',{expression:"setTimeout(()=>window.close(),50)",userGesture:true});
+      for(let j=0;j<90&&child.exitCode===null;j++)await wait(250);
+      break;
+    }
+    await wait(1000);
   }
   report.exit=child.exitCode;
+  if(report.exit!==0 || report.externalRequests.length)throw Error('Exit or network check failed');
 } finally {
   fs.writeFileSync('wine-test.json',JSON.stringify(report,null,2)+'\n');
   socket?.close();
-  if (child?.exitCode===null) execFileSync('wineserver',['-k']);
+  if (child?.exitCode===null) {
+    if(wine) execFileSync('wineserver',['-k']); else child.kill();
+  }
 }

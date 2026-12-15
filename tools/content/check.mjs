@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { RangeReader, Vfs, normalizePath } from '../../source/host/vfs.js';
 import { createAnsi } from '../../source/content/ansi.js';
 import { openDisc, readProfile, mountNodeRelease } from '../../source/content/node.js';
-import { prepareMedia } from '../../source/content/browser.js';
+import { prepareMedia } from '../../source/content/import-check.js';
 import { readMedia, readMediaSync } from '../../source/content/disc.js';
 
 const content = 'work/content';

@@ -1,6 +1,6 @@
 # Startup and media coverage
 
-A number in a language column is the ID of the preferred, tested copy. Open the issue dialog with the query `?release=483` for Dutch issue 1, for example. A dash means no copy was found. An asterisk marks media under review, damaged media or an edition that requires extra verified files. A startup check cannot establish playability through the ending. The [per-copy results](../evidence/startups.json) list all 541 entries, including alternative pressings.
+Numbers identify the preferred editions in the launcher. Each has a direct query such as `?release=483` for Dutch issue 1. A dash means no copy was found. An asterisk flags original media differences or repairs. Every listed edition includes its game files. The [startup records](../evidence/startups.json) cover 541 entries. They test initial playback only. See [specific restorations](repairs.md) for recording languages.
 
 | Issue | Dutch title or special | nl | en | es | ru | pt-PT | pt-BR | it | pl | el |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -15,7 +15,7 @@ A number in a language column is the ID of the preferred, tested copy. Open the 
 | 9 | Sportdag | 491 | 252 | 114 | 269 | 422 | — | 140 | — | 206 |
 | 10 | Op de boerderij | 492 | 246 | 54 | 270 | 423 | — | 141 | — | — |
 | 11 | Op het toneel | 493 | 207 | 55 | 271 | 424 | — | 142 | — | 208 |
-| 12 | Grote schoonmaak | 494 | Partial only | 56 | 272 | 425 | — | 143 | — | 209 |
+| 12 | Grote schoonmaak | 494 | 475\* | 56 | 272 | 425 | — | 143 | — | 209 |
 | 13 | Ollies nieuwe huis | 495 | 247 | 57 | 273 | 426 | — | 144 | — | 210 |
 | 14 | Lisa is jarig | 496 | 248 | 87 | 274 | 427 | — | 145 | — | 211 |
 | 15 | In het ziekenhuis | 497 | 249 | 59 | 275 | 428 | — | 146 | — | 212 |
@@ -64,12 +64,10 @@ A number in a language column is the ID of the preferred, tested copy. Open the 
 | 58 | Het afscheid | 540 | 406 | — | — | 471 | — | 193 | — | — |
 | Christmas | Christmas special | — | 256 | — | — | — | — | — | — | — |
 
-## Exceptions
+## Limits of the collection
 
-The December 2026 acquisition pass located English issues 1–11, 13–18, 20, 22, 37, 48, 53–56 and 58 plus Christmas. The isolated issue 12 executable lacks its disc tree. Numbers outside this list are absent or lack usable media. Higher numbers through 58 in a reference series do not establish that each regional release was published. Polish 3–52, Greek 10, 23, 25, 26, 36 and 48 within the first 52, and other Brazilian discs remain unresolved. Portuguese 33 uses a different spelling of the executable.
+English issues 1–18, 20, 22, 37, 48, 53–56 and 58 plus Christmas are available. English 12 retains the original English program and uses a mixed-language soundtrack. Other missing numbers represent gaps in the material located. A number in one country does not establish that a corresponding disc was published elsewhere. Polish issues beyond 2, Greek 10, 23, 25, 26, 36 and 48 within the first 52, and other Brazilian discs remain unresolved.
 
-Known media problems include Greek 7 and 29, Russian 16 and Portuguese 3. Russian 3 and 20 contain English clips. English 55 requires four original helper files from the English 56 disc. Dutch 39 on the compilation has 95 damaged WAVs. Use the intact separate issue in entry 351. These source defects were preserved.
-
-Sixteen inventory-only copies have blocking original file errors. These are IDs 76 and 92 (Spanish 17), 96 and 104 (Portuguese 20 and 27), 315 (English 3) and 472–482 (loose English material). All have a usable alternate except English 12. Entry 521 is the selectable damaged Dutch 39 with an original playback warning.
+The launcher supplies the formerly incomplete pressings and all required helpers automatically. English 55 uses four files from English 56. Dutch compilation 39 uses 95 recordings from the intact separate issue. The original source inventory preserves damaged media separately. Russian 3 and 20 already include English clips. Replacement recordings include one Dutch cue in Greek 7 and eight Spanish cues in Greek 29. See the [restoration details](repairs.md).
 
 The authenticated-source checks and local archive receipts are private. Public metadata and digest indexes are described in [source restoration](source-restore.md).

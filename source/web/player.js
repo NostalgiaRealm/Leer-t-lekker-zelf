@@ -1,3 +1,4 @@
+import { readAhead } from '../content/packed.js';
 import { stageSize } from '../host/stage.js';
 import { CTRL,allocate,fit,requestSkip,wake,writer } from './protocol.js';
 import { bindInput } from './input.js';
@@ -26,7 +27,7 @@ function printPage(msg) {
   });
 }
 
-export function play({profile,media,objectBase,context,t,debug,guest,done}) {
+export function play({profile,objectBase,context,t,debug,guest,done}) {
   const {width:W,height:H}=stageSize(profile.id);
   const shared=allocate(W,H),ctrl=new Int32Array(shared.ctrl),ring=new Int32Array(shared.ring);
   const pixels=new Uint8Array(shared.pixels),palette=new Uint32Array(shared.palette),pal=new Uint32Array(256);
@@ -37,6 +38,7 @@ export function play({profile,media,objectBase,context,t,debug,guest,done}) {
   const image=srcCtx.createImageData(W,H),words=new Uint32Array(image.data.buffer);
   const worker=new Worker(new URL('./worker.js',import.meta.url),{type:'module'});
   const av=mediaOutput(context,W,H), abort=new AbortController(),cursorImages=new Map();
+  const plan=readAhead(profile,abort.signal);
   const on=(el,type,callback)=>el.addEventListener(type,callback,{signal:abort.signal});
   const push=writer(ctrl,ring);
   const log=[],timings=[],raf=[];
@@ -136,7 +138,7 @@ export function play({profile,media,objectBase,context,t,debug,guest,done}) {
     canvas.width=W;canvas.height=H;canvas.style.cursor='';
     if (ownsFullscreen && document.fullscreenElement) document.exitFullscreen().catch(()=>{});
     if (debug) {
-      // Retain a diagnostic snapshot only. Do not retain a worker, imported media or decoded samples.
+      // Retain a diagnostic snapshot only. Do not retain a worker or decoded samples.
       const last={log:[...log],timings:[...timings],lastError:error?.message||null,stats};
       window.__game={...last,state:()=>({running:false})};
     }
@@ -179,7 +181,7 @@ export function play({profile,media,objectBase,context,t,debug,guest,done}) {
   const settingsKey='learning-land-settings-'+profile.saveKey;
   function handle(msg) {
     switch (msg.t) {
-      case 'running':started=true;setPause();canvas.focus();break;
+      case 'running':plan?.start();started=true;setPause();canvas.focus();break;
       case 'loading':if (!firstDraw) $('loading').textContent=t.loading+' '+msg.n+' / '+msg.total;break;
       case 'stats':stats=msg.stats;break;
       case 'exit':finish();break;
@@ -240,5 +242,5 @@ export function play({profile,media,objectBase,context,t,debug,guest,done}) {
   let settings=[];
   if (!guest) try {settings=JSON.parse(localStorage.getItem(settingsKey)||'[]');}catch{}
   renderId=requestAnimationFrame(draw);
-  worker.postMessage({t:'start',...shared,profile,media,objectBase,settings,guest,debug});
+  worker.postMessage({t:'start',...shared,ahead:plan?.buffers,profile,objectBase,settings,guest,debug});
 }
