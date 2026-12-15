@@ -536,7 +536,14 @@ class Recompiler:
         self.finally_calls = set()
         self.reg_results = set()
         self.dynamic_methods = set()
+        self.compare_strings = set()
         if self.delphi:
+            # System.@LStrCmp returns equality through the processor zero flag.
+            # mPrint uses it to distinguish FIXEDREGION from IMAGEREGION and
+            # to find dynamically bound graphics in an MPF report.
+            start = img.mem.find(bytes.fromhex("53565789c689d739d00f848f00000085f6746885ff746b8b46fc8b57fc"))
+            if start >= 0 and img.mem[start+0x9e:start+0xa2] == bytes.fromhex("5f5e5bc3"):
+                self.compare_strings.add(img.base + start)
             # Borland Format's nested width, argument and integer conversion
             # helpers return via EBX, ESI and ECX as well as EAX and EDX.
             for sig in ("31db80f82a742280f830723c80f839", "24df88c1b8010000008b5df83b5d08",
@@ -544,6 +551,11 @@ class Recompiler:
                 ptr = img.mem.find(bytes.fromhex(sig))
                 if ptr >= 0:
                     self.reg_results.add(ptr + img.base)
+            # TextToFloat's whitespace scanner advances ESI while preserving
+            # EDX (the signed exponent). Its caller reuses both immediately.
+            scan = img.mem.find(bytes.fromhex("ac0ac074043c2074f74ec333c033d2ac2c3a040a73"))
+            if scan >= 0:
+                self.reg_results.add(img.base + scan)
             # Delphi System.@FindDynaInst looks up the signed message number
             # passed in BX and returns the procedure in EBX and validity in ZF.
             dyn = img.mem.find(bytes.fromhex("5793eb028b1b8b7bd085ff740d0fb70f"))
@@ -1167,7 +1179,7 @@ class Recompiler:
             changed = False
             for a in reversed(fn.order):
                 b = blocks[a]
-                live = 0
+                live = FZ if b.kind == 'ret' and fn.addr in self.compare_strings else 0
                 for s in b.succs:
                     live |= blocks[s].live_in
                 b.live_out = live
@@ -1224,7 +1236,7 @@ class Recompiler:
                     k = 'mixed'
                 elif w:
                     k = kind if kind else 'other'
-        fn.mode_b = not lazy_ok
+        fn.mode_b = not lazy_ok or fn.addr in self.compare_strings
 
 
 def lazy_supported(kind, cc):

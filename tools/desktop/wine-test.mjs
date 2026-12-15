@@ -66,6 +66,9 @@ async function openGame() {
   console.log(state);
   if (!state.isolation || state.import || !state.issues) throw Error('Launcher did not initialize');
   report.launch=state;
+  report.output=await inspect("({save:typeof window.learningLandDesktop?.savePdf,print:typeof window.learningLandDesktop?.print,node:typeof window.require})");
+  if (report.output.save!=='function'||report.output.print!=='function'||report.output.node!=='undefined')
+    throw Error('Sandboxed print bridge check failed');
   if (!release) {
     await capture('launcher');
     await send('Runtime.evaluate',{expression:"document.querySelector('#languages button[lang=nl]').click()",userGesture:true});

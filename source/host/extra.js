@@ -54,7 +54,10 @@ export function installExtra(m, host) {
   m.api('MPR.DLL!WNetEnumResourceA',4,()=>259);
   m.api('MPR.DLL!WNetCloseEnum',1,()=>6);
   m.api('SHELL32.DLL!SHAppBarMessage',2,()=>0);
-  const profile = new Map();          // WIN.INI: never present, the projector only reads defaults
+  const profile = new Map();
+  // PRNT.U32 reads [windows] Device and Authorware's fallback reads device.
+  // Both need the same case-insensitive WIN.INI device as PrintDlgA.
+  const profileKey = (section, key) => ((section ? m.cstr(section) : '') + '|' + (key ? m.cstr(key) : '')).toLowerCase();
 
   // --- kernel32 -----------------------------------------------------------------
   m.api(K + 'GlobalCompact', 1, () => 16 << 20);
@@ -64,12 +67,13 @@ export function installExtra(m, host) {
   m.api(K + 'IsDBCSLeadByte', 1, () => 0);
   m.api(K + 'lstrlenW', 1, (p) => { if (!p) return 0; let n = 0; while (u16[(p >> 1) + n]) n++; return n; });
   m.api(K + 'GetProfileStringA', 5, (sec, key, def, buf, n) => {
-    const v = profile.get((sec ? m.cstr(sec) : '') + '|' + (key ? m.cstr(key) : ''));
+    const name = profileKey(sec, key);
+    const v = profile.get(name) ?? (name === 'windows|device' && host.canPrint() ? 'Browser printer,WINSPOOL,LPT1:' : undefined);
     return m.writeCStr(buf, v !== undefined ? v : (def ? m.cstr(def) : ''), n);
   });
   m.api(K + 'GetProfileIntA', 3, (sec, key, def) => def);
   m.api(K + 'WriteProfileStringA', 3, (sec, key, val) => {
-    profile.set(m.cstr(sec) + '|' + (key ? m.cstr(key) : ''), val ? m.cstr(val) : '');
+    profile.set(profileKey(sec, key), val ? m.cstr(val) : '');
     return 1;
   });
   m.api(K + 'GetDateFormatA', 6, (lcid, flags, pst, fmt, buf, n) => {

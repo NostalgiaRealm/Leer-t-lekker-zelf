@@ -2,6 +2,7 @@
 """Fetch the pinned official Linux rcodesign tool into this project's cache."""
 import hashlib
 import json
+import os
 from pathlib import Path
 import platform
 import tarfile
@@ -23,7 +24,7 @@ def digest(path):
 def main():
     if platform.system() != 'Linux' or platform.machine() != 'x86_64':
         raise SystemExit('This pinned cross-signing tool requires an x86_64 Linux build host.')
-    cache = ROOT / "work/oneclick/desktop/mac-tools"
+    cache = (ROOT / os.environ.get('LEARNING_LAND_DESKTOP_WORK','work/oneclick/desktop')) / 'mac-tools'
     cache.mkdir(parents=True, exist_ok=True)
     archive = cache / f'{NAME}.tar.gz'
     if not archive.exists():

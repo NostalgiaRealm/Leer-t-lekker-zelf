@@ -4,8 +4,9 @@ import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from 'node
 import { open } from 'node:fs/promises';
 import { desktopResponse } from './shell/main.mjs';
 
-mkdirSync('work/oneclick/desktop',{recursive:true});
-const temp=mkdtempSync('work/oneclick/desktop/ranges-'),root=temp+'/runtime';
+const scratch=process.env.LEARNING_LAND_DESKTOP_WORK||'work/oneclick/desktop';
+mkdirSync(scratch,{recursive:true});
+const temp=mkdtempSync(scratch+'/ranges-'),root=temp+'/runtime';
 const size=2**32+45;
 const path='content/packs/part0001.llp';
 const request=(range,method='GET',file=path,authority='game')=>

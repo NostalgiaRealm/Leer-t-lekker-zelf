@@ -34,12 +34,13 @@ def verify_shell(data):
     _,header,_,length=struct.unpack_from('<4I',data)
     root=json.loads(data[16:16+length])['files']
     assert sorted(root)==['package.json','shell']
-    assert sorted(root['shell']['files'])==['main.mjs']
+    assert sorted(root['shell']['files'])==['main.mjs','preload.cjs']
     def read(record):
         start=8+header+int(record['offset'])
         return data[start:start+record['size']]
     assert json.loads(read(root['package.json']))['version']==VERSION
     assert read(root['shell']['files']['main.mjs'])==(TOOLS/'shell/main.mjs').read_bytes()
+    assert read(root['shell']['files']['preload.cjs'])==(TOOLS/'shell/preload.cjs').read_bytes()
 
 
 def identity(path):
@@ -170,7 +171,7 @@ def verify(target,reuse=False):
     result={'path':path.name,'size':path.stat().st_size,'sha256':download_hash.result(),
             'files':len(seen),'packs':packs,'coverage':coverage,'treeSha256':STAGE['treeSha256']}
     if mac:
-        scratch=ROOT/'work/oneclick/desktop'
+        scratch=ROOT/os.environ.get('LEARNING_LAND_DESKTOP_WORK','work/oneclick/desktop')
         scratch.mkdir(exist_ok=True,parents=True)
         with tempfile.TemporaryDirectory(dir=scratch) as tmp:
             unpack(path,Path(tmp))
@@ -189,10 +190,11 @@ def verify(target,reuse=False):
 if __name__=='__main__':
     assert __debug__ and VERSION==STAGE['version']
     assert sha(TOOLS/'shell/main.mjs')==STAGE['shellSha256']
+    assert sha(TOOLS/'shell/preload.cjs')==STAGE['preloadSha256']
     if sys.argv[1] in ('--manifest','--assemble'):
         entries=[verify(target,sys.argv[1]=='--assemble') for target in TARGETS]
         manifest={'version':VERSION,'revision':STAGE['revision'],'treeSha256':STAGE['treeSha256'],
-                  'shellSha256':sha(TOOLS/'shell/main.mjs'),'downloads':entries}
+                  'shellSha256':STAGE['shellSha256'],'preloadSha256':STAGE['preloadSha256'],'downloads':entries}
         (PKG/'release-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
         (PKG/'SHA256SUMS.txt').write_text(''.join(i['sha256']+'  '+i['path']+'\n' for i in entries))
     elif sys.argv[1]=='--locate':

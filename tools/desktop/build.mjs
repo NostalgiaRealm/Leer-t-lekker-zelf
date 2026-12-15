@@ -20,7 +20,8 @@ const runtime=join(dest,'runtime');
 const recipe=load(join(dest,'runtime.json'));
 assert.equal(recipe.version,version);
 assert.equal(recipe.shellSha256,hash(readFileSync('tools/desktop/shell/main.mjs')),'Restage modified shell');
-const tools=resolve('tools/desktop'), scratch=resolve('work/oneclick/desktop',version);
+assert.equal(recipe.preloadSha256,hash(readFileSync('tools/desktop/shell/preload.cjs')),'Restage modified preload');
+const tools=resolve('tools/desktop'), scratch=resolve(process.env.LEARNING_LAND_DESKTOP_WORK||'work/oneclick/desktop',version);
 const packages=join(dest,'packages');
 const builds=join(scratch,'unpacked');
 for (const path of [packages,builds,scratch]) mkdirSync(path,{recursive:true});
@@ -45,6 +46,7 @@ function compare(dir) {
 
 compare(runtime);
 run(process.execPath,['tools/desktop/check-protocol.mjs']);
+run(process.execPath,['tools/desktop/check-print.mjs']);
 const zip=join(tools,'zip64.py'), cache=join(scratch,'pack-crc32.json');
 run('python3',['-B',zip,dest,cache]);
 const icon=join(scratch,'icon.png');
@@ -54,7 +56,7 @@ const config={
   appId:'com.nostalgiarealm.learningland',productName:'Learning Land',asar:true,
   npmRebuild:false,buildDependenciesFromSource:false,extraMetadata:{version},
   directories:{output:builds,buildResources:scratch},
-  files:['shell/main.mjs','package.json','!node_modules/**'],
+  files:['shell/main.mjs','shell/preload.cjs','package.json','!node_modules/**'],
   extraResources:[{from:icon,to:'icon.png'}],
   win:{executableName:'LearningLand',signExecutable:false,icon},
   linux:{executableName:'learningland',category:'Game',icon},

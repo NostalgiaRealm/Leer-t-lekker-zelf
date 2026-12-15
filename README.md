@@ -10,7 +10,9 @@ Choose the single [ZIP for your computer](docs/desktop-builds.md). Extract the c
 
 ## Controls and progress
 
-Click, tap or drag in the original scene. Press **E**, the gamepad’s **Square / X** button or tap once to advance a playing introduction or voice cue. Release before skipping again. During a spoken prompt a touch skips it. Tap again to select an answer. The toolbar provides pause, sound, fullscreen and Home. Home returns to the chooser.
+Click, tap or drag in the original scene. Press **E**, the gamepad’s **Square / X** button or tap once to advance a playing introduction or voice cue. Release before skipping again. During a spoken prompt a touch skips it. Tap again to select an answer. The toolbar provides pause, printing, sound, fullscreen and Home. Home returns to the chooser.
+
+Select an activity’s printer to use its original worksheet or drawing. For the current scene, select the toolbar printer or press **Ctrl+P** (**⌘P** on Mac). The [print preview](docs/printing.md) offers **Print** and **Save as PDF**. Close it to resume the same activity.
 
 Choose a player or enter a name inside the game. Progress stays local to the same browser or app, language, issue and edition. Reopen that edition to continue. Guest mode discards changes.
 
@@ -30,7 +32,7 @@ The [complete matrix](docs/coverage.md) lists 335 language and issue combination
 | Polski | 2 | Issues 1 and 2. |
 | Ελληνικά | 46 | Six gaps through 52. Some replacement clips in 7 and 29 are in Dutch or Spanish. |
 
-The focused [original-player comparison](docs/retail.md) and [port checks](docs/validation.md) follow the playground letter game through feedback, three rounds, a puzzle reward and reload. All nine menus were exercised in Chrome. Most other issues have startup checks only. Further branches can encounter unsupported routines or damaged original files. Printers, optional extensions, separate Windows utilities and completion of the full series remain only partially covered. Native Windows and macOS gameplay have not been tested.
+The focused [original-player comparison](docs/retail.md) and [port checks](docs/validation.md) follow the playground letter game through feedback, three rounds, a puzzle reward and reload. All nine menus were exercised in Chrome. Startup and toolbar PDF checks cover all editions. Further branches can encounter unsupported routines or damaged original files. Physical printers, optional extensions, separate Windows utilities and completion of the full series remain unverified. Native Windows and macOS gameplay have not been tested.
 
 ## Build and research
 

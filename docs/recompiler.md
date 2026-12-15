@@ -42,12 +42,16 @@ Each translated function receives `(esp, eax, ecx, edx)` as i32 values. It retur
 
 Wasm starts and ends at 4,096 pages, 256 MiB. The process table has 65,536 entries. The collection link used at most 41,358 entries. The process address plan alone cannot establish gameplay memory headroom. Heap checks must include host allocations and the browser's audio, graphics and decoding caches.
 
+## Printer module
+
+The mPrint library uses the Delphi calling convention. The translator returns the zero flag from the string comparison helper and passes the modified string pointer and preserved exponent through the decimal parser’s whitespace helper. The byte-swap instruction reverses the order of the four bytes in a register. These operations affect bitmap palettes, report regions and page coordinates. See [printing](printing.md).
+
 ## Read the evidence
 
 Each `images/<id>/game.addresses.tsv` row gives the preferred and linked virtual addresses, local table slot, Wasm index, source line, status, callers and any translation problem. For an active module, add its `tableBase` to the local slot. Inspect the corresponding `report.json` and use `modules.tsv` to find the binding for a particular release. `coverage.json` and `summary.json` aggregate static results. `checks.json` records instantiation, dispatch, alias, overlay, import and isolated fill tests.
 
 The complete 15 December 2026 run checked 477 raw PE variants across 541 release profiles. It produced 126 translations including two separate utility images. The 25,192 primary module bindings, 7,393 patches, 15,782 native import links, 157,578 code slots, 2,611 interpreter slots at 2,391 distinct target addresses and 16 alignment and boundary cases passed. No unresolved native-to-native import remained. Host API support and interactive testing are separate checks.
 
-Static translation still reports 1,572 unsupported bodies, 311 decode failures, two unresolved candidates and 5,679 undiscovered candidates across the full native inventory. Entries include internal helpers, ambiguous boundaries and unreferenced procedures. Direct paths to unsupported bodies remain in JS32, AWIML32, MSVCRT and DVD. A marked path may never execute. Unsupported instructions or an unrecognized indirect transfer can still trap. Non-local exception recovery, including unusual longjmp paths, needs extra runtime checks. The eight main player groups have no blocked public entry or missing interpreter target in the table audit. The 16-bit companions and installers remain research material.
+Static translation still reports 1,565 unsupported bodies, 311 decode failures, two unresolved candidates and 5,679 undiscovered candidates across the full native inventory. Entries include internal helpers, ambiguous boundaries and unreferenced procedures. Direct paths to unsupported bodies remain in JS32, AWIML32, MSVCRT and DVD. A marked path may never execute. Unsupported instructions or an unrecognized indirect transfer can still trap. Non-local exception recovery, including unusual longjmp paths, needs extra runtime checks. The eight main player groups have no blocked public entry or missing interpreter target in the table audit. The 16-bit companions and installers remain research material.
 
 Damaged inputs retain their original identities. The linker checks the complete surviving prefix or all bytes outside the known zeroed ranges before using a supplied donor. The physical CD data stays unchanged. See [restoration details](repairs.md) for affected editions.

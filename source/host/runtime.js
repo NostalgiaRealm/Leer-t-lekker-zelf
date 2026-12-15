@@ -24,7 +24,7 @@ export { GameExit, GAME_DIR };
  *   input: {poll() -> events[] | null}, audio: {open, submit, reset, close, setVolume},
  *   text: {metrics(font), width(font, str), raster(font, str)},
  *   settings: Map, saveSettings(), persistFile(path, data|null),
- *   messageBox(text, caption, type) -> id, beep(), showHelp(file), canPrint(), printPage(surface, name, n),
+ *   messageBox(text, caption, type) -> id, beep(), showHelp(file), canPrint(), printJob?(phase), printPage(surface, name, n),
  *   cursorChanged(cursor|null, visible)
  * }
  */
@@ -80,6 +80,7 @@ export async function createGame({ wasm, meta, codeMap, platform, mount, options
     beep: () => platform.beep(),
     showHelp: (f) => platform.showHelp(f),
     canPrint: () => platform.canPrint(),
+    printJob: phase => platform.printJob?.(phase),
     printPage: (s, name, n) => platform.printPage(s, name, n),
     cursorChanged: (c, visible) => platform.cursorChanged(c, visible),
     showDialog: (spec) => platform.showDialog(spec),

@@ -1,8 +1,8 @@
 {
   "files": {
     "docs/recompiler.md": [
-      7366,
-      "e20c314f5f53f8ef6cd7943605ca3478800888017b26d5571d4346d571fc8ca2"
+      7809,
+      "0020238692f53e6611d24678bc7f8006a84294d278d05ee641063c9d202c26b5"
     ],
     "docs/source-restore.md": [
       7595,
@@ -301,16 +301,16 @@
       "794dcc1a8df7ae6a3cd30b7d7927a7d3a79b43b4e1d8698acd441aa6439d7cf5"
     ],
     "tools/recomp/lift.py": [
-      81230,
-      "6d66498373042828b34180fa32f228e192f4488fd5c42dd1d69e0f3dc89fc1a5"
+      81875,
+      "f48ecb0805ab35ca7b193ceec1406bef533e225c9d1ecde075ad332442b0d0c0"
     ],
     "tools/recomp/link.py": [
       10595,
       "0fe70b0050d4bde57ce26aeba40611f0e794b91e9ba95ec6262aab7084230e04"
     ],
     "tools/recomp/recompile.py": [
-      54537,
-      "7eda838b86d38636370574bfe25f1a240e41af687e5802c6af9019219c7dd46f"
+      55483,
+      "5cc580b0c4968e1cdaa473a7047c853a523f53416e9a9c511ec33b281b140ee0"
     ],
     "tools/recomp/replacements.py": [
       11350,

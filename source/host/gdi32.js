@@ -190,11 +190,14 @@ export function installGdi32(m, host) {
   // object, as on Windows. A new one per DC was never freed and piled up (about 130 per hour of play).
   const defaultBitmap = newObj({ type: 'bitmap', stock: true, s: { kind: 'ddb', w: 1, h: 1, bpp: 1, stride: 4, data: new Uint8Array(4), topDown: true, colors: null, cver: 1 } });
   m.api(G + 'CreateCompatibleDC', 1, () => newDC(objs.get(defaultBitmap).s, { mem: true, bitmap: defaultBitmap }));
-  m.api(G + 'DeleteDC', 1, (h) => { objs.delete(h); return 1; });
+  m.api(G + 'DeleteDC', 1, (h) => {
+    if (DC(h)?.jobOpen) finishJob(h, 'abort');
+    objs.delete(h); return 1;
+  });
   m.api(G + 'SaveDC', 1, (h) => {
     const dc = DC(h);
     if (!dc) return 0;
-    const { saved, h: _h, ...rest } = dc;
+    const { saved, h: _h, jobOpen, pages, docName, pageAtStart, ...rest } = dc;
     dc.saved.push({ ...rest, clip: dc.clip ? dc.clip.map((r) => r.slice()) : null });
     return dc.saved.length;
   });
@@ -219,8 +222,8 @@ export function installGdi32(m, host) {
     switch (idx) {
       case 0: return 0x400;                       // DRIVERVERSION
       case 2: return print ? 2 : 1;               // TECHNOLOGY: DT_RASPRINTER / DT_RASDISPLAY
-      case 4: return print ? 203 : 240;           // HORZSIZE mm
-      case 6: return print ? 271 : 180;
+      case 4: return print ? Math.round(s.w * 25.4 / 300) : 240;           // HORZSIZE mm
+      case 6: return print ? Math.round(s.h * 25.4 / 300) : 180;
       case 8: return print ? s.w : SW;            // HORZRES
       case 10: return print ? s.h : SH;           // VERTRES
       case 12: return print ? 24 : 8;             // BITSPIXEL
@@ -462,6 +465,18 @@ export function installGdi32(m, host) {
     return s.bpp===8 ? rgbOf(s.colors[pixelOf(dc,s,cr)]) : cr&0xffffff;
   });
   m.api(G+'GetWindowOrgEx',2,(h,p)=>{const dc=DC(h);return dc?pt(p,dc.wx,dc.wy):0;});
+  m.api(G + 'CreateHalftonePalette', 1, hdc => {
+    if (!DC(hdc)) return 0;
+    // A six-level RGB cube, a gray ramp and the twenty system colors.
+    const rgb = new Uint32Array(256);
+    for (let k = 0; k < 10; k++) { rgb[k] = STATIC20[k]; rgb[246 + k] = STATIC20[10 + k]; }
+    for (let i = 0; i < 216; i++) {
+      const r = i % 6, g = Math.floor(i / 6) % 6, b = Math.floor(i / 36);
+      rgb[10 + i] = (51 * r << 16) | (51 * g << 8) | 51 * b;
+    }
+    for (let i = 0; i < 20; i++) rgb[226 + i] = Math.round(255 * (i + 1) / 21) * 0x010101;
+    return mkPalette(256, rgb, new Uint8Array(256));
+  });
   m.api(G + 'CreatePalette', 1, (p) => {
     const n = u16[(p + 2) >> 1];
     const rgb = new Uint32Array(Math.max(n, 1));
@@ -589,6 +604,13 @@ export function installGdi32(m, host) {
     const bits = pDib + hs + (bpp <= 8 ? used * (usage === 1 ? 2 : 4) : 0);
     const s = dibFromPacked(null, pDib, bits, usage);
     return mkBrush({ style: 3, pattern: { ...s, data: s.data.slice(), cver: 1 } });
+  });
+  m.api(G + 'CreatePenIndirect', 1, p => {
+    if (!p) return 0;
+    const style = m.view.getUint32(p, true);
+    const width = Math.max(1, Math.abs(m.view.getInt32(p + 4, true)));
+    const cr = m.view.getUint32(p + 12, true);
+    return mkPen({ style, width, cr, color: rgbOf(cr) });
   });
   m.api(G + 'CreatePen', 3, (style, width, cr) => mkPen({ style, width: Math.max(1, width), cr, color: rgbOf(cr) }));
   m.api(G + 'ExtCreatePen', 5, (style, width, pLb) => mkPen({ style: style & 15, width: Math.max(1, width), cr: u32[(pLb + 4) >> 2], color: rgbOf(u32[(pLb + 4) >> 2]) }));
@@ -1187,31 +1209,80 @@ export function installGdi32(m, host) {
   m.api(G + 'TextOutA', 5, (hdc, x, y, p, n) => { const dc = DC(hdc); if (!dc) return 0; textOut(dc, x, y, host.latin1At(p, n)); return 1; });
   m.api(G + 'ExtTextOutA', 8, (hdc, x, y, opts, pRect, p, n) => { const dc = DC(hdc); if (!dc) return 0; textOut(dc, x, y, p ? host.latin1At(p, n) : '', opts, pRect); return 1; });
 
-  // --- printing: pages are rendered to a 24-bit surface and handed to the platform ---
-  host.createPrinterDC = () => {
-    const w = 2400, h = 3150;       // 8 x 10.5 inch printable area at 300 dpi
-    const s = { kind: 'print', w, h, bpp: 32, stride: w * 4, data: new Uint8Array(w * h * 4).fill(255), topDown: true, colors: null, cver: 1 };
-    return newDC(s, { printer: true });
+  // The virtual printer uses a 300 dpi top-down BGRA page. The caller
+  // controls orientation through DEVMODEA on CreateDC, PrintDlg and ResetDC.
+  const pageSurface = (mode, infoOnly = false) => {
+    const landscape = mode && m.view.getUint16(mode + 44, true) === 2;
+    // Full A4. PRNT.U32 places an 8-inch drawing at a 0.1-inch offset.
+    const w = landscape ? 3508 : 2480, h = landscape ? 2480 : 3508;
+    return { kind: 'print', w, h, bpp: 32, stride: w * 4, data: infoOnly ? new Uint8Array() : new Uint8Array(w * h * 4).fill(255), topDown: true, colors: null, cver: 1 };
   };
-  m.api(G + 'StartDocA', 2, (hdc, pDoc) => { const dc = DC(hdc); if (!dc) return -1; dc.docName = u32[(pDoc + 4) >> 2] ? m.cstr(u32[(pDoc + 4) >> 2]) : 'Learning Land'; dc.pages = 0; return 1; });
-  m.api(G + 'StartPage', 1, (hdc) => { const dc = DC(hdc); if (!dc) return 0; if (dc.surface.kind === 'print') dc.surface.data.fill(255); return 1; });
-  m.api(G + 'EndPage', 1, (hdc) => {
+  host.createPrinterDC = mode => newDC(pageSurface(mode), { printer: true });
+  const openDevice = (driver, device, port, mode) => {
+    const name = driver ? m.cstr(driver).toUpperCase() : '';
+    if (name === 'DISPLAY') return newDC(screen);
+    if (!host.canPrint() || (name !== 'WINSPOOL' && (!device || m.cstr(device).toLowerCase() !== 'browser printer'))) return 0;
+    return host.createPrinterDC(mode);
+  };
+  m.api(G + 'CreateDCA', 4, openDevice);
+  m.api(G + 'CreateICA', 4, (driver, device, port, mode) => {
+    // The animation player also probes DISPLAY frequently during rendering.
+    // Avoid allocating full page storage for a printer information context.
+    if (!device || !host.canPrint() || m.cstr(device).toLowerCase() !== 'browser printer') return 0;
+    return newDC(pageSurface(mode, true));
+  });
+  // Some releases (e.g. Dutch 41) open PRNT.U32, draw on a separate
+  // tMs printer DC, then close the unused PRNT page. One user action
+  // should produce one preview containing the actual printed pages.
+  let activeDocs = 0, delivered = 0, aborted = false;
+  const finishJob = (hdc, phase) => {
     const dc = DC(hdc);
-    if (!dc) return 0;
-    if (dc.surface.kind === 'print') { dc.pages = (dc.pages || 0) + 1; host.printPage(dc.surface, dc.docName || 'Learning Land', dc.pages); }
+    if (!dc?.printer) return -1;
+    if (!dc.jobOpen) return 1;
+    dc.jobOpen = false;
+    if (phase === 'abort') aborted = true;
+    if (--activeDocs === 0) host.printJob?.(aborted ? 'abort' : 'end');
+    return 1;
+  };
+  m.api(G + 'StartDocA', 2, (hdc, pDoc) => {
+    const dc = DC(hdc);
+    if (!dc?.printer || dc.jobOpen) return -1;
+    const title = pDoc && m.view.getUint32(pDoc + 4, true);
+    dc.docName = title ? m.cstr(title) : 'Learning Land';
+    dc.pages = 0;
+    dc.jobOpen = true;
+    if (activeDocs++ === 0) {
+      delivered = 0; aborted = false;
+      host.printJob?.('start');
+    }
     return 1;
   });
-  m.api(G + 'EndDoc', 1, () => 1);
-  m.api(G + 'ResetDCA', 2, (hdc, pDevMode) => {
-    // dmOrientation (DEVMODE +44): 1 portrait, 2 landscape. The page surface is re-made to match.
+  m.api(G + 'StartPage', 1, hdc => {
     const dc = DC(hdc);
-    if (!dc || dc.surface.kind !== 'print') return hdc;
-    const landscape = pDevMode && u16[(pDevMode + 44) >> 1] === 2;
-    const w = landscape ? 3150 : 2400, h = landscape ? 2400 : 3150;
-    if (dc.surface.w !== w) {
-      dc.surface = { kind: 'print', w, h, bpp: 32, stride: w * 4, data: new Uint8Array(w * h * 4).fill(255), topDown: true, colors: null, cver: 1 };
-      dc.visW = w; dc.visH = h;
-    }
+    if (!dc?.printer) return -1;
+    dc.surface.data.fill(255);
+    dc.pageAtStart = delivered;
+    return 1;
+  });
+  m.api(G + 'EndPage', 1, hdc => {
+    const dc = DC(hdc);
+    if (!dc?.printer) return -1;
+    // Only ignore an all-white enclosing page when another DC already
+    // emitted its contents. Ordinary multi-page jobs retain blank pages.
+    if (dc.jobOpen && delivered > dc.pageAtStart && dc.surface.data.every(b => b === 255)) return 1;
+    dc.pages = (dc.pages || 0) + 1;
+    host.printPage(dc.surface, dc.docName || 'Learning Land', dc.jobOpen ? ++delivered : dc.pages);
+    return 1;
+  });
+  m.api(G + 'EndDoc', 1, hdc => finishJob(hdc, 'end'));
+  m.api(G + 'AbortDoc', 1, hdc => finishJob(hdc, 'abort'));
+  m.api(G + 'ResetDCA', 2, (hdc, mode) => {
+    const dc = DC(hdc);
+    if (!dc?.printer) return hdc;
+    dc.surface = pageSurface(mode);
+    dc.visX = dc.visY = 0;
+    dc.visW = dc.surface.w; dc.visH = dc.surface.h;
+    dc.clip = null; dc.saved.length = 0;
     return hdc;
   });
   m.api(G + 'Escape', 5, () => 0);
@@ -1250,6 +1321,10 @@ export function installGdi32(m, host) {
     m.api(G + name, 1, (hdc) => { const dc = DC(hdc); if (!dc) return 0; return dc[prop] === undefined ? def : dc[prop]; });
   }
   m.api(G + 'GetDCOrgEx', 2, (hdc, p) => { const dc = DC(hdc); if (!dc) return 0; i32[p >> 2] = dc.ox; i32[(p + 4) >> 2] = dc.oy; return 1; });
+  m.api(G + 'GetBrushOrgEx', 2, (hdc, p) => {
+    const dc = DC(hdc);
+    return dc && p ? pt(p, dc.bx || 0, dc.by || 0) : 0;
+  });
   m.api(G + 'SetBrushOrgEx', 4, (hdc, x, y, p) => { const dc = DC(hdc); if (!dc) return 0; pt(p, dc.bx || 0, dc.by || 0); dc.bx = x | 0; dc.by = y | 0; return 1; });
   const mapPts = (hdc, p, n, sign) => {
     const dc = DC(hdc);
@@ -1448,6 +1523,4 @@ export function installGdi32(m, host) {
   });
   m.api(G + 'Polyline', 3, (hdc, p, n) => { const dc = DC(hdc); if (!dc) return 0; if (penPixel(dc)) outline(dc, readPts(p, n), false); return 1; });
   m.api(G + 'SetAbortProc', 2, () => 1);
-  m.api(G + 'AbortDoc', 1, () => 1);
-  m.api(G + 'CreateICA', 4, () => 0);
 }

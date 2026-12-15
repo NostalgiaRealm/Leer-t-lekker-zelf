@@ -14,7 +14,7 @@ from Xlib.ext import xtest
 
 args=sys.argv[1:]
 platform=args.pop(0) if args and args[0] in ('linux','wine') else 'wine'
-scratch=Path('work/oneclick/desktop').resolve()
+scratch=Path(os.environ.get('LEARNING_LAND_DESKTOP_WORK','work/oneclick/desktop')).resolve()
 base=Path((scratch/f'last-{platform}').read_text().strip()).resolve()
 assert base.parent==scratch and base.name.startswith(platform+'-')
 os.environ.update(DISPLAY=(base/'display').read_text().strip(),XAUTHORITY=str(base/'xauth'))
@@ -73,6 +73,11 @@ for arg in args:
         event(X.KeyPress,key('F4'))
         event(X.KeyRelease,key('F4'))
         event(X.KeyRelease,key('Alt_L'))
+    elif arg=='shortcut=print':
+        event(X.KeyPress,key('Control_L'))
+        event(X.KeyPress,key('p'))
+        event(X.KeyRelease,key('p'))
+        event(X.KeyRelease,key('Control_L'))
     elif arg.startswith('shot='):
         name=arg[5:]
         assert re.fullmatch('[a-zA-Z0-9._-]+',name)

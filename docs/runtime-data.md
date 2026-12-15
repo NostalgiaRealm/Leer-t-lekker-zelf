@@ -1,4 +1,4 @@
-# Learning Land 1.1.0 runtime data
+# Learning Land 1.1.1 runtime data
 
 Choose a language, then an issue or edition. The browser reads the selected game from the hosted collection. Every [desktop download](desktop-builds.md) contains the whole collection for offline use. Players need no disc, installation of the original game or file picker. Guest mode skips the persistent save store.
 
@@ -84,7 +84,7 @@ The measured pack set maps 551,722 virtual paths totaling 126,215,836,364 logica
 
 ```sh
 node tools/desktop/stage.mjs
-stage=work/release/1.1.0
+stage=work/release/1.1.1
 node tools/packs/verify.mjs "$stage" work/oneclick/verified.json
 python -B tools/packs/probe.py "$stage" --out work/oneclick/probes --jobs 5
 STAGED=1 PORT=8661 node tools/serve.mjs
@@ -109,8 +109,8 @@ python -B tools/packs/web.py
 python -B tools/packs/trim.py --web
 python -B tools/packs/startup.py --web
 node tools/desktop/stage.mjs --web
-stage=work/release/1.1.0-web
-node tools/packs/compare.mjs work/release/1.1.0 "$stage"
+stage=work/release/1.1.1-web
+node tools/packs/compare.mjs work/release/1.1.1 "$stage"
 node tools/packs/verify.mjs "$stage" work/oneclick/web-verified.json
 python -B tools/packs/probe.py "$stage" --out work/oneclick/web-probe
 STAGED=1 STAGED_WEB=1 CACHE=1 PORT=8664 node tools/serve.mjs

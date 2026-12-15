@@ -18,5 +18,5 @@ colors.forEach((value,i)=>api('SetPixel')(hdc,i,0,value));
 api('EndPage')(hdc);
 assert.deepEqual([...original.slice(0,16)],[0,0,255,255,0,255,0,255,255,0,0,255,120,86,52,255]);
 assert.deepEqual([...rgba.slice(0,16)],[255,0,0,255,0,255,0,255,0,0,255,255,52,86,120,255]);
-assert.equal(rgba.length,2400*3150*4);
+assert.equal(rgba.length,2480*3508*4);
 console.log('Printer DC → EndPage → RGBA red, green, blue and asymmetric RGB passed.');

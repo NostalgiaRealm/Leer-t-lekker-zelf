@@ -1,5 +1,6 @@
 // Runtime profiles contain only paths, object digests and interpreted metadata.
 import { RangeReader, normalizePath } from '../host/vfs.js';
+import { mountPrintFiles } from './print-files.js';
 
 export function checkProfile(profile) {
   if (profile?.schema !== 1 || !Array.isArray(profile.files) ||
@@ -38,6 +39,7 @@ export function mountRelease(vfs, profile, readRange, options = {}) {
     }
     vfs.mount(file.path, file.size, reader);
   }
+  mountPrintFiles(vfs, profile);
   for (const dir of ['C:\\WINDOWS', 'C:\\WINDOWS\\SYSTEM', 'C:\\WINDOWS\\FONTS',
                      'C:\\WINDOWS\\TEMP', 'C:\\TEMP', 'C:\\Program Files']) vfs.mkdir(dir);
   for (const path of profile.savePaths) {

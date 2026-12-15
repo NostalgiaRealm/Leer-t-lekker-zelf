@@ -177,3 +177,43 @@ button.primary,#answers .primary,.actions .primary{border-color:#f5ae32;backgrou
   #controls.side{gap:4px}
   #controls.side button{width:38px;min-width:38px;height:38px}
 }
+
+/* Six independent controls, including print, stay outside the authored image. */
+@media(max-height:313px){
+  #controls.side{gap:clamp(2px,calc((100dvh - 272px)/5),7px)}
+  #controls.side button{width:clamp(32px,calc((100dvh - 18px)/6),44px);min-width:0;height:clamp(32px,calc((100dvh - 18px)/6),44px)}
+}
+@media(max-width:311px){
+  #controls:not(.side){gap:3px}
+  #controls:not(.side) button{width:calc((100vw - 24px)/6);min-width:0}
+}
+#printPreview[open]{display:flex;flex-direction:column;gap:12px;width:min(624px,94vw);height:min(790px,92dvh);padding:16px 21px 20px;overflow:auto}
+.paperHead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#printTitle{font-size:clamp(17px,4vw,23px);text-align:left}
+#proofs{flex:1;min-height:84px;overflow:auto;overscroll-behavior:contain;border-radius:14px;background:#d3e6ee;box-shadow:inset 0 1px 5px #20447235;padding:12px}
+#proofs canvas{display:block;max-height:100%;max-width:100%;margin:auto;background:white;box-shadow:0 2px 6px #2030484f;border:6px solid white}
+#proofs canvas+canvas{margin-top:12px}
+#printStatus:empty{display:none}
+#printStatus{font:15px/1.35 system-ui,sans-serif}
+#printPreview .actions{display:flex;justify-content:center;align-items:center;gap:9px}
+#printPreview button:disabled{opacity:.55}
+@media(max-height:420px) and (min-width:515px){
+  #printPreview[open]{display:grid;grid-template-columns:1fr minmax(153px,34%);grid-template-rows:auto 1fr auto;gap:8px 14px;padding:10px 12px 14px}
+  #proofs{grid-area:1/1/4/2;min-height:0;height:100%;min-width:0}
+  .paperHead{grid-area:1/2}
+  #printTitle{font-size:16px}
+  #printStatus{grid-area:2/2;align-self:center;font-size:13px}
+  #printPreview .actions{grid-area:3/2;flex-direction:column-reverse}
+  #printPreview .actions button{width:100%;font-size:14px;padding:6px}
+}
+#printPages{display:none}
+@page landSheet{size:A4 landscape;margin:10mm}
+@page bookSheet{size:A4 portrait;margin:10mm}
+@media print{
+  html:has(#printPages canvas),body:has(#printPages canvas){margin:0!important;padding:0!important;background:white!important;width:auto!important;height:auto!important;overflow:visible!important}
+  body:has(#printPages canvas)>:not(#printPages),#printPreview[open],#printPreview::backdrop{display:none!important}
+  #printPages:has(canvas){display:block;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  #printPages canvas{display:block;break-inside:avoid;break-after:page;object-fit:contain;page:bookSheet;width:100%;height:276mm;max-height:99vh}
+  #printPages .wide{page:landSheet;height:189mm}
+  #printPages canvas:last-child{break-after:auto}
+}

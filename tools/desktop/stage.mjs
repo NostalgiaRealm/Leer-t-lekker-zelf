@@ -45,7 +45,7 @@ function copy(file) {
 }
 function runtimeSources() {
   copy('index.html');
-  for (const name of ['ansi','blocks','browser','fonts','mount','packed']) copy('content/'+name+'.js');
+  for (const name of ['ansi','blocks','browser','fonts','mount','packed','print-files']) copy('content/'+name+'.js');
   copy('recomp/modules.js');
   for (const dir of ['host','web','web/codecs']) {
     for (const file of readdirSync('source/'+dir).sort()) {
@@ -192,7 +192,8 @@ try {
   const revision=git.status===0 && relative(root,git.stdout.trim())==='' ?
     spawnSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).stdout.trim() || null : null;
   const shellSha256=hash(readFileSync('tools/desktop/shell/main.mjs'));
-  const manifest={schema:1,version,revision,treeSha256,shellSha256,...summary,files};
+  const preloadSha256=hash(readFileSync('tools/desktop/shell/preload.cjs'));
+  const manifest={schema:1,version,revision,treeSha256,shellSha256,preloadSha256,...summary,files};
   const old=dest+'/runtime.preceding';
   if (existsSync(old)) rmSync(old,{recursive:true});
   if (existsSync(dest+'/runtime')) renameSync(dest+'/runtime',old);

@@ -10,7 +10,9 @@ test "${#record[@]}" -eq 2
 id=${record[0]}
 zip=${record[1]}
 test -f "$zip"
-scratch="$PWD/work/oneclick/desktop"
+scratch="${LEARNING_LAND_DESKTOP_WORK:-$PWD/work/oneclick/desktop}"
+mkdir -p "$scratch"
+scratch=$(realpath "$scratch")
 base="$scratch/$platform-${id:0:16}"
 mkdir -p "$base"/state/{home,run,shots}
 if test -f "$base/route.pcm"; then

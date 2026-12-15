@@ -1,9 +1,11 @@
 """Cross-correlate the isolated 22.05 kHz mono monitor with specific disc clips.
 Adapted from tools/validation/retail-speech.py. Normalized coefficients are for 0.6s energetic windows downmixed and sampled at one sixth rate.
 """
+import os
 from pathlib import Path
 import numpy as np, wave, json, hashlib, sys, re
-base=Path(sys.argv[1]) if len(sys.argv)>1 else Path(Path('work/oneclick/desktop/last-wine').read_text().strip())
+scratch=Path(os.environ.get('LEARNING_LAND_DESKTOP_WORK','work/oneclick/desktop'))
+base=Path(sys.argv[1]) if len(sys.argv)>1 else Path((scratch/'last-wine').read_text().strip())
 record=base/'route.pcm'
 rate=22050;step=6;sec=rate//step
 def reduce_rate(samples):

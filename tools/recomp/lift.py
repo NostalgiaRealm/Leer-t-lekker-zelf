@@ -577,6 +577,8 @@ class FnLifter:
             if t in self.rec.reg_results:
                 for li, g in ((L_ECX, G_A), (L_EDX, G_EDX), *G_OF_LOCAL.items()):
                     c.gget(g); c.set(li)
+            if t in self.rec.compare_strings:
+                c.gget(G_ZF); c.set(L_ZF)
             if t in self.rec.dynamic_methods:
                 c.get(L_EBX); c.op(I32_EQZ); c.set(L_ZF)
             if i.addr in self.rec.frame_exits:
@@ -671,6 +673,8 @@ class FnLifter:
         if self.writes_edx:
             c.get(L_EDX)
             c.gset(G_EDX)
+        if self.fn.addr in self.rec.compare_strings:
+            c.get(L_ZF); c.gset(G_ZF)
         if self.fn.addr in self.rec.reg_results:
             for li, g in ((L_ECX, G_A), (L_EDX, G_EDX), *G_OF_LOCAL.items()):
                 c.get(li); c.gset(g)
@@ -1854,6 +1858,16 @@ class FnLifter:
                 if mn == 'movsx':
                     c.op(I32_EXTEND8_S if s.size == 1 else I32_EXTEND16_S)
             self.wr_reg(d.reg)
+        elif mn == 'bswap' and ops[0].size == 4:
+            # mPrint converts a BGRX DIB color table to RGB. BSWAP affects no flags.
+            self.rd_reg(ops[0].reg)
+            c.set(L_TR)
+            c.get(L_TR); c.i32(0x00ff00ff); c.op(I32_AND)
+            c.i32(8); c.op(I32_SHL)
+            c.get(L_TR); c.i32(8); c.op(I32_SHR_U)
+            c.i32(0x00ff00ff); c.op(I32_AND, I32_OR)
+            c.i32(16); c.op(I32_ROTL)
+            self.wr_reg(ops[0].reg)
         elif mn == 'xchg':
             a, b = ops
             if b.type == X86_OP_MEM:

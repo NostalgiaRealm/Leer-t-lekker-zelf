@@ -1,5 +1,5 @@
 // Fixed-width shared session channels. Only the page appends events. Only the worker removes them.
-export const CTRL = { WAKE:0, IN_WRITE:1, IN_READ:2, PAUSED:3, FRAME:4, STOP:5, ANSWER:6, PALETTE:7, DIRTY:8, SKIP:9, TALK:10 };
+export const CTRL = { WAKE:0, IN_WRITE:1, IN_READ:2, PAUSED:3, FRAME:4, STOP:5, ANSWER:6, PALETTE:7, DIRTY:8, SKIP:9, TALK:10, PRINT:11 };
 export const RING = 1024, REC = 6, W = 640, H = 480;
 export function allocate(width=W,height=H) {
   return { ctrl:new SharedArrayBuffer(32*4), ring:new SharedArrayBuffer(RING*REC*4),
@@ -82,6 +82,7 @@ export function printRgba(surface) {
     const blue=rgba[i];
     rgba[i]=rgba[i+2];
     rgba[i+2]=blue;
+    rgba[i+3]=255; // A GDI DIB stores BGRX. Its reserved byte can be zero.
   }
   return rgba;
 }

@@ -1,3 +1,4 @@
+import { printer } from './printing.js';
 import { readAhead } from '../content/packed.js';
 import { stageSize } from '../host/stage.js';
 import { CTRL,allocate,fit,requestSkip,wake,writer } from './protocol.js';
@@ -9,24 +10,6 @@ function label(button,name) {
   button.title=name;
   button.setAttribute('aria-label',name);
 }
-function printPage(msg) {
-  const page=document.createElement('canvas');
-  page.width=msg.w;page.height=msg.h;
-  page.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(msg.rgba.buffer,msg.rgba.byteOffset,msg.w*msg.h*4),msg.w,msg.h),0,0);
-  page.toBlob(blob=>{
-    const url=URL.createObjectURL(blob),frame=document.createElement('iframe');
-    frame.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';
-    frame.onload=()=>{
-      frame.contentDocument.title=msg.name||'Learning Land';
-      try {frame.contentWindow.focus();frame.contentWindow.print();}
-      catch {const a=document.createElement('a');a.href=url;a.download='Learning-Land.png';a.click();}
-      setTimeout(()=>{frame.remove();URL.revokeObjectURL(url);},60000);
-    };
-    frame.srcdoc='<!doctype html><style>@page{margin:10mm}body{margin:0}img{width:100%;height:auto}</style><img src="'+url+'">';
-    document.body.append(frame);
-  });
-}
-
 export function play({profile,objectBase,context,t,debug,guest,done}) {
   const {width:W,height:H}=stageSize(profile.id);
   const shared=allocate(W,H),ctrl=new Int32Array(shared.ctrl),ring=new Int32Array(shared.ring);
@@ -64,6 +47,10 @@ export function play({profile,objectBase,context,t,debug,guest,done}) {
     $('pause').setAttribute('aria-pressed',String(paused));
     $('pause').querySelector('path').setAttribute('d',paused?'M6 4l13 8-13 8Z':'M8 5v14m8-14v14');
   }
+  const printing=printer({profile,t,source:src,overlay:av.composite,signal:abort.signal,
+    freeze:value=>{modal=value;setPause();},
+    acknowledge:()=>{Atomics.store(ctrl,CTRL.PRINT,0);Atomics.notify(ctrl,CTRL.PRINT);}
+  });
   function applyCursor() {
     if (cursor.none || cursor.css || !cursor.key) {canvas.style.cursor=cursor.none?'none':cursor.css||'default';return;}
     const orig=cursorImages.get(cursor.key);
@@ -113,7 +100,7 @@ export function play({profile,objectBase,context,t,debug,guest,done}) {
           }
           for (let i=0;i<words.length;i++) words[i]=pal[pixels[i]];
           srcCtx.putImageData(image,0,0);
-          if (n && !firstDraw) {firstDraw=begin;$('loading').hidden=true;}
+          if (n && !firstDraw) {firstDraw=begin;printing.ready();$('loading').hidden=true;}
         }
         ctx.imageSmoothingEnabled=view.sw<W;
         ctx.drawImage(src,view.x,view.y,view.sw,view.sh);
@@ -150,7 +137,7 @@ export function play({profile,objectBase,context,t,debug,guest,done}) {
     input.reset();
     Atomics.store(ctrl,CTRL.STOP,1);
     Atomics.store(ctrl,CTRL.PAUSED,0);
-    Atomics.notify(ctrl,CTRL.PAUSED);Atomics.notify(ctrl,CTRL.ANSWER);wake(ctrl);
+    Atomics.notify(ctrl,CTRL.PAUSED);Atomics.notify(ctrl,CTRL.ANSWER);Atomics.notify(ctrl,CTRL.PRINT);wake(ctrl);
     $('loading').textContent=t.loading;$('loading').hidden=false;
     timeout=setTimeout(()=>finish(new Error('The player did not respond. Recent saves may be incomplete.')),10000);
   }
@@ -199,7 +186,7 @@ export function play({profile,objectBase,context,t,debug,guest,done}) {
         dialog(msg.spec.title,msg.spec.texts.join('\n'),msg.spec.buttons,id=>push(8,msg.spec.hwnd,id),false);
         break;
       case 'beep':av.beep();break;
-      case 'print':printPage(msg);break;
+      case 'print':printing.message(msg);break;
       case 'help':dialog(t.series,msg.file,[{label:'OK',id:1}],()=>{});break;
       case 'settings':
         if (!guest) try {localStorage.setItem(settingsKey,JSON.stringify(msg.entries));}catch{}

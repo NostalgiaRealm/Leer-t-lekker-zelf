@@ -1030,7 +1030,7 @@ export function installKernel32(m, host) {
       vfs.read(st, 0, st.size, buf, 0);
       r = new Map();
       let cur = null;
-      for (const raw of String.fromCharCode(...buf).split(/\r?\n|\r/)) {
+      for (const raw of m.ansi.decode(buf).split(/\r?\n|\r/)) {
         const line = raw.trim();
         if (!line || line[0] === ';') continue;
         const sm = /^\[([^\]]*)\]/.exec(line);
@@ -1055,8 +1055,28 @@ export function installKernel32(m, host) {
   };
   const iniName = iniPath;
   m.api(K + 'GetPrivateProfileStringA', 6, (sec, key, def, buf, n, file) => {
-    const v = sec && key ? iniGet(iniName(file), m.cstr(sec), m.cstr(key), def ? m.cstr(def) : '') : '';
-    return m.writeCStr(buf, v, n);
+    const path = iniName(file);
+    if (sec && key) {
+      const value = iniGet(path, m.cstr(sec), m.cstr(key), def ? m.cstr(def) : '');
+      return m.writeCStr(buf, value, n);
+    }
+    // Delphi's TIniFile enumerates section and region names in mPrint reports.
+    // These are a NUL-separated list followed by a second terminator.
+    if (!n || !buf) return 0;
+    u8[buf] = 0;
+    if (n < 2) return 0;
+    const sections = iniParse(path);
+    const section = sec && m.cstr(sec).toUpperCase();
+    const names = new Set(sec ? (sections?.get(section) || []).map(([k])=>k) : sections?.keys());
+    const prefix = 'ini|' + path.toUpperCase() + '|' + (sec ? section + '|' : '');
+    for (const k of store.keys()) if (k.startsWith(prefix)) names.add(k.slice(prefix.length).split('|')[0]);
+    const text = names.size ? [...names].join('\0') + '\0' : '';
+    m.writeCStr(buf, text, n);
+    if (!text.length || text.length >= n) {
+      u8[buf + (text.length ? n - 2 : 1)] = 0;
+      return text.length ? n - 2 : 0;
+    }
+    return text.length;
   });
   m.api(K + 'GetPrivateProfileIntA', 4, (sec, key, def, file) => {
     const v = iniGet(iniName(file), m.cstr(sec), m.cstr(key), null);

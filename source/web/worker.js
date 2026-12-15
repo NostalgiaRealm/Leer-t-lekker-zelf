@@ -210,6 +210,17 @@ async function start(init) {
     beep: () => post({ t: 'beep' }),
     showHelp: (file) => post({ t: 'help', file }),
     canPrint: () => true,
+    printJob: op=>{
+      if(op!=='end'){post({t:'print',op});return;}
+      Atomics.store(ctrl,CTRL.PRINT,1);
+      const start=performance.now();
+      post({t:'print',op});
+      while(Atomics.load(ctrl,CTRL.PRINT)){
+        if(Atomics.load(ctrl,CTRL.STOP))throw stop;
+        Atomics.wait(ctrl,CTRL.PRINT,1,500);
+      }
+      origin+=performance.now()-start;
+    },
     printPage: (s, name, n) => { const rgba = printRgba(s); post({ t: 'print', w: s.w, h: s.h, rgba, name, n }, [rgba.buffer]); },
     showDialog: (spec) => post({ t: 'dialog', spec }),
     hideDialog: (hwnd) => post({ t: 'dialog', close: hwnd }),

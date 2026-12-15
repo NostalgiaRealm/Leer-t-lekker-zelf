@@ -1367,45 +1367,106 @@ export function installUser32(m, host) {
   m.api(C + 'GetSaveFileNameA', 1, () => 0);
   m.api(C + 'CommDlgExtendedError', 0, () => 0);
   m.api(C + 'PageSetupDlgA', 1, () => 0);
+  // The PRNT.U32 plug-in reads WIN.INI directly. Later releases use
+  // tMs/Delphi which enumerates printers and opens one by its ANSI name.
+  // Both obtain the same virtual printer. No host spooler is contacted.
+  const printerName = 'Browser printer', printerPort = 'LPT1:', modeSize = 148;
+  const deviceMode = (p, source = 0) => {
+    // DM_IN_BUFFER can refer to the same storage as DM_OUT_BUFFER.
+    const fields = source && m.view.getUint32(source + 40, true);
+    const orientation = (fields & 1) && m.view.getUint16(source + 44, true) === 2 ? 2 : 1;
+    const copies = (fields & 0x100) && m.view.getUint16(source + 54, true);
+    u8.fill(0, p, p + modeSize);
+    const word = (off, value) => m.view.setUint16(p + off, value, true);
+    m.writeCStr(p, printerName, 32);
+    word(32, 0x400); word(34, 0x400); word(36, modeSize);
+    m.view.setUint32(p + 40, 0x00002d03, true); // orientation, paper, copies, resolution, color
+    word(44, orientation); word(46, 9); // DMPAPER_A4
+    word(54, copies || 1); word(58, 300); word(60, 2); word(64, 300);
+  };
   m.api(C + 'PrintDlgA', 1, (p) => {
-    // PRINTDLG is byte-packed (66 bytes): hDevMode +8, hDevNames +12, hDC +16, Flags +20.
-    // No Windows dialog is shown: there is one "printer", the browser's print dialog, which opens
-    // when the page is sent. The Bitmap plug-in first asks for the default printer
-    // (PD_RETURNDEFAULT | PD_RETURNDC) and needs its DEVMODE to choose the orientation
-    // (Bitmap.r32 0x10004550, 0x100045F0).
-    const flags = u32[(p + 20) >> 2];
+    // PRINTDLGA is packed at two-byte alignment. hDC +16 and Flags +20
+    // are not necessarily aligned for Uint32Array access.
+    const flags = m.view.getUint32(p + 20, true);
     if (!host.canPrint()) return 0;
     const get32 = (o) => m.view.getUint32(p + o, true);
     const set32 = (o, v) => m.view.setUint32(p + o, v, true);
     if (!get32(8)) {
-      const h = host.globalAlloc(0x42, 148);              // GHND: DEVMODEA
-      const d = host.globalLock(h);
-      m.writeCStr(d, 'Browser printer', 32);
-      u16[(d + 32) >> 1] = 0x0400; u16[(d + 34) >> 1] = 0x0400; u16[(d + 36) >> 1] = 148; u16[(d + 38) >> 1] = 0;
-      u32[(d + 40) >> 2] = 0x00000001 | 0x00000002 | 0x00000100;   // DM_ORIENTATION | DM_PAPERSIZE | DM_COPIES
-      u16[(d + 44) >> 1] = 1;                              // portrait
-      u16[(d + 46) >> 1] = 9;                              // DMPAPER_A4
-      u16[(d + 54) >> 1] = 1;                              // copies
+      const h = host.globalAlloc(0x42, modeSize);
+      deviceMode(host.globalLock(h));
       host.globalUnlock(h);
       set32(8, h);
     }
     if (!get32(12)) {
       const h = host.globalAlloc(0x42, 64);                // DEVNAMES: three string offsets + default flag
       const d = host.globalLock(h);
-      u16[d >> 1] = 8; u16[(d + 2) >> 1] = 16; u16[(d + 4) >> 1] = 32; u16[(d + 6) >> 1] = 1;
-      m.writeCStr(d + 8, 'WINSPOOL'); m.writeCStr(d + 16, 'Browser printer'); m.writeCStr(d + 32, 'LPT1:');
+      const driver = 'WINSPOOL', nameAt = 8 + driver.length + 1, portAt = nameAt + printerName.length + 1;
+      u16[d >> 1] = 8; u16[(d + 2) >> 1] = nameAt; u16[(d + 4) >> 1] = portAt; u16[(d + 6) >> 1] = 1;
+      m.writeCStr(d + 8, driver); m.writeCStr(d + nameAt, printerName); m.writeCStr(d + portAt, printerPort);
       host.globalUnlock(h);
       set32(12, h);
     }
-    if ((flags & 0x100) && !get32(16)) set32(16, host.createPrinterDC());   // PD_RETURNDC
+    if ((flags & 0x300) && !get32(16)) { // PD_RETURNDC or PD_RETURNIC
+      const mode = host.globalLock(get32(8));
+      set32(16, host.createPrinterDC(mode));
+      if (mode) host.globalUnlock(get32(8));
+    }
     m.view.setUint16(p + 24, 1, true); m.view.setUint16(p + 26, 1, true); m.view.setUint16(p + 32, 1, true);
     return 1;
   });
   const P = 'WINSPOOL.DRV!';
-  m.api(P + 'OpenPrinterA', 3, () => 0);
-  m.api(P + 'ClosePrinter', 1, () => 1);
-  m.api(P + 'DocumentPropertiesA', 6, () => -1);
-
+  const printerError = code => { host.lastError = code; return 0; };
+  const isPrinter = h => host.handles.get(h)?.type === 'printer';
+  const describePrinter = (level, p, size, needed, count) => {
+    // PRINTER_INFO_4A (NT) or PRINTER_INFO_5A (Win9x and default).
+    // Both place strings inside the caller's transfer buffer.
+    if (count) m.view.setUint32(count, 0, true);
+    const header = level === 4 ? 12 : level === 5 ? 20 : 0;
+    if (!header) return printerError(124); // ERROR_INVALID_LEVEL
+    const nameSize = printerName.length + 1;
+    const total = header + nameSize + (level === 5 ? printerPort.length + 1 : 0);
+    if (needed) m.view.setUint32(needed, total, true);
+    if (!p || size < total) return printerError(122); // ERROR_INSUFFICIENT_BUFFER
+    u8.fill(0, p, p + total);
+    m.view.setUint32(p, p + header, true);
+    m.view.setUint32(p + 8, 0x40, true); // PRINTER_ATTRIBUTE_LOCAL
+    m.writeCStr(p + header, printerName);
+    if (level === 5) {
+      m.view.setUint32(p + 4, p + header + nameSize, true);
+      m.writeCStr(p + header + nameSize, printerPort);
+    }
+    if (count) m.view.setUint32(count, 1, true);
+    return 1;
+  };
+  m.api(P + 'EnumPrintersA', 7, (flags, name, level, p, size, needed, count) => {
+    if (!(flags & 3) || !host.canPrint()) {
+      if (needed) m.view.setUint32(needed, 0, true);
+      if (count) m.view.setUint32(count, 0, true);
+      return 1;
+    }
+    return describePrinter(level, p, size, needed, count);
+  });
+  m.api(P + 'OpenPrinterA', 3, (name, out) => {
+    if (!out || !host.canPrint() || (name && m.cstr(name).toLowerCase() !== printerName.toLowerCase())) return printerError(1801);
+    m.view.setUint32(out, host.newHandle({ type: 'printer' }), true);
+    return 1;
+  });
+  m.api(P + 'ClosePrinter', 1, h => {
+    if (!isPrinter(h)) return printerError(6);
+    host.handles.delete(h);
+    return 1;
+  });
+  m.api(P + 'GetPrinterA', 5, (h, level, p, size, needed) =>
+    isPrinter(h) ? describePrinter(level, p, size, needed) : printerError(6));
+  m.api(P + 'DocumentPropertiesA', 6, (hwnd, h, device, out, input, flags) => {
+    if (!isPrinter(h)) return -1;
+    if (!flags) return modeSize;
+    if (flags & 2) {
+      if (!out) return -1;
+      deviceMode(out, flags & 8 ? input : 0);
+    }
+    return 1;
+  });
 
   // --- added for the Director 6.5 projector (RCK1.exe) ---------------------------------
   m.api(U + 'SetRect', 5, (p, a, b, c, d) => { wr(p, a | 0, b | 0, c | 0, d | 0); return 1; });

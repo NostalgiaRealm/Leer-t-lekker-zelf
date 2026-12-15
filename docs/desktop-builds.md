@@ -66,3 +66,7 @@ python3 tools/desktop/wine-input.py wine 188,168 wait=5 235,172 wait=6 shot=acti
 Observe the actual tile layout. Use one incorrect and one correct choice. Complete three rounds and open the reward puzzle at (206,448). The first piece moves. An example drag is `drag=522,276-240,50`. Capture `shot=placed` after the piece settles. The helper prints a SHA-256 digest of the RGB game crop. Return home, use the in-game exit at (606,453), confirm at (374,198) and wait for the chooser. Send `python3 tools/desktop/wine-input.py wine close` to quit. Run the harness again with the same artifact and choose the saved rocket. Open the puzzle and compare `shot=reopened`. Retail behavior is documented in [the reference run](retail.md).
 
 Outside the test sandbox, `python3 tools/desktop/wine-audio.py` can compare a Wine monitor recording against the original WAVs under `work/nl/files/1/1/AUDIO`. Pass a Linux test directory or a preceding capture directory as the first argument to analyze that run. Timing and correlation measurements are written beside the capture. Keep recorded audio, private save stores, screenshots containing names and user profiles out of the release.
+
+## Print from the game
+
+Use an activity’s print button, or use the toolbar printer to capture the current scene. Check the [preview](printing.md) before printing. If the system reports no available printers, **Print** opens a PDF save dialog. **Save as PDF** is always available. Cancel the dialog to return to the preview.

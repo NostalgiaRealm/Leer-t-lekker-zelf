@@ -1,9 +1,11 @@
 // Self-contained desktop edition. Media stream from the installed application.
-// The renderer has no Node bridge, shell access, or access to a local web server.
+// The renderer has no shell access. A sandboxed preload exposes only print and save PDF.
 import { mkdirSync } from 'node:fs';
-import { open, realpath } from 'node:fs/promises';
+import { open, realpath, rename, unlink, writeFile } from 'node:fs/promises';
+import { randomUUID } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
 import { Readable } from 'node:stream';
-import { extname, isAbsolute, join, relative } from 'node:path';
+import { dirname, extname, isAbsolute, join, relative } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 
 const title = 'Learning Land';
@@ -84,8 +86,79 @@ export async function desktopResponse(root,request) {
   finally {await handle?.close();}
 }
 
+// The renderer may suggest a name. Only an OS dialog can select the output path.
+function suggestedPdf(name) {
+  const clean=typeof name==='string' ? name
+    .replace(/[\x00-\x1f\x7f<>:"/\\|?*\u202a-\u202e\u2066-\u2069]/g,'-')
+    .replace(/\.pdf$/i,'').replace(/^\s*[. ]+|[. ]+$/g,'').trim() : '';
+  return (clean && !/^(?:con|nul|prn|aux|com\d|lpt\d)(?:\.|$)/i.test(clean)
+    ? Array.from(clean).slice(0,64).join('') : 'Learning-Land')+'.pdf';
+}
+
+async function savePdf(window,dialog,pdf,filename) {
+  const {canceled,filePath}=await dialog.showSaveDialog(window,{
+    defaultPath:suggestedPdf(filename),
+    filters:[{name:'PDF',extensions:['pdf']}],
+    properties:['showOverwriteConfirmation','createDirectory'],
+  });
+  if (canceled || !filePath) return 'cancelled';
+  if (!isAbsolute(filePath)) return 'error';
+  if (!/\.pdf$/i.test(filePath)) {
+    // When the platform omits the extension the resulting pathname has not
+    // appeared in an overwrite prompt. Never replace an existing file here.
+    await writeFile(filePath+'.pdf',pdf,{flag:'wx',mode:0o600});
+  } else {
+    const temp=join(dirname(filePath),'.learning-land-'+randomUUID()+'.tmp');
+    try {
+      await writeFile(temp,pdf,{flag:'wx',mode:0o600});
+      await rename(temp,filePath);
+    } finally {await unlink(temp).catch(()=>{});}
+  }
+  return 'saved';
+}
+
+export function printHandler(window,dialog) {
+  const contents=window.webContents;
+  let busy=false;
+  return async (event,kind,data,filename,landscape=false) => {
+    try {
+      if (busy || window.isDestroyed() || event.sender!==contents ||
+          !event.senderFrame || event.senderFrame!==contents.mainFrame ||
+          !event.senderFrame.url.startsWith(home) || !['print','pdf'].includes(kind))
+        return {status:'error'};
+      if (!(data instanceof Uint8Array || data instanceof ArrayBuffer) ||
+          data.byteLength<12 || data.byteLength>256*1024*1024) return {status:'error'};
+      const pdf=data instanceof ArrayBuffer ? Buffer.from(data)
+        : Buffer.from(data.buffer,data.byteOffset,data.byteLength);
+      if (pdf.toString('ascii',0,5)!=='%PDF-' ||
+          !pdf.subarray(-1024).toString('ascii').trimEnd().endsWith('%%EOF'))
+        return {status:'error'};
+      busy=true;
+      try {
+        if (kind==='print') {
+          // A missing spooler or a machine without configured printers must
+          // still be able to keep the very same worksheet as a PDF.
+          const printers=await Promise.race([
+            Promise.resolve().then(()=>contents.getPrintersAsync()).catch(()=>[]),
+            delay(5000,[],{ref:false}),
+          ]);
+          if (printers.length) {
+            const status=await new Promise(resolve=>{
+              contents.print({silent:false,printBackground:true,landscape:landscape===true},
+                (ok,reason)=>resolve(ok?'printed':/cancel/i.test(reason)?'cancelled':'error'));
+            });
+            return {status};
+          }
+        }
+        return {status:await savePdf(window,dialog,pdf,filename)};
+      } finally {busy=false;}
+    } catch {return {status:'error'};}
+  };
+}
+
+
 if (process.versions.electron) {
-const {app, BrowserWindow, Menu, dialog, protocol, session}=await import('electron');
+const {app, BrowserWindow, Menu, dialog, protocol, session, ipcMain}=await import('electron');
 const root=join(process.resourcesPath,'runtime');
 protocol.registerSchemesAsPrivileged([{ scheme, privileges:{
   standard:true,secure:true,supportFetchAPI:true,stream:true,corsEnabled:true,
@@ -143,10 +216,11 @@ async function start() {
   const window = new BrowserWindow({
     title, width:1120,height:800,minWidth:480,minHeight:400,show:false,
     icon:join(process.resourcesPath,'icon.png'),backgroundColor:'#66c4f4',
-    webPreferences:{sandbox:true,contextIsolation:true,nodeIntegration:false,
+    webPreferences:{preload:fileURLToPath(new URL('./preload.cjs',import.meta.url)),sandbox:true,contextIsolation:true,nodeIntegration:false,
       webSecurity:true,webviewTag:false,allowRunningInsecureContent:false},
   });
   const contents=window.webContents;
+  ipcMain.handle('learning-land:output',printHandler(window,dialog));
   contents.setWindowOpenHandler(()=>({action:'deny'}));
   for (const event of ['will-navigate','will-redirect','will-attach-webview'])
     contents.on(event,e=>e.preventDefault());
