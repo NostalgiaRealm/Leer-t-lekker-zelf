@@ -77,6 +77,7 @@ function mapReleases() {
   const catalog=load('work/content/catalog.json');
   const used=new Set(),variants=new Set(),seen=new Set(),ids=[];
   const excluded=/(?:^|[\\/])(?:desktop (?:db|df)|finder\.dat|desktop\.ini|thumbs\.db|\.ds_store|file_id\.diz|mycode\.txt|ll7 original\.dat|(?:player\d+|issuelog)\.ini|[^\\/]*\.(?:gid|reg|lld|tmp|zip|rar|7z|lnk|iso|nrg|mdf))$/i;
+  const extras=/^(?:[A-Z]:[\\/])?GFX[\\/]|(?:^|[\\/])[^\\/]+\.(?:zip|rar|7z|iso|nrg|mdf)\.files(?:[\\/]|$)|\.(?:a[4-7]p|ai|eps|psd|fla|sea|doc|docx|rtf|pk|sfk|scc)$/i;
   for(const row of catalog.releases) {
     const id=row.id;
     assert.equal(id,ids.length);
@@ -89,7 +90,7 @@ function mapReleases() {
     assert.equal(profile.issue,row.issue);
     assert.equal(meta.modules[0].sha256,profile.player_sha256);
     assert(profile.launchable,'Unresolved issue '+id);
-    profile.files=profile.files.filter(f=>!excluded.test(f.path));
+    profile.files=profile.files.filter(f=>!excluded.test(f.path) && !extras.test(f.path));
     profile.packs={};
     for (const f of profile.files){
       const ext=locations[f.sha256];

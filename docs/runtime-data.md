@@ -66,18 +66,19 @@ The release includes the block decoder in `source/web/codecs/blocks.wasm`. To re
 python -B tools/packs/encode.py --jobs 12
 python -B tools/packs/share.py 11
 python -B tools/packs/assemble.py
+python -B tools/packs/trim.py
 python -B tools/content/repair-audit.py --relink --packs
 python -B tools/packs/startup.py
 ```
 
 1. `encode.py` confirms input SHA-256 while reading each object into independent blocks up to 128 KiB. It records frame lengths and positions in `work/oneclick/cache-v2/objects.jsonl`. The corresponding bytes are in `objects.pack`. Use a fresh cache when changing the codec or wire format. The encoder can resume with the same format.
 2. `share.py 11` splits large players and Authorware files at boundaries determined by the content. Matching pieces share storage even at different file offsets. Consecutive pieces that always occur together form a single independently readable frame. The argument selects the boundary mask used for `shared11`.
-3. `assemble.py` writes immutable SHA-256-named `.llp` packs and `work/oneclick/packs/index.json`. The `locations` table holds direct block sequences. The `shared` table reconstructs objects from shared extents. The audit checks that the two sets are disjoint and together cover every needed object.
+3. `assemble.py` writes immutable SHA-256-named `.llp` packs and `work/oneclick/packs/index.json`. The `locations` table holds direct block sequences. The `shared` table reconstructs objects from shared extents. Use `trim.py` to remove unreferenced authoring folders, standalone source projects, editorial documents, archive subtrees and waveform caches. It repacks the affected volumes and retains shared frames used by any remaining file. The base cache and `full-index.json` are private build inputs. Ship only the files chosen by the stage manifest. The audit checks that the two sets are disjoint and together cover every needed object.
 4. `startup.py` converts the measured cold-start byte reads in `tools/packs/boot.json.gz` into ranges for the current pack offsets. Each trace row records milliseconds, original object hash, first 128 KiB block and block count. The planner groups adjacent reads up to 1 MiB and writes `startup.json` and `ahead.json` for bounded initial and follow-up reads. Recompute these after changing the packs. A trace controls prefetching only. The original program still requests data and runs interactions live.
 
-The frame tag selects plain Zstandard (0), reversible second differences plus Zstandard (1), or a lossless linear predictor and Rice-coded residuals (2). The encoder compares the two audio formats and keeps the shorter valid frame. Tag 2 includes checksums for both compressed payload and uncompressed bytes. The browser decoder uses at most 4 MiB of Wasm memory. The independent pre-sharing check reconstructed 220,895 object hashes from 562,169 frames and rejected 14,203 malformed inputs. The improved audio encoding saved 3,614,893,071 bytes before shared resource extraction.
+The frame tag selects plain Zstandard (0), reversible second differences plus Zstandard (1), or a lossless linear predictor and Rice-coded residuals (2). The encoder compares the two audio formats and keeps the shorter valid frame. Tag 2 includes checksums for both compressed payload and uncompressed bytes. The browser decoder uses at most 4 MiB of Wasm memory. The independent pre-sharing check reconstructed 218,524 object hashes from 562,169 frames and rejected 14,203 malformed inputs. The improved audio encoding saved 3,614,893,071 bytes before shared resource extraction.
 
-The measured pack set maps 556,391 virtual paths totaling 127,457,284,906 logical bytes onto 220,895 distinct objects occupying 58,241,873,340 bytes before compression. Of those objects, 220,107 use direct blocks and 788 use shared extents. The 73 data packs occupy 29,094,282,427 bytes. The launcher, translated modules, profiles and platform shells add to the final size.
+The measured pack set maps 551,722 virtual paths totaling 126,215,836,364 logical bytes onto 218,524 distinct objects occupying 57,868,552,286 bytes before compression. Of those objects, 217,753 use direct blocks and 771 use shared extents. The 73 data packs occupy 29,012,962,230 bytes. The launcher, translated modules, profiles and platform shells add to the final size.
 
 ## Stage and verify
 
@@ -105,6 +106,7 @@ After building the desktop stage, use the same checkout and compression cache fo
 
 ```sh
 python -B tools/packs/web.py
+python -B tools/packs/trim.py --web
 python -B tools/packs/startup.py --web
 node tools/desktop/stage.mjs --web
 stage=work/release/1.1.0-web

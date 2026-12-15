@@ -62,4 +62,5 @@ manifest={'schema':2,'shared':shared,'blockSize':STEP,'packs':packs,'locations':
 tmp=destination/'index.json.tmp'
 tmp.write_text(json.dumps(manifest,separators=(',',':'))+'\n')
 tmp.replace(destination/'index.json')
+(destination/'full-index.json').write_bytes((destination/'index.json').read_bytes())
 print('COMPLETE',len(packs),'packs',len(wanted),'objects',sum(wanted.values()),'raw bytes',sum(p[1] for p in packs),'packed bytes')

@@ -66,7 +66,8 @@ def check_relink(i,m):
 def packed_objects():
     sys.path.insert(0,str(ROOT/'tools/packs'))
     from encode import objects, profiles
-    used = objects(profiles())
+    from trim import shipped
+    used = objects(shipped())
     index = load(OUT.parent/'packs/index.json')
     direct, shared = index['locations'].keys(), index.get('shared',{}).keys()
     require(not direct & shared,'Object appears twice in pack index')
