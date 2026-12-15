@@ -8,13 +8,14 @@ Use **Print** for the system dialog or **Save as PDF** to keep a copy without a 
 
 - The Windows host exposes a virtual A4 printer at 300 dpi. A full portrait sheet is 2480 × 3508 pixels. The original drawing and report routines choose their orientation and content. Screen captures and print artwork can have lower source resolutions.
 - The player groups pages from each document, discards aborted jobs, converts BGRA to RGBA and sends the pages to the preview. Some games also open an empty outer document around another print job. The host skips that unused outer sheet.
+- The built-in PrintScreen command queries the virtual printer and requests a 16-colour screen copy. Its two-pixels-per-byte format is preserved. The oversized screen print from Portuguese issue 25 is scaled to fit one page with its source aspect ratio intact.
 - Report generation uses the original compiled mPrint module. The translator preserves the Delphi string comparison result and signed decimal exponent across helper calls, and handles the x86 byte swap used in palette conversion.
 - The virtual disc resolves print artwork under the original image folders and shortened Dutch filenames. It never follows an old authoring path onto the computer's real drives. Three layout files are missing on the Russian discs for issues 2 and 3. The port reconstructs their placement in memory using the original recipes, certificates and script variables. The archived discs stay unchanged.
 - The web player uses print-specific CSS and a separate lossless PDF encoder. The desktop app uses a local print service and a system save dialog. No print server or account is required.
 
 ## Verification
 
-Run `node tools/web/check-print.mjs` for the virtual printer colour check. To exercise each release after [staging](runtime-data.md), run the local web server in one terminal and the browser test in another. Make Playwright available as `playwright` or set `PLAYWRIGHT_MODULE` to its module entry point. Set `CHROME` to a Chromium executable if needed.
+Run `node tools/web/check-print.mjs` for colour, odd-width 4-bit bitmap and oversized-page checks. Run `node tools/content/print-check.mjs work/release/1.1.1/runtime` to verify the original layout paths and image hashes. To exercise each release after [staging](runtime-data.md), run the local web server in one terminal and the browser test in another. Make Playwright available as `playwright` or set `PLAYWRIGHT_MODULE` to its module entry point. Set `CHROME` to a Chromium executable if needed.
 
 ```sh
 STAGED=1 STAGED_WEB=1 PORT=8656 node tools/serve.mjs

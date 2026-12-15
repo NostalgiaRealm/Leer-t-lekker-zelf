@@ -14,6 +14,9 @@ const STATIC20 = [
   0xFFFBF0, 0xA0A0A4, 0x808080, 0xFF0000, 0x00FF00, 0xFFFF00, 0x0000FF, 0xFF00FF, 0x00FFFF, 0xFFFFFF,
 ];   // 0xRRGGBB
 
+// The standard 16 colour table used by the player's 4-bit PrintScreen DIB.
+const VGA16 = [...STATIC20.slice(0, 8), ...STATIC20.slice(12)];
+
 export function installGdi32(m, host) {
   const { u8, u16, u32, i32 } = m;
   const G = 'GDI32.DLL!';
@@ -41,7 +44,7 @@ export function installGdi32(m, host) {
   const rgbOf = (cr) => ((cr & 0xFF) << 16) | (cr & 0xFF00) | ((cr >> 16) & 0xFF);     // COLORREF -> 0xRRGGBB
   const crOf = (rgb) => ((rgb & 0xFF) << 16) | (rgb & 0xFF00) | ((rgb >> 16) & 0xFF);
   const nearestCache = new WeakMap();
-  /** Index of the colour in a 256-entry table closest to rgb; an exact match wins, lowest index first. */
+  /** Index of the colour in a palette closest to rgb; an exact match wins, lowest index first. */
   const nearest = (table, ver, rgb) => {
     let c = nearestCache.get(table);
     if (!c || c.ver !== ver) nearestCache.set(table, c = { ver, map: new Map() });
@@ -49,7 +52,7 @@ export function installGdi32(m, host) {
     if (r !== undefined) return r;
     const rr = rgb >> 16, gg = (rgb >> 8) & 255, bb = rgb & 255;
     let best = 0, bd = 1e9;
-    for (let k = 0; k < 256; k++) {
+    for (let k = 0; k < table.length; k++) {
       const t = table[k];
       const dr = (t >> 16) - rr, dg = ((t >> 8) & 255) - gg, db = (t & 255) - bb;
       const d = dr * dr + dg * dg + db * db;
@@ -81,7 +84,7 @@ export function installGdi32(m, host) {
     return rgb;
   };
   const rgbAt = (s, v) => {
-    if (s.bpp === 8) return s.colors[v];
+    if (s.bpp === 8 || s.bpp === 4) return s.colors[v];
     if (s.bpp === 1) return s.colors ? s.colors[v] : (v ? 0xFFFFFF : 0);
     if (s.bpp === 16) return ((v & 0xF800) << 8) | ((v & 0x7E0) << 5) | ((v & 0x1F) << 3);
     return v & 0xFFFFFF;
@@ -92,6 +95,7 @@ export function installGdi32(m, host) {
     const d = s.data;
     switch (s.bpp) {
       case 8: return d[o + x];
+      case 4: return (d[o + (x >> 1)] >> ((x & 1) ? 0 : 4)) & 15;
       case 1: return (d[o + (x >> 3)] >> (7 - (x & 7))) & 1;
       case 16: return d[o + x * 2] | (d[o + x * 2 + 1] << 8);
       case 24: return d[o + x * 3] | (d[o + x * 3 + 1] << 8) | (d[o + x * 3 + 2] << 16);
@@ -103,6 +107,11 @@ export function installGdi32(m, host) {
     const d = s.data;
     switch (s.bpp) {
       case 8: d[o + x] = v; break;
+      case 4: {
+        const pos = o + (x >> 1), shift = (x & 1) ? 0 : 4;
+        d[pos] = (d[pos] & ~(15 << shift)) | ((v & 15) << shift);
+        break;
+      }
       case 1: if (v) d[o + (x >> 3)] |= 0x80 >> (x & 7); else d[o + (x >> 3)] &= ~(0x80 >> (x & 7)); break;
       case 16: d[o + x * 2] = v; d[o + x * 2 + 1] = v >> 8; break;
       case 24: d[o + x * 3] = v; d[o + x * 3 + 1] = v >> 8; d[o + x * 3 + 2] = v >> 16; break;
@@ -889,7 +898,7 @@ export function installGdi32(m, host) {
       if (!srcSurf) return 0;
       xl = xlatFor(dc, srcSurf, dst);
     }
-    const mask = dst.bpp === 8 ? 0xFF : dst.bpp === 1 ? 1 : dst.bpp === 16 ? 0xFFFF : 0xFFFFFF;
+    const mask = dst.bpp <= 8 ? (1 << dst.bpp) - 1 : dst.bpp === 16 ? 0xFFFF : 0xFFFFFF;
     for (const r of rects) {
       let ax = r[0], ay = r[1], bx = r[2], by = r[3];
       if (needSrc) {
@@ -942,7 +951,7 @@ export function installGdi32(m, host) {
             else if (xl) s = xl[s];
             else if (xl === undefined && srcSurf.bpp !== dst.bpp) {
               const rgb = rgbAt(srcSurf, s);
-              s = dst.bpp === 8 ? nearest(dst.colors, surfVer(dst), rgb) : dst.bpp === 16 ? ((rgb >> 8) & 0xF800) | ((rgb >> 5) & 0x7E0) | ((rgb >> 3) & 0x1F) : rgb;
+              s = dst.bpp === 8 || dst.bpp === 4 ? nearest(dst.colors, surfVer(dst), rgb) : dst.bpp === 16 ? ((rgb >> 8) & 0xF800) | ((rgb >> 5) & 0x7E0) | ((rgb >> 3) & 0x1F) : rgb;
             }
           }
           if (needPat) p = simplePat ? solid : brushAt(dc, dst, br, solid, x, y);
@@ -978,12 +987,23 @@ export function installGdi32(m, host) {
   const stretch = (dc, X, Y, W, H, src, SX, SY, SW2, SH2, rop, srcDc) => {
     X |= 0; Y |= 0; W |= 0; H |= 0; SX |= 0; SY |= 0; SW2 |= 0; SH2 |= 0;
     if(host.traceBlt && (src.w===132||X===122||X===55||Y===129) && W>8) host.log('stretch '+[dc.surface.kind,dc.surface.w,X,Y,W,H,src.kind,src.bpp,src.w,src.h,SX,SY,SW2,SH2,rop.toString(16),getPx(src,SX,SY),getPx(dc.surface,dx(dc,X),dy(dc,Y)),dc.textColor,dc.bkColor].join(','));
+    // Portuguese issue 25 requests a 38 by 36 inch PRNT screen image.
+    // Fit a full oversized drawing to one page before allocating its bitmap.
+    // Keep ordinary report region sizes, offsets and clipping unchanged.
+    if (dc.printer && W > dc.surface.w && H > dc.surface.h &&
+        X >= 0 && Y >= 0 && 2*X < dc.surface.w && 2*Y < dc.surface.h &&
+        SX === 0 && SY === 0 && SW2 === src.w && SH2 === src.h && SW2 > 0 && SH2 > 0) {
+      const fit = Math.min((dc.surface.w - 2*X) / SW2, (dc.surface.h - 2*Y) / SH2);
+      W = Math.max(1, Math.floor(fit * SW2));
+      H = Math.max(1, Math.floor(fit * SH2));
+    }
     if (W === SW2 && H === SH2) return blit(dc, X, Y, W, H, src, SX, SY, rop, srcDc);
     if (!W || !H || !SW2 || !SH2) return 1;
     // scale into a temporary surface of the source's format, then blit
     const aw = Math.abs(W), ah = Math.abs(H);
-    const bytes = src.bpp === 8 ? 1 : src.bpp === 1 ? 1 : src.bpp >> 3;
-    const tmp = { kind: 'dib', w: aw, h: ah, bpp: src.bpp === 1 ? 8 : src.bpp, stride: aw * bytes, data: new Uint8Array(aw * ah * bytes), topDown: true, colors: src.bpp === 1 ? Uint32Array.from({ length: 256 }, (_, k) => (k ? 0xFFFFFF : 0)) : src.colors, cver: src.kind === 'screen' ? -sysPalVer : -Math.abs(src.cver || 1), masks: src.masks };
+    const bpp = src.bpp === 1 ? 8 : src.bpp;
+    const stride = Math.ceil(aw * bpp / 8);
+    const tmp = { kind: 'dib', w: aw, h: ah, bpp, stride, data: new Uint8Array(stride * ah), topDown: true, colors: src.bpp === 1 ? Uint32Array.from({ length: 256 }, (_, k) => (k ? 0xFFFFFF : 0)) : src.colors, cver: src.kind === 'screen' ? -sysPalVer : -Math.abs(src.cver || 1), masks: src.masks };
     if (src.colors === sysPal) tmp.colors = sysPal;
     for (let y = 0; y < ah; y++) {
       let sy = SY + Math.floor(((H < 0 ? ah - 1 - y : y) * SH2) / ah);
@@ -1381,25 +1401,38 @@ export function installGdi32(m, host) {
   };
   m.api(G + 'GetDIBits', 7, (hdc, hbm, start, lines, pBits, bmi, usage) => {
     const s = bmpOf(hbm);
-    if (!s) return 0;
+    if (!s || !bmi || bmi + 40 > u8.length) return 0;
     const dc = DC(hdc);
-    const bpp = fillBmiHeader(bmi, s);
-    if (bpp <= 8) {
-      const hs = u32[bmi >> 2];
-      const n = 1 << bpp;
-      for (let k = 0; k < n; k++) {
-        const c = s.colors ? s.colors[k] : (k ? 0xFFFFFF : 0);
-        const q = bmi + hs + k * 4;
+    const hs = u32[bmi >> 2] || 40;
+    const requested = u16[(bmi + 14) >> 1];
+    const bpp = requested || s.bpp;
+    if (hs < 40 || ![1, 4, 8, 16, 24, 32].includes(bpp)) return 0;
+    // A bit-count-zero query only requests the header. In particular there
+    // need not be space in the caller's buffer for a 256-colour table.
+    const maxColors = bpp <= 8 && (requested || pBits) ? 1 << bpp : 0;
+    const n = Math.min(maxColors, u32[(bmi + 32) >> 2] || maxColors);
+    const step = usage === 1 ? 2 : 4;
+    if (bmi + hs + n * step > u8.length) return 0;
+    if (pBits && (start >= s.h || pBits + dibStride(s.w, bpp) * Math.min(lines, s.h - start) > u8.length)) return 0;
+    fillBmiHeader(bmi, s);
+    const colors = bpp === 4 && s.bpp !== 4 ? VGA16 : s.colors;
+    for (let k = 0; k < n; k++) {
+      const c = colors ? colors[k] : (k ? 0xFFFFFF : 0);
+      const q = bmi + hs + k * step;
+      if (usage === 1) u16[q >> 1] = k;
+      else {
         u8[q] = c & 255; u8[q + 1] = (c >> 8) & 255; u8[q + 2] = c >> 16; u8[q + 3] = 0;
       }
     }
     if (!pBits) return s.h;
-    i32[(bmi + 8) >> 2] = s.h;            // bottom-up
-    const dst = dibFromPacked(dc, bmi, pBits, 0);
+    lines = Math.min(lines, s.h - start);
+    const dst = dibFromPacked(dc, bmi, pBits, usage);
+    dst.h = lines;
     if (s.bpp === bpp && s.bpp === 8) dst.colors = s.colors;
+    if (bpp === 4) dst.colors = dst.colors.subarray(0, n);
     const t = tmpDC(dst, dc ? dc.palette : null);
     // scan lines start..start+lines-1 counted from the bottom of the bitmap
-    blit(t, 0, s.h - start - lines, s.w, lines, s, 0, s.h - start - lines, 0xCC0020, null);
+    blit(t, 0, 0, s.w, lines, s, 0, s.h - start - lines, 0xCC0020, null);
     return lines;
   });
   m.api(G + 'SetDIBits', 7, (hdc, hbm, start, lines, pBits, bmi, usage) => {

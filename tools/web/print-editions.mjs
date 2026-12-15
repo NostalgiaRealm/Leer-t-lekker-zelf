@@ -39,9 +39,23 @@ async function check(id) {
   };
   try{
     await page.goto(address.href+'?release='+id+'&guest=1',{waitUntil:'domcontentloaded'});
-    await ready();
-    await page.tap('#print');
-    await page.waitForSelector('#printPreview[open]',{timeout:10000});
+    // A cut between intro frames can leave a completely black scene between
+    // the readiness check and the toolbar tap. Only sample a visible frame.
+    for(let i=0;i<5;i++){
+      await ready();
+      await page.tap('#print');
+      await page.waitForSelector('#printPreview[open]',{timeout:10000});
+      const visible=await page.evaluate(()=>{
+        const c=document.querySelector('#printPages canvas');
+        const p=c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+        const v=new Uint32Array(p.buffer);
+        for(let i=1;i<v.length;i+=7)if(v[i]!==v[0])return true;
+        return false;
+      });
+      if(visible||i===4)break;
+      await page.tap('#closePrint');
+      await page.waitForTimeout(500);
+    }
     const result=await page.evaluate(async()=>{
       const c=document.querySelector('#printPages canvas'),{width,height}=c;
       const p=c.getContext('2d').getImageData(0,0,width,height).data;

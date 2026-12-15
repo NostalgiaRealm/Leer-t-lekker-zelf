@@ -357,6 +357,9 @@ export function installUser32(m, host) {
     const w = W(hwnd);
     if (!w) return 0;
     if (host.traceWin) log('DestroyWindow ' + hwnd.toString(16));
+    // Modeless progress dialogs (including PrintScreen) are destroyed
+    // directly. Remove their platform overlay before clearing visibility.
+    if (w.visible && w.isDialog) host.hideDialog(w.hwnd);
     if (w.visible) { w.visible = false; w.style &= ~WS_VISIBLE; }
     destroy(w);
     return 1;
@@ -1418,9 +1421,33 @@ export function installUser32(m, host) {
   const printerError = code => { host.lastError = code; return 0; };
   const isPrinter = h => host.handles.get(h)?.type === 'printer';
   const describePrinter = (level, p, size, needed, count) => {
-    // PRINTER_INFO_4A (NT) or PRINTER_INFO_5A (Win9x and default).
-    // Both place strings inside the caller's transfer buffer.
+    // PRINTER_INFO_2A, PRINTER_INFO_4A and PRINTER_INFO_5A place all
+    // variable data inside the caller's transfer buffer.
     if (count) m.view.setUint32(count, 0, true);
+    if (level === 2) {
+      // Authorware's built-in PrintScreen first passes the 84-byte x86
+      // structure, then allocates the size reported by the failed call.
+      const fields = [[4, printerName], [12, printerPort], [16, 'WINSPOOL'],
+                      [36, 'WinPrint'], [40, 'RAW']];
+      const modeAt = (fields.reduce((n, [, text]) => n + text.length + 1, 84) + 3) & ~3;
+      const total = modeAt + modeSize;
+      if (needed) m.view.setUint32(needed, total, true);
+      if (!p || size < total) return printerError(122);
+      u8.fill(0, p, p + total);
+      let offset = 84;
+      for (const [field, text] of fields) {
+        m.view.setUint32(p + field, p + offset, true);
+        m.writeCStr(p + offset, text);
+        offset += text.length + 1;
+      }
+      m.view.setUint32(p + 28, p + modeAt, true);
+      deviceMode(p + modeAt);
+      m.view.setUint32(p + 52, 0x40, true); // PRINTER_ATTRIBUTE_LOCAL
+      m.view.setUint32(p + 56, 1, true);    // Priority
+      m.view.setUint32(p + 60, 1, true);    // DefaultPriority
+      if (count) m.view.setUint32(count, 1, true);
+      return 1;
+    }
     const header = level === 4 ? 12 : level === 5 ? 20 : 0;
     if (!header) return printerError(124); // ERROR_INVALID_LEVEL
     const nameSize = printerName.length + 1;
