@@ -24,3 +24,9 @@ The encoder tries a reversible predictor and Zstandard on mono 16-bit PCM, then 
 Run the [build and audit commands](runtime-data.md). The verifier checks the union of all ranges for gaps and overlaps, hashes each pack, and reads all the original file streams through the shipped Wasm decoder. Each reconstructed file must match its original SHA-256. The issue profiles keep restored files separate from the frozen source inventory.
 
 At launch the browser uses the selected profile’s measured cold reads, with a 1.5 MiB startup budget and up to 5 MiB of background reads during play. Every range has an ordinary on-demand fallback. Changing games cancels outstanding background work. The original source of the range plan is a recorded trace of read times, file hashes and 128 KiB block numbers in `tools/packs/boot.json.gz`. The table contains no game bytes or player information.
+
+## HTTP layout
+
+On a slow connection, distributing a single large read over many shared runs added round trips at scene changes. The web server therefore stores each program in contiguous compressed blocks. The desktop ZIP keeps the smaller shared layout because its reads are local. Both layouts use the same decoder, translated code, game files and original SHA-256 values.
+
+The website stores 39,991,203,222 bytes of compressed data at the origin. A player only requests ranges needed for their chosen game. The two builds share 62 identical data packs. The remaining 11 desktop packs and 41 web packs encode the same programs and libraries. Web storage is independent of the desktop ZIP size.

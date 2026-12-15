@@ -98,3 +98,20 @@ The verifier reconstructs each original game object with the shipped decoder and
 The mounted `D:\` drive exposes original file spelling and case-insensitive lookup. The virtual `C:\` drive supplies Windows directories, temporary files, fonts and authored save paths. The original program uses code page 1250 for Polish, 1251 for Russian, 1253 for Greek and 1252 elsewhere. The translated font module reads `LL_fonts.fdf` into temporary virtual files and GDI makes the fonts available in memory.
 
 The save namespace combines language, issue and the original file-set identity. Exact mirrors can share progress. Distinct editions keep separate records. The browser stores game files in IndexedDB `learning-land-v1`. The desktop uses its own persistent application profile. Exit normally to let pending writes finish. Historical player saves, temporary files, credentials, disc containers and unrelated archives stay outside the runtime.
+
+## Stage the HTTP layout
+
+After building the desktop stage, use the same checkout and compression cache for the web server. The separate range layout keeps large reads sequential over HTTP. [Storage measurements](storage.md) describe the trade-off.
+
+```sh
+python -B tools/packs/web.py
+python -B tools/packs/startup.py --web
+node tools/desktop/stage.mjs --web
+stage=work/release/1.1.0-web
+node tools/packs/compare.mjs work/release/1.1.0 "$stage"
+node tools/packs/verify.mjs "$stage" work/oneclick/web-verified.json
+python -B tools/packs/probe.py "$stage" --out work/oneclick/web-probe
+STAGED=1 STAGED_WEB=1 CACHE=1 PORT=8664 node tools/serve.mjs
+```
+
+Deploy this stage’s runtime directory to the game website. The comparison checks the revision, identical code, launcher, metadata, paths, lengths, original digests and save identities across both layouts. The two independent verifier runs must validate the reconstructed bytes as well.

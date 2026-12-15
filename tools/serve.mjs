@@ -8,7 +8,7 @@ import {network} from './web/network.mjs';
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const port=Number(process.env.PORT||process.argv[2]||8641);
 const builds=path.join(root,'work/recomp');
-const stage=process.env.STAGED==='1'?path.join(root,'work/release',JSON.parse(fs.readFileSync(path.join(root,'package.json'))).version,'runtime'):null;
+const stage=process.env.STAGED==='1'?path.join(root,'work/release',JSON.parse(fs.readFileSync(path.join(root,'package.json'))).version+(process.env.STAGED_WEB==='1'?'-web':''),'runtime'):null;
 const net=network({cache:process.env.CACHE==='1',mbps:Number(process.env.MBPS||0),latencyMs:Number(process.env.LATENCY_MS||0)});
 const allowed=stage?null:new Set(fs.readFileSync(path.join(root,'work/content/objects.txt'),'utf8').trim().split(/\s+/));
 const types={json:'application/json',html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',wasm:'application/wasm',png:'image/png',svg:'image/svg+xml',woff2:'font/woff2',otf:'font/otf',txt:'text/plain; charset=utf-8',ico:'image/x-icon'};

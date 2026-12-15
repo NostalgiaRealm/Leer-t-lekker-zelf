@@ -24,7 +24,8 @@ const load = path => JSON.parse(readFileSync(path));
 const json = value => JSON.stringify(value) + '\n';
 const version = load('package.json').version;
 assert(/^\d+\.\d+\.\d+(?:-[a-zA-Z0-9.-]+)?$/.test(version));
-const dest = process.env.LEARNING_LAND_STAGE || 'work/release/' + version;
+const web=process.argv.includes('--web');
+const dest = process.env.LEARNING_LAND_STAGE || 'work/release/' + version + (web?'-web':'');
 mkdirSync(dest,{recursive:true});
 const next = mkdtempSync(dest+'/candidate-');
 const files = {}, compiled='work/recomp/all/';
@@ -65,13 +66,14 @@ function runtimeSources() {
   assert(WebAssembly.validate(readFileSync(join(next,'web/codecs/legacy-avi.wasm'))));
 }
 function mapReleases() {
-  const bundle='work/oneclick/', packed=bundle+'packs/', fixed=bundle+'repairs/';
+  const bundle='work/oneclick/', packed=bundle+(web?'web-packs/':'packs/'), fixed=bundle+'repairs/';
   const packageIndex=load(packed+'index.json');
   const {locations,packs,shared={}}=packageIndex;
   assert.equal(packageIndex.blockSize,BLOCK);
   const repairs=load(fixed+'repairs.json');
-  const startup=existsSync(bundle+'startup.json')?load(bundle+'startup.json'):{};
-  const ahead=existsSync(bundle+'ahead.json')?load(bundle+'ahead.json'):{};
+  const plan=web?packed:bundle;
+  const startup=load(plan+'startup.json');
+  const ahead=load(plan+'ahead.json');
   const catalog=load('work/content/catalog.json');
   const used=new Set(),variants=new Set(),seen=new Set(),ids=[];
   const excluded=/(?:^|[\\/])(?:desktop (?:db|df)|finder\.dat|desktop\.ini|thumbs\.db|\.ds_store|file_id\.diz|mycode\.txt|ll7 original\.dat|(?:player\d+|issuelog)\.ini|[^\\/]*\.(?:gid|reg|lld|tmp|zip|rar|7z|lnk|iso|nrg|mdf))$/i;
