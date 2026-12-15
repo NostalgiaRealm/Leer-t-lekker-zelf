@@ -1,0 +1,23 @@
+{
+ "program": "Budapi.x32",
+ "language": "x86:LE:32:default",
+ "compiler_spec": "windows",
+ "image_base": "10000000",
+ "ghidra_version": "12.1.4",
+ "functions": 618,
+ "decompiled": 618,
+ "assembly_only": 0,
+ "retried": 0,
+ "decompiled_with_fallback_style": 0,
+ "strings": 446,
+ "instructions": 32682,
+ "executable_bytes": 94208,
+ "executable_bytes_without_instructions": 3844,
+ "gap_padding_bytes": 1751,
+ "gap_defined_data_bytes": 592,
+ "gap_ambiguous_bytes": 712,
+ "instruction_bytes_outside_functions": 7,
+ "unreachable_after_noreturn_regions": 2,
+ "unreachable_after_noreturn_bytes": 7,
+ "error_bookmarks": 0
+}

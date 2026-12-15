@@ -1,0 +1,226 @@
+{
+  "inputs": {
+    "paths": 545870,
+    "objects": 222528,
+    "unique_bytes": 83245545279,
+    "logical_bytes": 150480321080,
+    "releases": 541,
+    "unmatched_sets": [],
+    "verified": "SHA-256 and length of each stored object"
+  },
+  "title_slots": 4176896,
+  "nested": {
+    "c_lines_with_warnings": 1577,
+    "primary_instructions": 211946,
+    "primary_instruction_bytes": 600401,
+    "primary_mismatch": 0,
+    "supplement_instructions": 4482,
+    "supplement_instruction_bytes": 12265,
+    "supplement_mismatch": 0,
+    "entries": 7259,
+    "saved_project_entries": 7035,
+    "images": 5
+  },
+  "matched_numbered_copies": 540,
+  "packed_analysis_views": 5,
+  "packed_analysis_functions": 6902,
+  "authored": {
+    "instructions": 22096496,
+    "icon_slots": 4302335,
+    "visited": 4302065,
+    "expressions": 3503078,
+    "expression": 3503073,
+    "distinct_media_records": 1869626,
+    "chunk_links": 1645615,
+    "token_streams": 587082,
+    "unique_expressions": 559587,
+    "navigations": 484306,
+    "variables": 464142,
+    "media_links": 402553,
+    "chunk_lists": 240391,
+    "scene_records": 236517,
+    "imports": 30443,
+    "alternate_owners": 1420,
+    "framework_links": 1092,
+    "detached": 270,
+    "special_navigation": 51,
+    "traversal_errors": 27,
+    "expression_tails": 5,
+    "stack": 5
+  },
+  "distinct_PE": 481,
+  "native": {
+    "heuristic_supplement": 3909,
+    "anchored_supplement": 4,
+    "distinct_handler_entries": 2391,
+    "entries": 135827,
+    "saved_project_entries": 131914,
+    "handler_slots": 2611,
+    "images": 132,
+    "members": 481
+  },
+  "checks": {
+    "c_lines_with_warnings": 13414,
+    "primary_instructions": 5948923,
+    "primary_instruction_bytes": 17378747,
+    "primary_mismatch": 0,
+    "supplement_instructions": 70679,
+    "supplement_instruction_bytes": 207070,
+    "supplement_mismatch": 0
+  },
+  "ne": {
+    "exported": 41,
+    "review": 3,
+    "no code segments": 5
+  },
+  "ne_functions": 11585,
+  "ne_assembly": 4,
+  "other": 5,
+  "carriers": {
+    "PLIB": 294,
+    "PCRS": 355,
+    "ALIB": 140,
+    "ACRS": 38
+  },
+  "authorware": {
+    "paths": 1284,
+    "records": 2195277,
+    "property_fields": 6998396,
+    "icons_with_property_page": 4302228,
+    "script_bytes": 197238061,
+    "script_fields": 3503078,
+    "instructions": 22096496,
+    "unique_expressions": 559587,
+    "icons": 4302335,
+    "carriers": 827,
+    "reported_record_errors": 292
+  },
+  "scenes": {
+    "PCM descriptor": 5276,
+    "RIFF/WAVE": 198692,
+    "bitmap_headers": 205102,
+    "import_mode_2": 269680,
+    "image_links": 259707,
+    "commands": 635876,
+    "pictures": 246640,
+    "text_runs": 30389,
+    "import_mode_6": 51430,
+    "inline_media": 51430,
+    "image_JPEG": 3227,
+    "image_BMP": 1202,
+    "image_PNG": 44761,
+    "frame_ranges": 2231195,
+    "animations": 34836,
+    "frame_rows": 1413156,
+    "import_mode_1": 83,
+    "image_PSD": 731,
+    "image_GIF": 700,
+    "other": 125,
+    "image_other": 21,
+    "MPEG signature": 10
+  },
+  "scripts": {
+    "director": {
+      "cast": 1516,
+      "missingFinalPad": 2,
+      "movies": 32
+    },
+    "distinctInputs": 222528,
+    "flash": {
+      "actionBlocks": 122,
+      "gameTags": {
+        "DefineBitsJPEG3": 39,
+        "DefineBitsLossless2": 148,
+        "DefineShape": 179,
+        "DefineShape2": 5,
+        "DefineSprite": 1,
+        "End": 28,
+        "PlaceObject2": 185,
+        "RemoveObject2": 10,
+        "SetBackgroundColor": 27,
+        "ShowFrame": 187
+      },
+      "gameTimelines": 27,
+      "instructions": 6657,
+      "physical": {
+        "decodedRecord": 60,
+        "discSectors": 36,
+        "file": 27,
+        "projector": 1
+      },
+      "roles": {
+        "Xtra settings": 2,
+        "issue timeline": 27,
+        "screensaver": 1
+      },
+      "unique": 30
+    },
+    "help": {
+      "blocks": 251,
+      "copies": 20200,
+      "distinctPages": 268,
+      "handlers": 1474,
+      "uniqueScripts": 2
+    },
+    "inventoryBytes": 83245545279,
+    "links": {
+      "copies": {
+        "embedded": 100,
+        "outside nested zip, matching relative path on enclosing media": 2,
+        "relative": 96,
+        "same issue basename": 30
+      },
+      "icons": {
+        "embedded": 60,
+        "external": 77
+      }
+    },
+    "menu": {
+      "events": {
+        "OnClick": 58,
+        "OnDoubleClick": 5
+      },
+      "projects": 5,
+      "unresolved": 4
+    },
+    "occurrences": 545678,
+    "print": {
+      "copies": 118,
+      "scripts": 35,
+      "templateCopies": 1308,
+      "templates": 228,
+      "unresolved": 10
+    }
+  },
+  "main_programs": 353,
+  "disc_issues": 58,
+  "bindings": {
+    "releases": 541,
+    "module_groups": 2010,
+    "called_external_slots": 6992,
+    "library_groups": {
+      "internal": 441,
+      "unreferenced": 252,
+      "external": 304,
+      "review": 3
+    },
+    "links": 77423,
+    "uses": 589920,
+    "warnings": {
+      "extension": 16,
+      "link target": 3,
+      "zeroed WMF import/relocation tail": 1
+    }
+  },
+  "issue_one": {
+    "programs": 10,
+    "sets": 19,
+    "distinct_clips": 103,
+    "missing_sets": [
+      472
+    ]
+  },
+  "damaged_player_release_indexes": [
+    315
+  ]
+}

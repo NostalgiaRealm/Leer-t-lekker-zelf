@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""Check sealed resource hashes/symlinks; Mach-O signatures are checked separately."""
+import hashlib
+import json
+from pathlib import Path
+import plistlib
+import sys
+
+bundle = Path(sys.argv[1]).resolve()
+checked = {'resourceSeals': 0, 'resourceHashes': 0, 'symlinks': 0, 'nestedCodeReferences': 0}
+for seal in sorted(bundle.rglob('CodeResources')):
+    if seal.is_symlink() or seal.parent.name != '_CodeSignature':
+        continue
+    root = seal.parent.parent
+    data = plistlib.loads(seal.read_bytes())
+    checked['resourceSeals'] += 1
+    for relative, record in data.get('files2', data.get('files', {})).items():
+        resource = root / relative
+        if isinstance(record, bytes):
+            record = {'hash': record}
+        if 'symlink' in record:
+            assert resource.is_symlink() and str(resource.readlink()) == record['symlink'], relative
+            checked['symlinks'] += 1
+        for key, algorithm in [('hash', 'sha1'), ('hash2', 'sha256')]:
+            if key in record:
+                assert resource.is_file(), relative
+                with resource.open('rb') as stream:
+                    actual = hashlib.file_digest(stream, algorithm).digest()
+                assert actual == record[key], f'{algorithm} resource mismatch: {resource}'
+                checked['resourceHashes'] += 1
+        if 'cdhash' in record:
+            assert resource.exists(), f'Missing nested code: {resource}'
+            checked['nestedCodeReferences'] += 1
+assert checked['resourceSeals'] > 0, 'No code resource seals found'
+assert checked['resourceHashes'] >= int(sys.argv[2]), 'Frozen game files are not sealed'
+print(json.dumps(checked))

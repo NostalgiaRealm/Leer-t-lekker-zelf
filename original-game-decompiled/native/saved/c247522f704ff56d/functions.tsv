@@ -1,0 +1,7 @@
+address	change	status	primary_ranges	saved_ranges	instructions	message
+0047a770	resized	decompiled	0047a770-0047a777;004ca840-004ca8a6	0047a770-0047a777	2	
+004a9f50	resized	decompiled	004a9f50-004a9f5b;004dbf3c-004dbf42	004a9f50-004a9f5b	3	
+004ca840	added	decompiled		004ca840-004ca8a6	38	
+004dbf3c	added	decompiled		004dbf3c-004dbf42	2	
+004e0a22	resized	decompiled	004e0a22-004e0a2b;004e0a3b-004e0a4b	004e0a22-004e0a2b	5	
+004e0a3b	added	decompiled		004e0a3b-004e0a4b	9	

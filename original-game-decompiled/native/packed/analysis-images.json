@@ -1,0 +1,690 @@
+[
+  {
+    "id": "8312d6f36eae26e0",
+    "sha256": "8312d6f36eae26e093661c22bfbb6bad43a175c50ce18f149bcceaea54c66844",
+    "path": "work/ghidra/packed/d2ec62089c28968d/xcursor.analysis.bin",
+    "base": 268435456,
+    "entry_rva": 10298,
+    "code_sha256": "016034655642d6f126a0957fe3c0a2df9484d978b9e554a41a0a751b58c5503d",
+    "mapped_sha256": "747cab50ee55e16f3ac7e6c4aca21120c7644bd972d5c57eea2896f53b430769",
+    "source_sha256": "d2ec62089c28968d949b777f9d6c9ed91566bc83cc14474d3e044ef8ca34df0f",
+    "source_path": "work/editions/archive.org/giocoeimparo-collezione/IMPAROGIOCANDO28 - Una Giornata di Vento.iso.files/xtras/xcursor.x32",
+    "source_id": "d2ec62089c28968d",
+    "decoder": "ClamAV 1.4.7",
+    "sections": [
+      {
+        "section": ".text",
+        "rva": 4096,
+        "va": "10001000",
+        "bytes": 36864,
+        "analysis_file_offset": 1536,
+        "sha256": "016034655642d6f126a0957fe3c0a2df9484d978b9e554a41a0a751b58c5503d"
+      },
+      {
+        "section": ".rdata",
+        "rva": 40960,
+        "va": "1000a000",
+        "bytes": 8192,
+        "analysis_file_offset": 38400,
+        "sha256": "e951ac3a37aebe94772d2f99500686499a9e3e69f00a2ebe7cf3e9a91b860494"
+      },
+      {
+        "section": ".data",
+        "rva": 49152,
+        "va": "1000c000",
+        "bytes": 24576,
+        "analysis_file_offset": 46592,
+        "sha256": "71a6e0f19dcf532dd574efe062110fea9ddd9ec424338c8937815a2ea4c4e550"
+      },
+      {
+        "section": ".rsrc",
+        "rva": 73728,
+        "va": "10012000",
+        "bytes": 20480,
+        "analysis_file_offset": 71168,
+        "sha256": "1ef155741329dcc11ae6c0eb3303fdf1af53b9d14709b0a3e5d66fc52ed367df"
+      },
+      {
+        "section": ".reloc",
+        "rva": 94208,
+        "va": "10017000",
+        "bytes": 8192,
+        "analysis_file_offset": 91648,
+        "sha256": "6f6381ba9e4d865723cacc87ab1d7bb2fda2a996afe5a715ef8350828449127d"
+      }
+    ],
+    "expanded_blocks": [
+      {
+        "rva": 4096,
+        "bytes": 36864,
+        "sha256": "016034655642d6f126a0957fe3c0a2df9484d978b9e554a41a0a751b58c5503d"
+      },
+      {
+        "rva": 49152,
+        "bytes": 16384,
+        "sha256": "9a53085faf453d61a9df669bc9a6158e3ae813b949aed2f2abfba0110b7bbff8"
+      },
+      {
+        "rva": 74080,
+        "bytes": 20128,
+        "sha256": "3e37ace68a4b0bf81eff3ab8de2f7cac8c102a3790443790bde3aa11ab785224"
+      },
+      {
+        "rva": 94208,
+        "bytes": 8192,
+        "sha256": "6f6381ba9e4d865723cacc87ab1d7bb2fda2a996afe5a715ef8350828449127d"
+      }
+    ],
+    "imports": [
+      {
+        "dll": "KERNEL32.dll",
+        "entries": 60
+      },
+      {
+        "dll": "USER32.dll",
+        "entries": 37
+      },
+      {
+        "dll": "GDI32.dll",
+        "entries": 4
+      },
+      {
+        "dll": "ADVAPI32.dll",
+        "entries": 3
+      },
+      {
+        "dll": "SHELL32.dll",
+        "entries": 1
+      }
+    ],
+    "exports": [
+      {
+        "name": "DllCanUnloadNow",
+        "ordinal": 1,
+        "address": "10001d50"
+      },
+      {
+        "name": "DllGetClassForm",
+        "ordinal": 2,
+        "address": "10001d90"
+      },
+      {
+        "name": "DllGetClassInfo",
+        "ordinal": 3,
+        "address": "10001fe0"
+      },
+      {
+        "name": "DllGetClassObject",
+        "ordinal": 4,
+        "address": "10001d40"
+      },
+      {
+        "name": "DllGetInterface",
+        "ordinal": 5,
+        "address": "10001ea0"
+      }
+    ]
+  },
+  {
+    "id": "7acbab03c2662622",
+    "sha256": "7acbab03c26626229fc6e9a81cc4f520090eca25577963adbb480dbd22eac3c4",
+    "path": "work/ghidra/packed/2cc1428e33eed63f/Install Salvapantallas LL_SS.analysis.bin",
+    "base": 4194304,
+    "entry_rva": 83392,
+    "code_sha256": "96103ad37833195f35b0c77788a10f5ccb69a7cd36309fa85ca664a90230dd90",
+    "mapped_sha256": "9ee68f5aede2bfc9c7c2f7ac0cc8ee69d7a896135e3751f58e48e5413bb3cd85",
+    "source_sha256": "2cc1428e33eed63f835c28ed890493266cd9d0e51d65c2c18f3d8dbfceef0f64",
+    "source_path": "work/editions/archive.org/Videogame___ygfg/Aprendilandia CD21 al CD30 espa\u00f1ol por CarlosFTP.7z.files/Aprendilandia CD21 al CD30 espa\u00f1ol por CarlosFTP.iso.files/varios/Install Salvapantallas LL_SS.exe",
+    "source_id": "2cc1428e33eed63f",
+    "decoder": "232e4e4c2dcdf53204dbf56e0a9f886176655b9acf9a9bd3e364c9d0a44f250b",
+    "sections": [
+      {
+        "section": "CODE",
+        "rva": 4096,
+        "va": "00401000",
+        "bytes": 81920,
+        "analysis_file_offset": 1024,
+        "sha256": "96103ad37833195f35b0c77788a10f5ccb69a7cd36309fa85ca664a90230dd90"
+      },
+      {
+        "section": "DATA",
+        "rva": 86016,
+        "va": "00415000",
+        "bytes": 4096,
+        "analysis_file_offset": 82944,
+        "sha256": "6f71978254b9019521920ba3302861951a2ec8193eb0daa8c454300902c5de93"
+      },
+      {
+        "section": "BSS",
+        "rva": 90112,
+        "va": "00416000",
+        "bytes": 4096,
+        "analysis_file_offset": 87040,
+        "sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7"
+      },
+      {
+        "section": ".idata",
+        "rva": 94208,
+        "va": "00417000",
+        "bytes": 4096,
+        "analysis_file_offset": 91136,
+        "sha256": "f46c9f0ab64e69b1dc4eef1aa289965dad26b087ba09d7d44eaf704838af6745"
+      },
+      {
+        "section": ".tls",
+        "rva": 98304,
+        "va": "00418000",
+        "bytes": 4096,
+        "analysis_file_offset": 95232,
+        "sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7"
+      },
+      {
+        "section": ".rdata",
+        "rva": 102400,
+        "va": "00419000",
+        "bytes": 4096,
+        "analysis_file_offset": 99328,
+        "sha256": "6760172d7ef0e016a8086a0f0ba26b1c3bf3c5c6ae2f3f42298384ddc0f0c539"
+      },
+      {
+        "section": ".reloc",
+        "rva": 106496,
+        "va": "0041a000",
+        "bytes": 8192,
+        "analysis_file_offset": 103424,
+        "sha256": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47"
+      },
+      {
+        "section": ".rsrc",
+        "rva": 114688,
+        "va": "0041c000",
+        "bytes": 8192,
+        "analysis_file_offset": 111616,
+        "sha256": "9215237ff53716896ace6ccfc295923cc2826c5422923e30ac95461f6698199f"
+      }
+    ],
+    "expanded_blocks": [
+      {
+        "rva": 4096,
+        "bytes": 79360,
+        "sha256": "43d4ff10480ce54070e341cf86741da72cb1f3948229bf04e1207191d55ff0d3"
+      },
+      {
+        "rva": 86016,
+        "bytes": 2048,
+        "sha256": "f8a9d2cd7d39f25923164ed8cf3c4ea063b9f2314f1231eafd59d1f78cfba7cb"
+      },
+      {
+        "rva": 94208,
+        "bytes": 3072,
+        "sha256": "9f179820030c13ac334d450227030a73a0519272b8a42928650558d1f1082e51"
+      },
+      {
+        "rva": 115592,
+        "bytes": 6264,
+        "sha256": "d63160ae9ec0999f86ed327c94ac13fabb4023fdc37e7d9fe33c5007e87707ff"
+      }
+    ],
+    "imports": [
+      {
+        "dll": "kernel32.dll",
+        "entries": 34
+      },
+      {
+        "dll": "user32.dll",
+        "entries": 3
+      },
+      {
+        "dll": "advapi32.dll",
+        "entries": 3
+      },
+      {
+        "dll": "oleaut32.dll",
+        "entries": 7
+      },
+      {
+        "dll": "kernel32.dll",
+        "entries": 5
+      },
+      {
+        "dll": "kernel32.dll",
+        "entries": 38
+      },
+      {
+        "dll": "user32.dll",
+        "entries": 21
+      },
+      {
+        "dll": "shell32.dll",
+        "entries": 1
+      },
+      {
+        "dll": "comctl32.dll",
+        "entries": 1
+      }
+    ],
+    "exports": []
+  },
+  {
+    "id": "61d8945554955678",
+    "sha256": "61d894555495567823ebda52f5586d8b17df77244eb99f09548373ca82af288f",
+    "path": "work/ghidra/packed/272ea3e07f9ef893/install.analysis.bin",
+    "base": 4194304,
+    "entry_rva": 415232,
+    "code_sha256": "2565f80b911ec7ff15a39a6c690e34e14ca9a018e8cad5f8092a202fbe6c5b9b",
+    "mapped_sha256": "cf982b7e8ae5ba2c0f1d75cf95846c06fa08ad085d6521632f882abb83c2fadc",
+    "source_sha256": "272ea3e07f9ef893411b453ad109699b7f63a09a825206e43a1de579292cb06b",
+    "source_path": "work/ghidra/packed/members/install.exe",
+    "source_id": "272ea3e07f9ef893",
+    "decoder": "232e4e4c2dcdf53204dbf56e0a9f886176655b9acf9a9bd3e364c9d0a44f250b",
+    "sections": [
+      {
+        "section": "CODE",
+        "rva": 4096,
+        "va": "00401000",
+        "bytes": 413696,
+        "analysis_file_offset": 1024,
+        "sha256": "2565f80b911ec7ff15a39a6c690e34e14ca9a018e8cad5f8092a202fbe6c5b9b"
+      },
+      {
+        "section": "DATA",
+        "rva": 417792,
+        "va": "00466000",
+        "bytes": 8192,
+        "analysis_file_offset": 414720,
+        "sha256": "df1479f02bc9a39d00fe2c7091968f5ce81bf74cdc74bb9c7b92ff3b6dbcfe87"
+      },
+      {
+        "section": "BSS",
+        "rva": 425984,
+        "va": "00468000",
+        "bytes": 4096,
+        "analysis_file_offset": 422912,
+        "sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7"
+      },
+      {
+        "section": ".idata",
+        "rva": 430080,
+        "va": "00469000",
+        "bytes": 12288,
+        "analysis_file_offset": 427008,
+        "sha256": "7196f2cbe732282eac0477c6d5481ba9fa61321572ff836f035b1fb4cf7bd9aa"
+      },
+      {
+        "section": ".tls",
+        "rva": 442368,
+        "va": "0046c000",
+        "bytes": 4096,
+        "analysis_file_offset": 439296,
+        "sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7"
+      },
+      {
+        "section": ".rdata",
+        "rva": 446464,
+        "va": "0046d000",
+        "bytes": 4096,
+        "analysis_file_offset": 443392,
+        "sha256": "8cb98dc2d165effc714908976a5780b8c16a35d01546805b998b74a110e5780c"
+      },
+      {
+        "section": ".reloc",
+        "rva": 450560,
+        "va": "0046e000",
+        "bytes": 28672,
+        "analysis_file_offset": 447488,
+        "sha256": "18619b678a5c207a971a0aa931604f48162e307c57ecdec450d5f095fe9f32c7"
+      },
+      {
+        "section": ".rsrc",
+        "rva": 479232,
+        "va": "00475000",
+        "bytes": 86016,
+        "analysis_file_offset": 476160,
+        "sha256": "4e522c822e4458abbceff5b862619e02ca43469a6974b1f285245f4e630cb68f"
+      }
+    ],
+    "expanded_blocks": [
+      {
+        "rva": 4096,
+        "bytes": 411648,
+        "sha256": "8a383acf91f21e9c50770d5152d30d6a597339ad4473a3c9c937ce8b18546cdc"
+      },
+      {
+        "rva": 417792,
+        "bytes": 4608,
+        "sha256": "18830fe0cef22a2df10fefa97929c4a80fa944908df650dad10ed76062523e00"
+      },
+      {
+        "rva": 430080,
+        "bytes": 10240,
+        "sha256": "bbf77bc74c348901465e754289673460ca350bfd036fa36d2dba1a33ea392264"
+      },
+      {
+        "rva": 483908,
+        "bytes": 80316,
+        "sha256": "2e7965c158ff07e47f0495aec580ceaff2db01f8c4e6ccc5d68cf8b55616c696"
+      }
+    ],
+    "imports": [
+      {
+        "dll": "kernel32.dll",
+        "entries": 36
+      },
+      {
+        "dll": "user32.dll",
+        "entries": 3
+      },
+      {
+        "dll": "advapi32.dll",
+        "entries": 3
+      },
+      {
+        "dll": "oleaut32.dll",
+        "entries": 7
+      },
+      {
+        "dll": "kernel32.dll",
+        "entries": 5
+      },
+      {
+        "dll": "advapi32.dll",
+        "entries": 7
+      },
+      {
+        "dll": "kernel32.dll",
+        "entries": 79
+      },
+      {
+        "dll": "mpr.dll",
+        "entries": 1
+      },
+      {
+        "dll": "version.dll",
+        "entries": 3
+      },
+      {
+        "dll": "gdi32.dll",
+        "entries": 77
+      },
+      {
+        "dll": "user32.dll",
+        "entries": 145
+      },
+      {
+        "dll": "ole32.dll",
+        "entries": 3
+      },
+      {
+        "dll": "oleaut32.dll",
+        "entries": 2
+      },
+      {
+        "dll": "comctl32.dll",
+        "entries": 24
+      },
+      {
+        "dll": "user32.dll",
+        "entries": 18
+      },
+      {
+        "dll": "winmm.dll",
+        "entries": 1
+      },
+      {
+        "dll": "shell32.dll",
+        "entries": 1
+      },
+      {
+        "dll": "ole32.dll",
+        "entries": 2
+      },
+      {
+        "dll": "shell32.dll",
+        "entries": 5
+      }
+    ],
+    "exports": []
+  },
+  {
+    "id": "66326bc47d6a17ad",
+    "sha256": "66326bc47d6a17ad4c6f4ba0a375e0135ea3d8827a1669250dce0bd783244667",
+    "path": "work/ghidra/packed/c4e2c4b98be86e0a/jesterss.analysis.bin",
+    "base": 4194304,
+    "entry_rva": 19700,
+    "code_sha256": "01d45912acc440a4acf84ec90ce6e549ae74e2bdcd3ac315e04f6a0ce08c47c7",
+    "mapped_sha256": "bbcd77ea025ab94235b163022c9b9407ea614483883da1ecfc2b1911f675723c",
+    "source_sha256": "c4e2c4b98be86e0a9fa56c6d640fc499fbe486d5bfef9217a5d78ad6148e1b36",
+    "source_path": "work/ghidra/packed/members/jesterss.dll",
+    "source_id": "c4e2c4b98be86e0a",
+    "decoder": "232e4e4c2dcdf53204dbf56e0a9f886176655b9acf9a9bd3e364c9d0a44f250b",
+    "sections": [
+      {
+        "section": "CODE",
+        "rva": 4096,
+        "va": "00401000",
+        "bytes": 16384,
+        "analysis_file_offset": 1024,
+        "sha256": "01d45912acc440a4acf84ec90ce6e549ae74e2bdcd3ac315e04f6a0ce08c47c7"
+      },
+      {
+        "section": "DATA",
+        "rva": 20480,
+        "va": "00405000",
+        "bytes": 4096,
+        "analysis_file_offset": 17408,
+        "sha256": "729e990c256bf80cf9529d81a2b954ac6235d93c2ea370aa8f8b434d61d28ed7"
+      },
+      {
+        "section": "BSS",
+        "rva": 24576,
+        "va": "00406000",
+        "bytes": 4096,
+        "analysis_file_offset": 21504,
+        "sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7"
+      },
+      {
+        "section": ".idata",
+        "rva": 28672,
+        "va": "00407000",
+        "bytes": 4096,
+        "analysis_file_offset": 25600,
+        "sha256": "1727f991718cb4b6c4c526c4d5eb975acdba136c92753e1c32c03e50470cd672"
+      },
+      {
+        "section": ".edata",
+        "rva": 32768,
+        "va": "00408000",
+        "bytes": 4096,
+        "analysis_file_offset": 29696,
+        "sha256": "1fbfde8ba6016306e32650938dbd769b56fe35de182d9a4d2c740923c55e9644"
+      },
+      {
+        "section": ".reloc",
+        "rva": 36864,
+        "va": "00409000",
+        "bytes": 4096,
+        "analysis_file_offset": 33792,
+        "sha256": "980ab779bde4d2775a42c5b7b8777d481ff2f39bf34515d48d039e7e4342362a"
+      },
+      {
+        "section": ".rsrc",
+        "rva": 40960,
+        "va": "0040a000",
+        "bytes": 4096,
+        "analysis_file_offset": 37888,
+        "sha256": "01e2eade816a156aeb4c586f2e52ccdffef9efd6e063b0f447c56c3976a3df01"
+      }
+    ],
+    "expanded_blocks": [
+      {
+        "rva": 4096,
+        "bytes": 16384,
+        "sha256": "01d45912acc440a4acf84ec90ce6e549ae74e2bdcd3ac315e04f6a0ce08c47c7"
+      },
+      {
+        "rva": 20480,
+        "bytes": 512,
+        "sha256": "4291b065ef21a974a3d8de33ed48eb6b457643573440757b7c4c51e6cf1efaea"
+      },
+      {
+        "rva": 28672,
+        "bytes": 2048,
+        "sha256": "d6adbe612d1e8a2a28c8e6aee58478083d8a92964b3d08cf7beeba423b1dfe74"
+      },
+      {
+        "rva": 36864,
+        "bytes": 1536,
+        "sha256": "e4463b830d431e3661579603d39e4379c40a890afc3d514e14af4173ab25d663"
+      },
+      {
+        "rva": 41296,
+        "bytes": 1200,
+        "sha256": "20c70a97baf0634eb985667f23e848c3584d657bdb37f8765f45ae8647636c47"
+      }
+    ],
+    "imports": [
+      {
+        "dll": "kernel32.dll",
+        "entries": 38
+      },
+      {
+        "dll": "user32.dll",
+        "entries": 3
+      },
+      {
+        "dll": "advapi32.dll",
+        "entries": 3
+      },
+      {
+        "dll": "oleaut32.dll",
+        "entries": 1
+      },
+      {
+        "dll": "kernel32.dll",
+        "entries": 7
+      },
+      {
+        "dll": "kernel32.dll",
+        "entries": 15
+      },
+      {
+        "dll": "user32.dll",
+        "entries": 14
+      }
+    ],
+    "exports": [
+      {
+        "name": "CProc",
+        "ordinal": 3,
+        "address": "0040433c"
+      },
+      {
+        "name": "GProc",
+        "ordinal": 2,
+        "address": "00404a2c"
+      },
+      {
+        "name": "KProc",
+        "ordinal": 5,
+        "address": "00404298"
+      },
+      {
+        "name": "MProc",
+        "ordinal": 4,
+        "address": "00404128"
+      },
+      {
+        "name": "WProc",
+        "ordinal": 1,
+        "address": "00404ab8"
+      }
+    ]
+  },
+  {
+    "id": "213cb695b91280cb",
+    "sha256": "213cb695b91280cb8bec626b0ce7592d6a78aeb80e0317d2b2a938cba3f0a78d",
+    "path": "work/ghidra/packed/saver/LL_screen_saver.exe",
+    "base": 4194304,
+    "entry_rva": 33200,
+    "code_sha256": "ae4299e4045da3d615201491e86bd63c97cd060611d5605f0ebfe5533c9cad8b",
+    "mapped_sha256": "5e6384f3e3e9f9a73b008e602202d2cb5d0d4444b2837d0c5b21417678df7fac",
+    "source_sha256": "213cb695b91280cb8bec626b0ce7592d6a78aeb80e0317d2b2a938cba3f0a78d",
+    "source_path": "work/ghidra/packed/saver/LL_screen_saver.exe",
+    "source_id": "213cb695b91280cb",
+    "decoder": "FlashJester zlib record, original PE layout",
+    "sections": [
+      {
+        "section": ".text",
+        "rva": 4096,
+        "va": "00401000",
+        "bytes": 208896,
+        "analysis_file_offset": 4096,
+        "sha256": "ae4299e4045da3d615201491e86bd63c97cd060611d5605f0ebfe5533c9cad8b"
+      },
+      {
+        "section": ".rdata",
+        "rva": 212992,
+        "va": "00434000",
+        "bytes": 32768,
+        "analysis_file_offset": 212992,
+        "sha256": "e9f2eed1c53a404f409d08c1823dc9f003f9c91106f0160de677eebcbacf5973"
+      },
+      {
+        "section": ".data",
+        "rva": 245760,
+        "va": "0043c000",
+        "bytes": 4096,
+        "analysis_file_offset": 245760,
+        "sha256": "df6078a3fba83973585abfe56bc19213771325360f149f2505edb26b122b211c"
+      },
+      {
+        "section": ".data1",
+        "rva": 258048,
+        "va": "0043f000",
+        "bytes": 4096,
+        "analysis_file_offset": 249856,
+        "sha256": "894859880b2d0c5c20c62bd82be8c68278d63304d46f6d4565f5a929e2eee8cb"
+      },
+      {
+        "section": ".rsrc",
+        "rva": 262144,
+        "va": "00440000",
+        "bytes": 32768,
+        "analysis_file_offset": 253952,
+        "sha256": "f5ffa1cb57321b13448316042bf68952ae14187cc2cf2036eb6b9820d35212b6"
+      }
+    ],
+    "expanded_blocks": [],
+    "imports": [
+      {
+        "dll": "KERNEL32.dll",
+        "entries": 38
+      },
+      {
+        "dll": "USER32.dll",
+        "entries": 63
+      },
+      {
+        "dll": "GDI32.dll",
+        "entries": 36
+      },
+      {
+        "dll": "comdlg32.dll",
+        "entries": 2
+      },
+      {
+        "dll": "ADVAPI32.dll",
+        "entries": 7
+      },
+      {
+        "dll": "SHELL32.dll",
+        "entries": 2
+      },
+      {
+        "dll": "WINMM.dll",
+        "entries": 13
+      }
+    ],
+    "exports": []
+  }
+]

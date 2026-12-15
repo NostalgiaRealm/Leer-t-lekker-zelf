@@ -1,0 +1,15 @@
+address,name
+100455d2,ICspl
+10042c10,ICpd
+10047281,ics_init_dicts
+10047470,ics_init_spell
+100475b1,ics_lkup
+10047853,ics_term_dicts
+1004796e,ics_term_spell
+100479b7,ics_add
+10047aad,ics_start
+10047b37,ics_get
+10047bf7,ics_end
+1004726c,ics_size
+10047250,ics_ipsize
+1005c705,entry

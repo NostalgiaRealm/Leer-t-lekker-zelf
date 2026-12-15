@@ -1,0 +1,9 @@
+address	change	status	primary_ranges	saved_ranges	instructions	message
+004023b4	added	decompiled		004023b4-004023d8	11	
+0041974d	resized	decompiled	0041974d-0041975f;0042422c-00424253	0041974d-0041975f	5	
+004238cb	resized	decompiled	004238cb-004238d9;004241ed-00424211	004238cb-004238d4	2	
+004238d5	added	decompiled		004238d5-004238d9	1	
+004241ed	added	decompiled		004241ed-00424211	17	
+0042422c	added	decompiled		0042422c-00424253	10	
+004244e2	resized	decompiled	004244e2-004244eb;0042660d-00426616	004244e2-004244eb	2	
+0042660d	added	decompiled		0042660d-00426616	4	

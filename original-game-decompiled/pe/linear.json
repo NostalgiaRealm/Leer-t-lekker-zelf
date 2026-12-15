@@ -1,0 +1,1327 @@
+[
+  {
+    "id": "4c4550366a811e53",
+    "path": "work/nl/files/1/1/LEER_T_LEKKER_ZELF_01.exe",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "8ef0f1476363bb9d7f75e80992b0750d33adfa04573dbe4b567553ceef16357e",
+    "bytes": 28912278,
+    "diagnostics": ""
+  },
+  {
+    "id": "cc2ecfee399d159f",
+    "path": "work/nl/files/1/autorun.exe",
+    "section_names": [
+      "CODE"
+    ],
+    "sha256_uncompressed": "ba4d214ab945285ef88c11a9c1ae05998b58d48020d4e217287888ee57e677dd",
+    "bytes": 36869277,
+    "diagnostics": ""
+  },
+  {
+    "id": "b11ced01e1deccc5",
+    "path": "work/editions/archive.org/29_20261031/LEARNING_LAND_29.mdf.files/Learning_Land_29.exe",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "211beb2107abbbe06b9774fbc0a47a74d3947755e5ca9ccaee98da32e0efd4e7",
+    "bytes": 29017287,
+    "diagnostics": ""
+  },
+  {
+    "id": "c247522f704ff56d",
+    "path": "work/editions/archive.org/Learning_Land_05/Learning_Land_05.iso.files/Learning_Land_05.exe",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "6cc8471e3ad7db4fd61a036069b91922578e4616f3d8419d890918c202f41808",
+    "bytes": 26842049,
+    "diagnostics": ""
+  },
+  {
+    "id": "2dd27d3dae868806",
+    "path": "work/editions/archive.org/aprendila-ndia-9/APRENDIL\u00c2NDIA9.iso.files/Aprendilandia9.exe",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "09d6c61c637aee32950b506392572b3c90aece824ee1a751e617ee855c35ce05",
+    "bytes": 29232962,
+    "diagnostics": ""
+  },
+  {
+    "id": "9fe9f8fb976fd6a7",
+    "path": "work/editions/archive.org/aprendilandia-3-no-parque-de-diversoes-pt-br/AprendiL\u00e2ndia.rar.files/AprendiL\u00e2ndia/Aprendilandia3.exe",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "b0967c6a9a313084dea3d8307474b33057505abc22e90c26a4156ae9540f78a0",
+    "bytes": 29256560,
+    "diagnostics": ""
+  },
+  {
+    "id": "d5a7a262ee3d6b86",
+    "path": "work/editions/archive.org/giocoeimparo-collezione/GIOCOEIMPARO03 - Al Luna Park.iso.files/GIOCOEIMPARO.exe",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "0e1be1f2737e14466cd1d9556c1f0e0e466b87aaa1aa50d92220f89a50529a42",
+    "bytes": 29017308,
+    "diagnostics": ""
+  },
+  {
+    "id": "2fa45e13ea1a9311",
+    "path": "work/editions/archive.org/learning-land-camping-out/Learning Land At the playground.zip.files/LearningLand1.iso.files/Learning_Land_01.exe",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "01144f775863aacb48e9aabf3d5deae8a8270ddf6938bb24c8949a7ee887f0a2",
+    "bytes": 26928900,
+    "diagnostics": ""
+  },
+  {
+    "id": "cd1ea7ab88bc2a3d",
+    "path": "work/editions/archive.org/learning-land-russian/Learning_Land_02.iso.files/DIRECTOR/M5DRVR32.EXE",
+    "section_names": [
+      ".text",
+      "MacroMix",
+      "MacroMix"
+    ],
+    "sha256_uncompressed": "4b77dc42da9f3a75ee2c737c068d826b1c1b3c48d2c34a30f906e834bad12795",
+    "bytes": 31126892,
+    "diagnostics": ""
+  },
+  {
+    "id": "644988ebe65a6b46",
+    "path": "work/editions/archive.org/learning-land-russian/Learning_Land_05.iso.files/Learning_Land_05.exe",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "b18f657a062a4fece7f18909b898fd6c96664dc1bf7c5aa70ea815b12065f07b",
+    "bytes": 29264189,
+    "diagnostics": ""
+  },
+  {
+    "id": "9afaed5f4fa0b6bf",
+    "path": "work/nl/files/1/1/A4VFW32.XMO",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "a557602699ec4ed0299382bf6af232d7cb29291b387024378afa5750ad51d1ad",
+    "bytes": 635877,
+    "diagnostics": ""
+  },
+  {
+    "id": "426e48a49692cc24",
+    "path": "work/nl/files/1/1/COVER.U32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "974b0ff9ca61f1bd33afd2606efe5cfb334f0032959d39bf2c3da24f2bf10111",
+    "bytes": 338469,
+    "diagnostics": ""
+  },
+  {
+    "id": "b4df52cfd0cbd353",
+    "path": "work/nl/files/1/1/Mfont.u32",
+    "section_names": [
+      "CODE"
+    ],
+    "sha256_uncompressed": "3483c6fee5b65c4c1fc3a25a5bb12c03f5dddbc1a5d4e1174cde0ed7c5df55ea",
+    "bytes": 753517,
+    "diagnostics": ""
+  },
+  {
+    "id": "4ac435ea8c74ea1b",
+    "path": "work/nl/files/1/1/PRNT.U32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "1764e074442dfbe905ec11a975657de817b7b80dfbbe15cbd937fdd7d4240c27",
+    "bytes": 547223,
+    "diagnostics": ""
+  },
+  {
+    "id": "11c94bdbd4999da2",
+    "path": "work/nl/files/1/1/XTRAS/A3SREAD.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "6e4cb0da40a7aed6c8bde9b00cb408c4b133d91c8b28d385460c71294aeeb3aa",
+    "bytes": 1253455,
+    "diagnostics": ""
+  },
+  {
+    "id": "082be2350e7f3e71",
+    "path": "work/nl/files/1/1/XTRAS/ACTIVEX.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "39e5996e486b862a03405c37f2fe3af720ba1686e9898274c659aef3b56bee3e",
+    "bytes": 3264285,
+    "diagnostics": ""
+  },
+  {
+    "id": "c9309ed5a331c081",
+    "path": "work/nl/files/1/1/XTRAS/ACTXPRIV.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "80edbe93772e8ef1798827faa1b2deb9f16f2188beda84121f515b95ecdff3db",
+    "bytes": 1253055,
+    "diagnostics": ""
+  },
+  {
+    "id": "eb9bef7aa68f7a65",
+    "path": "work/nl/files/1/1/XTRAS/AIFFREAD.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "ade91dc1e2ad94495d016058c5d674d360e78d36981a932424f85e32ce47f253",
+    "bytes": 1626596,
+    "diagnostics": ""
+  },
+  {
+    "id": "444f26f965213da3",
+    "path": "work/nl/files/1/1/XTRAS/BMPVIEW.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "1048ab614003765f42f124d4a4d017ad6b538f00f695a46736c0783513f7d253",
+    "bytes": 964494,
+    "diagnostics": ""
+  },
+  {
+    "id": "e86510607bac6511",
+    "path": "work/nl/files/1/1/XTRAS/COVERIN.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "eb1a5abc54ccb970ac9534864aa83c8befe311fad8cdc88d172e651fe92b2ee6",
+    "bytes": 1346994,
+    "diagnostics": ""
+  },
+  {
+    "id": "3400f3922561a119",
+    "path": "work/nl/files/1/1/XTRAS/COVEROUT.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "02bf5b5ee928c4542b81e41ce4f7b3453c0299ec47217d5ca6e1c8af80d62586",
+    "bytes": 1344861,
+    "diagnostics": ""
+  },
+  {
+    "id": "ff10d7d5ecce1b92",
+    "path": "work/nl/files/1/1/XTRAS/CROSSIN.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "0d08d05368be72a22d905db0070b9a8f9741b9816be8b197b9f5cb597a562179",
+    "bytes": 1312020,
+    "diagnostics": ""
+  },
+  {
+    "id": "003dc1b19bb23a18",
+    "path": "work/nl/files/1/1/XTRAS/DIRTRANS.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "df9c1146b1d6c7e397317aad959fdafef275398948db65bbf62753ee0aefd108",
+    "bytes": 1598775,
+    "diagnostics": ""
+  },
+  {
+    "id": "005cd3242d87fc45",
+    "path": "work/nl/files/1/1/XTRAS/EMFVIEW.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "705e768bc41d1ae084825056f22aa2559326ea3ee51ccea21693f79ee5fdb97f",
+    "bytes": 731685,
+    "diagnostics": ""
+  },
+  {
+    "id": "09143700bb9f243d",
+    "path": "work/nl/files/1/1/XTRAS/FILEIO.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "9f5b553dcf0b63826bc3d1e17fa97c1dbef8170eaa5c27eab1f572b2e0cf9fe3",
+    "bytes": 2315031,
+    "diagnostics": ""
+  },
+  {
+    "id": "722d02354da072a9",
+    "path": "work/nl/files/1/1/XTRAS/GIFIMP.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "c09d26235764719bb09a1a9e7c237ffe661dc01e689f64f3dea67c30205139ec",
+    "bytes": 1072095,
+    "diagnostics": ""
+  },
+  {
+    "id": "f5ad1a1d9d507dea",
+    "path": "work/nl/files/1/1/XTRAS/IMA4DCMP.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "834997c54a397cbc7bd873d32a8e31ad7f440ae00cf871eba5cfa474308a5cf3",
+    "bytes": 422147,
+    "diagnostics": ""
+  },
+  {
+    "id": "b3d5e7b6287413b6",
+    "path": "work/nl/files/1/1/XTRAS/INETURL.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "2971228817d45652afc87ca78a77b0cc85eaffc253d277942b1f62dbc7028696",
+    "bytes": 1540677,
+    "diagnostics": ""
+  },
+  {
+    "id": "dd72a260a01d177b",
+    "path": "work/nl/files/1/1/XTRAS/JPEGIMP.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "bfbafb26e0c16727c7b7bb226f42d3c72ee24d0ef2e3f0e77576c1a2298ed608",
+    "bytes": 2113095,
+    "diagnostics": ""
+  },
+  {
+    "id": "eb0107f70dbd1b52",
+    "path": "work/nl/files/1/1/XTRAS/LRGIMP.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "b174fba6c7974ae3fb91dd13802f86af55d059f797de94ec52a816613074cc7b",
+    "bytes": 1087906,
+    "diagnostics": ""
+  },
+  {
+    "id": "3363bc51485a1d7d",
+    "path": "work/nl/files/1/1/XTRAS/MACEDCMP.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "2f926e213188b54aa042e81d4a3f32ae91a227295eb59a43c38fc877ddd291fe",
+    "bytes": 568526,
+    "diagnostics": ""
+  },
+  {
+    "id": "699034fd1aea21ba",
+    "path": "work/nl/files/1/1/XTRAS/MIX32.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "f61e6539e4190805bfbc2d94e86425d0853b30e07468e336e487d08d800ab992",
+    "bytes": 2849099,
+    "diagnostics": ""
+  },
+  {
+    "id": "cfad58b95dc2851e",
+    "path": "work/nl/files/1/1/XTRAS/MIXVIEW.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "c6686d929c75b2613e4f48eb043a2d0eb1d810536e362c3f29ffc25241b05fd8",
+    "bytes": 1030591,
+    "diagnostics": ""
+  },
+  {
+    "id": "5dfe470548d34ad1",
+    "path": "work/nl/files/1/1/XTRAS/MPRINT.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "e7d797fc9fadee965783b47075e1695e30280398110ad8d81251efc7e1ba77fa",
+    "bytes": 416647,
+    "diagnostics": ""
+  },
+  {
+    "id": "fef8b30d01052906",
+    "path": "work/nl/files/1/1/XTRAS/PCMREAD.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "35fda7b178b2f9f8110403277c6f22787108c2626df19b51f5fc8365594a8d86",
+    "bytes": 556592,
+    "diagnostics": ""
+  },
+  {
+    "id": "5e076eb4248a08c3",
+    "path": "work/nl/files/1/1/XTRAS/PICTVIEW.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "a8b7aa1436cdbd2db4d98de0e15a6208a465f07b1fa3aa499958142652b0ea19",
+    "bytes": 841580,
+    "diagnostics": ""
+  },
+  {
+    "id": "ea06bc93a2f3c21d",
+    "path": "work/nl/files/1/1/XTRAS/PNGIMP.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "c0b9a86f1fae22f5d329fac2e9594001e2e315082d48883917eb1ef3ad9da1dc",
+    "bytes": 4643454,
+    "diagnostics": ""
+  },
+  {
+    "id": "2d99b3564f0f2af8",
+    "path": "work/nl/files/1/1/XTRAS/PS3IMP.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "bf5fac00ed0732f173e9cc9c1b85a64c987c7dfa5f1496b16ec9ee0652d1cf20",
+    "bytes": 1279604,
+    "diagnostics": ""
+  },
+  {
+    "id": "9a1b2c065df02e46",
+    "path": "work/nl/files/1/1/XTRAS/SWACNVRT.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "a33b9894aeb0723e4c1c1292007336f9056abcec2366ec3e74135bdd0ad1f33c",
+    "bytes": 5964945,
+    "diagnostics": ""
+  },
+  {
+    "id": "a3a0f90acf62598b",
+    "path": "work/nl/files/1/1/XTRAS/SWADCMPR.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "a50c14779f19ba377972d5afc4543f5dec4dd48e63bbd2e5802f7122507b2a5e",
+    "bytes": 1630277,
+    "diagnostics": ""
+  },
+  {
+    "id": "874d7495ae169089",
+    "path": "work/nl/files/1/1/XTRAS/SWAREAD.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "ba1ae8f90e1e0e29f23551b343f2a59812872acf20c5a22bfca6785073bf9abb",
+    "bytes": 1219721,
+    "diagnostics": ""
+  },
+  {
+    "id": "9353ce0471dae2ff",
+    "path": "work/nl/files/1/1/XTRAS/TARGAIMP.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "05549c95c59821dca6e33f03001b78bda045a05c3be88b0ac353532370528024",
+    "bytes": 793011,
+    "diagnostics": ""
+  },
+  {
+    "id": "9cb4c733aef1c491",
+    "path": "work/nl/files/1/1/XTRAS/THEBYTE.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "4cac922d32bb44818d0dd273764fde5683d65d7605232b1fcfbe2cce18055f6a",
+    "bytes": 3828589,
+    "diagnostics": ""
+  },
+  {
+    "id": "9c7c2d6815b08088",
+    "path": "work/nl/files/1/1/XTRAS/TIFFIMP.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "7fbb8cfb8d0ad77a6397cb6d32addb1d68093a2de166e4ecc734d112e97cd3d8",
+    "bytes": 3364218,
+    "diagnostics": ""
+  },
+  {
+    "id": "1a01cc3b2a622d9f",
+    "path": "work/nl/files/1/1/XTRAS/TMSMP.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "eb6883fd911c37cc9d62b6c2fe16898d77808c662a761c89924e5cf1e7d7ae80",
+    "bytes": 699147,
+    "diagnostics": ""
+  },
+  {
+    "id": "2cb577ef95dc3c73",
+    "path": "work/nl/files/1/1/XTRAS/TMS_MP.DLL",
+    "section_names": [
+      "CODE"
+    ],
+    "sha256_uncompressed": "e3c6f77d3b61ec404ba2f38f8b06f904a975e9a50318bd057c7121267393ce8c",
+    "bytes": 17861682,
+    "diagnostics": ""
+  },
+  {
+    "id": "02c36e9aa9db88dc",
+    "path": "work/nl/files/1/1/XTRAS/VIEWSVC.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "98214d0b8bffab870e94fb0856a6aea05d21cb8d1457cbc41b2d9b183f18c81a",
+    "bytes": 1657168,
+    "diagnostics": ""
+  },
+  {
+    "id": "71ee811d529698b0",
+    "path": "work/nl/files/1/1/XTRAS/WAVREAD.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "0a731c6a3b6c0d89f6bcddacfa4a0d8c9fb5217ddeee49d6e6b2c92d39798cfe",
+    "bytes": 1067830,
+    "diagnostics": ""
+  },
+  {
+    "id": "c2ab2a4322482c1f",
+    "path": "work/nl/files/1/1/XTRAS/WMFVIEW.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "81c36295a4b0c7a82bd6c32aac497dbd2ac73f6e9e5d0fa32dd423454bc66a97",
+    "bytes": 746179,
+    "diagnostics": ""
+  },
+  {
+    "id": "9c6df3feefde26d4",
+    "path": "work/nl/files/1/10/comic32.exe",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "af713334cd9fcd8293cb58b147927e1f604f58823e73cb5b5b4bbe975f665a8b",
+    "bytes": 1017334,
+    "diagnostics": ""
+  },
+  {
+    "id": "bf7b70a8241a33e0",
+    "path": "work/nl/files/1/4/XTRAS/FlashAst.x32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "7ce19786178da0df854ac407a38f0784df9b67b1290cce535a1ac8df96b43cce",
+    "bytes": 6590547,
+    "diagnostics": ""
+  },
+  {
+    "id": "c5b1170844bb1dea",
+    "path": "work/nl/files/1/6/XTRAS/AWIML32.DLL",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "8684a2e938e06cd8746ce650e39c2bae8c41c015524777ab85e60afded393396",
+    "bytes": 6073497,
+    "diagnostics": ""
+  },
+  {
+    "id": "09cef8b1346c3adc",
+    "path": "work/nl/files/1/6/XTRAS/AnimGIF.x32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "e3c41c4343f4c789bd6fa19f17b775fcb20e196a787bf8304d9357ea25f67c9a",
+    "bytes": 411824,
+    "diagnostics": ""
+  },
+  {
+    "id": "df9f2aab7f7119f2",
+    "path": "work/nl/files/1/6/XTRAS/msvcrt.dll",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "ee882bc9a725e24d408c56612b98248f80eb495d3d89672d932aeb23e14cbcdb",
+    "bytes": 6302502,
+    "diagnostics": ""
+  },
+  {
+    "id": "4d916a8dcc078e71",
+    "path": "work/nl/files/2/16/A5VFW32.XMO",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "f53dfce7badbe4fe17729e8f94a9ea0e72afe79b13aaff864fa6e27c09cc1c67",
+    "bytes": 635688,
+    "diagnostics": ""
+  },
+  {
+    "id": "0ed3f922d37b142b",
+    "path": "work/nl/files/2/16/VCT32161.DLL",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "11229c3c1fdc707ea49bac6887ff30fff2139a0ea1717dc0e1b27c5c97c89079",
+    "bytes": 3877163,
+    "diagnostics": ""
+  },
+  {
+    "id": "c5fce2284dc5b798",
+    "path": "work/nl/files/2/16/XTRAS/A3SREAD.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "c7bc5713c66938d7da5d296af682f63ded5ba71ffb76dbb40239dd39676a009c",
+    "bytes": 1252964,
+    "diagnostics": ""
+  },
+  {
+    "id": "0d71cd55b68b0247",
+    "path": "work/nl/files/2/16/XTRAS/ACTIVEX.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "81eba2e534928c9470ef88a617edf89064e3eff74fcc3bab5bdf959c9f7896da",
+    "bytes": 3179637,
+    "diagnostics": ""
+  },
+  {
+    "id": "923bd19718853d3c",
+    "path": "work/nl/files/2/16/XTRAS/ACTXPRIV.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "91e7b126749c0f8d8d3ade97ca509850295923a8d39a55125ef028ddc8adff98",
+    "bytes": 1223447,
+    "diagnostics": ""
+  },
+  {
+    "id": "6173864da94f2601",
+    "path": "work/nl/files/2/16/XTRAS/AIFFREAD.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "0a1d028686099fe2dc8a767b3f2eba4b9715a67e7e9e2f18a2485ed3f2cd5a76",
+    "bytes": 1626597,
+    "diagnostics": ""
+  },
+  {
+    "id": "f63d3d96683d460d",
+    "path": "work/nl/files/2/16/XTRAS/ANIMATED/ANIMGIFA.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "bfcfa6a6fd513d0d644c62a963118a00ef1007c3bff726112d5a8f57f7e587fe",
+    "bytes": 1217885,
+    "diagnostics": ""
+  },
+  {
+    "id": "6bdc52f5b47d91df",
+    "path": "work/nl/files/2/16/XTRAS/BMPVIEW.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "298fbb4903b3b7709c36f20d663f22da3c3891789b169380aafc406e3a5c1fe6",
+    "bytes": 964595,
+    "diagnostics": ""
+  },
+  {
+    "id": "a103c88252f47941",
+    "path": "work/nl/files/2/16/XTRAS/EMFVIEW.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "3eedeb43773e553fdd59cb87f0e8895073a79352e97dd27c514d7bf8be8c1d74",
+    "bytes": 733750,
+    "diagnostics": ""
+  },
+  {
+    "id": "89e61f91ade60ba9",
+    "path": "work/nl/files/2/16/XTRAS/FLASHASS/FLASHAS1.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "2b3ea6a66e9db330dc640e30a05632ac5ed0d4e3a81d80cc5293f2d90024261c",
+    "bytes": 1358808,
+    "diagnostics": ""
+  },
+  {
+    "id": "91dd9a9ea7fc2d77",
+    "path": "work/nl/files/2/16/XTRAS/IMA4DCMP.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "051d793435f3622a53d7ac4b141c2c3115979c954ba4f6d8c194bb1a22ed0abd",
+    "bytes": 422148,
+    "diagnostics": ""
+  },
+  {
+    "id": "23fb5e01cf37d347",
+    "path": "work/nl/files/2/16/XTRAS/INETURL.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "21b253725d459ca2b1f2c4693bac658841dcd68c3fe09d599bd7c2340a074716",
+    "bytes": 1476440,
+    "diagnostics": ""
+  },
+  {
+    "id": "d259f69301227d76",
+    "path": "work/nl/files/2/16/XTRAS/MACEDCMP.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "598931b0d7da3788770af80e3b383b26f5b0235947533d678510877cac0f3c66",
+    "bytes": 568527,
+    "diagnostics": ""
+  },
+  {
+    "id": "2388d30cf0d58ba7",
+    "path": "work/nl/files/2/16/XTRAS/MIXVIEW.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "588ce18efe4718e1ae6d615d153a6b7bf1a2562b4cf3c92a53c7c604cc478d52",
+    "bytes": 1038137,
+    "diagnostics": ""
+  },
+  {
+    "id": "5cb60268a15a9b5a",
+    "path": "work/nl/files/2/16/XTRAS/MOAFILE2.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "90177b39a63e8d05042703d30b071ef76138b1feb9eb21ebdc0575fcdc99000a",
+    "bytes": 1336219,
+    "diagnostics": ""
+  },
+  {
+    "id": "9e380c84320313ab",
+    "path": "work/nl/files/2/16/XTRAS/MUIDIALO.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "c34d1c6ba8257aa0dca3e3a3df65713c94708e0694d5165f5feee3cf9f826b4f",
+    "bytes": 2420601,
+    "diagnostics": ""
+  },
+  {
+    "id": "9720dafbbf647246",
+    "path": "work/nl/files/2/16/XTRAS/NETFILE.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "d1a053448a2abab747444a62a17669ee528cb5ee51b8c43d517b74ebe133708d",
+    "bytes": 3568916,
+    "diagnostics": ""
+  },
+  {
+    "id": "bd8f1a63e89e7eb7",
+    "path": "work/nl/files/2/16/XTRAS/PCMREAD.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "a7275638118bf7ed27f7c9f18eaec853842293be4e1436e36bcdd9bf16c25001",
+    "bytes": 556593,
+    "diagnostics": ""
+  },
+  {
+    "id": "780c9c850a88a1d4",
+    "path": "work/nl/files/2/16/XTRAS/PICTVIEW.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "72fdb5b621d2367a976a59e2c063f10a7a0beca60bc23935e8b026ed6cfbc57f",
+    "bytes": 843763,
+    "diagnostics": ""
+  },
+  {
+    "id": "47de0ce7f774cad2",
+    "path": "work/nl/files/2/16/XTRAS/PWINT.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "163c9205357b3f75a00148dc6bdef5fb30472c84690e40446de7cdc8a3620637",
+    "bytes": 1911483,
+    "diagnostics": ""
+  },
+  {
+    "id": "b5c71c256c1d1553",
+    "path": "work/nl/files/2/16/XTRAS/QUICKTIM/QTASSET.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "637fc6fca836aba21d9be06640ac563df8464977cef0a53a83e1e49a27bf3318",
+    "bytes": 2066921,
+    "diagnostics": ""
+  },
+  {
+    "id": "8024a729515dcf4e",
+    "path": "work/nl/files/2/16/XTRAS/QUICKTIM/QTASSETA.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "63e1499c76b5bbf3eafd0fbd6296757eb16f4bf60a8210be3d22ba353928bff3",
+    "bytes": 1843717,
+    "diagnostics": ""
+  },
+  {
+    "id": "1615497ee0187547",
+    "path": "work/nl/files/2/16/XTRAS/SECURE.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "4607518a2a49b913bfde7c7ce3a83283f9c706c2f82229dfea8f00a7f5541056",
+    "bytes": 1571359,
+    "diagnostics": ""
+  },
+  {
+    "id": "58679fbacbd1b39f",
+    "path": "work/nl/files/2/16/XTRAS/VIEWSVC.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "14ea78b624e657e61e7a97fe3d06a963c04f67d9c6153224e637cea1db9662ba",
+    "bytes": 2032787,
+    "diagnostics": ""
+  },
+  {
+    "id": "61f3c5a90e33b746",
+    "path": "work/nl/files/2/16/XTRAS/VOXDCMP.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "e78629067ea197742818fd399f6e2366d6b47db3f1880f4ec24038d501ecdd73",
+    "bytes": 533423,
+    "diagnostics": ""
+  },
+  {
+    "id": "efc0aa9d5244a917",
+    "path": "work/nl/files/2/16/XTRAS/VOXREAD.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "b3ece1758faf1454824efa67e115b0b3b611066a16070308e92af07a7cdc58ff",
+    "bytes": 1598533,
+    "diagnostics": ""
+  },
+  {
+    "id": "808d16029940b480",
+    "path": "work/nl/files/2/16/XTRAS/WAVREAD.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "51a18decf4c6dffa3de0b0b31c1baad6f231fe609d18b99461ee3737eade67aa",
+    "bytes": 1067831,
+    "diagnostics": ""
+  },
+  {
+    "id": "91f6230fae8bcc90",
+    "path": "work/nl/files/2/16/XTRAS/WMFVIEW.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "e827e2a6c36effd7f3cf6e70db5c67dddd68297089db73a836d29a0ee26847cb",
+    "bytes": 748197,
+    "diagnostics": ""
+  },
+  {
+    "id": "f5f537a521085c82",
+    "path": "work/nl/files/2/24/winapi.u32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "4f299847a1bb0d2b926387f52d2dad9c3195f7f17b7d56b70f340eac6801e8d9",
+    "bytes": 194837,
+    "diagnostics": ""
+  },
+  {
+    "id": "2bb8573a847fddaa",
+    "path": "work/nl/files/3/37/xtras/FlashAsset/FlashAst.x32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "2a37d03b22c2041d80b156273d594c9b94ba28fe2b40893d773da4374c30791c",
+    "bytes": 8316407,
+    "diagnostics": ""
+  },
+  {
+    "id": "b5d59213eaf597b6",
+    "path": "work/nl/files/3/37/xtras/PWInt.x32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "73ea3c158b910f411e137838d46ca61e555c0659991f15d48557bf04918beb43",
+    "bytes": 1948161,
+    "diagnostics": ""
+  },
+  {
+    "id": "52f8d9dea27edff3",
+    "path": "work/nl/files/3/37/xtras/a3sread.x32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "6c040dbc34bf637a957426db22712236c234589d1b8f7027120387b0ebacd580",
+    "bytes": 1252964,
+    "diagnostics": ""
+  },
+  {
+    "id": "245ad85dfdfa6336",
+    "path": "work/nl/files/3/37/xtras/aiffread.x32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "187226a8793ae46e43bd82c8fb72d5abb65a8764c0d2e8794a649dd38c0c0404",
+    "bytes": 1626597,
+    "diagnostics": ""
+  },
+  {
+    "id": "5434a7d2673103e3",
+    "path": "work/nl/files/3/37/xtras/bmpview.x32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "c1a107364523199191eda9dd5975169aeecfe71d8ab6e6272f42457f41bcfd51",
+    "bytes": 964595,
+    "diagnostics": ""
+  },
+  {
+    "id": "0fc1f920df6a50a6",
+    "path": "work/nl/files/3/37/xtras/emfview.x32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "fb938997e458b469ee22a31eea57c3539f264307da5096967dcc2b6194154fbb",
+    "bytes": 733750,
+    "diagnostics": ""
+  },
+  {
+    "id": "47fb5d7078a0b6fe",
+    "path": "work/nl/files/3/37/xtras/ima4dcmp.x32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "26def3c3deb0f85c501b17182a2bc3b7ca70fe6c2e5557f2ba879d123264c53d",
+    "bytes": 422148,
+    "diagnostics": ""
+  },
+  {
+    "id": "dd3faa807bc31859",
+    "path": "work/nl/files/3/37/xtras/mixview.x32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "026db2da899462eee968b3db3ee83ca50d638713a9c0a34ab4a52dc9a8cc93ff",
+    "bytes": 1038137,
+    "diagnostics": ""
+  },
+  {
+    "id": "ea55c34a14e8428a",
+    "path": "work/nl/files/3/37/xtras/pcmread.x32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "e431aad49bce81a862384c1752d7d649127e3abe1aeaa3f56c38c54fbab9e0ff",
+    "bytes": 556593,
+    "diagnostics": ""
+  },
+  {
+    "id": "38a78f903e8bccec",
+    "path": "work/nl/files/3/37/xtras/pictview.x32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "8a3b533515a144936b8a925f84a843bfdb66b48e969ac65c12c81ce4651b8d38",
+    "bytes": 843763,
+    "diagnostics": ""
+  },
+  {
+    "id": "b98700d106621668",
+    "path": "work/nl/files/3/37/xtras/viewsvc.x32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "115988be716230fab5d93dff1725b793585e3f61cd5ea587a22f70e875451bd1",
+    "bytes": 2032787,
+    "diagnostics": ""
+  },
+  {
+    "id": "480f8c9d33ece7e0",
+    "path": "work/nl/files/3/37/xtras/voxdcmp.x32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "d590c8fc65d9f5e01b76fdb60c99ab7bfecf0d19e81bd20fa6a9b727af19e007",
+    "bytes": 533423,
+    "diagnostics": ""
+  },
+  {
+    "id": "f0a99347011eebb5",
+    "path": "work/nl/files/3/37/xtras/voxread.x32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "e53fc3149548f0ba7c65e9741779313f15c8c7d675d372d8f86d10daca29e3bc",
+    "bytes": 1598533,
+    "diagnostics": ""
+  },
+  {
+    "id": "15dc5407f3341857",
+    "path": "work/nl/files/3/37/xtras/wavread.x32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "572f67b47bee89e0985a95b07af62bae032934180b7fee8b3b93120a4ad77c85",
+    "bytes": 1067831,
+    "diagnostics": ""
+  },
+  {
+    "id": "11b4650f290b4e7a",
+    "path": "work/nl/files/3/37/xtras/wmfview.x32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "a55acd462dbef7510f4d92b0c4e36954681db17056c6fba6eae26cb2b1059118",
+    "bytes": 748197,
+    "diagnostics": ""
+  },
+  {
+    "id": "5b760494627a0144",
+    "path": "work/nl/files/4/Leer-het-zelf-DVD4/45/ICDLLW32.DLL",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "4d23b1505336b822053dd0cd53d47dc5c0640f4424d52849db83f5117a3c1425",
+    "bytes": 8496820,
+    "diagnostics": ""
+  },
+  {
+    "id": "b37248b3bc7a62fe",
+    "path": "work/editions/archive.org/Aprendilandia1a10/aprendilandia_1_al_10.rar.files/aprendilandia 1 al 10.iso.files/Aprendilandia1/COVER.U32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "ece73600ba09e6dce825d83ed29265c881b4a7fbc4c8084cc50d6d59cf5b8469",
+    "bytes": 166690,
+    "diagnostics": ""
+  },
+  {
+    "id": "338e065c184713ad",
+    "path": "work/editions/archive.org/Aprendilandia1a10/aprendilandia_1_al_10.rar.files/aprendilandia 1 al 10.iso.files/Aprendilandia1/a5vfw32.xmo",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "fc02e81d1a0fb3e1204984d3e9825276cd9a08047a111518a261d2ee9fb863b0",
+    "bytes": 635792,
+    "diagnostics": ""
+  },
+  {
+    "id": "6e7de8d96b3f37ea",
+    "path": "work/editions/archive.org/Aprendilandia1a10/aprendilandia_1_al_10.rar.files/aprendilandia 1 al 10.iso.files/autorun.exe",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "7668aca9348a21c397cc883ede56b7c817031869b293eea22ff5214d65e8bb76",
+    "bytes": 4401510,
+    "diagnostics": ""
+  },
+  {
+    "id": "fbc685e0f4de317a",
+    "path": "work/editions/archive.org/Videogame___ygfg/Aprendilandia CD21 al CD30 espa\u00f1ol por CarlosFTP.7z.files/Aprendilandia CD21 al CD30 espa\u00f1ol por CarlosFTP.iso.files/varios/Learning_Land.scr",
+    "section_names": [
+      "CODE"
+    ],
+    "sha256_uncompressed": "8369ae3390f80186cf35e4a51dc2d5626ac6b9860bf04dcf388b00d19bd68445",
+    "bytes": 7790660,
+    "diagnostics": ""
+  },
+  {
+    "id": "5c0183313682de67",
+    "path": "work/editions/archive.org/aprendilandia-3-no-parque-de-diversoes-pt-br/AprendiL\u00e2ndia.rar.files/AprendiL\u00e2ndia/js32.dll",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "eb1178581e13b39f1f6c1e318c74108cbb67791b13ed2171f3c145b0a3cce272",
+    "bytes": 7620613,
+    "diagnostics": ""
+  },
+  {
+    "id": "f58f69cbe03fe7fd",
+    "path": "work/editions/archive.org/giocoeimparo-collezione/GIOCOEIMPARO06 - Tutti al Mare.iso.files/XTRAS/Budapi.x32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "5ea28f2244f70c9d6682cdf051d500e9fe157710a30d2621883c05a3f9f1e4f9",
+    "bytes": 2679158,
+    "diagnostics": ""
+  },
+  {
+    "id": "3b1d09bd6678190b",
+    "path": "work/editions/archive.org/giocoeimparo-collezione/IMPAROGIOCANDO15 - L'Ospedale dei Giocattoli.iso.files/JS32.DLL",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "11c40aa691606a2a8c057d09e1e1fd4f99f3b0376dde7ee7bbeb09bf6b1197b1",
+    "bytes": 9461789,
+    "diagnostics": ""
+  },
+  {
+    "id": "0b93e9542a5dd68d",
+    "path": "work/editions/archive.org/learning-land-russian/Learning_Land_02.iso.files/A7DIR32.XMO",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "78ac3743b24533d79e982ed47e77b381f67e8c79c0e313385ca14b4f392b9be7",
+    "bytes": 661441,
+    "diagnostics": ""
+  },
+  {
+    "id": "e7d6a2366e52e3df",
+    "path": "work/editions/archive.org/learning-land-russian/Learning_Land_02.iso.files/A7VFW32.XMO",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "6a0cd2dd974068599466fef1525ff1c0af77b185ee88e424d76280da801f65cf",
+    "bytes": 635144,
+    "diagnostics": ""
+  },
+  {
+    "id": "1bbe2c074076e9c3",
+    "path": "work/editions/archive.org/learning-land-russian/Learning_Land_02.iso.files/DIRECTOR/M5IF32.DLL",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "6bc864a608e1fc4bcf4e69612907586ad6431e2fad383a011c0e2df87c547595",
+    "bytes": 794362,
+    "diagnostics": ""
+  },
+  {
+    "id": "42d6b465ba221bea",
+    "path": "work/editions/archive.org/learning-land-russian/Learning_Land_02.iso.files/DIRECTOR/XOBGLU32.DLL",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "3a0e7757c1385f886f21e75ec9854ed8b049ccaaf0085a656347d93493f1e073",
+    "bytes": 269958,
+    "diagnostics": ""
+  },
+  {
+    "id": "b6a5f0f53bdc72d5",
+    "path": "work/editions/archive.org/learning-land-russian/Learning_Land_02.iso.files/DIRECTOR/XTRAS/GIFIMP.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "97eb3ab9e1fd9d96f83b81feda6dcac1e17cdb5515f338456e2b3459ca2b88d1",
+    "bytes": 1391700,
+    "diagnostics": ""
+  },
+  {
+    "id": "a8ea6a18ae318bf3",
+    "path": "work/editions/archive.org/learning-land-russian/Learning_Land_02.iso.files/DIRECTOR/XTRAS/JPEGIMP.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "064864768d5cac57fec41616da516b442de37d277565f1d90e6708930f6c550e",
+    "bytes": 2064105,
+    "diagnostics": ""
+  },
+  {
+    "id": "11f036df4ba5bc86",
+    "path": "work/editions/archive.org/learning-land-russian/Learning_Land_02.iso.files/DIRECTOR/XTRAS/MIX32.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "fd0947ebdd03c36fa5912e6a88e197d288b0d66133eeea33cbb29dbbc3360d41",
+    "bytes": 2857238,
+    "diagnostics": ""
+  },
+  {
+    "id": "583ef44125bb7f60",
+    "path": "work/editions/archive.org/learning-land-russian/Learning_Land_02.iso.files/DIRECTOR/XTRAS/SNDIMP.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "42e6e83f06ea1e6d337be7a91b9b1e37e099c340cd4f0617dfe9cbe447596966",
+    "bytes": 2514096,
+    "diagnostics": ""
+  },
+  {
+    "id": "0cd20ec95c6510c6",
+    "path": "work/editions/archive.org/learning-land-russian/Learning_Land_02.iso.files/DIRECTOR/XTRAS/SWADCMPR.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "abc21d98fecda777b9152a98f2cf32fe0188f57d91e3ec34bb62da423c7fd993",
+    "bytes": 1601169,
+    "diagnostics": ""
+  },
+  {
+    "id": "fad1818b458b0f97",
+    "path": "work/editions/archive.org/learning-land-russian/Learning_Land_02.iso.files/DVD.DLL",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "16e053a47c921968f6fee1e1482291c236743157f9912a61a1ea4e89a5dcc51f",
+    "bytes": 338734,
+    "diagnostics": ""
+  },
+  {
+    "id": "f37224c1fcdcc8d6",
+    "path": "work/editions/archive.org/learning-land-russian/Learning_Land_02.iso.files/XTRAS/A3SREAD.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "8dadf65c9095bf1fe6bf71dd19d6e2d112ae9ddfa255c2e34119dcd4fa6bc4b9",
+    "bytes": 1229545,
+    "diagnostics": ""
+  },
+  {
+    "id": "e8f1dc3ea822feeb",
+    "path": "work/editions/archive.org/learning-land-russian/Learning_Land_02.iso.files/XTRAS/BMPVIEW.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "097bb5437a64a21849277d56f548fdc732ecb79364517e406d428213591f8fc0",
+    "bytes": 922352,
+    "diagnostics": ""
+  },
+  {
+    "id": "02b21ca28cedb30f",
+    "path": "work/editions/archive.org/learning-land-russian/Learning_Land_02.iso.files/XTRAS/MIX32.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "70dc3ffc2590f96118421e0a6c071e0e6cdaa57c0ab5890b767356d0de97a4ab",
+    "bytes": 3343665,
+    "diagnostics": ""
+  },
+  {
+    "id": "3d78377687e9c5be",
+    "path": "work/editions/archive.org/learning-land-russian/Learning_Land_02.iso.files/XTRAS/MIXVIEW.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "e315b407488da2e7a0a552d09ce854dcec442912adf3b48a3f66b27c58865a69",
+    "bytes": 993390,
+    "diagnostics": ""
+  },
+  {
+    "id": "3d2e59ce4d2de200",
+    "path": "work/editions/archive.org/learning-land-russian/Learning_Land_02.iso.files/XTRAS/PICTVIEW.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "cab8fdd884586e42124e09b86594e5bf4789c14e580bb473d23faec9dbf9ee91",
+    "bytes": 804254,
+    "diagnostics": ""
+  },
+  {
+    "id": "52c9d5a0c400f164",
+    "path": "work/editions/archive.org/learning-land-russian/Learning_Land_02.iso.files/XTRAS/VIEWSVC.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "6ea931bfdedfed41f5714cd6219a312fe16240576b7ff3f25e4f42bbbf757b03",
+    "bytes": 2006554,
+    "diagnostics": ""
+  },
+  {
+    "id": "4c29313ea8deb6b7",
+    "path": "work/editions/archive.org/learning-land-russian/Learning_Land_02.iso.files/XTRAS/WAVREAD.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "d429f37e050048fe8bcae52199460ba6bf325ac9108faaa9fb1971fba628e78b",
+    "bytes": 1042126,
+    "diagnostics": ""
+  },
+  {
+    "id": "092af393a8e01e85",
+    "path": "work/editions/archive.org/learning-land-russian/Learning_Land_06.iso.files/XTRAS/AWMP3.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "c2f2fd28b008280384ad65b0a8ac0cc39e43668b325bd8cfad88c87e675dcae8",
+    "bytes": 968942,
+    "diagnostics": ""
+  },
+  {
+    "id": "6a80690b12522d5c",
+    "path": "work/editions/archive.org/learning-land-russian/Learning_Land_16.iso.files/XTRAS/FLASHASSET/FLASHAST.X32",
+    "section_names": [
+      ".text",
+      ".text1"
+    ],
+    "sha256_uncompressed": "2bd3d9ebb027e232abf6ec0a766c34d2df106149ab1342685007149d5951bfa8",
+    "bytes": 21432898,
+    "diagnostics": ""
+  },
+  {
+    "id": "2674f7778181bc40",
+    "path": "work/editions/archive.org/learning-land-russian/Learning_Land_42.iso.files/XTRAS/AIFFREAD.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "bd27077bde5d50ecfcbc3a588a6981e3ea0f4eee8862c1568d1f96f98e9572f7",
+    "bytes": 1597803,
+    "diagnostics": ""
+  },
+  {
+    "id": "94a9a5317174c073",
+    "path": "work/editions/archive.org/learning-land-russian/Learning_Land_42.iso.files/XTRAS/IMA4DCMP.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "f3e9bbce5065a218fcb5ebb39027d78b86039dd593bffaa10b74b059d02f9c24",
+    "bytes": 421300,
+    "diagnostics": ""
+  },
+  {
+    "id": "064b751a2ba3a9ae",
+    "path": "work/editions/archive.org/learning-land-russian/Learning_Land_42.iso.files/XTRAS/MACEDCMP.X32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "9b3dec0238805d1a3fac3c87a65743fe486a18f00581c32bdba6398ec5366d4b",
+    "bytes": 568583,
+    "diagnostics": ""
+  },
+  {
+    "id": "0d8db2501e7b755a",
+    "path": "work/editions/archive.org/learningland18/LRNLND.zip.files/LRNLND/ll3atf.rar.files/Learning Land 3 - At the Funfair.nrg.files/a4vfw32.xmo",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "4028a950788adb6a8b9f2cf0328e9e5685dc6f77a1fefca94dfd1ae4263fb250",
+    "bytes": 732071,
+    "diagnostics": ""
+  },
+  {
+    "id": "bd515ee1c12401ba",
+    "path": "work/editions/myabandonware/24/Learning-Land-24_Win_ES.zip.files/aprendilandia.24 Todos a bordo/xtras/wmfview.x32",
+    "section_names": [
+      ".text"
+    ],
+    "sha256_uncompressed": "0cc1a65a96ef39b4610c4743d7fa2c3c3d6f8d44c1fb0e5c4944c9ac0c52a93e",
+    "bytes": 748274,
+    "diagnostics": ""
+  },
+  {
+    "id": "2cc1428e33eed63f",
+    "path": "work/editions/archive.org/Videogame___ygfg/Aprendilandia CD21 al CD30 espa\u00f1ol por CarlosFTP.7z.files/Aprendilandia CD21 al CD30 espa\u00f1ol por CarlosFTP.iso.files/varios/Install Salvapantallas LL_SS.exe",
+    "section_names": [
+      "CODE",
+      ".aspack"
+    ],
+    "sha256_uncompressed": "6891254baba5399960a16ba797260436030c61f090da7ab263e66acc9def35f5",
+    "bytes": 1428369,
+    "diagnostics": ""
+  },
+  {
+    "id": "d2ec62089c28968d",
+    "path": "work/editions/archive.org/giocoeimparo-collezione/IMPAROGIOCANDO28 - Una Giornata di Vento.iso.files/xtras/xcursor.x32",
+    "section_names": [
+      ".text",
+      ".magicx"
+    ],
+    "sha256_uncompressed": "51e28fa7c1c5a7b488b8246b3b5364c6ced4753050ba5a299901c3e31d11b106",
+    "bytes": 764072,
+    "diagnostics": ""
+  }
+]

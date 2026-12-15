@@ -1,0 +1,23 @@
+{
+ "program": "LL_screen_saver.exe",
+ "language": "x86:LE:32:default",
+ "compiler_spec": "windows",
+ "image_base": "00400000",
+ "ghidra_version": "12.1.4",
+ "functions": 913,
+ "decompiled": 913,
+ "assembly_only": 0,
+ "retried": 0,
+ "decompiled_with_fallback_style": 0,
+ "strings": 332,
+ "instructions": 68704,
+ "executable_bytes": 208896,
+ "executable_bytes_without_instructions": 9295,
+ "gap_padding_bytes": 6480,
+ "gap_defined_data_bytes": 344,
+ "gap_ambiguous_bytes": 358,
+ "instruction_bytes_outside_functions": 10,
+ "unreachable_after_noreturn_regions": 2,
+ "unreachable_after_noreturn_bytes": 10,
+ "error_bookmarks": 0
+}

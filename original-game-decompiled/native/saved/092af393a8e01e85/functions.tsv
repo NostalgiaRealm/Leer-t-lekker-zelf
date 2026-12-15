@@ -1,0 +1,6 @@
+address	change	status	primary_ranges	saved_ranges	instructions	message
+10007bdd	resized	decompiled	10007bdd-10007cd5;10007ce1-10007d25	10007bdd-10007cd5	90	
+10007ce1	added	decompiled		10007ce1-10007d25	27	
+10007d26	resized	decompiled	10007d26-10007e35;10007e49-10007ee9;10007efc-10007f49	10007d26-10007e35	91	
+10007e49	added	decompiled		10007e49-10007ee9	56	
+10007efc	added	decompiled		10007efc-10007f49	30	

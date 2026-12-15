@@ -1,0 +1,1130 @@
+{
+  "setup": {
+    "complete": true,
+    "release": 483,
+    "ms": 65000,
+    "calls": 1486144,
+    "presents": 13193,
+    "dirtyCount": 10027,
+    "heap": 4988416,
+    "peakAddress": 51398224,
+    "top": 134807552,
+    "handles": 3,
+    "audioBytes": 3169455,
+    "audioSubmits": 61,
+    "messageBoxes": [],
+    "io": {
+      "bytesFetched": 7713534,
+      "requests": 41,
+      "filesRead": 20,
+      "cachedBytes": 7713534,
+      "cachedBlocks": 69,
+      "maxBytes": 12582912,
+      "elapsedMs": 1477
+    },
+    "savedBytes": 51,
+    "savedSha256": "ec5e07073ce1a446be09016964d5d001cdc0fec920f5885935a256dfbca5ce0e",
+    "samples": [
+      {
+        "ms": 5001,
+        "calls": 215297,
+        "presents": 8535,
+        "dirtyCount": 8449,
+        "heap": 4368320,
+        "peakAddress": 50756192,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 10001,
+        "calls": 319762,
+        "presents": 8967,
+        "dirtyCount": 8629,
+        "heap": 4189920,
+        "peakAddress": 50756192,
+        "top": 134807552,
+        "handles": 2
+      },
+      {
+        "ms": 15000,
+        "calls": 448224,
+        "presents": 9591,
+        "dirtyCount": 8832,
+        "heap": 4096416,
+        "peakAddress": 50756192,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 20000,
+        "calls": 534337,
+        "presents": 9778,
+        "dirtyCount": 8893,
+        "heap": 4067872,
+        "peakAddress": 50756192,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 25001,
+        "calls": 620361,
+        "presents": 9965,
+        "dirtyCount": 8954,
+        "heap": 4067968,
+        "peakAddress": 50756192,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 30000,
+        "calls": 710344,
+        "presents": 10144,
+        "dirtyCount": 9011,
+        "heap": 4318208,
+        "peakAddress": 50766192,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 35000,
+        "calls": 877546,
+        "presents": 11430,
+        "dirtyCount": 9443,
+        "heap": 4330928,
+        "peakAddress": 50831968,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 40001,
+        "calls": 1027205,
+        "presents": 12456,
+        "dirtyCount": 9787,
+        "heap": 4225984,
+        "peakAddress": 50831968,
+        "top": 134807552,
+        "handles": 2
+      },
+      {
+        "ms": 45000,
+        "calls": 1128078,
+        "presents": 12471,
+        "dirtyCount": 9790,
+        "heap": 4243520,
+        "peakAddress": 50831968,
+        "top": 134807552,
+        "handles": 2
+      },
+      {
+        "ms": 50001,
+        "calls": 1224712,
+        "presents": 12582,
+        "dirtyCount": 9826,
+        "heap": 4661984,
+        "peakAddress": 51205136,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 55000,
+        "calls": 1307867,
+        "presents": 12829,
+        "dirtyCount": 9907,
+        "heap": 5052192,
+        "peakAddress": 51398224,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 60001,
+        "calls": 1397886,
+        "presents": 13009,
+        "dirtyCount": 9967,
+        "heap": 4860192,
+        "peakAddress": 51398224,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 65000,
+        "calls": 1486144,
+        "presents": 13193,
+        "dirtyCount": 10027,
+        "heap": 4988416,
+        "peakAddress": 51398224,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 65000,
+        "calls": 1486144,
+        "presents": 13193,
+        "dirtyCount": 10027,
+        "heap": 4988416,
+        "peakAddress": 51398224,
+        "top": 134807552,
+        "handles": 3
+      }
+    ]
+  },
+  "match": {
+    "complete": true,
+    "exitCode": 0,
+    "release": 483,
+    "ms": 309024,
+    "calls": 6289367,
+    "presents": 54586,
+    "dirtyCount": 46352,
+    "heap": 121136,
+    "peakAddress": 57866944,
+    "top": 134807552,
+    "handles": 1,
+    "audioBytes": 10720027,
+    "audioSubmits": 233,
+    "messageBoxes": [],
+    "io": {
+      "bytesFetched": 22970642,
+      "requests": 148,
+      "filesRead": 75,
+      "cachedBytes": 8918936,
+      "cachedBlocks": 96,
+      "maxBytes": 12582912,
+      "elapsedMs": 13455
+    },
+    "savedBytes": 54,
+    "savedSha256": "4d4009562edc5c0e3a8d80a124d6abeac3141d01598d3380867930b710612844",
+    "samples": [
+      {
+        "ms": 5001,
+        "calls": 215297,
+        "presents": 8535,
+        "dirtyCount": 8449,
+        "heap": 4368320,
+        "peakAddress": 50756192,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 10001,
+        "calls": 319762,
+        "presents": 8967,
+        "dirtyCount": 8629,
+        "heap": 4189920,
+        "peakAddress": 50756192,
+        "top": 134807552,
+        "handles": 2
+      },
+      {
+        "ms": 15000,
+        "calls": 462061,
+        "presents": 9610,
+        "dirtyCount": 8838,
+        "heap": 4585488,
+        "peakAddress": 50958304,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 20000,
+        "calls": 556646,
+        "presents": 9780,
+        "dirtyCount": 8894,
+        "heap": 4690608,
+        "peakAddress": 51082192,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 25377,
+        "calls": 565359,
+        "presents": 9797,
+        "dirtyCount": 8899,
+        "heap": 4591040,
+        "peakAddress": 51082192,
+        "top": 134807552,
+        "handles": 2
+      },
+      {
+        "ms": 30000,
+        "calls": 637858,
+        "presents": 9949,
+        "dirtyCount": 8947,
+        "heap": 5157856,
+        "peakAddress": 51595376,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 35001,
+        "calls": 723324,
+        "presents": 10129,
+        "dirtyCount": 9007,
+        "heap": 4901856,
+        "peakAddress": 51595376,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 40000,
+        "calls": 808833,
+        "presents": 10309,
+        "dirtyCount": 9067,
+        "heap": 4709856,
+        "peakAddress": 51595376,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 45001,
+        "calls": 914871,
+        "presents": 10432,
+        "dirtyCount": 9108,
+        "heap": 8316800,
+        "peakAddress": 54768288,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 50027,
+        "calls": 991550,
+        "presents": 10487,
+        "dirtyCount": 9125,
+        "heap": 10090320,
+        "peakAddress": 56563952,
+        "top": 134807552,
+        "handles": 2
+      },
+      {
+        "ms": 55001,
+        "calls": 1039097,
+        "presents": 10568,
+        "dirtyCount": 9150,
+        "heap": 10140064,
+        "peakAddress": 56566560,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 60001,
+        "calls": 1128149,
+        "presents": 10724,
+        "dirtyCount": 9200,
+        "heap": 10213600,
+        "peakAddress": 56658704,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 65001,
+        "calls": 1211119,
+        "presents": 10874,
+        "dirtyCount": 9250,
+        "heap": 9957600,
+        "peakAddress": 56658704,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 70001,
+        "calls": 1258309,
+        "presents": 10957,
+        "dirtyCount": 9277,
+        "heap": 10063280,
+        "peakAddress": 56658704,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 75000,
+        "calls": 1364651,
+        "presents": 11153,
+        "dirtyCount": 9341,
+        "heap": 10365824,
+        "peakAddress": 56889616,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 80000,
+        "calls": 1464035,
+        "presents": 11320,
+        "dirtyCount": 9394,
+        "heap": 10430176,
+        "peakAddress": 56953888,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 85000,
+        "calls": 1564319,
+        "presents": 11488,
+        "dirtyCount": 9448,
+        "heap": 10390064,
+        "peakAddress": 56953888,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 90000,
+        "calls": 1664063,
+        "presents": 11652,
+        "dirtyCount": 9500,
+        "heap": 10518304,
+        "peakAddress": 57018608,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 95000,
+        "calls": 1764785,
+        "presents": 11820,
+        "dirtyCount": 9554,
+        "heap": 10529840,
+        "peakAddress": 57018608,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 100001,
+        "calls": 1870402,
+        "presents": 11987,
+        "dirtyCount": 9607,
+        "heap": 10559232,
+        "peakAddress": 57212016,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 105001,
+        "calls": 1955115,
+        "presents": 12137,
+        "dirtyCount": 9657,
+        "heap": 10303232,
+        "peakAddress": 57212016,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 110001,
+        "calls": 2042949,
+        "presents": 12291,
+        "dirtyCount": 9707,
+        "heap": 10175200,
+        "peakAddress": 57212016,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 115070,
+        "calls": 2109984,
+        "presents": 12432,
+        "dirtyCount": 9755,
+        "heap": 10418288,
+        "peakAddress": 57212016,
+        "top": 134807552,
+        "handles": 2
+      },
+      {
+        "ms": 120000,
+        "calls": 2169115,
+        "presents": 12499,
+        "dirtyCount": 9773,
+        "heap": 10545952,
+        "peakAddress": 57212016,
+        "top": 134807552,
+        "handles": 2
+      },
+      {
+        "ms": 125222,
+        "calls": 2270719,
+        "presents": 12639,
+        "dirtyCount": 9815,
+        "heap": 10507072,
+        "peakAddress": 57212016,
+        "top": 134807552,
+        "handles": 2
+      },
+      {
+        "ms": 130390,
+        "calls": 2360453,
+        "presents": 12762,
+        "dirtyCount": 9851,
+        "heap": 10499072,
+        "peakAddress": 57212016,
+        "top": 134807552,
+        "handles": 2
+      },
+      {
+        "ms": 135000,
+        "calls": 2448167,
+        "presents": 12863,
+        "dirtyCount": 9879,
+        "heap": 10611344,
+        "peakAddress": 57212016,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 140000,
+        "calls": 2497275,
+        "presents": 12926,
+        "dirtyCount": 9898,
+        "heap": 10525360,
+        "peakAddress": 57212016,
+        "top": 134807552,
+        "handles": 2
+      },
+      {
+        "ms": 145000,
+        "calls": 2563267,
+        "presents": 13007,
+        "dirtyCount": 9920,
+        "heap": 10510192,
+        "peakAddress": 57212016,
+        "top": 134807552,
+        "handles": 2
+      },
+      {
+        "ms": 150239,
+        "calls": 2672720,
+        "presents": 13131,
+        "dirtyCount": 9955,
+        "heap": 10585424,
+        "peakAddress": 57212016,
+        "top": 134807552,
+        "handles": 2
+      },
+      {
+        "ms": 155000,
+        "calls": 2744969,
+        "presents": 13205,
+        "dirtyCount": 9974,
+        "heap": 10701536,
+        "peakAddress": 57212016,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 160000,
+        "calls": 2843194,
+        "presents": 13365,
+        "dirtyCount": 10026,
+        "heap": 10771792,
+        "peakAddress": 57236944,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 165414,
+        "calls": 2968795,
+        "presents": 13592,
+        "dirtyCount": 10101,
+        "heap": 10637920,
+        "peakAddress": 57236944,
+        "top": 134807552,
+        "handles": 2
+      },
+      {
+        "ms": 170000,
+        "calls": 2992376,
+        "presents": 13611,
+        "dirtyCount": 10106,
+        "heap": 10650256,
+        "peakAddress": 57236944,
+        "top": 134807552,
+        "handles": 2
+      },
+      {
+        "ms": 175000,
+        "calls": 3079831,
+        "presents": 13728,
+        "dirtyCount": 10140,
+        "heap": 10368224,
+        "peakAddress": 57236944,
+        "top": 134807552,
+        "handles": 2
+      },
+      {
+        "ms": 180329,
+        "calls": 3188962,
+        "presents": 13858,
+        "dirtyCount": 10177,
+        "heap": 10368512,
+        "peakAddress": 57236944,
+        "top": 134807552,
+        "handles": 2
+      },
+      {
+        "ms": 185000,
+        "calls": 3259586,
+        "presents": 13932,
+        "dirtyCount": 10196,
+        "heap": 10409680,
+        "peakAddress": 57236944,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 190313,
+        "calls": 3304864,
+        "presents": 13983,
+        "dirtyCount": 10211,
+        "heap": 10381232,
+        "peakAddress": 57236944,
+        "top": 134807552,
+        "handles": 2
+      },
+      {
+        "ms": 195127,
+        "calls": 3369723,
+        "presents": 14058,
+        "dirtyCount": 10231,
+        "heap": 10369040,
+        "peakAddress": 57236944,
+        "top": 134807552,
+        "handles": 2
+      },
+      {
+        "ms": 200000,
+        "calls": 3466144,
+        "presents": 14166,
+        "dirtyCount": 10262,
+        "heap": 10482608,
+        "peakAddress": 57236944,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 205001,
+        "calls": 3589726,
+        "presents": 14361,
+        "dirtyCount": 10323,
+        "heap": 10377776,
+        "peakAddress": 57236944,
+        "top": 134807552,
+        "handles": 2
+      },
+      {
+        "ms": 210000,
+        "calls": 3646485,
+        "presents": 14462,
+        "dirtyCount": 10360,
+        "heap": 10448192,
+        "peakAddress": 57236944,
+        "top": 134807552,
+        "handles": 2
+      },
+      {
+        "ms": 215000,
+        "calls": 3756425,
+        "presents": 14592,
+        "dirtyCount": 10397,
+        "heap": 10511296,
+        "peakAddress": 57236944,
+        "top": 134807552,
+        "handles": 2
+      },
+      {
+        "ms": 220000,
+        "calls": 3830759,
+        "presents": 14663,
+        "dirtyCount": 10415,
+        "heap": 10615088,
+        "peakAddress": 57236944,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 225000,
+        "calls": 3893146,
+        "presents": 14744,
+        "dirtyCount": 10440,
+        "heap": 10521952,
+        "peakAddress": 57236944,
+        "top": 134807552,
+        "handles": 2
+      },
+      {
+        "ms": 230222,
+        "calls": 3970084,
+        "presents": 14837,
+        "dirtyCount": 10466,
+        "heap": 10510448,
+        "peakAddress": 57236944,
+        "top": 134807552,
+        "handles": 2
+      },
+      {
+        "ms": 235001,
+        "calls": 4074722,
+        "presents": 14950,
+        "dirtyCount": 10498,
+        "heap": 10620640,
+        "peakAddress": 57236944,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 240000,
+        "calls": 4143966,
+        "presents": 15037,
+        "dirtyCount": 10525,
+        "heap": 10527520,
+        "peakAddress": 57236944,
+        "top": 134807552,
+        "handles": 2
+      },
+      {
+        "ms": 245000,
+        "calls": 4273407,
+        "presents": 15210,
+        "dirtyCount": 10577,
+        "heap": 10821952,
+        "peakAddress": 57249744,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 250000,
+        "calls": 4368687,
+        "presents": 15360,
+        "dirtyCount": 10627,
+        "heap": 10629952,
+        "peakAddress": 57249744,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 255026,
+        "calls": 4473831,
+        "presents": 15499,
+        "dirtyCount": 10672,
+        "heap": 9762736,
+        "peakAddress": 57249744,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 260007,
+        "calls": 4487388,
+        "presents": 15507,
+        "dirtyCount": 10674,
+        "heap": 9897552,
+        "peakAddress": 57249744,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 265001,
+        "calls": 4502794,
+        "presents": 15545,
+        "dirtyCount": 10686,
+        "heap": 9641232,
+        "peakAddress": 57249744,
+        "top": 134807552,
+        "handles": 2
+      },
+      {
+        "ms": 270015,
+        "calls": 4632247,
+        "presents": 16239,
+        "dirtyCount": 10916,
+        "heap": 9716192,
+        "peakAddress": 57249744,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 275000,
+        "calls": 4684294,
+        "presents": 16340,
+        "dirtyCount": 10949,
+        "heap": 8451296,
+        "peakAddress": 57249744,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 280000,
+        "calls": 4757606,
+        "presents": 16458,
+        "dirtyCount": 10987,
+        "heap": 7703888,
+        "peakAddress": 57249744,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 285001,
+        "calls": 4860070,
+        "presents": 16636,
+        "dirtyCount": 11047,
+        "heap": 7747856,
+        "peakAddress": 57249744,
+        "top": 134807552,
+        "handles": 2
+      },
+      {
+        "ms": 290000,
+        "calls": 4929567,
+        "presents": 16742,
+        "dirtyCount": 11081,
+        "heap": 7681168,
+        "peakAddress": 57249744,
+        "top": 134807552,
+        "handles": 2
+      },
+      {
+        "ms": 295000,
+        "calls": 5197404,
+        "presents": 17818,
+        "dirtyCount": 11338,
+        "heap": 9131824,
+        "peakAddress": 57866944,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 300000,
+        "calls": 5548174,
+        "presents": 19138,
+        "dirtyCount": 11668,
+        "heap": 8875824,
+        "peakAddress": 57866944,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 305000,
+        "calls": 5821932,
+        "presents": 20105,
+        "dirtyCount": 11965,
+        "heap": 9300256,
+        "peakAddress": 57866944,
+        "top": 134807552,
+        "handles": 2
+      },
+      {
+        "ms": 309024,
+        "calls": 6289367,
+        "presents": 54586,
+        "dirtyCount": 46352,
+        "heap": 121136,
+        "peakAddress": 57866944,
+        "top": 134807552,
+        "handles": 1
+      }
+    ]
+  },
+  "pcmMatches": [
+    {
+      "time": 120.029,
+      "file": "M01_0440.WAV",
+      "sha256": "c31c4ecac4d9662482aa213631d8e890243135494635fac73814f065434d7881",
+      "pcmStart": 6028922,
+      "pcmBytes": 127488
+    },
+    {
+      "time": 127.021,
+      "file": "M01_0436.WAV",
+      "sha256": "ac933a7623debc673203b522bbe7abad923297c4aff6ea2f0be7d58c7f1f0d4a",
+      "pcmStart": 6205005,
+      "pcmBytes": 105472
+    },
+    {
+      "time": 134.241,
+      "file": "M01_0434.WAV",
+      "sha256": "680c045c0c9c36df100864fb020689e0b44a87db22a02b580cb56d5b521bf986",
+      "pcmStart": 6364704,
+      "pcmBytes": 86016
+    },
+    {
+      "time": 140.982,
+      "file": "M01_0431.WAV",
+      "sha256": "0f163d483e50c8dba05f31f61c174749a5652d35a7ab16a7def55665069b5aa2",
+      "pcmStart": 6484467,
+      "pcmBytes": 45568
+    },
+    {
+      "time": 147.799,
+      "file": "M01_0435.WAV",
+      "sha256": "036d5ece33c721581fb91f707b516107fc5d9e7d054fdce05d47beda49f52d71",
+      "pcmStart": 6557830,
+      "pcmBytes": 84480
+    },
+    {
+      "time": 154.891,
+      "file": "M01_0436.WAV",
+      "sha256": "ac933a7623debc673203b522bbe7abad923297c4aff6ea2f0be7d58c7f1f0d4a",
+      "pcmStart": 6683161,
+      "pcmBytes": 105472
+    },
+    {
+      "time": 157.392,
+      "file": "M01_0280.WAV",
+      "sha256": "fba2f8a2788a9abd1f571c5de0fdcd15562a5a6caf1478087bc112a158f9c04c",
+      "pcmStart": 6788633,
+      "pcmBytes": 239904
+    },
+    {
+      "time": 170.758,
+      "file": "M01_0436.WAV",
+      "sha256": "ac933a7623debc673203b522bbe7abad923297c4aff6ea2f0be7d58c7f1f0d4a",
+      "pcmStart": 7052556,
+      "pcmBytes": 105472
+    },
+    {
+      "time": 177.976,
+      "file": "M01_0433.WAV",
+      "sha256": "d797abd837d99aa0e95cfdb851a1572c7d56abaf9aec6dedd4f54e94af8d5031",
+      "pcmStart": 7199839,
+      "pcmBytes": 80896
+    },
+    {
+      "time": 184.842,
+      "file": "M01_0431.WAV",
+      "sha256": "0f163d483e50c8dba05f31f61c174749a5652d35a7ab16a7def55665069b5aa2",
+      "pcmStart": 7317938,
+      "pcmBytes": 45568
+    },
+    {
+      "time": 191.799,
+      "file": "M01_0431.WAV",
+      "sha256": "0f163d483e50c8dba05f31f61c174749a5652d35a7ab16a7def55665069b5aa2",
+      "pcmStart": 7386053,
+      "pcmBytes": 45568
+    },
+    {
+      "time": 199.071,
+      "file": "M01_0433.WAV",
+      "sha256": "d797abd837d99aa0e95cfdb851a1572c7d56abaf9aec6dedd4f54e94af8d5031",
+      "pcmStart": 7489176,
+      "pcmBytes": 80896
+    },
+    {
+      "time": 200.993,
+      "file": "M01_0291.WAV",
+      "sha256": "22367e645a1481cb22d10fb5f052f288015a6dacc86e7d462d9f29e6c5f051d2",
+      "pcmStart": 7570072,
+      "pcmBytes": 163840
+    },
+    {
+      "time": 213.113,
+      "file": "M01_0433.WAV",
+      "sha256": "d797abd837d99aa0e95cfdb851a1572c7d56abaf9aec6dedd4f54e94af8d5031",
+      "pcmStart": 7782635,
+      "pcmBytes": 80896
+    },
+    {
+      "time": 219.806,
+      "file": "M01_0435.WAV",
+      "sha256": "036d5ece33c721581fb91f707b516107fc5d9e7d054fdce05d47beda49f52d71",
+      "pcmStart": 7894654,
+      "pcmBytes": 84480
+    },
+    {
+      "time": 226.762,
+      "file": "M01_0432.WAV",
+      "sha256": "66e0d41d92e49edd11a4244bddb49591aa6349fa22018955ea15627fe095309a",
+      "pcmStart": 8008145,
+      "pcmBytes": 70144
+    },
+    {
+      "time": 234.417,
+      "file": "M01_0436.WAV",
+      "sha256": "ac933a7623debc673203b522bbe7abad923297c4aff6ea2f0be7d58c7f1f0d4a",
+      "pcmStart": 8157604,
+      "pcmBytes": 105472
+    },
+    {
+      "time": 240.936,
+      "file": "M01_0435.WAV",
+      "sha256": "036d5ece33c721581fb91f707b516107fc5d9e7d054fdce05d47beda49f52d71",
+      "pcmStart": 8302199,
+      "pcmBytes": 84480
+    },
+    {
+      "time": 242.956,
+      "file": "M01_0300.WAV",
+      "sha256": "781bae047c045a32e5ecb9ab437aec6b1b20fee557095ab5bd6316b77d308ae9",
+      "pcmStart": 8386679,
+      "pcmBytes": 336924
+    },
+    {
+      "time": 250.644,
+      "file": "M01_0305.WAV",
+      "sha256": "8f12ce55e977fe877a0d9e162dbf4b222eb2b8e0bf91719d7b3adb12cd77655b",
+      "pcmStart": 8723603,
+      "pcmBytes": 159744
+    }
+  ],
+  "reopen": {
+    "complete": true,
+    "release": 483,
+    "ms": 65000,
+    "calls": 1080667,
+    "presents": 10969,
+    "dirtyCount": 9285,
+    "heap": 8715792,
+    "peakAddress": 55192256,
+    "top": 134807552,
+    "handles": 2,
+    "audioBytes": 2904688,
+    "audioSubmits": 50,
+    "messageBoxes": [],
+    "io": {
+      "bytesFetched": 9823818,
+      "requests": 44,
+      "filesRead": 12,
+      "cachedBytes": 9823818,
+      "cachedBlocks": 80,
+      "maxBytes": 12582912,
+      "elapsedMs": 1224
+    },
+    "savedBytes": 54,
+    "savedSha256": "4d4009562edc5c0e3a8d80a124d6abeac3141d01598d3380867930b710612844",
+    "samples": [
+      {
+        "ms": 5001,
+        "calls": 215297,
+        "presents": 8535,
+        "dirtyCount": 8449,
+        "heap": 4368320,
+        "peakAddress": 50756192,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 10001,
+        "calls": 319762,
+        "presents": 8967,
+        "dirtyCount": 8629,
+        "heap": 4189920,
+        "peakAddress": 50756192,
+        "top": 134807552,
+        "handles": 2
+      },
+      {
+        "ms": 15000,
+        "calls": 462061,
+        "presents": 9610,
+        "dirtyCount": 8838,
+        "heap": 4585488,
+        "peakAddress": 50958304,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 20000,
+        "calls": 556646,
+        "presents": 9780,
+        "dirtyCount": 8894,
+        "heap": 4690608,
+        "peakAddress": 51082192,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 25377,
+        "calls": 565359,
+        "presents": 9797,
+        "dirtyCount": 8899,
+        "heap": 4591040,
+        "peakAddress": 51082192,
+        "top": 134807552,
+        "handles": 2
+      },
+      {
+        "ms": 30000,
+        "calls": 637861,
+        "presents": 9949,
+        "dirtyCount": 8947,
+        "heap": 5157856,
+        "peakAddress": 51595376,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 35001,
+        "calls": 723327,
+        "presents": 10129,
+        "dirtyCount": 9007,
+        "heap": 4901856,
+        "peakAddress": 51595376,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 40000,
+        "calls": 808836,
+        "presents": 10309,
+        "dirtyCount": 9067,
+        "heap": 4709856,
+        "peakAddress": 51595376,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 45001,
+        "calls": 914763,
+        "presents": 10432,
+        "dirtyCount": 9108,
+        "heap": 8316800,
+        "peakAddress": 54768288,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 50000,
+        "calls": 943165,
+        "presents": 10477,
+        "dirtyCount": 9123,
+        "heap": 8260160,
+        "peakAddress": 54768288,
+        "top": 134807552,
+        "handles": 2
+      },
+      {
+        "ms": 55000,
+        "calls": 971025,
+        "presents": 10511,
+        "dirtyCount": 9133,
+        "heap": 8849376,
+        "peakAddress": 55192256,
+        "top": 134807552,
+        "handles": 3
+      },
+      {
+        "ms": 60001,
+        "calls": 1064503,
+        "presents": 10969,
+        "dirtyCount": 9285,
+        "heap": 8715792,
+        "peakAddress": 55192256,
+        "top": 134807552,
+        "handles": 2
+      },
+      {
+        "ms": 65000,
+        "calls": 1080667,
+        "presents": 10969,
+        "dirtyCount": 9285,
+        "heap": 8715792,
+        "peakAddress": 55192256,
+        "top": 134807552,
+        "handles": 2
+      },
+      {
+        "ms": 65000,
+        "calls": 1080667,
+        "presents": 10969,
+        "dirtyCount": 9285,
+        "heap": 8715792,
+        "peakAddress": 55192256,
+        "top": 134807552,
+        "handles": 2
+      }
+    ]
+  },
+  "retailPlayer1Identical": true
+}

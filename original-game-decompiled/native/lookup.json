@@ -1,0 +1,1521 @@
+{
+  "totals": {
+    "heuristic_supplement": 3909,
+    "anchored_supplement": 4,
+    "distinct_handler_entries": 2391,
+    "entries": 135827,
+    "saved_project_entries": 131914,
+    "handler_slots": 2611,
+    "images": 132,
+    "members": 481
+  },
+  "sources": {
+    "primary": 130828,
+    "supplement": 3913,
+    "saved": 1085,
+    "review": 1
+  },
+  "handler_operands": {
+    "immediate": 2576,
+    "eax": 20,
+    "ebp": 15
+  },
+  "sha256": {
+    "native/coverage.json": "786a4921739b66eb219d759da534a39f4deb2f17678d6840d1044615084de4e5",
+    "native/audit.json": "0178dab9ad8006fc14c1ac82813f03db35b00d1a9e5f63cbbd50cf7fc6905fd0",
+    "native/supplements/coverage.json": "bd5803d53504b430f87d37789404b7f3ea8b838d618f5978b9167b9688691d17",
+    "native/saved/coverage.json": "7f8d23710edd29daa61137d7a66fe3ceb76cc225c7a3e415fd5c0c3b784cc147",
+    "native/lookup.tsv": "78a0e2532f1af591f9ffa0194bf2f4c2699494d06298ef15ad21e3bb3eef6279",
+    "native/handlers.tsv": "82ecf5b2ace0cbc4b1bf9b884ee237a0562b71664d80e33c66c660bd485849d4",
+    "pe/native-functions.json": "14a69241f7ae5f4a47ecb1c461c934294f8da69c497beea853c398ea2060c977",
+    "index/pe-batch.json": "bfd82988cc5807b6ee38258765a234a7574bc1958b6d805e5c215a5698085db5"
+  },
+  "modules": [
+    {
+      "id": "4c4550366a811e53",
+      "program": "LEER_T_LEKKER_ZELF_01.exe",
+      "sha256": "4c4550366a811e535e96aaca9abb72bb7b8d47134edb5be7a11917641114eace",
+      "entry": "004ee180",
+      "sources": {
+        "primary": 6823,
+        "supplement": 175,
+        "saved": 4
+      },
+      "handler_entries": 322
+    },
+    {
+      "id": "2cb577ef95dc3c73",
+      "program": "TMS_MP.DLL",
+      "sha256": "2cb577ef95dc3c739d630edb7a7a1131df10f551317ac139a11004f9b52f9902",
+      "entry": "00495fb8",
+      "sources": {
+        "primary": 5827,
+        "saved": 302,
+        "supplement": 243
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "9a1b2c065df02e46",
+      "program": "SWACNVRT.X32",
+      "sha256": "9a1b2c065df02e46a1bccf922fa1b11a26a338b518d014f1cb523d7356eb0d42",
+      "entry": "10025549",
+      "sources": {
+        "primary": 855,
+        "supplement": 43
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "ea06bc93a2f3c21d",
+      "program": "PNGIMP.X32",
+      "sha256": "ea06bc93a2f3c21d23a27e0cfb2a62f8fc3bf444ee77f785e29fda939bac3318",
+      "entry": "10020570",
+      "sources": {
+        "primary": 608,
+        "supplement": 17
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "9c7c2d6815b08088",
+      "program": "TIFFIMP.X32",
+      "sha256": "9c7c2d6815b0808890a98e4c57531b8af2ebff5cdc77aab91a10c44dc80f2117",
+      "entry": "10014bb0",
+      "sources": {
+        "primary": 546,
+        "saved": 3,
+        "supplement": 32
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "9cb4c733aef1c491",
+      "program": "THEBYTE.X32",
+      "sha256": "9cb4c733aef1c491e5ed75a3f56041b0ae91799955728c8795f546c479a5ff95",
+      "entry": "100087d0",
+      "sources": {
+        "primary": 479,
+        "supplement": 14,
+        "saved": 3
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "082be2350e7f3e71",
+      "program": "ACTIVEX.X32",
+      "sha256": "082be2350e7f3e71753b32edf24184e56a8564bf8aa20eebe4f94d66ba329219",
+      "entry": "10013270",
+      "sources": {
+        "primary": 815,
+        "supplement": 11
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "699034fd1aea21ba",
+      "program": "MIX32.X32",
+      "sha256": "699034fd1aea21ba958d5dd74e6e07896b0666bc0a84f907275c25218326f111",
+      "entry": "10012644",
+      "sources": {
+        "primary": 775
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "dd72a260a01d177b",
+      "program": "JPEGIMP.X32",
+      "sha256": "dd72a260a01d177b29febabb894e3e7ed9458204a2d645c1b69b17f4e9676928",
+      "entry": "1000efd0",
+      "sources": {
+        "primary": 357,
+        "supplement": 1
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "09143700bb9f243d",
+      "program": "FILEIO.X32",
+      "sha256": "09143700bb9f243dc01399f5992b746c5ac41ca03d5df08c6290fc8150e02cd5",
+      "entry": "10006f10",
+      "sources": {
+        "primary": 349,
+        "supplement": 16
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "a3a0f90acf62598b",
+      "program": "SWADCMPR.X32",
+      "sha256": "a3a0f90acf62598b29bbe932f4447c3ffd8c5929580e93239e42627282470e87",
+      "entry": "100069f0",
+      "sources": {
+        "primary": 317,
+        "supplement": 12,
+        "saved": 2
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "eb9bef7aa68f7a65",
+      "program": "AIFFREAD.X32",
+      "sha256": "eb9bef7aa68f7a65d1276eb6183a3a951bb627227565d273ab098fecf37a86f0",
+      "entry": "10005fe0",
+      "sources": {
+        "primary": 348,
+        "supplement": 8,
+        "saved": 2
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "02c36e9aa9db88dc",
+      "program": "VIEWSVC.X32",
+      "sha256": "02c36e9aa9db88dce613a79b473899e69582d5c896634549ce499dd974fa4f5d",
+      "entry": "10006ae0",
+      "sources": {
+        "primary": 436,
+        "supplement": 11,
+        "saved": 2
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "b3d5e7b6287413b6",
+      "program": "INETURL.X32",
+      "sha256": "b3d5e7b6287413b6820c7831481559bc3f01664265c4d6abaa65c981f58e72a4",
+      "entry": "10007130",
+      "sources": {
+        "primary": 325,
+        "supplement": 15,
+        "saved": 2
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "003dc1b19bb23a18",
+      "program": "DIRTRANS.X32",
+      "sha256": "003dc1b19bb23a187b09ef8f9cc4dc5e287ca76e48f1ea825978c699fd1146c5",
+      "entry": "1000ab58",
+      "sources": {
+        "primary": 301,
+        "supplement": 5
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "2d99b3564f0f2af8",
+      "program": "PS3IMP.X32",
+      "sha256": "2d99b3564f0f2af896dc099cc60b49a918402f21d027dbe2457084c8d2e076dd",
+      "entry": "10003cc0",
+      "sources": {
+        "primary": 279,
+        "supplement": 11,
+        "saved": 2
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "c9309ed5a331c081",
+      "program": "ACTXPRIV.X32",
+      "sha256": "c9309ed5a331c0819a30712c01a7986b312a86f977e936d86c1ca1a03c6d2ff5",
+      "entry": "10005900",
+      "sources": {
+        "primary": 240,
+        "supplement": 11
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "11c94bdbd4999da2",
+      "program": "A3SREAD.X32",
+      "sha256": "11c94bdbd4999da2241b1ecbc84b7a90b17a23c8d727e3b9d8247f74e54efcb6",
+      "entry": "10004be0",
+      "sources": {
+        "primary": 254,
+        "supplement": 6
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "874d7495ae169089",
+      "program": "SWAREAD.X32",
+      "sha256": "874d7495ae1690892ac3464a771c2d2cf883b10907e16a9d09bc321d101a2d45",
+      "entry": "10003350",
+      "sources": {
+        "primary": 285,
+        "supplement": 11,
+        "saved": 2
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "e86510607bac6511",
+      "program": "COVERIN.X32",
+      "sha256": "e86510607bac6511ab8268ab0848e14996fd7ebf921231dbdd64c2afc31872d5",
+      "entry": "10003888",
+      "sources": {
+        "primary": 311,
+        "supplement": 17
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "3400f3922561a119",
+      "program": "COVEROUT.X32",
+      "sha256": "3400f3922561a119b796949f133c913a95990a6ff91decc8bf76800bc5f8d5f7",
+      "entry": "10003870",
+      "sources": {
+        "primary": 310,
+        "supplement": 17
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "ff10d7d5ecce1b92",
+      "program": "CROSSIN.X32",
+      "sha256": "ff10d7d5ecce1b924b099c2aed1214ce1849a297bac52f01723fbe637b6938bd",
+      "entry": "10003550",
+      "sources": {
+        "primary": 311,
+        "supplement": 17
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "eb0107f70dbd1b52",
+      "program": "LRGIMP.X32",
+      "sha256": "eb0107f70dbd1b52e93a267b0e0e6e06dc537446721fd1e608793819483b96fc",
+      "entry": "10005740",
+      "sources": {
+        "primary": 250,
+        "supplement": 8,
+        "saved": 2
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "722d02354da072a9",
+      "program": "GIFIMP.X32",
+      "sha256": "722d02354da072a96f42914288d2a52b2e633971b19d0dc54d8de989d0b31e31",
+      "entry": "10004ca0",
+      "sources": {
+        "primary": 265,
+        "saved": 2,
+        "supplement": 5
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "71ee811d529698b0",
+      "program": "WAVREAD.X32",
+      "sha256": "71ee811d529698b0ee9e59bc878c2fbe5e9712829f7d25801a0ece5dff6ace64",
+      "entry": "100032b0",
+      "sources": {
+        "primary": 248,
+        "supplement": 6
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "cfad58b95dc2851e",
+      "program": "MIXVIEW.X32",
+      "sha256": "cfad58b95dc2851e7d55bac3ba39e211dd94308181833c93d636ce5d213e7ad1",
+      "entry": "10005650",
+      "sources": {
+        "primary": 326,
+        "supplement": 8,
+        "saved": 2
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "444f26f965213da3",
+      "program": "BMPVIEW.X32",
+      "sha256": "444f26f965213da3a381c17198c295924931f3e0a83c444ee50133ee5b65f0cb",
+      "entry": "10004d50",
+      "sources": {
+        "primary": 320,
+        "supplement": 11,
+        "saved": 2
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "5e076eb4248a08c3",
+      "program": "PICTVIEW.X32",
+      "sha256": "5e076eb4248a08c3f28a7070cc1714dc0b0d43821c98b3fdc63c0472b31ea58e",
+      "entry": "10005310",
+      "sources": {
+        "primary": 256,
+        "supplement": 122
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "9353ce0471dae2ff",
+      "program": "TARGAIMP.X32",
+      "sha256": "9353ce0471dae2ff6eab112f6edd79f879ddf32048a27c12b86dea03757b1090",
+      "entry": "10004fd0",
+      "sources": {
+        "primary": 180,
+        "supplement": 3
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "b4df52cfd0cbd353",
+      "program": "Mfont.u32",
+      "sha256": "b4df52cfd0cbd35354a41445e36717d05de565955c9113ef0344742825bc3ce1",
+      "entry": "00407560",
+      "sources": {
+        "primary": 322,
+        "saved": 6,
+        "supplement": 5
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "c2ab2a4322482c1f",
+      "program": "WMFVIEW.X32",
+      "sha256": "c2ab2a4322482c1f8e346fe8ee6ed68fcd56c0955859333eaaa90fba8816b82f",
+      "entry": "10004640",
+      "sources": {
+        "primary": 229,
+        "supplement": 3
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "005cd3242d87fc45",
+      "program": "EMFVIEW.X32",
+      "sha256": "005cd3242d87fc459ded5732edd7e19f87891ff662c63a6af9e082c000a5b3f8",
+      "entry": "10004400",
+      "sources": {
+        "primary": 229,
+        "supplement": 3
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "1a01cc3b2a622d9f",
+      "program": "TMSMP.X32",
+      "sha256": "1a01cc3b2a622d9f55179f5eb46cf82e9d4aa8bb5e03f81a48031767ee8fceab",
+      "entry": "100030a0",
+      "sources": {
+        "primary": 141,
+        "supplement": 7
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "9afaed5f4fa0b6bf",
+      "program": "A4VFW32.XMO",
+      "sha256": "9afaed5f4fa0b6bfe6a30840ca62222700e5efec97b619421094be0b727ef2db",
+      "entry": "10002760",
+      "sources": {
+        "primary": 122
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "3363bc51485a1d7d",
+      "program": "MACEDCMP.X32",
+      "sha256": "3363bc51485a1d7d6acd1fdca2e7b1fe36cbae0eac80284383ba3323f410ba92",
+      "entry": "10003220",
+      "sources": {
+        "primary": 115,
+        "supplement": 3
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "fef8b30d01052906",
+      "program": "PCMREAD.X32",
+      "sha256": "fef8b30d01052906a0ad695214b22b5122b0e2225d50341dd2c22f5e751cd6a4",
+      "entry": "10002db0",
+      "sources": {
+        "primary": 173,
+        "supplement": 3
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "4ac435ea8c74ea1b",
+      "program": "PRNT.U32",
+      "sha256": "4ac435ea8c74ea1b8951d23a987f906bdc8ba74364754607901eaf1e81d373e4",
+      "entry": "1000361b",
+      "sources": {
+        "primary": 83,
+        "supplement": 3
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "f5ad1a1d9d507dea",
+      "program": "IMA4DCMP.X32",
+      "sha256": "f5ad1a1d9d507dea3b134ec6879ee81d3fe63bcb52b373c9e1c73258550b73b3",
+      "entry": "10001eb0",
+      "sources": {
+        "primary": 104,
+        "supplement": 3
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "5dfe470548d34ad1",
+      "program": "MPRINT.X32",
+      "sha256": "5dfe470548d34ad163287d39540a30375bdd910102389df50f88f76e0c52aed4",
+      "entry": "10001e90",
+      "sources": {
+        "primary": 88,
+        "supplement": 23
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "426e48a49692cc24",
+      "program": "COVER.U32",
+      "sha256": "426e48a49692cc24fc003b598ec0e36c12b946877e97565a272de125370da15f",
+      "entry": "10001450",
+      "sources": {
+        "primary": 83,
+        "supplement": 3
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "cc2ecfee399d159f",
+      "program": "autorun.exe",
+      "sha256": "cc2ecfee399d159fb972f826906ca400df35f39646451ffa73174441a82d7de0",
+      "entry": "0053a458",
+      "sources": {
+        "primary": 10088,
+        "supplement": 567,
+        "saved": 521
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "cd1ea7ab88bc2a3d",
+      "program": "M5DRVR32.EXE",
+      "sha256": "cd1ea7ab88bc2a3d8fe730e3cca18c0e3318620801222fa56ed802602a908472",
+      "entry": "00512d10",
+      "sources": {
+        "primary": 8862,
+        "supplement": 90,
+        "saved": 4
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "9fe9f8fb976fd6a7",
+      "program": "Aprendilandia3.exe",
+      "sha256": "9fe9f8fb976fd6a7b979c1122e5208b9a3e572b594af74d38bdeb4b426e5a25a",
+      "entry": "004f3470",
+      "sources": {
+        "primary": 6557,
+        "supplement": 157,
+        "saved": 5
+      },
+      "handler_entries": 317
+    },
+    {
+      "id": "644988ebe65a6b46",
+      "program": "Learning_Land_05.exe",
+      "sha256": "644988ebe65a6b465fd191f24d3347235cc5b332c9273b222e09b5d724cebf1b",
+      "entry": "004f34f0",
+      "sources": {
+        "primary": 6558,
+        "supplement": 156,
+        "saved": 5
+      },
+      "handler_entries": 317
+    },
+    {
+      "id": "2dd27d3dae868806",
+      "program": "Aprendilandia9.exe",
+      "sha256": "2dd27d3dae8688066aa0ba1c0ada0d7da0df5cc86b8bc2fd973a95688742c26b",
+      "entry": "004f1340",
+      "sources": {
+        "primary": 6892,
+        "supplement": 172,
+        "saved": 4
+      },
+      "handler_entries": 346
+    },
+    {
+      "id": "b11ced01e1deccc5",
+      "program": "Learning_Land_29.exe",
+      "sha256": "b11ced01e1deccc5281d5c41e6eab07e99505aca7514c195ed3869afd992a146",
+      "entry": "004ef090",
+      "sources": {
+        "primary": 6842,
+        "supplement": 172,
+        "saved": 4
+      },
+      "handler_entries": 323
+    },
+    {
+      "id": "d5a7a262ee3d6b86",
+      "program": "GIOCOEIMPARO.exe",
+      "sha256": "d5a7a262ee3d6b868760bd4165136ef4804193c1b6161468a3ae7966d39e33a3",
+      "entry": "004ef090",
+      "sources": {
+        "primary": 6842,
+        "supplement": 172,
+        "saved": 4
+      },
+      "handler_entries": 323
+    },
+    {
+      "id": "2fa45e13ea1a9311",
+      "program": "Learning_Land_01.exe",
+      "sha256": "2fa45e13ea1a93118c18d5206c7fa08164f706464e2156a57ce6148ea6a427f5",
+      "entry": "004dd5a0",
+      "sources": {
+        "primary": 6338,
+        "saved": 6,
+        "supplement": 177
+      },
+      "handler_entries": 223
+    },
+    {
+      "id": "c247522f704ff56d",
+      "program": "Learning_Land_05.exe",
+      "sha256": "c247522f704ff56d52ddfdc5979969777215601d9f875ae8e14534374c36295b",
+      "entry": "004dc760",
+      "sources": {
+        "primary": 6324,
+        "saved": 6,
+        "supplement": 174
+      },
+      "handler_entries": 220
+    },
+    {
+      "id": "6a80690b12522d5c",
+      "program": "FLASHAST.X32",
+      "sha256": "6a80690b12522d5c359801801e10a0789b066a99b46e5ae0801d761e5c15fcec",
+      "entry": "6a25c635",
+      "sources": {
+        "primary": 3679,
+        "supplement": 130,
+        "saved": 8
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "5b760494627a0144",
+      "program": "ICDLLW32.DLL",
+      "sha256": "5b760494627a0144be93d2879e5af086764da057e4993659cfaba385e339df06",
+      "entry": "1005c705",
+      "sources": {
+        "primary": 422
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "3b1d09bd6678190b",
+      "program": "JS32.DLL",
+      "sha256": "3b1d09bd6678190b0416941d36f97ba668039aac3bcb16bddc13e91f6773f488",
+      "entry": "10050aa0",
+      "sources": {
+        "primary": 1175,
+        "supplement": 27,
+        "saved": 1
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "2bb8573a847fddaa",
+      "program": "FlashAst.x32",
+      "sha256": "2bb8573a847fddaad0aa937acfc3508669fac70f0eeaf82daadeace83047487e",
+      "entry": "6a248160",
+      "sources": {
+        "primary": 2202,
+        "supplement": 4
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "fbc685e0f4de317a",
+      "program": "Learning_Land.scr",
+      "sha256": "fbc685e0f4de317a178e12d4b548331dab40607be77be2b1c53b9c5bbebabeaf",
+      "entry": "00441bf0",
+      "sources": {
+        "primary": 2867,
+        "supplement": 143,
+        "saved": 119
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "5c0183313682de67",
+      "program": "js32.dll",
+      "sha256": "5c0183313682de67884f6d9c18f16575476ff5e05504ef21bdb88d3b7ee9cc3b",
+      "entry": "10036789",
+      "sources": {
+        "primary": 1124,
+        "supplement": 51,
+        "review": 1,
+        "saved": 1
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "bf7b70a8241a33e0",
+      "program": "FlashAst.x32",
+      "sha256": "bf7b70a8241a33e0eea261b8a7b64b49e45413396f308cae6aee75f70564fd1f",
+      "entry": "6a239270",
+      "sources": {
+        "primary": 1604,
+        "supplement": 2
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "df9f2aab7f7119f2",
+      "program": "msvcrt.dll",
+      "sha256": "df9f2aab7f7119f214c5d743d961fde4bf324f19011fbbb7e9cf666856fba0ba",
+      "entry": "78008ff0",
+      "sources": {
+        "primary": 1187,
+        "supplement": 15,
+        "saved": 8
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "c5b1170844bb1dea",
+      "program": "AWIML32.DLL",
+      "sha256": "c5b1170844bb1deac4352e529305951decb5f3ed74463da0e6e001db7697513b",
+      "entry": "690010f0",
+      "sources": {
+        "primary": 1376,
+        "supplement": 1
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "6e7de8d96b3f37ea",
+      "program": "autorun.exe",
+      "sha256": "6e7de8d96b3f37eaa407e75744b0c709e1ce929a57114981d7a9d0d95a183361",
+      "entry": "0040d75b",
+      "sources": {
+        "primary": 2008,
+        "saved": 8,
+        "supplement": 8
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "0ed3f922d37b142b",
+      "program": "VCT32161.DLL",
+      "sha256": "0ed3f922d37b142b4dee3f3af590c26e6d7712fff7a59db0a8c5e443d8fa0ce6",
+      "entry": "10019950",
+      "sources": {
+        "primary": 701,
+        "supplement": 7
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "02b21ca28cedb30f",
+      "program": "MIX32.X32",
+      "sha256": "02b21ca28cedb30fa1e0f11bd924d0137ad00006c0baadcb54e5d7e37fb98788",
+      "entry": "100128f0",
+      "sources": {
+        "primary": 718,
+        "supplement": 12
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "0d71cd55b68b0247",
+      "program": "ACTIVEX.X32",
+      "sha256": "0d71cd55b68b02475d652b4e2d5d583bf36d30c73a743d5c60ca5ed9ca9d3458",
+      "entry": "6d3928c0",
+      "sources": {
+        "primary": 668,
+        "supplement": 27,
+        "saved": 2
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "9720dafbbf647246",
+      "program": "NETFILE.X32",
+      "sha256": "9720dafbbf6472461438b3799a1bd686b388a4e76f185197f9f6e5827ad34f00",
+      "entry": "1000d550",
+      "sources": {
+        "primary": 825,
+        "supplement": 19
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "11f036df4ba5bc86",
+      "program": "MIX32.X32",
+      "sha256": "11f036df4ba5bc863a7450d8e02a8e5b0375721030276b8de6660a9928ae3814",
+      "entry": "10012764",
+      "sources": {
+        "primary": 775
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "f58f69cbe03fe7fd",
+      "program": "Budapi.x32",
+      "sha256": "f58f69cbe03fe7fd88f9711957c223ded7a14ecc8e66c51c344e5dee45bfea97",
+      "entry": "10010600",
+      "sources": {
+        "primary": 618,
+        "supplement": 3
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "9e380c84320313ab",
+      "program": "MUIDIALO.X32",
+      "sha256": "9e380c84320313abb9e33b2a90aa7437245ee364dabb5b3ed61ad89d14e8e95b",
+      "entry": "6a30f3d0",
+      "sources": {
+        "primary": 1149,
+        "supplement": 22
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "583ef44125bb7f60",
+      "program": "SNDIMP.X32",
+      "sha256": "583ef44125bb7f602d2d0ff8a9f8dfa2e9c29dedf8b849d2acc6bb9e5e093adf",
+      "entry": "1000d8d0",
+      "sources": {
+        "primary": 621,
+        "supplement": 9,
+        "saved": 2
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "b5c71c256c1d1553",
+      "program": "QTASSET.X32",
+      "sha256": "b5c71c256c1d1553f807959a56b26085bd63762c2450e63989b5d2d950a02613",
+      "entry": "6c0903b0",
+      "sources": {
+        "primary": 797
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "a8ea6a18ae318bf3",
+      "program": "JPEGIMP.X32",
+      "sha256": "a8ea6a18ae318bf3828c1f5ab6cc0b61b537bbbb3dfec803d5d6507969b3587a",
+      "entry": "1000ef40",
+      "sources": {
+        "primary": 350,
+        "supplement": 1
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "58679fbacbd1b39f",
+      "program": "VIEWSVC.X32",
+      "sha256": "58679fbacbd1b39fb2ebb760e99931d054067cd89db643bb65308d6154bf24a4",
+      "entry": "10009fa0",
+      "sources": {
+        "primary": 467,
+        "supplement": 11,
+        "saved": 2
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "b98700d106621668",
+      "program": "viewsvc.x32",
+      "sha256": "b98700d106621668cdd3d5c8e97d3858115760721820aab6f8f35f95363c40da",
+      "entry": "10009fa0",
+      "sources": {
+        "primary": 467,
+        "supplement": 11,
+        "saved": 2
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "52c9d5a0c400f164",
+      "program": "VIEWSVC.X32",
+      "sha256": "52c9d5a0c400f164c0f6286efd5a91000e205dc74b07084f6486365900e1d801",
+      "entry": "10009de0",
+      "sources": {
+        "primary": 455,
+        "supplement": 11,
+        "saved": 2
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "8024a729515dcf4e",
+      "program": "QTASSETA.X32",
+      "sha256": "8024a729515dcf4e22e5d8b9164300a4490115bb83ec88d7e9899f9df85e9349",
+      "entry": "6a409000",
+      "sources": {
+        "primary": 953,
+        "supplement": 11
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "b5d59213eaf597b6",
+      "program": "PWInt.x32",
+      "sha256": "b5d59213eaf597b60d7e4b9957ab24f8791965e1b50e38327928ad5f10ba400d",
+      "entry": "100098b0",
+      "sources": {
+        "primary": 412,
+        "supplement": 11
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "47de0ce7f774cad2",
+      "program": "PWINT.X32",
+      "sha256": "47de0ce7f774cad28ab03efe6f799693a81af73268cfe3b9351aaa051119313b",
+      "entry": "100094d0",
+      "sources": {
+        "primary": 402,
+        "supplement": 11
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "0cd20ec95c6510c6",
+      "program": "SWADCMPR.X32",
+      "sha256": "0cd20ec95c6510c6334673ddf05711260c7ee6accfb3dc65ccab12b9ba5c9f78",
+      "entry": "10006f90",
+      "sources": {
+        "primary": 333,
+        "supplement": 9
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "efc0aa9d5244a917",
+      "program": "VOXREAD.X32",
+      "sha256": "efc0aa9d5244a917a4e4ef5f54bb3019cc39fca1e89bbecc269adc687d39a811",
+      "entry": "100073f0",
+      "sources": {
+        "primary": 368,
+        "supplement": 10,
+        "saved": 2
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "f0a99347011eebb5",
+      "program": "voxread.x32",
+      "sha256": "f0a99347011eebb583f1db10579ff1ba7840ef230be651d0af8ce43c921ce4db",
+      "entry": "100073f0",
+      "sources": {
+        "primary": 368,
+        "supplement": 10,
+        "saved": 2
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "6173864da94f2601",
+      "program": "AIFFREAD.X32",
+      "sha256": "6173864da94f2601f248b0b48e0ffad712783fd509d68ee2d642402411a7d0fd",
+      "entry": "10005fe0",
+      "sources": {
+        "primary": 348,
+        "supplement": 8,
+        "saved": 2
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "245ad85dfdfa6336",
+      "program": "aiffread.x32",
+      "sha256": "245ad85dfdfa6336001aedd6ce1e06b21f1021f0cad474bda1da2168dcfad16a",
+      "entry": "10005fe0",
+      "sources": {
+        "primary": 348,
+        "supplement": 8,
+        "saved": 2
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "2674f7778181bc40",
+      "program": "AIFFREAD.X32",
+      "sha256": "2674f7778181bc40e0b44b82a3184a8f03ecbbb66bb71dddf79d9e570a41cac7",
+      "entry": "10005d90",
+      "sources": {
+        "primary": 329,
+        "supplement": 8,
+        "saved": 2
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "1615497ee0187547",
+      "program": "SECURE.X32",
+      "sha256": "1615497ee018754757fd7eb1c9adab44aa34b4e8fd8dbdb7ad0db7579b8f776b",
+      "entry": "10004940",
+      "sources": {
+        "primary": 329,
+        "saved": 2,
+        "supplement": 7
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "23fb5e01cf37d347",
+      "program": "INETURL.X32",
+      "sha256": "23fb5e01cf37d3473b34ed2f2578881f8486b27778cb588196ff4bfcb477cb5b",
+      "entry": "10007650",
+      "sources": {
+        "primary": 336,
+        "supplement": 8,
+        "saved": 2
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "b6a5f0f53bdc72d5",
+      "program": "GIFIMP.X32",
+      "sha256": "b6a5f0f53bdc72d5cea82bf2140d0c18042a38c54b19cb144dc92dea01d1cec5",
+      "entry": "10004d80",
+      "sources": {
+        "primary": 314,
+        "supplement": 8,
+        "saved": 2
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "89e61f91ade60ba9",
+      "program": "FLASHAS1.X32",
+      "sha256": "89e61f91ade60ba9dd6e668d8832bf4ef20530a509967f8a2c8a3ec9155a5cc5",
+      "entry": "6c3052d0",
+      "sources": {
+        "primary": 610,
+        "supplement": 10
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "5cb60268a15a9b5a",
+      "program": "MOAFILE2.X32",
+      "sha256": "5cb60268a15a9b5a1c0d4914b3305a51b089fe0243c52fe68af6fa659c7d0edf",
+      "entry": "100089c0",
+      "sources": {
+        "primary": 303
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "f63d3d96683d460d",
+      "program": "ANIMGIFA.X32",
+      "sha256": "f63d3d96683d460d557768aeba01340a163ccc916effa64f36bbfe45bfa33604",
+      "entry": "6d2440f0",
+      "sources": {
+        "primary": 571,
+        "supplement": 9
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "c5fce2284dc5b798",
+      "program": "A3SREAD.X32",
+      "sha256": "c5fce2284dc5b7980a6e6915d955fb51ebc96b9e86013e3dc4a95c764264363f",
+      "entry": "10004c00",
+      "sources": {
+        "primary": 254,
+        "supplement": 6
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "52f8d9dea27edff3",
+      "program": "a3sread.x32",
+      "sha256": "52f8d9dea27edff3ab181e2d55c365fc6221d2a2c70a5afc0d6cde33b253d858",
+      "entry": "10004c00",
+      "sources": {
+        "primary": 254,
+        "supplement": 6
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "923bd19718853d3c",
+      "program": "ACTXPRIV.X32",
+      "sha256": "923bd19718853d3ccf4092af84ad3a2a89ed59ba611c9ea3e42ebec971ea25f6",
+      "entry": "6d3c58d0",
+      "sources": {
+        "primary": 224,
+        "supplement": 13
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "f37224c1fcdcc8d6",
+      "program": "A3SREAD.X32",
+      "sha256": "f37224c1fcdcc8d6b4c2ed8480a5adf6b514415f59f3a30338feaa479d694024",
+      "entry": "10004a40",
+      "sources": {
+        "primary": 236,
+        "supplement": 7
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "9c6df3feefde26d4",
+      "program": "comic32.exe",
+      "sha256": "9c6df3feefde26d4e41d4a4fe5db2a89f9123a772594d7f59afd062625cd204e",
+      "entry": "01002723",
+      "sources": {
+        "primary": 158
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "092af393a8e01e85",
+      "program": "AWMP3.X32",
+      "sha256": "092af393a8e01e8588cc0f427fff080126d0081fc923e4e2bfe3ea714cc43b6f",
+      "entry": "1000330e",
+      "sources": {
+        "primary": 272,
+        "saved": 5,
+        "supplement": 2
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "808d16029940b480",
+      "program": "WAVREAD.X32",
+      "sha256": "808d16029940b48004455ad0f75322d80ea32785302b35db6652729631ca9dd2",
+      "entry": "100032b0",
+      "sources": {
+        "primary": 248,
+        "supplement": 6
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "15dc5407f3341857",
+      "program": "wavread.x32",
+      "sha256": "15dc5407f3341857e42917782e11964dd658dc1889f738bb461dc03f079cd73d",
+      "entry": "100032b0",
+      "sources": {
+        "primary": 248,
+        "supplement": 6
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "4c29313ea8deb6b7",
+      "program": "WAVREAD.X32",
+      "sha256": "4c29313ea8deb6b7689d0af86596fb0967a92b4aba8628cae7b83d4ed64cb881",
+      "entry": "100030f0",
+      "sources": {
+        "primary": 230,
+        "supplement": 6
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "2388d30cf0d58ba7",
+      "program": "MIXVIEW.X32",
+      "sha256": "2388d30cf0d58ba79e8f58524af7bbe25eb6f89349f77f1705388ba68ddace71",
+      "entry": "10005750",
+      "sources": {
+        "primary": 326,
+        "supplement": 8,
+        "saved": 2
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "dd3faa807bc31859",
+      "program": "mixview.x32",
+      "sha256": "dd3faa807bc31859dd4c2fefff7def3fce43f8a46e752798f9ceff293c4b5aa6",
+      "entry": "10005750",
+      "sources": {
+        "primary": 326,
+        "supplement": 8,
+        "saved": 2
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "3d78377687e9c5be",
+      "program": "MIXVIEW.X32",
+      "sha256": "3d78377687e9c5be822ff1cdb78a145e515b815ac2721f3b233e38c79ac6c73e",
+      "entry": "10005330",
+      "sources": {
+        "primary": 284,
+        "supplement": 8,
+        "saved": 2
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "6bdc52f5b47d91df",
+      "program": "BMPVIEW.X32",
+      "sha256": "6bdc52f5b47d91dfb57c2c97e6361fea81caf0a5f53d2ce6ffff44646a485c85",
+      "entry": "10004d50",
+      "sources": {
+        "primary": 320,
+        "supplement": 11,
+        "saved": 2
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "5434a7d2673103e3",
+      "program": "bmpview.x32",
+      "sha256": "5434a7d2673103e3a3b2d1e39a64c9c8cfefbf6113da129bced9934dd8be25d8",
+      "entry": "10004d50",
+      "sources": {
+        "primary": 320,
+        "supplement": 11,
+        "saved": 2
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "e8f1dc3ea822feeb",
+      "program": "BMPVIEW.X32",
+      "sha256": "e8f1dc3ea822feebd10cf6a3cf8b88078803bd1c336aaeaeb0e65c64a11f5351",
+      "entry": "10004990",
+      "sources": {
+        "primary": 283,
+        "supplement": 8,
+        "saved": 2
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "780c9c850a88a1d4",
+      "program": "PICTVIEW.X32",
+      "sha256": "780c9c850a88a1d47eb2194d12222b418983646ab34d9413bd3860a3501dcbef",
+      "entry": "10005350",
+      "sources": {
+        "primary": 256,
+        "supplement": 122
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "38a78f903e8bccec",
+      "program": "pictview.x32",
+      "sha256": "38a78f903e8bccec399b8fb2d33530f778513b7c31fc1ddc0e18d8adf08999b3",
+      "entry": "10005350",
+      "sources": {
+        "primary": 256,
+        "supplement": 122
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "1bbe2c074076e9c3",
+      "program": "M5IF32.DLL",
+      "sha256": "1bbe2c074076e9c3bece877d717677b5501286d6d191c761cf95e85a6325a0c9",
+      "entry": "10002a80",
+      "sources": {
+        "primary": 175,
+        "supplement": 4
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "3d2e59ce4d2de200",
+      "program": "PICTVIEW.X32",
+      "sha256": "3d2e59ce4d2de200ad17964771977687fb37abdcb83652b62bfb60e12f6a10b4",
+      "entry": "10004fa0",
+      "sources": {
+        "primary": 218,
+        "supplement": 122
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "91f6230fae8bcc90",
+      "program": "WMFVIEW.X32",
+      "sha256": "91f6230fae8bcc906180445aa213cc226a38f62c6bf3832c416f16f8e0d3cdef",
+      "entry": "10004670",
+      "sources": {
+        "primary": 229,
+        "supplement": 3
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "11b4650f290b4e7a",
+      "program": "wmfview.x32",
+      "sha256": "11b4650f290b4e7a711414359f2a40268fd1618b135cf923abc482c04bf5a39c",
+      "entry": "10004670",
+      "sources": {
+        "primary": 229,
+        "supplement": 3
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "bd515ee1c12401ba",
+      "program": "wmfview.x32",
+      "sha256": "bd515ee1c12401ba77c2625b8e439413c1f788380f9135ecd13eaa22141b3e29",
+      "entry": "10004670",
+      "sources": {
+        "primary": 229,
+        "supplement": 3
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "a103c88252f47941",
+      "program": "EMFVIEW.X32",
+      "sha256": "a103c88252f479414e6d36a37dddd711393bcfc518e3d4817d7c01a6705c9275",
+      "entry": "10004440",
+      "sources": {
+        "primary": 229,
+        "supplement": 3
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "0fc1f920df6a50a6",
+      "program": "emfview.x32",
+      "sha256": "0fc1f920df6a50a6ed342b11c7be7b2264ad3fde599676768c0a2b621d71c955",
+      "entry": "10004440",
+      "sources": {
+        "primary": 229,
+        "supplement": 3
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "0b93e9542a5dd68d",
+      "program": "A7DIR32.XMO",
+      "sha256": "0b93e9542a5dd68d802dc3b88fecf7ca2374e40d296d8fc96357e939de9438b8",
+      "entry": "10002860",
+      "sources": {
+        "primary": 134
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "4d916a8dcc078e71",
+      "program": "A5VFW32.XMO",
+      "sha256": "4d916a8dcc078e716c17f266d5bdf9b9dc6df4734d17523df0e6a16e5c9b9aa9",
+      "entry": "10002760",
+      "sources": {
+        "primary": 122
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "338e065c184713ad",
+      "program": "a5vfw32.xmo",
+      "sha256": "338e065c184713ad07d101dbadbb9db13021c10fd2249465b382812346b2a526",
+      "entry": "10002760",
+      "sources": {
+        "primary": 122
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "e7d6a2366e52e3df",
+      "program": "A7VFW32.XMO",
+      "sha256": "e7d6a2366e52e3df2fc9977c454b6ca1f4e2f5311dbcdcdaea940422d5c928fd",
+      "entry": "10002750",
+      "sources": {
+        "primary": 121
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "0d8db2501e7b755a",
+      "program": "a4vfw32.xmo",
+      "sha256": "0d8db2501e7b755a7142cbda3ce52ca3c5a8d8732e67f51fb3d8c69e031addaf",
+      "entry": "10002760",
+      "sources": {
+        "primary": 76,
+        "supplement": 1
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "d259f69301227d76",
+      "program": "MACEDCMP.X32",
+      "sha256": "d259f69301227d767b49da99ccf0cc2cd011c8bdb6638b9749824f737f144f9a",
+      "entry": "10003220",
+      "sources": {
+        "primary": 115,
+        "supplement": 3
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "61f3c5a90e33b746",
+      "program": "VOXDCMP.X32",
+      "sha256": "61f3c5a90e33b746586be9c974a3a58c6a59d639016e4e84c13d912f2b1c209f",
+      "entry": "100030e0",
+      "sources": {
+        "primary": 143,
+        "supplement": 3
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "480f8c9d33ece7e0",
+      "program": "voxdcmp.x32",
+      "sha256": "480f8c9d33ece7e0c1a3fa1f8ed05b5cc91a71a43ccaa4008173810ad73ba278",
+      "entry": "100030e0",
+      "sources": {
+        "primary": 143,
+        "supplement": 3
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "064b751a2ba3a9ae",
+      "program": "MACEDCMP.X32",
+      "sha256": "064b751a2ba3a9ae02ec74483ae1a298ff4544f56606a70f1e8e2a0e509509a3",
+      "entry": "10003220",
+      "sources": {
+        "primary": 115,
+        "supplement": 3
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "bd8f1a63e89e7eb7",
+      "program": "PCMREAD.X32",
+      "sha256": "bd8f1a63e89e7eb7feb9a462665ab593ad087c1a2c9e60c1b082cf2da62692ea",
+      "entry": "10002db0",
+      "sources": {
+        "primary": 173,
+        "supplement": 3
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "ea55c34a14e8428a",
+      "program": "pcmread.x32",
+      "sha256": "ea55c34a14e8428af50d1c77892a4036164ea6dde1c5d5abdeb3461c32a339be",
+      "entry": "10002db0",
+      "sources": {
+        "primary": 173,
+        "supplement": 3
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "09cef8b1346c3adc",
+      "program": "AnimGIF.x32",
+      "sha256": "09cef8b1346c3adc5aa83af9a95046d9fdee1feb77078c76aafa9dc6bbd9a278",
+      "entry": "6e0a4620",
+      "sources": {
+        "primary": 137
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "91dd9a9ea7fc2d77",
+      "program": "IMA4DCMP.X32",
+      "sha256": "91dd9a9ea7fc2d774f4d641ea9a89ee5786803a62af6665674a307817ff69445",
+      "entry": "10001eb0",
+      "sources": {
+        "primary": 104,
+        "supplement": 3
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "47fb5d7078a0b6fe",
+      "program": "ima4dcmp.x32",
+      "sha256": "47fb5d7078a0b6fed91f65218e4de08399c0502d33339e925de45a81cad8e712",
+      "entry": "10001eb0",
+      "sources": {
+        "primary": 104,
+        "supplement": 3
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "94a9a5317174c073",
+      "program": "IMA4DCMP.X32",
+      "sha256": "94a9a5317174c073aaa3db6a5f2b5289ae9415e9e789b88efdb5c22c67da112d",
+      "entry": "10001ea0",
+      "sources": {
+        "primary": 103,
+        "supplement": 3
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "fad1818b458b0f97",
+      "program": "DVD.DLL",
+      "sha256": "fad1818b458b0f972b260ea22abb6aa7ef4587d3a22845a6aeac5f26c3498ed1",
+      "entry": "10003e43",
+      "sources": {
+        "primary": 98
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "42d6b465ba221bea",
+      "program": "XOBGLU32.DLL",
+      "sha256": "42d6b465ba221beaf0b950ed3558c72488a77687622242ae80d8ff40a86e7115",
+      "entry": "10001f52",
+      "sources": {
+        "primary": 135,
+        "supplement": 3
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "f5f537a521085c82",
+      "program": "winapi.u32",
+      "sha256": "f5f537a521085c82755959efa07ddd5ddb78d72b09047af8e6968a85525737e7",
+      "entry": "100011a0",
+      "sources": {
+        "primary": 39
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "b37248b3bc7a62fe",
+      "program": "COVER.U32",
+      "sha256": "b37248b3bc7a62fe1a20504970a4b6cb497a721a72db8467c1220ce398d23ea4",
+      "entry": "100013ab",
+      "sources": {
+        "primary": 57
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "2cc1428e33eed63f",
+      "program": "Install Salvapantallas LL_SS.exe",
+      "sha256": "2cc1428e33eed63f835c28ed890493266cd9d0e51d65c2c18f3d8dbfceef0f64",
+      "entry": "0041e001",
+      "sources": {
+        "primary": 4
+      },
+      "handler_entries": 0
+    },
+    {
+      "id": "d2ec62089c28968d",
+      "program": "xcursor.x32",
+      "sha256": "d2ec62089c28968d949b777f9d6c9ed91566bc83cc14474d3e044ef8ca34df0f",
+      "entry": "10019001",
+      "sources": {
+        "primary": 10
+      },
+      "handler_entries": 0
+    }
+  ]
+}

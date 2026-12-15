@@ -1,0 +1,4475 @@
+{
+  "at": "2026-12-15T09:07:14+01:00",
+  "totals": {
+    "proposed": 3922,
+    "candidate_bytes": 207070,
+    "instructions": 70679,
+    "decompiled": 3913,
+    "unresolved": 9,
+    "interpreter_targets": 4
+  },
+  "modules": [
+    {
+      "id": "699034fd1aea21ba",
+      "sha256": "699034fd1aea21ba958d5dd74e6e07896b0666bc0a84f907275c25218326f111",
+      "proposed": 0
+    },
+    {
+      "id": "9afaed5f4fa0b6bf",
+      "sha256": "9afaed5f4fa0b6bfe6a30840ca62222700e5efec97b619421094be0b727ef2db",
+      "proposed": 0
+    },
+    {
+      "id": "5b760494627a0144",
+      "sha256": "5b760494627a0144be93d2879e5af086764da057e4993659cfaba385e339df06",
+      "proposed": 0
+    },
+    {
+      "id": "11f036df4ba5bc86",
+      "sha256": "11f036df4ba5bc863a7450d8e02a8e5b0375721030276b8de6660a9928ae3814",
+      "proposed": 0
+    },
+    {
+      "id": "b5c71c256c1d1553",
+      "sha256": "b5c71c256c1d1553f807959a56b26085bd63762c2450e63989b5d2d950a02613",
+      "proposed": 0
+    },
+    {
+      "id": "5cb60268a15a9b5a",
+      "sha256": "5cb60268a15a9b5a1c0d4914b3305a51b089fe0243c52fe68af6fa659c7d0edf",
+      "proposed": 0
+    },
+    {
+      "id": "9c6df3feefde26d4",
+      "sha256": "9c6df3feefde26d4e41d4a4fe5db2a89f9123a772594d7f59afd062625cd204e",
+      "proposed": 0
+    },
+    {
+      "id": "0b93e9542a5dd68d",
+      "sha256": "0b93e9542a5dd68d802dc3b88fecf7ca2374e40d296d8fc96357e939de9438b8",
+      "proposed": 0
+    },
+    {
+      "id": "4d916a8dcc078e71",
+      "sha256": "4d916a8dcc078e716c17f266d5bdf9b9dc6df4734d17523df0e6a16e5c9b9aa9",
+      "proposed": 0
+    },
+    {
+      "id": "338e065c184713ad",
+      "sha256": "338e065c184713ad07d101dbadbb9db13021c10fd2249465b382812346b2a526",
+      "proposed": 0
+    },
+    {
+      "id": "e7d6a2366e52e3df",
+      "sha256": "e7d6a2366e52e3df2fc9977c454b6ca1f4e2f5311dbcdcdaea940422d5c928fd",
+      "proposed": 0
+    },
+    {
+      "id": "09cef8b1346c3adc",
+      "sha256": "09cef8b1346c3adc5aa83af9a95046d9fdee1feb77078c76aafa9dc6bbd9a278",
+      "proposed": 0
+    },
+    {
+      "id": "fad1818b458b0f97",
+      "sha256": "fad1818b458b0f972b260ea22abb6aa7ef4587d3a22845a6aeac5f26c3498ed1",
+      "proposed": 0
+    },
+    {
+      "id": "f5f537a521085c82",
+      "sha256": "f5f537a521085c82755959efa07ddd5ddb78d72b09047af8e6968a85525737e7",
+      "proposed": 0
+    },
+    {
+      "id": "b37248b3bc7a62fe",
+      "sha256": "b37248b3bc7a62fe1a20504970a4b6cb497a721a72db8467c1220ce398d23ea4",
+      "proposed": 0
+    },
+    {
+      "id": "2cc1428e33eed63f",
+      "sha256": "2cc1428e33eed63f835c28ed890493266cd9d0e51d65c2c18f3d8dbfceef0f64",
+      "proposed": 0
+    },
+    {
+      "id": "d2ec62089c28968d",
+      "sha256": "d2ec62089c28968d949b777f9d6c9ed91566bc83cc14474d3e044ef8ca34df0f",
+      "proposed": 0
+    },
+    {
+      "id": "003dc1b19bb23a18",
+      "sha256": "003dc1b19bb23a187b09ef8f9cc4dc5e287ca76e48f1ea825978c699fd1146c5",
+      "proposed": 5,
+      "counts": {
+        "candidate_bytes": 93,
+        "instructions": 30
+      },
+      "status": {
+        "decompiled": 5
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "a1ad0690f3fbcbb25e1caee910d81eea9baa222f94795b075ffae1b4175a9706",
+          "size": 1460
+        },
+        "disassembly.asm": {
+          "sha256": "af9c3cd026a16c4cc170c7ec25bb897721a9de9e722c16a3a173ee51e060d01a",
+          "size": 1278
+        },
+        "functions.tsv": {
+          "sha256": "25d0ba3c8196327f0715bd12abf48e01fa45fe40d737f6b02311fb1bb2b49b29",
+          "size": 273
+        },
+        "references.tsv": {
+          "sha256": "635d4ba19d1e9d451dabbd9d3e025f7f6d611daa57ee13f28ff4862eda2577c6",
+          "size": 517
+        },
+        "seeds.tsv": {
+          "sha256": "687deb807ca5d999af66670019d2e11ea8509ea74a287860cd7d71848e1cd824",
+          "size": 949
+        },
+        "source.sha256": {
+          "sha256": "1c2020bf070e61c0f7ecd79097253ef00d31891e6f3802cb0ff93326250c2150",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "005cd3242d87fc45",
+      "sha256": "005cd3242d87fc459ded5732edd7e19f87891ff662c63a6af9e082c000a5b3f8",
+      "proposed": 3,
+      "counts": {
+        "candidate_bytes": 230,
+        "instructions": 66
+      },
+      "status": {
+        "decompiled": 3
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "7476398e60999c31378470265723533cd562160fb045aa05a49a6875885cbd3a",
+          "size": 2322
+        },
+        "disassembly.asm": {
+          "sha256": "6b0c1572fbc35963aec759c73249f6d2371049e6bef5f374e347925d8e7d47e7",
+          "size": 2552
+        },
+        "functions.tsv": {
+          "sha256": "8f626c3c15118686e1e99b14f64f3a44d74ee5428ff93314db83bf19bd453f34",
+          "size": 188
+        },
+        "references.tsv": {
+          "sha256": "e9859d18f40e2fba82eef9fea10bd02b4a41fae1c2d96eb6fb0ac0d584ea93f6",
+          "size": 1393
+        },
+        "seeds.tsv": {
+          "sha256": "950f3c447a9ec61decf2ae06c97014876c7050d80567c665175f421f18f75cfd",
+          "size": 1082
+        },
+        "source.sha256": {
+          "sha256": "d77524390a451963b501829baba066b3c1e561d8620eaa31e68c43112d016c93",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "02b21ca28cedb30f",
+      "sha256": "02b21ca28cedb30fa1e0f11bd924d0137ad00006c0baadcb54e5d7e37fb98788",
+      "proposed": 12,
+      "counts": {
+        "candidate_bytes": 1315,
+        "instructions": 489
+      },
+      "status": {
+        "decompiled": 12
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "af5dcd574be7336efc708a2c2927d4de08921c85d5aff64060c1ed09374073f9",
+          "size": 8218
+        },
+        "disassembly.asm": {
+          "sha256": "65045252bd97d6c4f8acd3e474ffaa6d7145dc810878cdf9cdd1a52311731b00",
+          "size": 16344
+        },
+        "functions.tsv": {
+          "sha256": "3db3699430bb655926be8fb88d2635834318bd84a82538c339bece0d5a7b8411",
+          "size": 601
+        },
+        "references.tsv": {
+          "sha256": "7920acb0d907565d7a020f3c1fd410e67b784cde042664ff6e0d6a34f721c123",
+          "size": 6915
+        },
+        "seeds.tsv": {
+          "sha256": "3e9656eecf66e36392bc7cff943fc3d0c2e86fa20c5b3cce5af530e12c9ab1ce",
+          "size": 5771
+        },
+        "source.sha256": {
+          "sha256": "734d1f2558570e934881deec34991c7de0aa8208682250e663c39c51c37864aa",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "02c36e9aa9db88dc",
+      "sha256": "02c36e9aa9db88dce613a79b473899e69582d5c896634549ce499dd974fa4f5d",
+      "proposed": 11,
+      "counts": {
+        "candidate_bytes": 508,
+        "instructions": 169
+      },
+      "status": {
+        "decompiled": 11
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "017ebced73f2e66c5b2c2101f6ef01bb1b58ea440ae5447f320a352a005dd2e4",
+          "size": 6872
+        },
+        "disassembly.asm": {
+          "sha256": "b71e332dba2a8d5187de92e1d06bf79e24c6ff9fdb5f0a1f94a2246ea0886220",
+          "size": 6245
+        },
+        "functions.tsv": {
+          "sha256": "b40f2e51d57e7a76e5fecba8392cb89246a4013ce72ccdb49355d13649bd158b",
+          "size": 560
+        },
+        "references.tsv": {
+          "sha256": "ae17b8cd338cea356222455aaf7ad35dfe76e73099cf01f22edd706c27e9e56c",
+          "size": 2703
+        },
+        "seeds.tsv": {
+          "sha256": "de08dd3cef2538de3ad31f327ce8268be173995c85a81019a8768911422284bf",
+          "size": 2823
+        },
+        "source.sha256": {
+          "sha256": "d4a64aac780033ccfab63b9f13c30ac51a3192fa2d0045124b6b3030e19ecba1",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "064b751a2ba3a9ae",
+      "sha256": "064b751a2ba3a9ae02ec74483ae1a298ff4544f56606a70f1e8e2a0e509509a3",
+      "proposed": 3,
+      "counts": {
+        "candidate_bytes": 230,
+        "instructions": 66
+      },
+      "status": {
+        "decompiled": 3
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "228014f469b332f72168e18d8706e3b40f6aeeb41d7d2cf0335b596cef609811",
+          "size": 2322
+        },
+        "disassembly.asm": {
+          "sha256": "a4211fe3ff47348dbb6407afc57d7bfbf57d9ae31df2bc748bf69e7df6c76767",
+          "size": 2553
+        },
+        "functions.tsv": {
+          "sha256": "39d3da0d66aad09d873fa91229c354c7cd8cec89c3953535df63c2b0d388f07a",
+          "size": 188
+        },
+        "references.tsv": {
+          "sha256": "7306f7830536067fab92410c10297c15a249eade3b4b4d67e13724ea36f767a7",
+          "size": 1393
+        },
+        "seeds.tsv": {
+          "sha256": "4a8b728f13caa03bdee1bdb176708fa26f3e42bcb9daabc01ad3c38a528389da",
+          "size": 1082
+        },
+        "source.sha256": {
+          "sha256": "6784280e19c963496eef147b0bca1cc1677d31a579b28f6116350148285c4164",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "082be2350e7f3e71",
+      "sha256": "082be2350e7f3e71753b32edf24184e56a8564bf8aa20eebe4f94d66ba329219",
+      "proposed": 11,
+      "counts": {
+        "candidate_bytes": 600,
+        "instructions": 179
+      },
+      "status": {
+        "decompiled": 11
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "b0a87c6b9d5975eedc281faa0798766ce66cf27e1166042d56e463a235f39194",
+          "size": 6346
+        },
+        "disassembly.asm": {
+          "sha256": "13107ad0b95ebde2efdafadd0877c81a9a6b61c2ca88567cc98f7cc5329212a1",
+          "size": 6669
+        },
+        "functions.tsv": {
+          "sha256": "9089c9197e12d5c6edb2ecdd286eb35d4d2c2b499fcf54a4e651dea525f611a0",
+          "size": 561
+        },
+        "references.tsv": {
+          "sha256": "e1d0891147eb7cb873f8a0b5cefc1fc9135e9f2b1919cc8b1824e25d9c7c991c",
+          "size": 3746
+        },
+        "seeds.tsv": {
+          "sha256": "fcf61c43c4e00af4b61eb81f4a27ae40a8b93956a7686cab7f2fe40076b26f5b",
+          "size": 2919
+        },
+        "source.sha256": {
+          "sha256": "104fb9f785db9af72d7cba94817bd8b1494d6c42442ca26e6d28dbea4a9b109a",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "09143700bb9f243d",
+      "sha256": "09143700bb9f243dc01399f5992b746c5ac41ca03d5df08c6290fc8150e02cd5",
+      "proposed": 16,
+      "counts": {
+        "candidate_bytes": 1518,
+        "instructions": 561
+      },
+      "status": {
+        "decompiled": 16
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "4d8ca34944c6d1ed0f9f98f0ff7f7466f6b083bf99bc7cbaa170f15e5fea95d1",
+          "size": 9898
+        },
+        "disassembly.asm": {
+          "sha256": "08f3d58c30f5306ee19eadac24de9d1a46d10e31eefb8aed451fa40450be800c",
+          "size": 18674
+        },
+        "functions.tsv": {
+          "sha256": "fff6dffd79ffe664abe44e4be5cc29bc8773f31526aa4da2023db9f2ca8a1a23",
+          "size": 771
+        },
+        "references.tsv": {
+          "sha256": "599d89632c62f2c8941a52534cd0824b367678a37aa09012f37d21d387271e6e",
+          "size": 6907
+        },
+        "seeds.tsv": {
+          "sha256": "d7a8f3aa402f6939ae23b9441f20183c7d05bf602942e6e758bc0f61c06d49a8",
+          "size": 6887
+        },
+        "source.sha256": {
+          "sha256": "cd422a721c103487b24754641409901a4b323ec8237ba39e94bd4adf59b3876a",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "092af393a8e01e85",
+      "sha256": "092af393a8e01e8588cc0f427fff080126d0081fc923e4e2bfe3ea714cc43b6f",
+      "proposed": 2,
+      "counts": {
+        "candidate_bytes": 169,
+        "instructions": 63
+      },
+      "status": {
+        "decompiled": 2
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "3f27439e303d613ec6e9f6fc5464d07d325abd9b79ad554b3182ceccf3b19154",
+          "size": 1995
+        },
+        "disassembly.asm": {
+          "sha256": "d974a67325b419cbca3a82827c9627bd24fffe3be1254f824206d5419b1427d3",
+          "size": 2381
+        },
+        "functions.tsv": {
+          "sha256": "5bc52198814a976a6532444812fed51d37e587452948417332d24abfa4ad0700",
+          "size": 145
+        },
+        "references.tsv": {
+          "sha256": "f7488ec09e884f8f35b2c15c81244530b13b3dbc325e297c23c52a67169900b5",
+          "size": 488
+        },
+        "seeds.tsv": {
+          "sha256": "b5dbcd5532f337712f7c6048d185165c2eac7e9c697481d80f183d9d05c4d4d7",
+          "size": 958
+        },
+        "source.sha256": {
+          "sha256": "98a35ea024a6a68d9795d5f53290c6d158fc78420c423600bf34b875494ac2d0",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "0cd20ec95c6510c6",
+      "sha256": "0cd20ec95c6510c6334673ddf05711260c7ee6accfb3dc65ccab12b9ba5c9f78",
+      "proposed": 9,
+      "counts": {
+        "candidate_bytes": 1494,
+        "instructions": 461
+      },
+      "status": {
+        "decompiled": 9
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "1079880d3b122ecb56f3767320013f6668c23a1708766b1758d791a9e5bdcb80",
+          "size": 11901
+        },
+        "disassembly.asm": {
+          "sha256": "47aa4237e1c3a39310079881beffdf5905f5ef2df8c95a0cf25d3d75b9ea6cbc",
+          "size": 16813
+        },
+        "functions.tsv": {
+          "sha256": "b2054ef5d91b080315948c138774bd61fc89da76fedab4cecb4a2a9dadc4f351",
+          "size": 462
+        },
+        "references.tsv": {
+          "sha256": "d71da57a1587e57907a1b54d3df9f0cb5f105cf65978466b3f6da1f308d38f69",
+          "size": 5673
+        },
+        "seeds.tsv": {
+          "sha256": "641fb79704183c27d47f91baaf0f5ce9a8d0c112b40fc3eaf76fed2d7f588480",
+          "size": 5301
+        },
+        "source.sha256": {
+          "sha256": "335f0ba00590b4de1717e2ae0059d8b0b879d40e1f80ecf8c92622668ba71a91",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "0d71cd55b68b0247",
+      "sha256": "0d71cd55b68b02475d652b4e2d5d583bf36d30c73a743d5c60ca5ed9ca9d3458",
+      "proposed": 27,
+      "counts": {
+        "candidate_bytes": 1086,
+        "instructions": 405
+      },
+      "status": {
+        "decompiled": 27
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "9b9114789925bea2d6f4484c17492c7a025b6cdeada913f434eaad31290efe80",
+          "size": 10613
+        },
+        "disassembly.asm": {
+          "sha256": "1bfeb9b3da0947edf1aa262a982de0e589e4efb03dcc4117f05e88e39f126009",
+          "size": 13958
+        },
+        "functions.tsv": {
+          "sha256": "d4c5342e08538ee77d44c55b71809cb51a54fea938d47c7b3bd16ea46954a35e",
+          "size": 1252
+        },
+        "references.tsv": {
+          "sha256": "79e2df4322becbe3d5ab1c4261ffe75970ef0ca36461d5185e1a02967666b7d2",
+          "size": 6335
+        },
+        "seeds.tsv": {
+          "sha256": "31cdc2f4973461b4429615cdd100e33542f19a26ced0a326d9a1fb6ad178e31a",
+          "size": 6749
+        },
+        "source.sha256": {
+          "sha256": "a3d8b4fbd52835010873df6b4155903737f2ede87afea6d26a74ef91a62f0f9e",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "0d8db2501e7b755a",
+      "sha256": "0d8db2501e7b755a7142cbda3ce52ca3c5a8d8732e67f51fb3d8c69e031addaf",
+      "proposed": 1,
+      "counts": {
+        "candidate_bytes": 44,
+        "instructions": 22
+      },
+      "status": {
+        "decompiled": 1
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "35968ca066eb9c5a41c72fa1ddfb3893af009464384519f143ce020c5a298ce0",
+          "size": 504
+        },
+        "disassembly.asm": {
+          "sha256": "be578542ea163434ef93c91480ad7117bb9df8312da5bb2fe0d168d76ddc06e5",
+          "size": 815
+        },
+        "functions.tsv": {
+          "sha256": "3159dd63b8ee2830520f95d03a7bb4f7589f518971cd267c21835a3816dc3ce2",
+          "size": 99
+        },
+        "references.tsv": {
+          "sha256": "54b6cb861a1a3d7288449a32c214d37fbb025f0c0a5640ff44726f89f2db69b5",
+          "size": 258
+        },
+        "seeds.tsv": {
+          "sha256": "418f8dcc073af1df5894293c4dfe3ebf5d2671c8ef016d1bbe7f6f2b2927b1bc",
+          "size": 495
+        },
+        "source.sha256": {
+          "sha256": "b3cd80b148a6285fffbbb689a06970cb6bf94c6423e06ca5be0910b5895c363b",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "0ed3f922d37b142b",
+      "sha256": "0ed3f922d37b142b4dee3f3af590c26e6d7712fff7a59db0a8c5e443d8fa0ce6",
+      "proposed": 7,
+      "counts": {
+        "candidate_bytes": 283,
+        "instructions": 91
+      },
+      "status": {
+        "decompiled": 7
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "10bd6c01b13eee953fe26baf07bead1a67273e5e86848307ff3398e382d28529",
+          "size": 4382
+        },
+        "disassembly.asm": {
+          "sha256": "79004cda222873a9a6bdf10e154e441408f0bb7d15bc2490b27b9063d7f5a256",
+          "size": 3447
+        },
+        "functions.tsv": {
+          "sha256": "c1adf4fcc0d848baaff60ab1f585b3e127fd2fddf15bac74397ed29659f1f4e0",
+          "size": 362
+        },
+        "references.tsv": {
+          "sha256": "237644dc5b15373aa593c2e45a4c696667f2177b791d7095fc6728b98ca33180",
+          "size": 1393
+        },
+        "seeds.tsv": {
+          "sha256": "21296bfbb6c8b2150e900246bae16ea51c75f970e3ca279e6ab81a638e20d38b",
+          "size": 1709
+        },
+        "source.sha256": {
+          "sha256": "d1ee149b4df8bfd3f04dde0ac8daa58b25968d99a5ab6b53908c07b7bff2bf56",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "0fc1f920df6a50a6",
+      "sha256": "0fc1f920df6a50a6ed342b11c7be7b2264ad3fde599676768c0a2b621d71c955",
+      "proposed": 3,
+      "counts": {
+        "candidate_bytes": 230,
+        "instructions": 66
+      },
+      "status": {
+        "decompiled": 3
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "7a378e61af647e56ed6240defd786c5cffe6c4fdbad9dbfc4ae91a6fece83522",
+          "size": 2322
+        },
+        "disassembly.asm": {
+          "sha256": "4b294accb0d64be6decae513024ecb7c173564957f0fb889f354fe70bb3fe607",
+          "size": 2552
+        },
+        "functions.tsv": {
+          "sha256": "70587a291539367d71842eb175f035348e7dbb579f01b595a91040ef2fc77b6e",
+          "size": 188
+        },
+        "references.tsv": {
+          "sha256": "4f447f764d4a4fbfe0103fe4ff7002a854da78b49f49408284ce98941d823e26",
+          "size": 1393
+        },
+        "seeds.tsv": {
+          "sha256": "aa92c240f65c79de42cd6f7100f22f46e485d38b9a558d5e876807d87aaa353d",
+          "size": 1082
+        },
+        "source.sha256": {
+          "sha256": "07c5f2d9f7e29618166d9e3586ec1f980676ca9387b1e97ebf770a9b1282dd89",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "11b4650f290b4e7a",
+      "sha256": "11b4650f290b4e7a711414359f2a40268fd1618b135cf923abc482c04bf5a39c",
+      "proposed": 3,
+      "counts": {
+        "candidate_bytes": 230,
+        "instructions": 66
+      },
+      "status": {
+        "decompiled": 3
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "b478354a3bcd1d2e8b9a8944cc4364c9014f1d2b052bd9f166e7a198ba68444e",
+          "size": 2322
+        },
+        "disassembly.asm": {
+          "sha256": "5c011d89c0df015537678aea2f01b49034870f82f0ff13d55b1885f76c518175",
+          "size": 2552
+        },
+        "functions.tsv": {
+          "sha256": "2473ccc8b3af1468a46a09763c454e02eb9b91ceea3243ecfb335a57ef1ad823",
+          "size": 188
+        },
+        "references.tsv": {
+          "sha256": "019738ba5f618d45424f7e0cb9e78b877b62393ba6267372a6bc5095e70efdbf",
+          "size": 1393
+        },
+        "seeds.tsv": {
+          "sha256": "759b78de681fd055609acae8844a58ec5550eeca5b7bc16e8d1ecb4764befd05",
+          "size": 1082
+        },
+        "source.sha256": {
+          "sha256": "a9d62fd1c4cc798e8be14e715af779e2e630adefda7df9666cc33bb1c1a2d7c9",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "11c94bdbd4999da2",
+      "sha256": "11c94bdbd4999da2241b1ecbc84b7a90b17a23c8d727e3b9d8247f74e54efcb6",
+      "proposed": 6,
+      "counts": {
+        "candidate_bytes": 404,
+        "instructions": 132
+      },
+      "status": {
+        "decompiled": 6
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "25c41033aa9c351de654b409d9286f4f1f0830f48c4ccd01b0663095821e588b",
+          "size": 4398
+        },
+        "disassembly.asm": {
+          "sha256": "624620a8d73f7f7c5282b2c4edf38549e30f68499fb587ef9ae9a78f775246d9",
+          "size": 4919
+        },
+        "functions.tsv": {
+          "sha256": "24f52c3ee5f45df15462721d5101563279a2f05e04225eeab9b17bf703ee473b",
+          "size": 322
+        },
+        "references.tsv": {
+          "sha256": "9ed2227c589655c74760ce6b6069d3d2b3ba636c80fb4df4c651e3b3e34e2afa",
+          "size": 1851
+        },
+        "seeds.tsv": {
+          "sha256": "8c94d23dabed98c830b9e9e813870486eabab97167955f1d700bce5c0408c750",
+          "size": 1984
+        },
+        "source.sha256": {
+          "sha256": "54bbe0001a5a170c22aa27fd91c3943c1e9b7287348a579d9fd05a01ece4e7f0",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "15dc5407f3341857",
+      "sha256": "15dc5407f3341857e42917782e11964dd658dc1889f738bb461dc03f079cd73d",
+      "proposed": 6,
+      "counts": {
+        "candidate_bytes": 404,
+        "instructions": 132
+      },
+      "status": {
+        "decompiled": 6
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "8e9ad5535cfa2f97c7e6ddcd06aa7708fee55a3d7c78fff97f22030e20d90ed5",
+          "size": 4398
+        },
+        "disassembly.asm": {
+          "sha256": "5f9096f02710cc6bf6b620760bffd510b5a7451b88aecfe31335a650b28b8d8b",
+          "size": 4919
+        },
+        "functions.tsv": {
+          "sha256": "38f2bac28744090fe6ad06a3f201c7c56cffd4bf48ae553d0cd64a5a4d80a7ef",
+          "size": 322
+        },
+        "references.tsv": {
+          "sha256": "64f869623c43ccec35058414b2aa3e6b02a5b4419ea6e9b7cb69b94bbc09ba17",
+          "size": 1851
+        },
+        "seeds.tsv": {
+          "sha256": "4a72df01e5ab4570cd8a54df1453bd2e903e42921588368b7c99e72feefd2f50",
+          "size": 1984
+        },
+        "source.sha256": {
+          "sha256": "e9ac07da118f7340b05c38195b9afb2c5f909b94fbde20b5da600178bffcccb6",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "1615497ee0187547",
+      "sha256": "1615497ee018754757fd7eb1c9adab44aa34b4e8fd8dbdb7ad0db7579b8f776b",
+      "proposed": 7,
+      "counts": {
+        "candidate_bytes": 577,
+        "instructions": 220
+      },
+      "status": {
+        "decompiled": 7
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "aa835ee6099c51e179d240e5074fc92a9b489944a370f3bf54d9d2cf069465f0",
+          "size": 5133
+        },
+        "disassembly.asm": {
+          "sha256": "4c2660d6fc4aacc664ca724a3f6fea3113616bfe22f75420d8dc83e26aa05aab",
+          "size": 7373
+        },
+        "functions.tsv": {
+          "sha256": "7202234ffca6c3bde33f7c4e4af090f0e815e773cadadc181db03fac40466384",
+          "size": 368
+        },
+        "references.tsv": {
+          "sha256": "fe14e0332409c2a193b9bfef729a6818eadc443415890af06949bd27760fab0f",
+          "size": 3482
+        },
+        "seeds.tsv": {
+          "sha256": "146be6ec836dabc251591aced9620924b34794827b130f0aa8968e623ca9c0b8",
+          "size": 2858
+        },
+        "source.sha256": {
+          "sha256": "20879c163eb2294374a6f4787ebe20bc53df525b43494996169b6063c35afd11",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "1a01cc3b2a622d9f",
+      "sha256": "1a01cc3b2a622d9f55179f5eb46cf82e9d4aa8bb5e03f81a48031767ee8fceab",
+      "proposed": 7,
+      "counts": {
+        "candidate_bytes": 861,
+        "instructions": 312
+      },
+      "status": {
+        "decompiled": 7
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "d7a4f81db8ef58b568b800fa808f4430dd879be79f42eb864e213ca6ee39276a",
+          "size": 5942
+        },
+        "disassembly.asm": {
+          "sha256": "6970879997081b305440fc21fec196fe1bf19b0e34069cafc6920e139b08c996",
+          "size": 10610
+        },
+        "functions.tsv": {
+          "sha256": "699e2d94b66b6e83dda2a7ee60c0cac16dffbdce8e09485b8ddebe277fc47d89",
+          "size": 373
+        },
+        "references.tsv": {
+          "sha256": "f7189aee3eb4156bd21ed95ff2ce3613252bbbf2aba35cfd5546ec127c8fd85c",
+          "size": 4834
+        },
+        "seeds.tsv": {
+          "sha256": "aca23a56d19b437839e748a1febc68266f96ecbc99810e222e2d2e1d189cc72e",
+          "size": 3691
+        },
+        "source.sha256": {
+          "sha256": "f1f4a2169a08cb43239029bce10fbba2327a282487bb6376681cb14c7e70323c",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "1bbe2c074076e9c3",
+      "sha256": "1bbe2c074076e9c3bece877d717677b5501286d6d191c761cf95e85a6325a0c9",
+      "proposed": 4,
+      "counts": {
+        "candidate_bytes": 235,
+        "instructions": 69
+      },
+      "status": {
+        "decompiled": 4
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "86fcaabf2f5c3a5d86d9cb008e62ac865e74772ad0da309b12d058fa05713795",
+          "size": 2490
+        },
+        "disassembly.asm": {
+          "sha256": "3f259fa367be9ad66eb97ae46a0e291048e3eb38470de97cdf20cb81f4385193",
+          "size": 2657
+        },
+        "functions.tsv": {
+          "sha256": "062f542b35b16898d822efdba68b177d534e7f85e24b46dbb5b88b260b2b228a",
+          "size": 231
+        },
+        "references.tsv": {
+          "sha256": "0299063afd1d9fdcb7cd2c7446d2e06f453bf5b76b12e3b2670be222de8d27aa",
+          "size": 1404
+        },
+        "seeds.tsv": {
+          "sha256": "875190fe2661fd9efb5b2085e038958daf0b6e7b612a23eb7cf79d32869a3b60",
+          "size": 1200
+        },
+        "source.sha256": {
+          "sha256": "442fe40e44aac364d0f44248653a431c40965d4990307706cf54ef2efef9dfc4",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "2388d30cf0d58ba7",
+      "sha256": "2388d30cf0d58ba79e8f58524af7bbe25eb6f89349f77f1705388ba68ddace71",
+      "proposed": 8,
+      "counts": {
+        "candidate_bytes": 334,
+        "instructions": 103
+      },
+      "status": {
+        "decompiled": 8
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "b064b1c3aa668a7b95f4d723b277ef5975df30f0b90b7b181b9a42146b18c059",
+          "size": 4796
+        },
+        "disassembly.asm": {
+          "sha256": "15714ca1e069764b613c5e846649f904cca4f8e884d65244bd0c798e69ede002",
+          "size": 3878
+        },
+        "functions.tsv": {
+          "sha256": "9581a53bbcb07b1e78c60aee32af2c13e59389586854dabd80d53b7b4cd85784",
+          "size": 426
+        },
+        "references.tsv": {
+          "sha256": "fd7ec2e7ed5a0144e8390becd62485e4b3d4b7b64de60bccaf3b0f8795a0f1bb",
+          "size": 2245
+        },
+        "seeds.tsv": {
+          "sha256": "452d427f8529aafbe71a3c5defc9931e51809d6be542c3b57e09cf075cbcc450",
+          "size": 1921
+        },
+        "source.sha256": {
+          "sha256": "1d4fb271b13e93cf141e8efb3b1ba7344e2432fc6cfb90b5bf5d731615ea694d",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "23fb5e01cf37d347",
+      "sha256": "23fb5e01cf37d3473b34ed2f2578881f8486b27778cb588196ff4bfcb477cb5b",
+      "proposed": 8,
+      "counts": {
+        "candidate_bytes": 334,
+        "instructions": 103
+      },
+      "status": {
+        "decompiled": 8
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "5dd6de7e3c4f45fb33512fde811778c427e31bec0f09ae5320bc99d7e13b06fd",
+          "size": 4797
+        },
+        "disassembly.asm": {
+          "sha256": "72a7b8e2136842aa424b6b9eb28672b6aed800a871735b3e32ed6eccced9fe48",
+          "size": 3878
+        },
+        "functions.tsv": {
+          "sha256": "92d1db6561103209522aa032731d9b3966f3d0b6218deabc5e01280b63849ad4",
+          "size": 426
+        },
+        "references.tsv": {
+          "sha256": "a4d1e38a888530190c27e86dd1c3ad380a8ae19c6bb16fdbe2f6b521da9341a8",
+          "size": 2227
+        },
+        "seeds.tsv": {
+          "sha256": "6095e6dae120095ca3537da71ba760fcef6c3154935fb64eae02b4d48ef05b4e",
+          "size": 1921
+        },
+        "source.sha256": {
+          "sha256": "44c17df8b009f024ad748fc98c6eec901c94cbd2ef7a768e5712d245bec1ba73",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "245ad85dfdfa6336",
+      "sha256": "245ad85dfdfa6336001aedd6ce1e06b21f1021f0cad474bda1da2168dcfad16a",
+      "proposed": 8,
+      "counts": {
+        "candidate_bytes": 251,
+        "instructions": 78
+      },
+      "status": {
+        "decompiled": 8
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "dbc166ddbc480554cce4b38e70176e7e880be1d69f1973bf6f2461f72d6f8cb6",
+          "size": 4216
+        },
+        "disassembly.asm": {
+          "sha256": "8f97de95c7f96725a632ec91a8e5ed2a581cd1221cbc8c8d15c7402eb6abc099",
+          "size": 2983
+        },
+        "functions.tsv": {
+          "sha256": "e4a1bec729bf2cacfbe06395f4d61e2a87608f216f0507d3fc9730075b0dd077",
+          "size": 424
+        },
+        "references.tsv": {
+          "sha256": "9b37708ace7e77e86a13a3f5f28f86d8667008e2d16e9ddda555400bdf9dc517",
+          "size": 1706
+        },
+        "seeds.tsv": {
+          "sha256": "2ba100bfa8d32c704828415d2172a95d9afca9262b89e912eec5da7a99b29604",
+          "size": 1704
+        },
+        "source.sha256": {
+          "sha256": "ff9acac90d90c5e568c506351c9770a9e32744ba2043d72ca6873d42c0d7a7ed",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "2674f7778181bc40",
+      "sha256": "2674f7778181bc40e0b44b82a3184a8f03ecbbb66bb71dddf79d9e570a41cac7",
+      "proposed": 8,
+      "counts": {
+        "candidate_bytes": 251,
+        "instructions": 78
+      },
+      "status": {
+        "decompiled": 8
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "ca3109abbf69e118de5e29b9bb890eef9ec55a47beb6d814bf3891494bf97ac5",
+          "size": 4216
+        },
+        "disassembly.asm": {
+          "sha256": "3a08d114a84adda7b7c0115f2cb1ce4c46ae6552f59e11c00ab51ccc7e31f1aa",
+          "size": 2983
+        },
+        "functions.tsv": {
+          "sha256": "607fbc657febd08cf17d83ac074478f4a62da9a2bd89d6e221a8a45f46ead932",
+          "size": 424
+        },
+        "references.tsv": {
+          "sha256": "9dcc0ecf4011f5ef9278d26dbdf1bc33635ebc90dc06aaccb91c92855b1c9019",
+          "size": 1706
+        },
+        "seeds.tsv": {
+          "sha256": "8cde06a02f466eb65ff7d2070742eb13f7a044dc763d70cc4ef2f97a0369da3b",
+          "size": 1704
+        },
+        "source.sha256": {
+          "sha256": "d5914270413a35304946b4736cb8619a7d3ed3d26a761e414643cfde4229e2e4",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "2bb8573a847fddaa",
+      "sha256": "2bb8573a847fddaad0aa937acfc3508669fac70f0eeaf82daadeace83047487e",
+      "proposed": 4,
+      "counts": {
+        "candidate_bytes": 48,
+        "instructions": 16
+      },
+      "status": {
+        "decompiled": 4
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "8b99555cd3e9893ae42e5df84f80ca4a2990f608df48fbbbfe9fb887973a112a",
+          "size": 1028
+        },
+        "disassembly.asm": {
+          "sha256": "0b40f5da33ceb881441404e858e3cb7a701d60ba55d3c4daf41a19fc275a4471",
+          "size": 765
+        },
+        "functions.tsv": {
+          "sha256": "aadea83019560b5de3ecc43de24bb734f73290c877055d52574da9a8ae20b992",
+          "size": 229
+        },
+        "references.tsv": {
+          "sha256": "a5df7307851a7e59e57fb2ac15ecbc7eeb3a2e566fb3aaa43e92b15859d4c912",
+          "size": 233
+        },
+        "seeds.tsv": {
+          "sha256": "ffe5c6c57ea8ec8c13181119afbe360cf7de7cbff3332bf3fcc5ff8ecc0cc85a",
+          "size": 740
+        },
+        "source.sha256": {
+          "sha256": "493c684e7484845bc9fd8ff9ecf93037e7d5e970bdae7f363c926ea0e92f7731",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "2cb577ef95dc3c73",
+      "sha256": "2cb577ef95dc3c739d630edb7a7a1131df10f551317ac139a11004f9b52f9902",
+      "proposed": 245,
+      "counts": {
+        "candidate_bytes": 13390,
+        "instructions": 4925
+      },
+      "status": {
+        "decompiled": 243,
+        "unresolved": 2
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "75f0ed0548903a2607741900efd42ec6f2f25fbdfdaec35022d8f24de1487e73",
+          "size": 111931
+        },
+        "disassembly.asm": {
+          "sha256": "e45afd115c51d00845028687dddc28b22f74b7fa3847878f8ca142fc729abd47",
+          "size": 172820
+        },
+        "functions.tsv": {
+          "sha256": "979c0c6d31d96270c28a52c49f37fbc70fa63f2f4d8b74850f6263e7a11d92d4",
+          "size": 11116
+        },
+        "references.tsv": {
+          "sha256": "6ff6027ee3d1956ba9196169ac8f4cd2522296e6bfd0755121945ec61595381a",
+          "size": 60930
+        },
+        "seeds.tsv": {
+          "sha256": "b2de6c23b790cdd5338a33a856d1b5b7b66d300515028e14429c47ef8ebcec1a",
+          "size": 69439
+        },
+        "source.sha256": {
+          "sha256": "3777112f445316357ae063d4304c2f60a329ec047bcc966d2efdfa7f23eee6ca",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "2d99b3564f0f2af8",
+      "sha256": "2d99b3564f0f2af896dc099cc60b49a918402f21d027dbe2457084c8d2e076dd",
+      "proposed": 11,
+      "counts": {
+        "candidate_bytes": 508,
+        "instructions": 169
+      },
+      "status": {
+        "decompiled": 11
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "6c9dbaeca9011c2d4d207ee8188a430d6947adbd95c18bc525bf21f31a191212",
+          "size": 6872
+        },
+        "disassembly.asm": {
+          "sha256": "c9fef0e0fc750dc070b4ddd64b84a0b3365a40bf221ba1617d9830e2cc152df2",
+          "size": 6244
+        },
+        "functions.tsv": {
+          "sha256": "3f055baeb2f110d716b4e9e93d12e81384f07de655b29594ea61c8c76b1d4f6d",
+          "size": 560
+        },
+        "references.tsv": {
+          "sha256": "46bd51a997ae1823efe8a05fcf888cfa39625027ca7baea7e25f415ee4c9f57b",
+          "size": 2703
+        },
+        "seeds.tsv": {
+          "sha256": "c497eddfdd7aa3800b6efa2e7ab3f0bff9b478959239a571d658fb7e140c673a",
+          "size": 2823
+        },
+        "source.sha256": {
+          "sha256": "dad351bc0ea5af4a87c69330b8434c69238234379ee72addb44b701e604b4626",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "2dd27d3dae868806",
+      "sha256": "2dd27d3dae8688066aa0ba1c0ada0d7da0df5cc86b8bc2fd973a95688742c26b",
+      "proposed": 172,
+      "counts": {
+        "candidate_bytes": 4569,
+        "instructions": 1625
+      },
+      "status": {
+        "decompiled": 172
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "602372d74c567aa28d701cb1538d5401014b2e4fb9e521192e1aa75847426c96",
+          "size": 43365
+        },
+        "disassembly.asm": {
+          "sha256": "3a8bd293ade3c19798806b32a72ace28cd11212aa3bfe6657471612312e11637",
+          "size": 57014
+        },
+        "functions.tsv": {
+          "sha256": "2bacb666fe9fa30d347bde5bef0a3a0385d60ff99537d3465d50b6b2a2b7fead",
+          "size": 7685
+        },
+        "references.tsv": {
+          "sha256": "3d19e0e9fb87af1bfa8d4113b690f0c1a87c9dccf9d9266f242f35457bebf648",
+          "size": 15083
+        },
+        "seeds.tsv": {
+          "sha256": "5cfd5ebfbcd0dc0047c1b04be4fa694f62ea7e2beefbceaa6be118028fb0e1dc",
+          "size": 30963
+        },
+        "source.sha256": {
+          "sha256": "31eccfc4c256f1c2fa004c14d6fcf7d66511bfd27df1af0b9c6e73868afc06db",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "2fa45e13ea1a9311",
+      "sha256": "2fa45e13ea1a93118c18d5206c7fa08164f706464e2156a57ce6148ea6a427f5",
+      "proposed": 177,
+      "counts": {
+        "candidate_bytes": 5114,
+        "instructions": 1824,
+        "interpreter_targets": 2
+      },
+      "status": {
+        "decompiled": 177
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "a31eb1b54197a0c238a43a8634d9854fa4c4ed86f57bd556953af29f3831ea0d",
+          "size": 47895
+        },
+        "disassembly.asm": {
+          "sha256": "a6875508b49a960fb62351e8260bd1546fceaa300d4d269f0636ac1fd4f3aec3",
+          "size": 63574
+        },
+        "functions.tsv": {
+          "sha256": "19c0f2d647e1206824c8e1acdd82acb55db3b2d6111ce7ac3575325c52da14be",
+          "size": 7914
+        },
+        "references.tsv": {
+          "sha256": "94d1e39df64c307ddf440a44625915284d55bb41a80fe0998da9aa0433b82e63",
+          "size": 17539
+        },
+        "seeds.tsv": {
+          "sha256": "428f2bfe227b4135f7aa0a241da9fec6c6fac681bc2907a1b15cbbc93bc1c633",
+          "size": 33405
+        },
+        "source.sha256": {
+          "sha256": "105696d69ee0252b09aeff4870f052e5bc897726287d4ef7d9c68e14d298435a",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "3363bc51485a1d7d",
+      "sha256": "3363bc51485a1d7d6acd1fdca2e7b1fe36cbae0eac80284383ba3323f410ba92",
+      "proposed": 3,
+      "counts": {
+        "candidate_bytes": 230,
+        "instructions": 66
+      },
+      "status": {
+        "decompiled": 3
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "228014f469b332f72168e18d8706e3b40f6aeeb41d7d2cf0335b596cef609811",
+          "size": 2322
+        },
+        "disassembly.asm": {
+          "sha256": "35e243663fa14c8c3a6209f8c1f33a8ad3ca2f5f88c4eb6f06f25a8c23d7d0d0",
+          "size": 2553
+        },
+        "functions.tsv": {
+          "sha256": "39d3da0d66aad09d873fa91229c354c7cd8cec89c3953535df63c2b0d388f07a",
+          "size": 188
+        },
+        "references.tsv": {
+          "sha256": "7306f7830536067fab92410c10297c15a249eade3b4b4d67e13724ea36f767a7",
+          "size": 1393
+        },
+        "seeds.tsv": {
+          "sha256": "4a8b728f13caa03bdee1bdb176708fa26f3e42bcb9daabc01ad3c38a528389da",
+          "size": 1082
+        },
+        "source.sha256": {
+          "sha256": "e7bfbdf89fe3e918d3a750a128a4953267ee4b324afd4b3d29f32e2ddd5d0ec1",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "3400f3922561a119",
+      "sha256": "3400f3922561a119b796949f133c913a95990a6ff91decc8bf76800bc5f8d5f7",
+      "proposed": 17,
+      "counts": {
+        "candidate_bytes": 589,
+        "instructions": 181
+      },
+      "status": {
+        "decompiled": 17
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "ac4b2e8fd73312b42b4905dda5827b682b5218c239e6d2d00a5f46e7ac97ef91",
+          "size": 5058
+        },
+        "disassembly.asm": {
+          "sha256": "3009a71df727f2659f0e32bd13ff7ca5b91ce96aea1db26554db9220e3bbcdf6",
+          "size": 6708
+        },
+        "functions.tsv": {
+          "sha256": "ba897aa6b2fcf829954f524249e5eb154ba892cb0fab1d3023fdde59249facc4",
+          "size": 809
+        },
+        "references.tsv": {
+          "sha256": "e1097e02494c0c7a9b54f0cf30e6ef230d2a35aa9f5b09b45d96761337164d6e",
+          "size": 2876
+        },
+        "seeds.tsv": {
+          "sha256": "63eb8bbaeb8f1a569d4c69ce7f220786f25f54ac79fa7137dd66c2875fd4a598",
+          "size": 3499
+        },
+        "source.sha256": {
+          "sha256": "993d646ad2e1179594d91dc5cda72200bfff7a9d4bb58e41781e84f8a9db03ea",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "38a78f903e8bccec",
+      "sha256": "38a78f903e8bccec399b8fb2d33530f778513b7c31fc1ddc0e18d8adf08999b3",
+      "proposed": 122,
+      "counts": {
+        "candidate_bytes": 1873,
+        "instructions": 685
+      },
+      "status": {
+        "decompiled": 122
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "3235b612bf162ead63d406d2a8f058a8c875b9ef760f1e23f1cab4f51cd4df15",
+          "size": 19649
+        },
+        "disassembly.asm": {
+          "sha256": "15dfee76ffb5f64d6e565a043e1862b84750bcfa0565c31f48deeb0b6444863d",
+          "size": 23972
+        },
+        "functions.tsv": {
+          "sha256": "8936b9ffc2e447b803174925f2707bd2f21f27c0f9ea21379e1306e554119ee0",
+          "size": 5424
+        },
+        "references.tsv": {
+          "sha256": "842a3b5eb20fc9008898c6e4b4cb3290f7b938bd547a2d49863727e215930e29",
+          "size": 7224
+        },
+        "seeds.tsv": {
+          "sha256": "bef0df42db6b621e4f562da9755efde8c25dff93e0fd125428c1667067e47500",
+          "size": 17197
+        },
+        "source.sha256": {
+          "sha256": "ce0c478a0842beb5f89580d74c1f7cc8d865e5756bdf9bcda35b1b4ad2aef97c",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "3b1d09bd6678190b",
+      "sha256": "3b1d09bd6678190b0416941d36f97ba668039aac3bcb16bddc13e91f6773f488",
+      "proposed": 27,
+      "counts": {
+        "candidate_bytes": 3768,
+        "instructions": 1424
+      },
+      "status": {
+        "decompiled": 27
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "033a475cdaacfa5f3eb218f69ec041ec746329ade3e9ad63815c4b507d65d0e2",
+          "size": 20907
+        },
+        "disassembly.asm": {
+          "sha256": "4e096180c841b05cf8bcc51bc51548448e1fc2ffe8056f690d57ddf8751988c3",
+          "size": 48107
+        },
+        "functions.tsv": {
+          "sha256": "39015606398b1f1bbdd9c392c772ad53191e1d121dc9168e625a549fd33df198",
+          "size": 1281
+        },
+        "references.tsv": {
+          "sha256": "e66894602eb310e7ecda67b1f5928ef309fa62532e60f406a5e12161695c199c",
+          "size": 11424
+        },
+        "seeds.tsv": {
+          "sha256": "4bcde490288db8dec29c6ffd99538b0680a621557dc62406e4ebb19f0dcc8c70",
+          "size": 15959
+        },
+        "source.sha256": {
+          "sha256": "69f47857d794a312a232f7e5686bb02c2b47e06b275ca7564a65c5a820c8384e",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "3d2e59ce4d2de200",
+      "sha256": "3d2e59ce4d2de200ad17964771977687fb37abdcb83652b62bfb60e12f6a10b4",
+      "proposed": 122,
+      "counts": {
+        "candidate_bytes": 1873,
+        "instructions": 685
+      },
+      "status": {
+        "decompiled": 122
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "a0267d61ee9a6d1df1e5817152cc51f1861a4e4fdbe194aaefb5acaa332eadc6",
+          "size": 19649
+        },
+        "disassembly.asm": {
+          "sha256": "1da82640df36f43c576b0960fc5d10a91ae9eb8acf0ee16f9f545d687494a3c2",
+          "size": 23972
+        },
+        "functions.tsv": {
+          "sha256": "5322a2ea1867d934e1125b7cc223f79f3afecf44567f19f9500ed6f750282c9f",
+          "size": 5424
+        },
+        "references.tsv": {
+          "sha256": "fcb0cfef3811ca87b7c79bb7ffdcff51c9b75b9b2ebfc066c89a6d30fed2a1fa",
+          "size": 7224
+        },
+        "seeds.tsv": {
+          "sha256": "bebd512856143918f8a6b9545431e4089a14361bb7748219bf7140d46c5eed98",
+          "size": 17197
+        },
+        "source.sha256": {
+          "sha256": "1b9df91be63c40d4dca866938c7e49c2a32260647755c0030e240139d65a9bdd",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "3d78377687e9c5be",
+      "sha256": "3d78377687e9c5be822ff1cdb78a145e515b815ac2721f3b233e38c79ac6c73e",
+      "proposed": 8,
+      "counts": {
+        "candidate_bytes": 334,
+        "instructions": 103
+      },
+      "status": {
+        "decompiled": 8
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "d917ecf942056688e97ce5e70baf13a71dc6b466674db7d18604e109afcb597e",
+          "size": 4796
+        },
+        "disassembly.asm": {
+          "sha256": "87b267e1018b59bd850dfe7c846b21f2c73dab43aa4434f8aa3ebcc33c840a63",
+          "size": 3878
+        },
+        "functions.tsv": {
+          "sha256": "bc21f83a8440743cf61a537cca34c7ef2335dd42fc2145908cbe22ca37087339",
+          "size": 426
+        },
+        "references.tsv": {
+          "sha256": "dcd6b933b63512db31228fadc81958983893f9e4c9fa3163f5c090cebc9f6fa9",
+          "size": 2245
+        },
+        "seeds.tsv": {
+          "sha256": "0bba25bbf307529e66b930ebbb4cf5d00ba4aaf837a1009b58f78a39efad7713",
+          "size": 1921
+        },
+        "source.sha256": {
+          "sha256": "b62ef418b680df843a82ba6cf5ad19e130597b1e360e89f873e850d7cf1c06fd",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "426e48a49692cc24",
+      "sha256": "426e48a49692cc24fc003b598ec0e36c12b946877e97565a272de125370da15f",
+      "proposed": 3,
+      "counts": {
+        "candidate_bytes": 230,
+        "instructions": 66
+      },
+      "status": {
+        "decompiled": 3
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "c8fa17747eb2aea55b49c07403b937eaca92c718dcf9c9ff937fdc2b58fd772c",
+          "size": 2322
+        },
+        "disassembly.asm": {
+          "sha256": "30b498e5375cd429ffc0ab07024c920d6f3c6323758fcddb6dff81e71469bb63",
+          "size": 2550
+        },
+        "functions.tsv": {
+          "sha256": "20ad1480a219f0d5df6bec2daa4b66926bedba2fcb3892860e8bc9e6ce14cf92",
+          "size": 188
+        },
+        "references.tsv": {
+          "sha256": "fd647943bef22ef37ab795b7abe8ff4d3a21c5d4ccb5e0a283cc85f53aeda31b",
+          "size": 1393
+        },
+        "seeds.tsv": {
+          "sha256": "b1dbc345af306687780b2922581adfae9477f67778511943e571c32189b7843a",
+          "size": 1082
+        },
+        "source.sha256": {
+          "sha256": "bf17a2599d44f4deec5ccbc35a5174db09bbbc87b3b8c2751d78339f4264ee57",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "42d6b465ba221bea",
+      "sha256": "42d6b465ba221beaf0b950ed3558c72488a77687622242ae80d8ff40a86e7115",
+      "proposed": 3,
+      "counts": {
+        "candidate_bytes": 27,
+        "instructions": 8
+      },
+      "status": {
+        "decompiled": 3
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "8daa69dd2279c7dd71fd7e8056448665a4804333a818a87e0b9ad7b1f5921848",
+          "size": 827
+        },
+        "disassembly.asm": {
+          "sha256": "2ac5e59399406824df0cc86ab9186439efbe07010bd7ca33bf0a4e33c107e1cd",
+          "size": 467
+        },
+        "functions.tsv": {
+          "sha256": "a6d3a7b178369f5a436c84a92f9f7fb0ed114865a91b210f85f7f73b686fb45d",
+          "size": 184
+        },
+        "references.tsv": {
+          "sha256": "0f867dc8bac289e7d3542752d1263d5778f075020eaac341e0b964e347320f08",
+          "size": 234
+        },
+        "seeds.tsv": {
+          "sha256": "573847d26f23b30770d71c88db6ec171abff668af56afd6f706828d853a44b76",
+          "size": 544
+        },
+        "source.sha256": {
+          "sha256": "f86be4111880025cdd3582f4f8ff161badcd7be8d011143bfef261964bc15703",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "444f26f965213da3",
+      "sha256": "444f26f965213da3a381c17198c295924931f3e0a83c444ee50133ee5b65f0cb",
+      "proposed": 11,
+      "counts": {
+        "candidate_bytes": 358,
+        "instructions": 109
+      },
+      "status": {
+        "decompiled": 11
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "f20aa50ed7f78ca7ca54dba5335f46f651f63b28357585437cefeb68026edb63",
+          "size": 6371
+        },
+        "disassembly.asm": {
+          "sha256": "c57cf7b5ebab03488bf9fe6366d8c14e0458e2d19aa1ec251489d6830615f9f6",
+          "size": 4220
+        },
+        "functions.tsv": {
+          "sha256": "fe3cf68fe2f1030462c8a102bb72a860bf88ce5c4989f3a776dec6c90db77fa6",
+          "size": 555
+        },
+        "references.tsv": {
+          "sha256": "82d6f62432d32d6679a7e84492752d93ef98eb80c9991a2c24e11b92cfbc23c5",
+          "size": 2422
+        },
+        "seeds.tsv": {
+          "sha256": "feb7672ec4ce0f0ebb4a909b7d983c7f754f7b2201fbaacfb25a0cac372e4d15",
+          "size": 2299
+        },
+        "source.sha256": {
+          "sha256": "286facba8b75c42a01ae558b7553ce16045e86fc4721337a6744553570dd8b86",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "47de0ce7f774cad2",
+      "sha256": "47de0ce7f774cad28ab03efe6f799693a81af73268cfe3b9351aaa051119313b",
+      "proposed": 11,
+      "counts": {
+        "candidate_bytes": 1127,
+        "instructions": 431
+      },
+      "status": {
+        "decompiled": 11
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "e6c92fbd5e71c12fb63ba55b028bd5d3e4e28eaf6d8686b96ef8ddfb757703e4",
+          "size": 6908
+        },
+        "disassembly.asm": {
+          "sha256": "82b9e3efbd31653e77bccf28b0314da17bbe925fdfc98304f3f9509ce68cb334",
+          "size": 14324
+        },
+        "functions.tsv": {
+          "sha256": "a7223945981ffc6ce80602a5e90a790b0c1a904ee27bc2cd8f568cd13039dacc",
+          "size": 555
+        },
+        "references.tsv": {
+          "sha256": "1604d632674022da8b6c6902437544120f0d3ad94486faa926e4a65927a98960",
+          "size": 5846
+        },
+        "seeds.tsv": {
+          "sha256": "5a767e9edd57429a242895605785312cd11bce82fbdfc230498936f67474d4ce",
+          "size": 5132
+        },
+        "source.sha256": {
+          "sha256": "010554d1775c93ece3497be92ea1c97a355a0663ba883f37b5f7462def426c12",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "47fb5d7078a0b6fe",
+      "sha256": "47fb5d7078a0b6fed91f65218e4de08399c0502d33339e925de45a81cad8e712",
+      "proposed": 3,
+      "counts": {
+        "candidate_bytes": 230,
+        "instructions": 66
+      },
+      "status": {
+        "decompiled": 3
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "f8341cedbea44823cb67e23f5c1055b8e521fac4f492e972b93fe366537d6bee",
+          "size": 2322
+        },
+        "disassembly.asm": {
+          "sha256": "3e6fe8344818e2fd0a3ab6c9b7bc5094bac9782da0356e8ab1364c4e8fefaea2",
+          "size": 2553
+        },
+        "functions.tsv": {
+          "sha256": "0f72bd9e7a7bdd0bf3ea4c6c04a505892af5fe09abda9b2995721981b2b3ad8f",
+          "size": 188
+        },
+        "references.tsv": {
+          "sha256": "90e0617d08a95481f9428d678d8b837c38da42d7ada89e879c08bc050ec1151c",
+          "size": 1393
+        },
+        "seeds.tsv": {
+          "sha256": "ce67b0137a9d3ae438ccefde2051a0ffa123c573ad533813cbd5b0616eb94f79",
+          "size": 1082
+        },
+        "source.sha256": {
+          "sha256": "c4441d3fbf08ee1469d9d59a6edf98998965597ac16624a7576738f19cbede48",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "480f8c9d33ece7e0",
+      "sha256": "480f8c9d33ece7e0c1a3fa1f8ed05b5cc91a71a43ccaa4008173810ad73ba278",
+      "proposed": 3,
+      "counts": {
+        "candidate_bytes": 230,
+        "instructions": 66
+      },
+      "status": {
+        "decompiled": 3
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "fa34e0b08cb3db60242aa4c78febd6c722cafa498a5e9ec5de2225973632d266",
+          "size": 2322
+        },
+        "disassembly.asm": {
+          "sha256": "e23e68fda80349ca6d8e5bfd471e205a5bb08c327b217a74cf748a8c4a329663",
+          "size": 2552
+        },
+        "functions.tsv": {
+          "sha256": "bd8d2b9201e249cb595e4fc84d54e6ee521a78994bd73223c894827b45d9335e",
+          "size": 188
+        },
+        "references.tsv": {
+          "sha256": "25e06e8f6cfa69be29632da58ca9265b2b0b883bf20997b9dc007f19c39adb23",
+          "size": 1393
+        },
+        "seeds.tsv": {
+          "sha256": "2da155f3c3bcd08adb05ac03b8fc2849996806ce4555e5ee523da9341c0274b1",
+          "size": 1082
+        },
+        "source.sha256": {
+          "sha256": "2068b96ea8ee39a0a7ccff74b379fa9ab3e6b0bf9fc791026957cd92f12cae49",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "4ac435ea8c74ea1b",
+      "sha256": "4ac435ea8c74ea1b8951d23a987f906bdc8ba74364754607901eaf1e81d373e4",
+      "proposed": 3,
+      "counts": {
+        "candidate_bytes": 81,
+        "instructions": 28
+      },
+      "status": {
+        "decompiled": 3
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "8af2fbd6ce8bf29777917aab256a38c169b99eb03edf7834b3b761723ef1b92c",
+          "size": 859
+        },
+        "disassembly.asm": {
+          "sha256": "061b823655d806fd1c9c4e1d41ed7b74ffe117363700b106bbbbf7f5ba148079",
+          "size": 1118
+        },
+        "functions.tsv": {
+          "sha256": "6e801ceec2a4c8e820ca70b6734cd067e4f3d24e7c82e6d94daeae3ba5e6a6d9",
+          "size": 187
+        },
+        "references.tsv": {
+          "sha256": "2e55e3de77d2e799465efdebd4903b2561dbb32ba64e303f3c4ad702085983e5",
+          "size": 378
+        },
+        "seeds.tsv": {
+          "sha256": "eb05c66d8aea93b29c6a4743594227df2aa27ac3c05be4acee5d62bdefe51b3a",
+          "size": 713
+        },
+        "source.sha256": {
+          "sha256": "4acc7884ed485133428ff57167a7b3c07a3c35f6e9be09492b1fa79dff3763af",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "4c29313ea8deb6b7",
+      "sha256": "4c29313ea8deb6b7689d0af86596fb0967a92b4aba8628cae7b83d4ed64cb881",
+      "proposed": 6,
+      "counts": {
+        "candidate_bytes": 404,
+        "instructions": 132
+      },
+      "status": {
+        "decompiled": 6
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "4f02ce621d60742c0240679384295edc773b1f6ebaf6eb6951e85dc7b6fd1078",
+          "size": 4398
+        },
+        "disassembly.asm": {
+          "sha256": "587ac8aadebba90490b46d1d1cca473e62a843d4985d4bd0574282d8150523e0",
+          "size": 4919
+        },
+        "functions.tsv": {
+          "sha256": "6d59047e2b1e08257112c68451ce39fcb0be5205c5a8778649e1b41bc611d830",
+          "size": 322
+        },
+        "references.tsv": {
+          "sha256": "45c1d47758756b99b83815da051316b33b7b8c95deb8b854bacd2024f8027c16",
+          "size": 1851
+        },
+        "seeds.tsv": {
+          "sha256": "29080eea0a11be784f1baa1e6a1e5a0a3779d35b0d00e30ed887ab6fdf31f6ed",
+          "size": 1984
+        },
+        "source.sha256": {
+          "sha256": "77b93500db1cf2f8540cf035f412458aa97e1928ddf67b4cb2ffd544e5108487",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "4c4550366a811e53",
+      "sha256": "4c4550366a811e535e96aaca9abb72bb7b8d47134edb5be7a11917641114eace",
+      "proposed": 175,
+      "counts": {
+        "candidate_bytes": 4920,
+        "instructions": 1744,
+        "interpreter_targets": 2
+      },
+      "status": {
+        "decompiled": 175
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "5092196dc4f65e635b184e4cb3187960420d4667254d980d54ae42c208b43cee",
+          "size": 45350
+        },
+        "disassembly.asm": {
+          "sha256": "224702b24b6d70fcb10881cf3a9c380f2c42f8c67cd3860ace6c6cbef84909f5",
+          "size": 60880
+        },
+        "functions.tsv": {
+          "sha256": "dfba38ea14e0213c3395f799bfe4d250dd966ec00ded3809b4ed6bb42d668edc",
+          "size": 7822
+        },
+        "references.tsv": {
+          "sha256": "e34c13885aa6f9f8506686735349799488fb872dcb0b912e17bc72e254d9718f",
+          "size": 16737
+        },
+        "seeds.tsv": {
+          "sha256": "64fca747ea1c44264e9cfa4b28bf0fe421f3bfa1c29ff4f254bab88821c42b0c",
+          "size": 32497
+        },
+        "source.sha256": {
+          "sha256": "3a3a0edb4472ae04529f09f64026fa338d1f941e07c407fd47afe73cbca5f20c",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "52c9d5a0c400f164",
+      "sha256": "52c9d5a0c400f164c0f6286efd5a91000e205dc74b07084f6486365900e1d801",
+      "proposed": 11,
+      "counts": {
+        "candidate_bytes": 508,
+        "instructions": 169
+      },
+      "status": {
+        "decompiled": 11
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "366fbcbc2469d7468e81ccafab413c9ab3ee6766aa4f87d134c0809a2d3a41af",
+          "size": 6872
+        },
+        "disassembly.asm": {
+          "sha256": "48f5bdc914870374eb5e7b8842949dc925eeb0e3c935ab7e0f4da1e610073198",
+          "size": 6245
+        },
+        "functions.tsv": {
+          "sha256": "49ba3a6e53593ba44a4fa6bf5121cb015e78279682117a3f7a0a7ebd2a4b4f68",
+          "size": 560
+        },
+        "references.tsv": {
+          "sha256": "c4d85e4005563727815c736f5243bbf44c7094d9c88a787b58b2e7ddb392233a",
+          "size": 2703
+        },
+        "seeds.tsv": {
+          "sha256": "6646992be9c23d9da3d68ace63b5c8574af564e8229f3c70922ea45c8d92345e",
+          "size": 2823
+        },
+        "source.sha256": {
+          "sha256": "e8443523c8caf687351012941fd06c360a5814ea3df36f67e50d41d691fcd269",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "52f8d9dea27edff3",
+      "sha256": "52f8d9dea27edff3ab181e2d55c365fc6221d2a2c70a5afc0d6cde33b253d858",
+      "proposed": 6,
+      "counts": {
+        "candidate_bytes": 404,
+        "instructions": 132
+      },
+      "status": {
+        "decompiled": 6
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "914096305364c2ee72eee28bf3bce7b7ce80c6eba1b15d7a8103d2e2b8a63f52",
+          "size": 4398
+        },
+        "disassembly.asm": {
+          "sha256": "5bf2feff31ba63251dc089f3760054b9f3000ad59cdd8c95c8668397b6ef6db0",
+          "size": 4919
+        },
+        "functions.tsv": {
+          "sha256": "48380b4bde06599c5057a3235928335ea5bba777648ede4ffe07786141d8c79b",
+          "size": 322
+        },
+        "references.tsv": {
+          "sha256": "1c13d869d3f3c5fdb8654369a1f15022d7cdf54db750e56c0225556db2cf13de",
+          "size": 1851
+        },
+        "seeds.tsv": {
+          "sha256": "d3000be349ac5979d9527600303a72e76fbe6df6251ecc8cdc7496d84bc59a0d",
+          "size": 1984
+        },
+        "source.sha256": {
+          "sha256": "ea77ca01013c47f95d99532d3750ed435d38ca1d47ff5576c2135604eca23611",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "5434a7d2673103e3",
+      "sha256": "5434a7d2673103e3a3b2d1e39a64c9c8cfefbf6113da129bced9934dd8be25d8",
+      "proposed": 11,
+      "counts": {
+        "candidate_bytes": 358,
+        "instructions": 109
+      },
+      "status": {
+        "decompiled": 11
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "c048fb70b2e47344ebfb56e836054e2d70b3e7f8f47634033f80d80f9ca5c891",
+          "size": 6371
+        },
+        "disassembly.asm": {
+          "sha256": "43714dc95300360365f9ac7ef2bacffa264e9a5af0cbed74971ae74128914d27",
+          "size": 4220
+        },
+        "functions.tsv": {
+          "sha256": "fe3cf68fe2f1030462c8a102bb72a860bf88ce5c4989f3a776dec6c90db77fa6",
+          "size": 555
+        },
+        "references.tsv": {
+          "sha256": "82d6f62432d32d6679a7e84492752d93ef98eb80c9991a2c24e11b92cfbc23c5",
+          "size": 2422
+        },
+        "seeds.tsv": {
+          "sha256": "feb7672ec4ce0f0ebb4a909b7d983c7f754f7b2201fbaacfb25a0cac372e4d15",
+          "size": 2299
+        },
+        "source.sha256": {
+          "sha256": "5eaf96cab536197248e921ca8505d5f904435c269c3858bb18b67da05cbf4a1b",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "583ef44125bb7f60",
+      "sha256": "583ef44125bb7f602d2d0ff8a9f8dfa2e9c29dedf8b849d2acc6bb9e5e093adf",
+      "proposed": 9,
+      "counts": {
+        "candidate_bytes": 339,
+        "instructions": 106
+      },
+      "status": {
+        "decompiled": 9
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "cba5aeeab6efc532efa6abc4f9c7e673db30f38fd58a49ea2976cd5971f84ff0",
+          "size": 4961
+        },
+        "disassembly.asm": {
+          "sha256": "f79261133aee0be59409646d37e43e254e22ad2aece048ad6a50af74eabb7bb3",
+          "size": 3983
+        },
+        "functions.tsv": {
+          "sha256": "89ae054945b31f7a3390ad2d956d2edb442df8d641c0bd276c4e02b37e8cf0ad",
+          "size": 469
+        },
+        "references.tsv": {
+          "sha256": "557b687d789ceae888a4a2de76ab65aadaacd91d2f90b2447d6652f848e23d19",
+          "size": 2245
+        },
+        "seeds.tsv": {
+          "sha256": "8806ad2da7dcc10975e0a5fd28c91f6ca48cf2735a09829ff9d5e38531f2d96d",
+          "size": 2049
+        },
+        "source.sha256": {
+          "sha256": "9de20d75c7a61deed141bdf63eb89a748709b1a064d15e6d15a651da47646a2c",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "58679fbacbd1b39f",
+      "sha256": "58679fbacbd1b39fb2ebb760e99931d054067cd89db643bb65308d6154bf24a4",
+      "proposed": 11,
+      "counts": {
+        "candidate_bytes": 508,
+        "instructions": 169
+      },
+      "status": {
+        "decompiled": 11
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "fe2bee758c05f37f96553cfa5c8495592380411290efbea0b79a6246e0b2a10a",
+          "size": 6872
+        },
+        "disassembly.asm": {
+          "sha256": "8bfe21ad554cb9c0f4f49b77b6b939d4a5b225593fd96e026dfe70b9bcbdfcc1",
+          "size": 6245
+        },
+        "functions.tsv": {
+          "sha256": "f1bae036cb6390ea7574b1299a9d318df1257be5f7729803a022e2a8795a52aa",
+          "size": 560
+        },
+        "references.tsv": {
+          "sha256": "b2cffd0104c2eafa79e1c9fbd7ad3f3563c71eb6c42e0bced5c3704b3657e10d",
+          "size": 2703
+        },
+        "seeds.tsv": {
+          "sha256": "fa8f3b8d96f90aec69dfb9cfc2d67d333d6e0b902c436a49fc0c7ecac1605679",
+          "size": 2823
+        },
+        "source.sha256": {
+          "sha256": "04d9c0b8f85db8d813021d07576936d6f60470b6a326ef81391d11aa1e793be4",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "5c0183313682de67",
+      "sha256": "5c0183313682de67884f6d9c18f16575476ff5e05504ef21bdb88d3b7ee9cc3b",
+      "proposed": 51,
+      "counts": {
+        "candidate_bytes": 9724,
+        "instructions": 3924
+      },
+      "status": {
+        "decompiled": 51
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "30113452a2c3dfb23b85f744dc5183a8be61230a480058cf45844165345815ca",
+          "size": 57670
+        },
+        "disassembly.asm": {
+          "sha256": "986e9d4bb31ee6081dc66793eb6026f21cd8efdb4a3738195751bba354cc84df",
+          "size": 128463
+        },
+        "functions.tsv": {
+          "sha256": "037c7fba327b6d820d0b7f9b5ab6d9b5eb7ba3e5f0767dec8ea0b5fc4644fc0f",
+          "size": 2391
+        },
+        "references.tsv": {
+          "sha256": "5e00a9b185910e4290a91558d8b55efd98ed107300776f5d234ad3a4583ae077",
+          "size": 31240
+        },
+        "seeds.tsv": {
+          "sha256": "951a25607eafa5d68af29e755ed9e6b7902f7cd06acca3f902495921ba9e5c0d",
+          "size": 40880
+        },
+        "source.sha256": {
+          "sha256": "204996984e744881bf142267138b7b42aa12c7753b46348637a7d577162c7ba3",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "5dfe470548d34ad1",
+      "sha256": "5dfe470548d34ad163287d39540a30375bdd910102389df50f88f76e0c52aed4",
+      "proposed": 23,
+      "counts": {
+        "candidate_bytes": 2688,
+        "instructions": 963
+      },
+      "status": {
+        "decompiled": 23
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "d9fddfbbbca0c0755b0bb8c9aae699b6d884ca2da04d09b579fc39314ad97449",
+          "size": 16404
+        },
+        "disassembly.asm": {
+          "sha256": "6a5a28c2a0f3d66d1c0f958cf1ef6b00a0fcd77fcf2266be9c778d47a8946482",
+          "size": 32686
+        },
+        "functions.tsv": {
+          "sha256": "706c436dc363db695684715ff4d272fbd7d304ea38de910cec95a419d2235bee",
+          "size": 1100
+        },
+        "references.tsv": {
+          "sha256": "fd02bb66199f43583b9bf8e9fdf782e0470b0cc9d4bbcf0511835ada5f5f08f5",
+          "size": 12602
+        },
+        "seeds.tsv": {
+          "sha256": "0d67749aa256a9efc5ce09acd3783e8f5f324654d6f133e473b8fe039b56c411",
+          "size": 11188
+        },
+        "source.sha256": {
+          "sha256": "c6bca73d1f744c11d9b56a2125ffef2bfe671c4153c7bb72f67d7308f3081a24",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "5e076eb4248a08c3",
+      "sha256": "5e076eb4248a08c3f28a7070cc1714dc0b0d43821c98b3fdc63c0472b31ea58e",
+      "proposed": 122,
+      "counts": {
+        "candidate_bytes": 1873,
+        "instructions": 685
+      },
+      "status": {
+        "decompiled": 122
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "0f91b43bb4fe486eb7ed64054ad6649c998b03f5c4685cb79779b3266e39b8b1",
+          "size": 19649
+        },
+        "disassembly.asm": {
+          "sha256": "c74d89e304db1c5bb0677777e6c433994fb4863780e3b6c78f3dc873db3935e2",
+          "size": 23972
+        },
+        "functions.tsv": {
+          "sha256": "ddbffc39e372c480308ca6c8a71b3cb0e1597e7c80139dddde46b4e57a1f0829",
+          "size": 5424
+        },
+        "references.tsv": {
+          "sha256": "d0cba62d3fc287bd92f8f23002bf436be47721109b79fd0cced55fd710a7be31",
+          "size": 7224
+        },
+        "seeds.tsv": {
+          "sha256": "eac9d46610051e731ea8f45e3f58769c0994ac7cf516ad7a4bdf1b244427f6f9",
+          "size": 17197
+        },
+        "source.sha256": {
+          "sha256": "a9879906f24132f7e342675b00954105e9323c8928df293cdf25fd0d90166623",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "6173864da94f2601",
+      "sha256": "6173864da94f2601f248b0b48e0ffad712783fd509d68ee2d642402411a7d0fd",
+      "proposed": 8,
+      "counts": {
+        "candidate_bytes": 251,
+        "instructions": 78
+      },
+      "status": {
+        "decompiled": 8
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "dbc166ddbc480554cce4b38e70176e7e880be1d69f1973bf6f2461f72d6f8cb6",
+          "size": 4216
+        },
+        "disassembly.asm": {
+          "sha256": "f20720b803831479ee589b79454d94e4f310d954a6283bdc7a27d48758765300",
+          "size": 2983
+        },
+        "functions.tsv": {
+          "sha256": "e4a1bec729bf2cacfbe06395f4d61e2a87608f216f0507d3fc9730075b0dd077",
+          "size": 424
+        },
+        "references.tsv": {
+          "sha256": "9b37708ace7e77e86a13a3f5f28f86d8667008e2d16e9ddda555400bdf9dc517",
+          "size": 1706
+        },
+        "seeds.tsv": {
+          "sha256": "2ba100bfa8d32c704828415d2172a95d9afca9262b89e912eec5da7a99b29604",
+          "size": 1704
+        },
+        "source.sha256": {
+          "sha256": "3564c8d5877ca9c02d5715e5f428f5bb1bf6091bd61979e05f0c4951e3b43883",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "61f3c5a90e33b746",
+      "sha256": "61f3c5a90e33b746586be9c974a3a58c6a59d639016e4e84c13d912f2b1c209f",
+      "proposed": 3,
+      "counts": {
+        "candidate_bytes": 230,
+        "instructions": 66
+      },
+      "status": {
+        "decompiled": 3
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "fa34e0b08cb3db60242aa4c78febd6c722cafa498a5e9ec5de2225973632d266",
+          "size": 2322
+        },
+        "disassembly.asm": {
+          "sha256": "3fc1424a7dcba10ea56e03959e015c50e523ede783672a7905b5fb948461dbbd",
+          "size": 2552
+        },
+        "functions.tsv": {
+          "sha256": "bd8d2b9201e249cb595e4fc84d54e6ee521a78994bd73223c894827b45d9335e",
+          "size": 188
+        },
+        "references.tsv": {
+          "sha256": "25e06e8f6cfa69be29632da58ca9265b2b0b883bf20997b9dc007f19c39adb23",
+          "size": 1393
+        },
+        "seeds.tsv": {
+          "sha256": "2da155f3c3bcd08adb05ac03b8fc2849996806ce4555e5ee523da9341c0274b1",
+          "size": 1082
+        },
+        "source.sha256": {
+          "sha256": "7d60276bf3d4018f56e25ad3771a13af8bd0637544d25f8d3e426721d8ec3900",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "644988ebe65a6b46",
+      "sha256": "644988ebe65a6b465fd191f24d3347235cc5b332c9273b222e09b5d724cebf1b",
+      "proposed": 157,
+      "counts": {
+        "candidate_bytes": 4160,
+        "instructions": 1458
+      },
+      "status": {
+        "decompiled": 156,
+        "unresolved": 1
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "16cde33256e02be1192dfff8bbced7043865700a758c868f96a488450f2444c1",
+          "size": 39586
+        },
+        "disassembly.asm": {
+          "sha256": "16304189bad22a30d69f4c659a6795dbacb38b8bd56090634ab77afa3cf3e75a",
+          "size": 51403
+        },
+        "functions.tsv": {
+          "sha256": "4c1147b1cf4bb0678127f2a475192544215f5460deece1cafc688d240a7fbfed",
+          "size": 7063
+        },
+        "references.tsv": {
+          "sha256": "fe8aa3c2e9ee4e0ae519427315ba17b2be0b8c1766e0ed3ddbd5a46b09b6cf34",
+          "size": 14066
+        },
+        "seeds.tsv": {
+          "sha256": "1c3f9493b318cd4812821d15771ed9cb06797969a23b9e6c10610db7088e9008",
+          "size": 28184
+        },
+        "source.sha256": {
+          "sha256": "e9d862bb07ae269e0203ed81bb7b1dd9d694abb011b23a73f87c8ece410485d8",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "6a80690b12522d5c",
+      "sha256": "6a80690b12522d5c359801801e10a0789b066a99b46e5ae0801d761e5c15fcec",
+      "proposed": 130,
+      "counts": {
+        "candidate_bytes": 31091,
+        "instructions": 9264
+      },
+      "status": {
+        "decompiled": 130
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "f6a85bee653a044f95776967ad3ca34ecdf1100d2b03a3b01b61a85000caf6d3",
+          "size": 148744
+        },
+        "disassembly.asm": {
+          "sha256": "0d3dc3738ab0c4dd769777ef7f770586ad06198edf7a2b142c1da11d02d24167",
+          "size": 339650
+        },
+        "functions.tsv": {
+          "sha256": "59a6755387a10b5088b038ceb1b472214ac35df15a2a7bfd12652217a8b24c8c",
+          "size": 6123
+        },
+        "references.tsv": {
+          "sha256": "2b95b618c8f8eab2e0471b5c5893e16d0c2d23c0ce9e7aa30b46a83db79f5cfb",
+          "size": 108237
+        },
+        "seeds.tsv": {
+          "sha256": "7eb3b42c92c87d6bd75b96dcdc4cac8a45b00e62db837893f67c6c078d2bfb9d",
+          "size": 97051
+        },
+        "source.sha256": {
+          "sha256": "8ccda8de24f0ac66ee67664e7ca66f93ba5ea699e1da36f6f48585798698a634",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "6bdc52f5b47d91df",
+      "sha256": "6bdc52f5b47d91dfb57c2c97e6361fea81caf0a5f53d2ce6ffff44646a485c85",
+      "proposed": 11,
+      "counts": {
+        "candidate_bytes": 358,
+        "instructions": 109
+      },
+      "status": {
+        "decompiled": 11
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "c048fb70b2e47344ebfb56e836054e2d70b3e7f8f47634033f80d80f9ca5c891",
+          "size": 6371
+        },
+        "disassembly.asm": {
+          "sha256": "4d2a408a77e6d003791987e96110fad9e3cce2023d850f94591d58ba59c3967e",
+          "size": 4220
+        },
+        "functions.tsv": {
+          "sha256": "fe3cf68fe2f1030462c8a102bb72a860bf88ce5c4989f3a776dec6c90db77fa6",
+          "size": 555
+        },
+        "references.tsv": {
+          "sha256": "82d6f62432d32d6679a7e84492752d93ef98eb80c9991a2c24e11b92cfbc23c5",
+          "size": 2422
+        },
+        "seeds.tsv": {
+          "sha256": "feb7672ec4ce0f0ebb4a909b7d983c7f754f7b2201fbaacfb25a0cac372e4d15",
+          "size": 2299
+        },
+        "source.sha256": {
+          "sha256": "4dbeb74bc877e0492151e642346ab749c5943a86a7122812786a29b98fc6d3df",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "6e7de8d96b3f37ea",
+      "sha256": "6e7de8d96b3f37eaa407e75744b0c709e1ce929a57114981d7a9d0d95a183361",
+      "proposed": 8,
+      "counts": {
+        "candidate_bytes": 379,
+        "instructions": 163
+      },
+      "status": {
+        "decompiled": 8
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "cbcb943cc5f4a214ade5b1a74b22f643f77a892a0fa805ed315afb2f2f9a93cf",
+          "size": 4502
+        },
+        "disassembly.asm": {
+          "sha256": "9b81fc8509aeef316380c2f8a67c0d5f88be3a121e95aadf1d71b75ff1724be3",
+          "size": 5069
+        },
+        "functions.tsv": {
+          "sha256": "2ed22939437f504f45d32d80f7a57f976bb853da893be63f481fac6b7148b906",
+          "size": 406
+        },
+        "references.tsv": {
+          "sha256": "e34a344217147d3b024734db80401413998f8ddb8e85b84a3beae0ab0e891b64",
+          "size": 1884
+        },
+        "seeds.tsv": {
+          "sha256": "5e005c6e4b010af74b5ea5e414f756e36a977c76a28a34b6aa391d822ca1fab9",
+          "size": 2439
+        },
+        "source.sha256": {
+          "sha256": "efa858744b593d1b2039711fe84f192e6464639c666a8a3af5edbaa74fdd8e54",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "71ee811d529698b0",
+      "sha256": "71ee811d529698b0ee9e59bc878c2fbe5e9712829f7d25801a0ece5dff6ace64",
+      "proposed": 6,
+      "counts": {
+        "candidate_bytes": 404,
+        "instructions": 132
+      },
+      "status": {
+        "decompiled": 6
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "8e9ad5535cfa2f97c7e6ddcd06aa7708fee55a3d7c78fff97f22030e20d90ed5",
+          "size": 4398
+        },
+        "disassembly.asm": {
+          "sha256": "7a0c2e77da0fb337f1f0351365761e0b27dbb6af0686db3ff12734ee6e994ba7",
+          "size": 4919
+        },
+        "functions.tsv": {
+          "sha256": "38f2bac28744090fe6ad06a3f201c7c56cffd4bf48ae553d0cd64a5a4d80a7ef",
+          "size": 322
+        },
+        "references.tsv": {
+          "sha256": "64f869623c43ccec35058414b2aa3e6b02a5b4419ea6e9b7cb69b94bbc09ba17",
+          "size": 1851
+        },
+        "seeds.tsv": {
+          "sha256": "4a72df01e5ab4570cd8a54df1453bd2e903e42921588368b7c99e72feefd2f50",
+          "size": 1984
+        },
+        "source.sha256": {
+          "sha256": "728c50c2afbb40a441ed5b2f39aa0ac817826160496096c1afdd0d066756fb4d",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "722d02354da072a9",
+      "sha256": "722d02354da072a96f42914288d2a52b2e633971b19d0dc54d8de989d0b31e31",
+      "proposed": 5,
+      "counts": {
+        "candidate_bytes": 242,
+        "instructions": 67
+      },
+      "status": {
+        "decompiled": 5
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "6b0f1603413c2676810374ae965a2873b986e931f228da185a2bf1bc79e4d354",
+          "size": 1575
+        },
+        "disassembly.asm": {
+          "sha256": "2fd96abd3c552c6fe90887f7c5d087529e4d37cedead4a41cafa9305336569ea",
+          "size": 2661
+        },
+        "functions.tsv": {
+          "sha256": "8e2169578fc3e1e6b4650d8080eedc400e62f21d8144bdb5c80f937b6a71f8fd",
+          "size": 295
+        },
+        "references.tsv": {
+          "sha256": "61a8600f0e48755995e92d1c11869c13c88271184de32c3f5822c0482ee2b4ee",
+          "size": 1575
+        },
+        "seeds.tsv": {
+          "sha256": "a104ef2e26939518aa94d6287384376a790b9d2da295d51134d9d49dbff04a24",
+          "size": 1341
+        },
+        "source.sha256": {
+          "sha256": "10621972579b5ea18460a5bf0c43ee5d5135ee21d73d88f89ba31b8bcf4eed8a",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "780c9c850a88a1d4",
+      "sha256": "780c9c850a88a1d47eb2194d12222b418983646ab34d9413bd3860a3501dcbef",
+      "proposed": 122,
+      "counts": {
+        "candidate_bytes": 1873,
+        "instructions": 685
+      },
+      "status": {
+        "decompiled": 122
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "3235b612bf162ead63d406d2a8f058a8c875b9ef760f1e23f1cab4f51cd4df15",
+          "size": 19649
+        },
+        "disassembly.asm": {
+          "sha256": "134ca744efee55ca425e59b821493470334adb6dce51088c7f33acff80c532cc",
+          "size": 23972
+        },
+        "functions.tsv": {
+          "sha256": "8936b9ffc2e447b803174925f2707bd2f21f27c0f9ea21379e1306e554119ee0",
+          "size": 5424
+        },
+        "references.tsv": {
+          "sha256": "842a3b5eb20fc9008898c6e4b4cb3290f7b938bd547a2d49863727e215930e29",
+          "size": 7224
+        },
+        "seeds.tsv": {
+          "sha256": "bef0df42db6b621e4f562da9755efde8c25dff93e0fd125428c1667067e47500",
+          "size": 17197
+        },
+        "source.sha256": {
+          "sha256": "3329a47b7a76ff76fa05a085bf164aba21e9e753e33855a1b62da660fbc04aa2",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "8024a729515dcf4e",
+      "sha256": "8024a729515dcf4e22e5d8b9164300a4490115bb83ec88d7e9899f9df85e9349",
+      "proposed": 11,
+      "counts": {
+        "candidate_bytes": 902,
+        "instructions": 247
+      },
+      "status": {
+        "decompiled": 11
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "ce691648a7b9af54d940595b9f938f7968c771925022f42fa25c320d8787a3b3",
+          "size": 8908
+        },
+        "disassembly.asm": {
+          "sha256": "ecf179db6d495193942feb437b882816dbc07bb1da155fb12acf4edd3eee8be6",
+          "size": 10107
+        },
+        "functions.tsv": {
+          "sha256": "e80b8718a2a337bc577bf26b3449e1866615fa2f166739f2d2056609bea53e4d",
+          "size": 553
+        },
+        "references.tsv": {
+          "sha256": "d6d4a05d7ad52fe70b90f25b5e9bd933dd25d6a06b39aaa81769256e72249b14",
+          "size": 182
+        },
+        "seeds.tsv": {
+          "sha256": "b43e766c8685b5c072eeda9889d31d7bb1fdeabb32cdb5dfeeddb0f1bea41e01",
+          "size": 3596
+        },
+        "source.sha256": {
+          "sha256": "cec17837527aec8940ac9a24c62ea48fd844ebc6cb022b46a7ac1b9e3ce4e0ec",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "808d16029940b480",
+      "sha256": "808d16029940b48004455ad0f75322d80ea32785302b35db6652729631ca9dd2",
+      "proposed": 6,
+      "counts": {
+        "candidate_bytes": 404,
+        "instructions": 132
+      },
+      "status": {
+        "decompiled": 6
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "8e9ad5535cfa2f97c7e6ddcd06aa7708fee55a3d7c78fff97f22030e20d90ed5",
+          "size": 4398
+        },
+        "disassembly.asm": {
+          "sha256": "b96fab12298cd67dd80a5f13952f4ef2b348d270d4613e9d3cd2e2624584e1d7",
+          "size": 4919
+        },
+        "functions.tsv": {
+          "sha256": "38f2bac28744090fe6ad06a3f201c7c56cffd4bf48ae553d0cd64a5a4d80a7ef",
+          "size": 322
+        },
+        "references.tsv": {
+          "sha256": "64f869623c43ccec35058414b2aa3e6b02a5b4419ea6e9b7cb69b94bbc09ba17",
+          "size": 1851
+        },
+        "seeds.tsv": {
+          "sha256": "4a72df01e5ab4570cd8a54df1453bd2e903e42921588368b7c99e72feefd2f50",
+          "size": 1984
+        },
+        "source.sha256": {
+          "sha256": "e51014e3001d173251dea26d7f1a3bcb68ca5f20d8cdd3989693bd829924843d",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "874d7495ae169089",
+      "sha256": "874d7495ae1690892ac3464a771c2d2cf883b10907e16a9d09bc321d101a2d45",
+      "proposed": 11,
+      "counts": {
+        "candidate_bytes": 508,
+        "instructions": 169
+      },
+      "status": {
+        "decompiled": 11
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "caa9f10377e59760ee3eb6b95202028625b05cb45d7db4a8ac30e4a94fdbf705",
+          "size": 6872
+        },
+        "disassembly.asm": {
+          "sha256": "958e291b3b9866d05756a0e73be8c9e41260393e598d19a0bb6e8ec6a90b9165",
+          "size": 6245
+        },
+        "functions.tsv": {
+          "sha256": "f67d047cc521d63c48768f1ca96a272acec33be28e9d20cc5c1ba676fb103e2e",
+          "size": 560
+        },
+        "references.tsv": {
+          "sha256": "ca275b78da4c831303565e97594d72689a3acc2bfbf429a2727819f13d2765de",
+          "size": 2703
+        },
+        "seeds.tsv": {
+          "sha256": "d6d0be549df8f0b0a3a691be66c6caf2a5f254b35a38dc8340f0e038ff744cb4",
+          "size": 2823
+        },
+        "source.sha256": {
+          "sha256": "952054aaf1c8b8aa74e034877fd094eb39c61863aec3b5d8caf6f119505984d5",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "89e61f91ade60ba9",
+      "sha256": "89e61f91ade60ba9dd6e668d8832bf4ef20530a509967f8a2c8a3ec9155a5cc5",
+      "proposed": 10,
+      "counts": {
+        "candidate_bytes": 803,
+        "instructions": 218
+      },
+      "status": {
+        "decompiled": 10
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "7a459ba8eb1fa44a7caf583bbaca2a78322eccc20f30ab24572d2a24f488fd0a",
+          "size": 8597
+        },
+        "disassembly.asm": {
+          "sha256": "3de27f19f76253e76a5f3d65a0a0eeed1934a56f942f85b6010d305cfb60a128",
+          "size": 8993
+        },
+        "functions.tsv": {
+          "sha256": "e87b34bba66b1887985e1e2f1adafa28392670c5873d757f587742d444c0061d",
+          "size": 507
+        },
+        "references.tsv": {
+          "sha256": "d207ae40d9e56da6e4e3d1858feec514faa7fc5a74b95fd6cce3bf5a8ccefe74",
+          "size": 106
+        },
+        "seeds.tsv": {
+          "sha256": "882154a4c13f282bdc2e411323d585493e05e977245c082295810ae8ad8ab32a",
+          "size": 3236
+        },
+        "source.sha256": {
+          "sha256": "322366bf9475dd7e2032ccbb2439005a54227871f80f5357fa937afde3110e69",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "91dd9a9ea7fc2d77",
+      "sha256": "91dd9a9ea7fc2d774f4d641ea9a89ee5786803a62af6665674a307817ff69445",
+      "proposed": 3,
+      "counts": {
+        "candidate_bytes": 230,
+        "instructions": 66
+      },
+      "status": {
+        "decompiled": 3
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "f8341cedbea44823cb67e23f5c1055b8e521fac4f492e972b93fe366537d6bee",
+          "size": 2322
+        },
+        "disassembly.asm": {
+          "sha256": "938d5c14d18aa9ec5eb5faf9f09c56a2e99c4884094befbab8218c7645ad9399",
+          "size": 2553
+        },
+        "functions.tsv": {
+          "sha256": "0f72bd9e7a7bdd0bf3ea4c6c04a505892af5fe09abda9b2995721981b2b3ad8f",
+          "size": 188
+        },
+        "references.tsv": {
+          "sha256": "90e0617d08a95481f9428d678d8b837c38da42d7ada89e879c08bc050ec1151c",
+          "size": 1393
+        },
+        "seeds.tsv": {
+          "sha256": "ce67b0137a9d3ae438ccefde2051a0ffa123c573ad533813cbd5b0616eb94f79",
+          "size": 1082
+        },
+        "source.sha256": {
+          "sha256": "9fb19d9d6d10c177d455c98f0973e2590e77297d523217958048ebdd4d8347f3",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "91f6230fae8bcc90",
+      "sha256": "91f6230fae8bcc906180445aa213cc226a38f62c6bf3832c416f16f8e0d3cdef",
+      "proposed": 3,
+      "counts": {
+        "candidate_bytes": 230,
+        "instructions": 66
+      },
+      "status": {
+        "decompiled": 3
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "b478354a3bcd1d2e8b9a8944cc4364c9014f1d2b052bd9f166e7a198ba68444e",
+          "size": 2322
+        },
+        "disassembly.asm": {
+          "sha256": "b2e7f9a318a35b5d739622d36a83006997bc36434ea59fe1616bca26f3aec48b",
+          "size": 2552
+        },
+        "functions.tsv": {
+          "sha256": "2473ccc8b3af1468a46a09763c454e02eb9b91ceea3243ecfb335a57ef1ad823",
+          "size": 188
+        },
+        "references.tsv": {
+          "sha256": "019738ba5f618d45424f7e0cb9e78b877b62393ba6267372a6bc5095e70efdbf",
+          "size": 1393
+        },
+        "seeds.tsv": {
+          "sha256": "759b78de681fd055609acae8844a58ec5550eeca5b7bc16e8d1ecb4764befd05",
+          "size": 1082
+        },
+        "source.sha256": {
+          "sha256": "814e1d789fa047de05d372e81bbc8fccb9e456455892475e05ead824751877f8",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "923bd19718853d3c",
+      "sha256": "923bd19718853d3ccf4092af84ad3a2a89ed59ba611c9ea3e42ebec971ea25f6",
+      "proposed": 13,
+      "counts": {
+        "candidate_bytes": 1010,
+        "instructions": 365
+      },
+      "status": {
+        "decompiled": 13
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "8f0392b88b4a00a8a5177bcee2b539c69e54843c3883f981f3da2a29abdbda0e",
+          "size": 9009
+        },
+        "disassembly.asm": {
+          "sha256": "69af8af9214feb80b2c220ba0c1ec9e4b00c2fc153a54e1efa2fe1720312c78d",
+          "size": 12610
+        },
+        "functions.tsv": {
+          "sha256": "eac968f9d01362a24a1d1b5ebadd1b56126ac3f159d6ea3149f3570db74aa9e5",
+          "size": 638
+        },
+        "references.tsv": {
+          "sha256": "5d043bbaa7b312bace7eeb7c156835a931e43cfb449530890062a55bfa795932",
+          "size": 5415
+        },
+        "seeds.tsv": {
+          "sha256": "679668be7228b4ce25bf86a6f40cc907aa813bbdd5da6702aedc6260420956da",
+          "size": 4814
+        },
+        "source.sha256": {
+          "sha256": "5d21d8800ef3bc93844e75685dc84e12f49fb61eee9fefd07b06709f5a30adc5",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "9353ce0471dae2ff",
+      "sha256": "9353ce0471dae2ff6eab112f6edd79f879ddf32048a27c12b86dea03757b1090",
+      "proposed": 3,
+      "counts": {
+        "candidate_bytes": 230,
+        "instructions": 66
+      },
+      "status": {
+        "decompiled": 3
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "6518b1d070223b72ef547b87dfc7b40ac6d2f931789eb41b6fd3063ef6dd8a32",
+          "size": 2322
+        },
+        "disassembly.asm": {
+          "sha256": "8e3e70a33eeb45c5d11efc009b4179b60d7381aa95a2ed04061a2c85af29060c",
+          "size": 2553
+        },
+        "functions.tsv": {
+          "sha256": "9109e7c78c7e606aa9bc43b770e654684a2a51f23f501be40dc4b2903b377a85",
+          "size": 188
+        },
+        "references.tsv": {
+          "sha256": "a47005dfc3afee956296da1710f5d9529a7a34f750dd0e0b54d6ee70c6a11510",
+          "size": 1393
+        },
+        "seeds.tsv": {
+          "sha256": "d17400380e0775ce1ac7d9009b1ab408e5b465f2ff052d1639585c05cdb1a531",
+          "size": 1082
+        },
+        "source.sha256": {
+          "sha256": "1583fd600c9c06ceb90f678fb4190dac6d650f0d339f85dc20e06157432cf1ea",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "94a9a5317174c073",
+      "sha256": "94a9a5317174c073aaa3db6a5f2b5289ae9415e9e789b88efdb5c22c67da112d",
+      "proposed": 3,
+      "counts": {
+        "candidate_bytes": 230,
+        "instructions": 66
+      },
+      "status": {
+        "decompiled": 3
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "c84e763a4ccd03f0dc33149491bfddce3cb6974ce85590fb0f6feba77d62e84c",
+          "size": 2322
+        },
+        "disassembly.asm": {
+          "sha256": "30ef5b43e21bb35ed0c472d53b97c4f9b6479a8ee50cabb04bafb6a6676f2dc0",
+          "size": 2553
+        },
+        "functions.tsv": {
+          "sha256": "9e3b9cfef7e12d7beb543c5fbfe97c7ae36d5072c7d42d51426e2904def71868",
+          "size": 188
+        },
+        "references.tsv": {
+          "sha256": "b1ae46b29c2c9ed2b8367fe7e8719648b23b0e510bc855939cf9ebe62d8a50a7",
+          "size": 1393
+        },
+        "seeds.tsv": {
+          "sha256": "73a4fffd908c3a6975fdeb96734a656138536c4b75c76e01707a22df26fb9060",
+          "size": 1082
+        },
+        "source.sha256": {
+          "sha256": "480b3ee3499703677eebddedd79c2b596d80cf8b4ece6e2026c57fa6884c8550",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "9720dafbbf647246",
+      "sha256": "9720dafbbf6472461438b3799a1bd686b388a4e76f185197f9f6e5827ad34f00",
+      "proposed": 19,
+      "counts": {
+        "candidate_bytes": 932,
+        "instructions": 316
+      },
+      "status": {
+        "decompiled": 19
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "09b5a73b8176179a52619ea426a72cb781eb4b4e3d05e135544f2d1fb75b8780",
+          "size": 7894
+        },
+        "disassembly.asm": {
+          "sha256": "d91e827849ea5497c3768706a517e1cbc947f921fffbd82d86323a9d8d32f221",
+          "size": 11446
+        },
+        "functions.tsv": {
+          "sha256": "12c512849839cbc5d48c754fdc8d34cacf62459e0d0ff5150ae1843e6f1b212a",
+          "size": 899
+        },
+        "references.tsv": {
+          "sha256": "23783f8a746226a76d46c0a8d78eb286742b9ca01364749135fbb7fd8186c4d3",
+          "size": 3732
+        },
+        "seeds.tsv": {
+          "sha256": "3ed7ed16ff16b5aa8e1ef7f4366b6d88b63b0576cba654afaae57205bab1adf8",
+          "size": 4927
+        },
+        "source.sha256": {
+          "sha256": "7e3783838370a4ba2529e454b607623db130e8ae3f252f35fe481d668d2823d4",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "9a1b2c065df02e46",
+      "sha256": "9a1b2c065df02e46a1bccf922fa1b11a26a338b518d014f1cb523d7356eb0d42",
+      "proposed": 43,
+      "counts": {
+        "candidate_bytes": 3353,
+        "instructions": 1071
+      },
+      "status": {
+        "decompiled": 43
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "17fa61931ab493351e10881d7e681d192c8f85406bff499c715a06a01491acf0",
+          "size": 25485
+        },
+        "disassembly.asm": {
+          "sha256": "54b4c0120a728d173fd5744b684b741c31ca72f80ae871aab80aa6c5c8be48a1",
+          "size": 39324
+        },
+        "functions.tsv": {
+          "sha256": "0d82d77e610a8fad250fe3b65ef0800176129e875d1b640038b53e4cbd278c2e",
+          "size": 1983
+        },
+        "references.tsv": {
+          "sha256": "9597c8cd3705f2e7139c688798f884f7a0dec31b59633baaced6cf04a554cc74",
+          "size": 11976
+        },
+        "seeds.tsv": {
+          "sha256": "cf1aa88eb6a7d7e4ef5211e8dab96e54de8381b908cafa02467a051752d4430e",
+          "size": 14312
+        },
+        "source.sha256": {
+          "sha256": "01da99ddc2cd6995f31cc19c9d9c1467f1821ee0937528a39b04d086dae22ff2",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "9c7c2d6815b08088",
+      "sha256": "9c7c2d6815b0808890a98e4c57531b8af2ebff5cdc77aab91a10c44dc80f2117",
+      "proposed": 35,
+      "counts": {
+        "candidate_bytes": 3363,
+        "instructions": 1065
+      },
+      "status": {
+        "unresolved": 3,
+        "decompiled": 32
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "754a83a8ad45112a9fc042b72e0817cf39a9397a0b7b1f176c9476aa100d4797",
+          "size": 22453
+        },
+        "disassembly.asm": {
+          "sha256": "743a69d42f8131c4291b7d16d7b54938f058bcbfd866a309ef14775c8620e009",
+          "size": 39069
+        },
+        "functions.tsv": {
+          "sha256": "fad2ce8a4580bb40fe327c6358053915052c9a0eaf983d09cbb00a0aec9a3f65",
+          "size": 1700
+        },
+        "references.tsv": {
+          "sha256": "85ef156c5ce2b74b3d30d42f84658a24bec533bce7dc1cb59bfab7e50c9f66ba",
+          "size": 11535
+        },
+        "seeds.tsv": {
+          "sha256": "4ff16e31654f211c62121372ec36eee30d934b046b54ae742d01d1ccda03072c",
+          "size": 13799
+        },
+        "source.sha256": {
+          "sha256": "a45b5783b26214ac2a88aae9134423e0ad845e8547e5f4651946948d858b4f4f",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "9cb4c733aef1c491",
+      "sha256": "9cb4c733aef1c491e5ed75a3f56041b0ae91799955728c8795f546c479a5ff95",
+      "proposed": 14,
+      "counts": {
+        "candidate_bytes": 1151,
+        "instructions": 364
+      },
+      "status": {
+        "decompiled": 14
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "57d6c7e3ef95c7f2ce2b895831a5567d8f4e4001a4db4bd36fa223b43565a043",
+          "size": 8044
+        },
+        "disassembly.asm": {
+          "sha256": "9512f57ef9e404e3e88fded2eca6769e36c4eda36bd3ac1fcd7704e02e26a68c",
+          "size": 13384
+        },
+        "functions.tsv": {
+          "sha256": "0619b7ddd7c8b068a2902a03649759e89d60d4e68b0dd6c8ba7cf42d7ddb74aa",
+          "size": 677
+        },
+        "references.tsv": {
+          "sha256": "2f32fc1691f47fe48621ed516ef86794c9517dfc6cb42f4ad06af8629678109f",
+          "size": 3630
+        },
+        "seeds.tsv": {
+          "sha256": "7fbe3a84415aa94b47bf328b5bddc14e5e997b477a56e1184d3246abda14539e",
+          "size": 4968
+        },
+        "source.sha256": {
+          "sha256": "adad8013e33d64554541fb05ded59045f08a7080b80618e86fe63f2bec329db9",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "9e380c84320313ab",
+      "sha256": "9e380c84320313abb9e33b2a90aa7437245ee364dabb5b3ed61ad89d14e8e95b",
+      "proposed": 22,
+      "counts": {
+        "candidate_bytes": 1234,
+        "instructions": 365
+      },
+      "status": {
+        "decompiled": 22
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "ccd550e02018956f931c82ed8a7adb72148a6227a4acbea70afe55035af6f7e3",
+          "size": 14006
+        },
+        "disassembly.asm": {
+          "sha256": "c3706884810aa1886efc142093d6da3381371c638eacdccef8fe46d224803c46",
+          "size": 14478
+        },
+        "functions.tsv": {
+          "sha256": "168bc47e15a7e88811793027efdb573319030dc91f65269a95bd872f06a4e743",
+          "size": 1035
+        },
+        "references.tsv": {
+          "sha256": "7b69d5be86f1fc053cfea759133e1ab9c8a8943222c7947534bcaf3de8ff6596",
+          "size": 790
+        },
+        "seeds.tsv": {
+          "sha256": "3599dfc685687098daa8af10a443bcee1f4d0ed583bcf10a55c00ab5e5a7c8ee",
+          "size": 5752
+        },
+        "source.sha256": {
+          "sha256": "023b1fd76fe16df09a428bc4f1b20b62fd0f13af5fc50a04a7b24e8cef5918d2",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "9fe9f8fb976fd6a7",
+      "sha256": "9fe9f8fb976fd6a7b979c1122e5208b9a3e572b594af74d38bdeb4b426e5a25a",
+      "proposed": 158,
+      "counts": {
+        "candidate_bytes": 4143,
+        "instructions": 1451
+      },
+      "status": {
+        "decompiled": 157,
+        "unresolved": 1
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "c4af0125a75b86b61a26e4cd9b3c0183435548705d21955b1d21cf2543bc7c37",
+          "size": 39642
+        },
+        "disassembly.asm": {
+          "sha256": "2a427c8bec223e347f7ebc3cf2e22b37e2dabf26eb7f70db36eb2a2cd111028b",
+          "size": 51242
+        },
+        "functions.tsv": {
+          "sha256": "774dd339304ff79d8f9fd06e867245c8d77e4a62d1c334db1073c54e2c99b086",
+          "size": 7106
+        },
+        "references.tsv": {
+          "sha256": "6f2d410aa045a27770c758fd07b6f99879bc1a0ffc19105aadc53db564c3e7c9",
+          "size": 14052
+        },
+        "seeds.tsv": {
+          "sha256": "849e9b0aac39b90d6a7423970a24bade699b496c0a3ceacba28fe062ec239f2c",
+          "size": 28232
+        },
+        "source.sha256": {
+          "sha256": "3387296fe297993de26ce323e36a18e181f198e2a544a5f58e7b003872ef9735",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "a103c88252f47941",
+      "sha256": "a103c88252f479414e6d36a37dddd711393bcfc518e3d4817d7c01a6705c9275",
+      "proposed": 3,
+      "counts": {
+        "candidate_bytes": 230,
+        "instructions": 66
+      },
+      "status": {
+        "decompiled": 3
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "7a378e61af647e56ed6240defd786c5cffe6c4fdbad9dbfc4ae91a6fece83522",
+          "size": 2322
+        },
+        "disassembly.asm": {
+          "sha256": "b91e756f25d5239ca390ae1e6cd016051910e75819205e60240fa42074243d61",
+          "size": 2552
+        },
+        "functions.tsv": {
+          "sha256": "70587a291539367d71842eb175f035348e7dbb579f01b595a91040ef2fc77b6e",
+          "size": 188
+        },
+        "references.tsv": {
+          "sha256": "4f447f764d4a4fbfe0103fe4ff7002a854da78b49f49408284ce98941d823e26",
+          "size": 1393
+        },
+        "seeds.tsv": {
+          "sha256": "aa92c240f65c79de42cd6f7100f22f46e485d38b9a558d5e876807d87aaa353d",
+          "size": 1082
+        },
+        "source.sha256": {
+          "sha256": "c7d0d2230f1ace105929601a38f48ed225d7ec49736fc4f0cf1fdc8e578453e3",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "a3a0f90acf62598b",
+      "sha256": "a3a0f90acf62598b29bbe932f4447c3ffd8c5929580e93239e42627282470e87",
+      "proposed": 12,
+      "counts": {
+        "candidate_bytes": 1737,
+        "instructions": 541
+      },
+      "status": {
+        "decompiled": 12
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "66c8ea835063dee714c80e1a72ed78983b0db0aef0bd20b0f4caeea5fc69b4e2",
+          "size": 14249
+        },
+        "disassembly.asm": {
+          "sha256": "d8f8ffc65e9fd93fdca159ce6c619ac84e30729099b12801dd009ca44eee322f",
+          "size": 19774
+        },
+        "functions.tsv": {
+          "sha256": "585ef9798f44c22b36efb419bcb5bdd9e352448706ff04e62072810672c25865",
+          "size": 598
+        },
+        "references.tsv": {
+          "sha256": "b14e96368348b436b759b5f882ace7925713fb1537f0a393bd770bed8ddac646",
+          "size": 6580
+        },
+        "seeds.tsv": {
+          "sha256": "5f287adca86f64e7dd712eb76d1906bebdd494f853842961a8dfb22dd1ebf208",
+          "size": 6315
+        },
+        "source.sha256": {
+          "sha256": "1296f1b30eba574caace49fd4026ca59a4afed7675c4f6839d98f774bfbd204e",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "a8ea6a18ae318bf3",
+      "sha256": "a8ea6a18ae318bf3828c1f5ab6cc0b61b537bbbb3dfec803d5d6507969b3587a",
+      "proposed": 1,
+      "counts": {
+        "candidate_bytes": 8,
+        "instructions": 6
+      },
+      "status": {
+        "decompiled": 1
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "6cefac04bc67f57bf349433f3891d300eeadf919763d152b8d71f08d1f04002d",
+          "size": 1607
+        },
+        "disassembly.asm": {
+          "sha256": "ac6c217f050c4438d874b759fef9fa6ff5e7536657948ac70f2c103756778c65",
+          "size": 314
+        },
+        "functions.tsv": {
+          "sha256": "1803c36014ce2e5a0777da2083ee882a34b5d6e6ba266132a995fae7769db4bd",
+          "size": 97
+        },
+        "references.tsv": {
+          "sha256": "cb886c0e99804cf231523f5e2823aedf8ffb3e20498962ef17b528d1b8e0fe49",
+          "size": 30
+        },
+        "seeds.tsv": {
+          "sha256": "0e6dfd2ef33d46f6e2d37294467e36ec01971175e7a15a701cc0f2ef64079ea8",
+          "size": 329
+        },
+        "source.sha256": {
+          "sha256": "c46a94f3b0c341ec7e594d00c1321a98b5e092de1710242be9a53e7e76e75cb3",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "b11ced01e1deccc5",
+      "sha256": "b11ced01e1deccc5281d5c41e6eab07e99505aca7514c195ed3869afd992a146",
+      "proposed": 172,
+      "counts": {
+        "candidate_bytes": 4569,
+        "instructions": 1625
+      },
+      "status": {
+        "decompiled": 172
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "90f461b5cf07ec825f652533139761a089370d2bc5c9fa1a668669c101a00215",
+          "size": 43365
+        },
+        "disassembly.asm": {
+          "sha256": "16c7ed2b553311552cc7545022ddb73955aa79e92bfb7bebf5dd36dd364d6efd",
+          "size": 57016
+        },
+        "functions.tsv": {
+          "sha256": "9125ee33cac284439e25c6b228fe0aa773b91fbab00aee9783ff8783b9326028",
+          "size": 7685
+        },
+        "references.tsv": {
+          "sha256": "fe5965459e664a1fb8126f6712352ee85c5d956665d489dfbb1ff4009b4d27ad",
+          "size": 15083
+        },
+        "seeds.tsv": {
+          "sha256": "10197352a9e16e49f22fd78719c00632e9bba5fe4c41b153c9c2a2fc6d3c5362",
+          "size": 30963
+        },
+        "source.sha256": {
+          "sha256": "9b6885ed9fcb2629e6ddc5a60f6e9da189e7ab57e28616012d3c66231c8562f3",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "b3d5e7b6287413b6",
+      "sha256": "b3d5e7b6287413b6820c7831481559bc3f01664265c4d6abaa65c981f58e72a4",
+      "proposed": 15,
+      "counts": {
+        "candidate_bytes": 765,
+        "instructions": 289
+      },
+      "status": {
+        "decompiled": 15
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "5119b4ec6fbf20c7c6942177ff29dccdd1ad60491ff16d6790ca205e03e1ad96",
+          "size": 8305
+        },
+        "disassembly.asm": {
+          "sha256": "9cfd66143c046dc7333c7887ba80bfd3322542face4007eb71b2e4e8c4dce1c2",
+          "size": 9991
+        },
+        "functions.tsv": {
+          "sha256": "aa3d0be811a9f754655478708d1e9d02a2cc5833d23c9e5d55644a327cf82177",
+          "size": 720
+        },
+        "references.tsv": {
+          "sha256": "813a6a1104870be2d8efe22006b643edbfda2ae88d2e6caab3333de3225d227f",
+          "size": 4296
+        },
+        "seeds.tsv": {
+          "sha256": "844d539a8244010c011a062ce3aa077d1443847cb01d095528fedc1b9f1ef9f7",
+          "size": 4355
+        },
+        "source.sha256": {
+          "sha256": "b06a19dc4692908614b6194974db5b538038e3b126dd021fb3676d40d3462acf",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "b4df52cfd0cbd353",
+      "sha256": "b4df52cfd0cbd35354a41445e36717d05de565955c9113ef0344742825bc3ce1",
+      "proposed": 5,
+      "counts": {
+        "candidate_bytes": 194,
+        "instructions": 98
+      },
+      "status": {
+        "decompiled": 5
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "4afc35ea194454ae0ccffb1591e658665ecfcdc2170815799447af96710a8d43",
+          "size": 3378
+        },
+        "disassembly.asm": {
+          "sha256": "9e333020c1237808c934085a5bcf8d2243f6b5f6240a103a271fcb6dd0e21714",
+          "size": 3258
+        },
+        "functions.tsv": {
+          "sha256": "8a55f898ef318143f4141db00ab9726a32be17fcdf0e018579cd795834d2668f",
+          "size": 278
+        },
+        "references.tsv": {
+          "sha256": "b12764fe9c871f3e82d3ab21096fdc5980f150363ea414464e8918a035773a0e",
+          "size": 1060
+        },
+        "seeds.tsv": {
+          "sha256": "ecda415d4dad984fa64a2c5572bae7bf9f8ca48197edb6647c7aee811a9f575c",
+          "size": 1534
+        },
+        "source.sha256": {
+          "sha256": "bc2aec19db41c2486aa0b5976f4798f8055d73510be15599f495d46fd0aa32c8",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "b5d59213eaf597b6",
+      "sha256": "b5d59213eaf597b60d7e4b9957ab24f8791965e1b50e38327928ad5f10ba400d",
+      "proposed": 11,
+      "counts": {
+        "candidate_bytes": 1127,
+        "instructions": 431
+      },
+      "status": {
+        "decompiled": 11
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "f5ddcaf7052c83871884fb611799ef2c6eebbbfee4159a91f818fc389a9a96ec",
+          "size": 6908
+        },
+        "disassembly.asm": {
+          "sha256": "fc3dfe69a49361282bcecf2f2a97b4503ac6efbe29202654ef9ee87f06d8e4db",
+          "size": 14324
+        },
+        "functions.tsv": {
+          "sha256": "2656473d786c2e71475ada98c369978bbbd436ba1d979648e26c8b2d86064bcb",
+          "size": 555
+        },
+        "references.tsv": {
+          "sha256": "5dc3cf34289803d1523b2421622a11bbef798881fcb990fea26ccf7f60bef1f7",
+          "size": 5846
+        },
+        "seeds.tsv": {
+          "sha256": "32286b0a3b1026233404754bcd8f5957b7f0b00204dbf38f573f6453ea415de9",
+          "size": 5132
+        },
+        "source.sha256": {
+          "sha256": "cd1c0ce4a587df7bdd5e56b6daf656111a71566e438fa2f8c78003a9c4272db7",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "b6a5f0f53bdc72d5",
+      "sha256": "b6a5f0f53bdc72d5cea82bf2140d0c18042a38c54b19cb144dc92dea01d1cec5",
+      "proposed": 8,
+      "counts": {
+        "candidate_bytes": 315,
+        "instructions": 96
+      },
+      "status": {
+        "decompiled": 8
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "921216da0eb0e1b33a136e37f5c9281b0d3d16905ee1ccfbc28be6d50912c4f8",
+          "size": 4618
+        },
+        "disassembly.asm": {
+          "sha256": "2a38b65b9de5f83899f88757ddeeaa924b95ac1a9097f608d38fddef9034daa8",
+          "size": 3680
+        },
+        "functions.tsv": {
+          "sha256": "1d4620bf2ba376a065c2b831b677a3dcd5a006bf932b07c51e7d1909b9e56bf9",
+          "size": 426
+        },
+        "references.tsv": {
+          "sha256": "eb84a31c31db91947a6277161c954701a8efce1e9b45bdbae867545ba072d7b2",
+          "size": 2050
+        },
+        "seeds.tsv": {
+          "sha256": "dffc4ad07d1151f974758d902c5f75e496908f4d311dcbcb74055c2f9e755445",
+          "size": 1881
+        },
+        "source.sha256": {
+          "sha256": "60fef562af719754236e3e5d93f12c358af656f707df70a870e51dabf26933c0",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "b98700d106621668",
+      "sha256": "b98700d106621668cdd3d5c8e97d3858115760721820aab6f8f35f95363c40da",
+      "proposed": 11,
+      "counts": {
+        "candidate_bytes": 508,
+        "instructions": 169
+      },
+      "status": {
+        "decompiled": 11
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "fe2bee758c05f37f96553cfa5c8495592380411290efbea0b79a6246e0b2a10a",
+          "size": 6872
+        },
+        "disassembly.asm": {
+          "sha256": "5ffc1fbb12223654f4f8fb818cd274892c2fa8e30159b0452edfd63827a057ef",
+          "size": 6245
+        },
+        "functions.tsv": {
+          "sha256": "f1bae036cb6390ea7574b1299a9d318df1257be5f7729803a022e2a8795a52aa",
+          "size": 560
+        },
+        "references.tsv": {
+          "sha256": "b2cffd0104c2eafa79e1c9fbd7ad3f3563c71eb6c42e0bced5c3704b3657e10d",
+          "size": 2703
+        },
+        "seeds.tsv": {
+          "sha256": "fa8f3b8d96f90aec69dfb9cfc2d67d333d6e0b902c436a49fc0c7ecac1605679",
+          "size": 2823
+        },
+        "source.sha256": {
+          "sha256": "d30c9bff8740586093c05c07c868c58542d8ca594de9f59b9acebc0a68ab8e0e",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "bd515ee1c12401ba",
+      "sha256": "bd515ee1c12401ba77c2625b8e439413c1f788380f9135ecd13eaa22141b3e29",
+      "proposed": 3,
+      "counts": {
+        "candidate_bytes": 230,
+        "instructions": 66
+      },
+      "status": {
+        "decompiled": 3
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "91e977225ae0245dcdd0afac23d6078246131d5f4e8f9cbfa50932a640b2f4e5",
+          "size": 2295
+        },
+        "disassembly.asm": {
+          "sha256": "3da00019cdbd44bd1e90bb3ecdc6ed92d5bb869d7f28ec8bc4964ddcc0b1b2a2",
+          "size": 2552
+        },
+        "functions.tsv": {
+          "sha256": "2473ccc8b3af1468a46a09763c454e02eb9b91ceea3243ecfb335a57ef1ad823",
+          "size": 188
+        },
+        "references.tsv": {
+          "sha256": "019738ba5f618d45424f7e0cb9e78b877b62393ba6267372a6bc5095e70efdbf",
+          "size": 1393
+        },
+        "seeds.tsv": {
+          "sha256": "759b78de681fd055609acae8844a58ec5550eeca5b7bc16e8d1ecb4764befd05",
+          "size": 1082
+        },
+        "source.sha256": {
+          "sha256": "7e25969b24a00831ab71cc086ea4d682751cc040aef7c94ab0940ecc561eb1d1",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "bd8f1a63e89e7eb7",
+      "sha256": "bd8f1a63e89e7eb7feb9a462665ab593ad087c1a2c9e60c1b082cf2da62692ea",
+      "proposed": 3,
+      "counts": {
+        "candidate_bytes": 230,
+        "instructions": 66
+      },
+      "status": {
+        "decompiled": 3
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "36fe7fcb65befb60374a7ccf66765b102ef81fc17f6c5467b45a53c79e45ff92",
+          "size": 2322
+        },
+        "disassembly.asm": {
+          "sha256": "c2aed571622d13155093f2ad0ae02ed51e05fb399eb01c7de3636626fcc7fc1d",
+          "size": 2552
+        },
+        "functions.tsv": {
+          "sha256": "112a037ca955aa4676c4631d89eb96f89e100f9da107efd1a581bb5aeff2b612",
+          "size": 188
+        },
+        "references.tsv": {
+          "sha256": "7ab9b18459a4392219c51529ad9613c3337ee91f7a9225d2b50817db0f6d8206",
+          "size": 1393
+        },
+        "seeds.tsv": {
+          "sha256": "6158591183c8752338f724960c953b2f92598aa32ba71b6451fa049f1385b156",
+          "size": 1082
+        },
+        "source.sha256": {
+          "sha256": "44cdbc1a8d00d27b1fee0a530b70750d56ba15e3a3a3a6a878519d36b379ebad",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "bf7b70a8241a33e0",
+      "sha256": "bf7b70a8241a33e0eea261b8a7b64b49e45413396f308cae6aee75f70564fd1f",
+      "proposed": 2,
+      "counts": {
+        "candidate_bytes": 20,
+        "instructions": 4
+      },
+      "status": {
+        "decompiled": 2
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "29b26ba07ca8de814c55a86b65103125272a1bc40466c403edbf45e46f2656c6",
+          "size": 666
+        },
+        "disassembly.asm": {
+          "sha256": "f1fb40711d353a89503bc5d34112700a4d9ccbc5fd349497ef72146bf3c4ca77",
+          "size": 333
+        },
+        "functions.tsv": {
+          "sha256": "278b33985ce35b5377cbf84d2d897f7eca8a0d209a80402c39da9a4d7ec456f4",
+          "size": 142
+        },
+        "references.tsv": {
+          "sha256": "3acba43bb8e66d8424031dd88062bdcc9da01cf4d31f7b2b7f4bcb3d256a06f5",
+          "size": 182
+        },
+        "seeds.tsv": {
+          "sha256": "6866bd84673b61e74a07d3918950a05f27d325a0ead92ef6c2d11742ab3931f8",
+          "size": 406
+        },
+        "source.sha256": {
+          "sha256": "4c825295fc124c9a00230f2cd2c72b7c8a84906eade32018f7c2770123cd80d1",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "c247522f704ff56d",
+      "sha256": "c247522f704ff56d52ddfdc5979969777215601d9f875ae8e14534374c36295b",
+      "proposed": 174,
+      "counts": {
+        "candidate_bytes": 4763,
+        "instructions": 1705
+      },
+      "status": {
+        "decompiled": 174
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "d4170719399bd20d4f6e269637c21c600b7b744674d5fba8e0dd3b7e778657e0",
+          "size": 45910
+        },
+        "disassembly.asm": {
+          "sha256": "53883b0a4264115103ea0ceb264485ef1aeb5d948e99dcf014c5f60a5070d506",
+          "size": 59715
+        },
+        "functions.tsv": {
+          "sha256": "673191f458d6df44cd825ad4871066674c9b2e9a711703ce7c27779fbe244ecb",
+          "size": 7777
+        },
+        "references.tsv": {
+          "sha256": "bc7dd294b689354ca076a2e3412d3bf2597e9a2bb47d4ddd643cbf437a877339",
+          "size": 15885
+        },
+        "seeds.tsv": {
+          "sha256": "daac527f09fde7801621cdd78f5f7e7722fce31010b7e3e0e5976b90bdf1d60e",
+          "size": 31871
+        },
+        "source.sha256": {
+          "sha256": "409368f1b60300bb172ad6ac23de41569c09ec0a88c03b04f318007fd3c5a527",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "c2ab2a4322482c1f",
+      "sha256": "c2ab2a4322482c1f8e346fe8ee6ed68fcd56c0955859333eaaa90fba8816b82f",
+      "proposed": 3,
+      "counts": {
+        "candidate_bytes": 230,
+        "instructions": 66
+      },
+      "status": {
+        "decompiled": 3
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "9539fc313df497f83d98feebc191cb22fe33e1ca99174451deda6e9b858daf82",
+          "size": 2322
+        },
+        "disassembly.asm": {
+          "sha256": "e562b0141e334211b397246a19614c4978fe97e406f99b768bb1b773f5895503",
+          "size": 2552
+        },
+        "functions.tsv": {
+          "sha256": "1e3ff00086fa0167fb52b2d2a666afb419679a3eb81a0ad6e9a023e757dffe5b",
+          "size": 188
+        },
+        "references.tsv": {
+          "sha256": "dc0dcf826f78df7bd825771dac6282bc8ce5ee57c4ba00975fc8c13152b3fa10",
+          "size": 1393
+        },
+        "seeds.tsv": {
+          "sha256": "fcfbfa78de3da82444fc5ae13ed7ccbd044dbae68c6b40710118f7974e5dad13",
+          "size": 1082
+        },
+        "source.sha256": {
+          "sha256": "720aa4ca37942671704b63f1212d04652b6265d4dc68a1b870eb47120382375e",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "c5b1170844bb1dea",
+      "sha256": "c5b1170844bb1deac4352e529305951decb5f3ed74463da0e6e001db7697513b",
+      "proposed": 1,
+      "counts": {
+        "candidate_bytes": 47,
+        "instructions": 17
+      },
+      "status": {
+        "decompiled": 1
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "d6cbdcc9895b86472b3d2c50a18851ea02d0a1973ef78372a40c545e9d92157f",
+          "size": 502
+        },
+        "disassembly.asm": {
+          "sha256": "bb76bbae524dbfa4a28a49bbd573cfe57e30e01cc7d0c846c5cebb0e4bed4c2b",
+          "size": 718
+        },
+        "functions.tsv": {
+          "sha256": "f4403f554929333674cd0038f861472ad005f6374ce81b811fdc27116a6ed07f",
+          "size": 99
+        },
+        "references.tsv": {
+          "sha256": "651b7fc5f79ebddc6e89e604afbde7c9593d43eb343fc39712d84911bd66d275",
+          "size": 144
+        },
+        "seeds.tsv": {
+          "sha256": "8b0db2c10754a41395d20dee069b0ead53631c8584f6a6dc01fd7ac04003cf39",
+          "size": 430
+        },
+        "source.sha256": {
+          "sha256": "38d02a65cd665caf539ba238e3164a17e0663a2d940974639c07f59e10009c13",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "c5fce2284dc5b798",
+      "sha256": "c5fce2284dc5b7980a6e6915d955fb51ebc96b9e86013e3dc4a95c764264363f",
+      "proposed": 6,
+      "counts": {
+        "candidate_bytes": 404,
+        "instructions": 132
+      },
+      "status": {
+        "decompiled": 6
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "914096305364c2ee72eee28bf3bce7b7ce80c6eba1b15d7a8103d2e2b8a63f52",
+          "size": 4398
+        },
+        "disassembly.asm": {
+          "sha256": "b628b276143b80396d6630e29a9aac9664e7315255884e42ba1f07ffa7cab51a",
+          "size": 4919
+        },
+        "functions.tsv": {
+          "sha256": "48380b4bde06599c5057a3235928335ea5bba777648ede4ffe07786141d8c79b",
+          "size": 322
+        },
+        "references.tsv": {
+          "sha256": "1c13d869d3f3c5fdb8654369a1f15022d7cdf54db750e56c0225556db2cf13de",
+          "size": 1851
+        },
+        "seeds.tsv": {
+          "sha256": "d3000be349ac5979d9527600303a72e76fbe6df6251ecc8cdc7496d84bc59a0d",
+          "size": 1984
+        },
+        "source.sha256": {
+          "sha256": "3e08957aff19dc96160ba451e50f0dae7d05b750233d495dd6ab937f90771417",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "c9309ed5a331c081",
+      "sha256": "c9309ed5a331c0819a30712c01a7986b312a86f977e936d86c1ca1a03c6d2ff5",
+      "proposed": 11,
+      "counts": {
+        "candidate_bytes": 704,
+        "instructions": 218
+      },
+      "status": {
+        "decompiled": 11
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "1a6e9f51909b13556943a490a21470794f508390040cef46f903ece288c883ae",
+          "size": 7635
+        },
+        "disassembly.asm": {
+          "sha256": "ac1d8073abbfc048ea3521db675970af63c6ac6fb98f1fcfc34f079499cc57a8",
+          "size": 8057
+        },
+        "functions.tsv": {
+          "sha256": "a3bafd69cdbe133a8a4b9ace4cd81fc11e83dc8301790017ef959082ec910d5f",
+          "size": 563
+        },
+        "references.tsv": {
+          "sha256": "573e94528687c225eba20969482e0d0e9164f048a41fc410ba7a8e6f31d35737",
+          "size": 4088
+        },
+        "seeds.tsv": {
+          "sha256": "5fc64f7c30daa4e3baf46e9544315b486264c99e2e6307d73aa5566efd97b907",
+          "size": 3259
+        },
+        "source.sha256": {
+          "sha256": "27a86b1b662950ddebbe497343018c594e94a70397a1dee3b55e91a43cb96606",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "cc2ecfee399d159f",
+      "sha256": "cc2ecfee399d159fb972f826906ca400df35f39646451ffa73174441a82d7de0",
+      "proposed": 569,
+      "counts": {
+        "candidate_bytes": 39602,
+        "instructions": 13761
+      },
+      "status": {
+        "decompiled": 567,
+        "unresolved": 2
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "1378dce72fb68149f3f60cb496d5ed59a11f216633f2c0842ce981d823a6253d",
+          "size": 302150
+        },
+        "disassembly.asm": {
+          "sha256": "f5d01aeaa9141f3adfbf0307786bf7770b20be7376cd41f687dd2ba8c622a1c9",
+          "size": 491490
+        },
+        "functions.tsv": {
+          "sha256": "c67e26fa4e39b775ea053e597d2bece996f07812f069a10f2c07fec99a12e83d",
+          "size": 25906
+        },
+        "references.tsv": {
+          "sha256": "6e33a570dcea6c4f6ab2ff9306d5b883abf4278d98d3da7947c251e6eaea8e9a",
+          "size": 167860
+        },
+        "seeds.tsv": {
+          "sha256": "e2d4d7d1bc5d96d606ccdcd010934b8d853d536fabfcb23e7f623b774c84bc85",
+          "size": 180352
+        },
+        "source.sha256": {
+          "sha256": "7e2a8606d9fa777092a9799ba18038ce8c452964a7cd8fb59fa471cc707a7517",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "cd1ea7ab88bc2a3d",
+      "sha256": "cd1ea7ab88bc2a3d8fe730e3cca18c0e3318620801222fa56ed802602a908472",
+      "proposed": 90,
+      "counts": {
+        "candidate_bytes": 1993,
+        "instructions": 674
+      },
+      "status": {
+        "decompiled": 90
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "78f6d8f919fecb4c55ea871354ccec6a2503deca4b36436a52920edb72759010",
+          "size": 23495
+        },
+        "disassembly.asm": {
+          "sha256": "6ef229a064b83b5105b622915c5f44a561c38af55113c8d0984149846be4ceca",
+          "size": 24165
+        },
+        "functions.tsv": {
+          "sha256": "5284c9eb4a7681a50149d854eb35bcaa57cd73f736b3655e6b0251e47375c26a",
+          "size": 4041
+        },
+        "references.tsv": {
+          "sha256": "07d19bc9769830d10beb1c974d2795f92f88a394eff36c8392a8260d2fb095c0",
+          "size": 8610
+        },
+        "seeds.tsv": {
+          "sha256": "16686807739edcda539cbcfce123a42d9f3422cf7a9a96a98a000d8b3a678f33",
+          "size": 14317
+        },
+        "source.sha256": {
+          "sha256": "e414a5d8cfeba570af449e2310afe9ae5cc1906d5de1d3c73624c02b6a6091b6",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "cfad58b95dc2851e",
+      "sha256": "cfad58b95dc2851e7d55bac3ba39e211dd94308181833c93d636ce5d213e7ad1",
+      "proposed": 8,
+      "counts": {
+        "candidate_bytes": 334,
+        "instructions": 103
+      },
+      "status": {
+        "decompiled": 8
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "3a1811ac9d21ca450cb56a30c609c2d6482567c0ad0f8ac78da3f1da43077301",
+          "size": 4796
+        },
+        "disassembly.asm": {
+          "sha256": "9504700160d41954e80995e5a10b451d898fadbe303185e01661f50ab20b9dc9",
+          "size": 3878
+        },
+        "functions.tsv": {
+          "sha256": "9a463080a50149cf990c16342767b7cfce0fcce2ead8f0c219d79db3e18e539a",
+          "size": 426
+        },
+        "references.tsv": {
+          "sha256": "271c3b444770e22e12da3718fcae5e4a5e76b4151ce94646438fe41feb83bda4",
+          "size": 2245
+        },
+        "seeds.tsv": {
+          "sha256": "b8570a5915b3f80862e798afd4cf59413a08613cf115400f0530a822739bf078",
+          "size": 1921
+        },
+        "source.sha256": {
+          "sha256": "73c6c26dfb8be19c487c47dea5a41fddbafada959d7176ce109b69d7b59a36ea",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "d259f69301227d76",
+      "sha256": "d259f69301227d767b49da99ccf0cc2cd011c8bdb6638b9749824f737f144f9a",
+      "proposed": 3,
+      "counts": {
+        "candidate_bytes": 230,
+        "instructions": 66
+      },
+      "status": {
+        "decompiled": 3
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "228014f469b332f72168e18d8706e3b40f6aeeb41d7d2cf0335b596cef609811",
+          "size": 2322
+        },
+        "disassembly.asm": {
+          "sha256": "fcceba720989eb582333e2d706b574ffd3b0816603e50a874a66d346fe5d1ba6",
+          "size": 2553
+        },
+        "functions.tsv": {
+          "sha256": "39d3da0d66aad09d873fa91229c354c7cd8cec89c3953535df63c2b0d388f07a",
+          "size": 188
+        },
+        "references.tsv": {
+          "sha256": "7306f7830536067fab92410c10297c15a249eade3b4b4d67e13724ea36f767a7",
+          "size": 1393
+        },
+        "seeds.tsv": {
+          "sha256": "4a8b728f13caa03bdee1bdb176708fa26f3e42bcb9daabc01ad3c38a528389da",
+          "size": 1082
+        },
+        "source.sha256": {
+          "sha256": "c5ae043218579499aed8ef41c5b2b72eae4fc894a7a74a60d94a0c879180035c",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "d5a7a262ee3d6b86",
+      "sha256": "d5a7a262ee3d6b868760bd4165136ef4804193c1b6161468a3ae7966d39e33a3",
+      "proposed": 172,
+      "counts": {
+        "candidate_bytes": 4569,
+        "instructions": 1625
+      },
+      "status": {
+        "decompiled": 172
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "90f461b5cf07ec825f652533139761a089370d2bc5c9fa1a668669c101a00215",
+          "size": 43365
+        },
+        "disassembly.asm": {
+          "sha256": "e37bef1d03fb378b9162bc96de8b9c9f0d4683c9b5d7bf7f0cf0c4f9d456ea89",
+          "size": 57012
+        },
+        "functions.tsv": {
+          "sha256": "9125ee33cac284439e25c6b228fe0aa773b91fbab00aee9783ff8783b9326028",
+          "size": 7685
+        },
+        "references.tsv": {
+          "sha256": "fe5965459e664a1fb8126f6712352ee85c5d956665d489dfbb1ff4009b4d27ad",
+          "size": 15083
+        },
+        "seeds.tsv": {
+          "sha256": "10197352a9e16e49f22fd78719c00632e9bba5fe4c41b153c9c2a2fc6d3c5362",
+          "size": 30963
+        },
+        "source.sha256": {
+          "sha256": "9d4dca2d5dbfb95bf0aed5dcb53132e2b13d515065b1dbfceebd2be7757318ec",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "dd3faa807bc31859",
+      "sha256": "dd3faa807bc31859dd4c2fefff7def3fce43f8a46e752798f9ceff293c4b5aa6",
+      "proposed": 8,
+      "counts": {
+        "candidate_bytes": 334,
+        "instructions": 103
+      },
+      "status": {
+        "decompiled": 8
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "b064b1c3aa668a7b95f4d723b277ef5975df30f0b90b7b181b9a42146b18c059",
+          "size": 4796
+        },
+        "disassembly.asm": {
+          "sha256": "5f455ddba03c52dfa9f5a312fd4798831ed3013071e8fdc239afcdeb9bc06e9b",
+          "size": 3878
+        },
+        "functions.tsv": {
+          "sha256": "9581a53bbcb07b1e78c60aee32af2c13e59389586854dabd80d53b7b4cd85784",
+          "size": 426
+        },
+        "references.tsv": {
+          "sha256": "fd7ec2e7ed5a0144e8390becd62485e4b3d4b7b64de60bccaf3b0f8795a0f1bb",
+          "size": 2245
+        },
+        "seeds.tsv": {
+          "sha256": "452d427f8529aafbe71a3c5defc9931e51809d6be542c3b57e09cf075cbcc450",
+          "size": 1921
+        },
+        "source.sha256": {
+          "sha256": "47484be8829292fca3a6fc94e5be2e0330f7520d94fd10cb71f924547e3f7bd8",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "dd72a260a01d177b",
+      "sha256": "dd72a260a01d177b29febabb894e3e7ed9458204a2d645c1b69b17f4e9676928",
+      "proposed": 1,
+      "counts": {
+        "candidate_bytes": 8,
+        "instructions": 6
+      },
+      "status": {
+        "decompiled": 1
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "953d5e429e7142f906692492ab46ad26ed4bf37e5b0f0ec608ccde937b4fdee7",
+          "size": 1607
+        },
+        "disassembly.asm": {
+          "sha256": "ef2def739fb86d31a70978c55c123f24f3f22f8a3669007e4cb8fe4d0fa6edf8",
+          "size": 314
+        },
+        "functions.tsv": {
+          "sha256": "0294a9c57f2337f14f2676159c4dea826ba001c21b7a0ea010727ece35b8be2d",
+          "size": 97
+        },
+        "references.tsv": {
+          "sha256": "cb886c0e99804cf231523f5e2823aedf8ffb3e20498962ef17b528d1b8e0fe49",
+          "size": 30
+        },
+        "seeds.tsv": {
+          "sha256": "d502efe5e7991ab687f33f8eee74d4f06776907d9f0c9fd3912f0fabdcfd89a8",
+          "size": 329
+        },
+        "source.sha256": {
+          "sha256": "b68bb95e96421c3a2774fccf1a39342c5f71cf8b53452225b4d0b4e6686c8ccd",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "df9f2aab7f7119f2",
+      "sha256": "df9f2aab7f7119f214c5d743d961fde4bf324f19011fbbb7e9cf666856fba0ba",
+      "proposed": 15,
+      "counts": {
+        "candidate_bytes": 2142,
+        "instructions": 806
+      },
+      "status": {
+        "decompiled": 15
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "b673bbf3eb7477578c7faa5fba91f469d5542e14755f716fb43d5945cf11ddb0",
+          "size": 13383
+        },
+        "disassembly.asm": {
+          "sha256": "8ee8f527bbd00ecbc943be24bb27c84cb08b906feaa3fa692ab04f25eaa55444",
+          "size": 25893
+        },
+        "functions.tsv": {
+          "sha256": "796e8f2a1bbd8a28fa1c8871487530fc7f616d819b25d39923aec709a79dbac3",
+          "size": 744
+        },
+        "references.tsv": {
+          "sha256": "9a1c119168d8759cc9a7ce55b94155310bc74d2a90eda7dc5e0bae258b3885e8",
+          "size": 8288
+        },
+        "seeds.tsv": {
+          "sha256": "56123f16cceb89c52d5d12a98e8e209a6ea7bfc1674a15a3e4be05ca418fe042",
+          "size": 9009
+        },
+        "source.sha256": {
+          "sha256": "3376f2d40d50804fa00db42f3bd4435157eb517cafa736492989fb4cabd2d759",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "e86510607bac6511",
+      "sha256": "e86510607bac6511ab8268ab0848e14996fd7ebf921231dbdd64c2afc31872d5",
+      "proposed": 17,
+      "counts": {
+        "candidate_bytes": 589,
+        "instructions": 181
+      },
+      "status": {
+        "decompiled": 17
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "d415bbf5eec8062197a86978a187d44835e05071ce5ed171ad49afa9f5d8d1bc",
+          "size": 5058
+        },
+        "disassembly.asm": {
+          "sha256": "38289096639ff47e8484e6ada45d712bc4aa704c67d6dbd3610e3cea18f38f3c",
+          "size": 6707
+        },
+        "functions.tsv": {
+          "sha256": "fa06513e3acb06e481c9c5ef093737731c3f2c0a5c192fd0e5bbcb2a6d1502c1",
+          "size": 809
+        },
+        "references.tsv": {
+          "sha256": "780bb00e5dee48ef0f2c76f47c53c288ef31d425bcffbfd9f7b3561884070789",
+          "size": 2876
+        },
+        "seeds.tsv": {
+          "sha256": "0713e0a7045e72fa66d72c6b6834d8f947c8eeee3c5b62c496e4685134cb2ca6",
+          "size": 3499
+        },
+        "source.sha256": {
+          "sha256": "2c696d90efe9d28be2d40e2f26fec0178a814fb326a5f33e258313c4b18f5cfb",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "e8f1dc3ea822feeb",
+      "sha256": "e8f1dc3ea822feebd10cf6a3cf8b88078803bd1c336aaeaeb0e65c64a11f5351",
+      "proposed": 8,
+      "counts": {
+        "candidate_bytes": 334,
+        "instructions": 103
+      },
+      "status": {
+        "decompiled": 8
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "d10837031219b3b22661ffe6f969f0e87bc0d12c433e67ca967b69e25cfba5e2",
+          "size": 4796
+        },
+        "disassembly.asm": {
+          "sha256": "d1297707d17d3857a3941fed1b553a2d0ddc7142b4a5a3159d8a452efc8290f6",
+          "size": 3878
+        },
+        "functions.tsv": {
+          "sha256": "69f3cce63f9c4e6399b027b51d60187da1f460cb5922a9938ce03b35a476fcd1",
+          "size": 426
+        },
+        "references.tsv": {
+          "sha256": "c6eae181a01cde9f021672a7dc3fd8f83dfdbd37c55e2df5e6d0d726659584e9",
+          "size": 2245
+        },
+        "seeds.tsv": {
+          "sha256": "5fb327de71f1b1455de6ff39d1408fb205ac8d46c60c319ba00be65100a0daf0",
+          "size": 1921
+        },
+        "source.sha256": {
+          "sha256": "7ae8cbab4671053f677109fcf720b871f3ce5ddcc451ac82feff37b4b3d3be55",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "ea06bc93a2f3c21d",
+      "sha256": "ea06bc93a2f3c21d23a27e0cfb2a62f8fc3bf444ee77f785e29fda939bac3318",
+      "proposed": 17,
+      "counts": {
+        "candidate_bytes": 1856,
+        "instructions": 572
+      },
+      "status": {
+        "decompiled": 17
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "4825a42f8cab4073feb7facf5959ae5f7323a429843a01ca0b44610bdf67adc8",
+          "size": 15903
+        },
+        "disassembly.asm": {
+          "sha256": "2b225670e67cd9ee7576a59c5263253ec243c99042a8f49ec0df7f14ab71c630",
+          "size": 20848
+        },
+        "functions.tsv": {
+          "sha256": "b0ebd7f8de9cfa5d419fc5efad031818a8f545fd014853dded0d54841ca55e1c",
+          "size": 834
+        },
+        "references.tsv": {
+          "sha256": "a3eea5faf0411a7fd38ad6afd2d5559bf9655b222aff669077bb34ffb05d820e",
+          "size": 7956
+        },
+        "seeds.tsv": {
+          "sha256": "6a8ce344b4ff8880544a579658728bf5c62b4a3ba3cdb4866d514e987e7d1fb6",
+          "size": 7116
+        },
+        "source.sha256": {
+          "sha256": "9ed9ceeedbaf30717f27a6110319ccbe7c4999c43cd6651db44f47ae248785d0",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "ea55c34a14e8428a",
+      "sha256": "ea55c34a14e8428af50d1c77892a4036164ea6dde1c5d5abdeb3461c32a339be",
+      "proposed": 3,
+      "counts": {
+        "candidate_bytes": 230,
+        "instructions": 66
+      },
+      "status": {
+        "decompiled": 3
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "36fe7fcb65befb60374a7ccf66765b102ef81fc17f6c5467b45a53c79e45ff92",
+          "size": 2322
+        },
+        "disassembly.asm": {
+          "sha256": "bd9ba68160ba70fd690c74b408d1dd21fc29c312e0cf9f064f1cf788f6d3faf4",
+          "size": 2552
+        },
+        "functions.tsv": {
+          "sha256": "112a037ca955aa4676c4631d89eb96f89e100f9da107efd1a581bb5aeff2b612",
+          "size": 188
+        },
+        "references.tsv": {
+          "sha256": "7ab9b18459a4392219c51529ad9613c3337ee91f7a9225d2b50817db0f6d8206",
+          "size": 1393
+        },
+        "seeds.tsv": {
+          "sha256": "6158591183c8752338f724960c953b2f92598aa32ba71b6451fa049f1385b156",
+          "size": 1082
+        },
+        "source.sha256": {
+          "sha256": "a897dfd9497f394ab7c3d6ba9cf59e948b6544fdd36e5d165fd341fc6ed8cc50",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "eb0107f70dbd1b52",
+      "sha256": "eb0107f70dbd1b52e93a267b0e0e6e06dc537446721fd1e608793819483b96fc",
+      "proposed": 8,
+      "counts": {
+        "candidate_bytes": 334,
+        "instructions": 103
+      },
+      "status": {
+        "decompiled": 8
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "97e898bc0ae4742e8166610c85ba7abfb40d8c9bbdd59b7865bde5c7676f9957",
+          "size": 4812
+        },
+        "disassembly.asm": {
+          "sha256": "7d28d4feb5d7f029a08c13a9ff77eb2e7cc1f4ae072c0046d09399c6ce05d461",
+          "size": 3877
+        },
+        "functions.tsv": {
+          "sha256": "2443c7db246d80ce21bc6d25f1e95d4de1642480e753e50036a831ff7035324c",
+          "size": 426
+        },
+        "references.tsv": {
+          "sha256": "0ce23aca4a83dee1fda21d195bf54627d27183386f9aa7f0557b5c09d1eb0432",
+          "size": 2249
+        },
+        "seeds.tsv": {
+          "sha256": "cd2729bfd30cacf815e8711042eb1fbdb76815b53522ffb0b84bb6173b804e8b",
+          "size": 1921
+        },
+        "source.sha256": {
+          "sha256": "53e5ffd8da06823a034e15cb9786a4ebe6f2174eeefd2ca3e5634327a134b729",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "eb9bef7aa68f7a65",
+      "sha256": "eb9bef7aa68f7a65d1276eb6183a3a951bb627227565d273ab098fecf37a86f0",
+      "proposed": 8,
+      "counts": {
+        "candidate_bytes": 251,
+        "instructions": 78
+      },
+      "status": {
+        "decompiled": 8
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "dbc166ddbc480554cce4b38e70176e7e880be1d69f1973bf6f2461f72d6f8cb6",
+          "size": 4216
+        },
+        "disassembly.asm": {
+          "sha256": "0a5c5370b6682f9a93ae49a12608c593193632ee17658e41b654c89c308ef6af",
+          "size": 2983
+        },
+        "functions.tsv": {
+          "sha256": "e4a1bec729bf2cacfbe06395f4d61e2a87608f216f0507d3fc9730075b0dd077",
+          "size": 424
+        },
+        "references.tsv": {
+          "sha256": "9b37708ace7e77e86a13a3f5f28f86d8667008e2d16e9ddda555400bdf9dc517",
+          "size": 1706
+        },
+        "seeds.tsv": {
+          "sha256": "2ba100bfa8d32c704828415d2172a95d9afca9262b89e912eec5da7a99b29604",
+          "size": 1704
+        },
+        "source.sha256": {
+          "sha256": "a77c4c82b98bbc927a7287f7fa1f6b996e29b7bed3e0ec9a0c0d1884dc0645f0",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "efc0aa9d5244a917",
+      "sha256": "efc0aa9d5244a917a4e4ef5f54bb3019cc39fca1e89bbecc269adc687d39a811",
+      "proposed": 10,
+      "counts": {
+        "candidate_bytes": 420,
+        "instructions": 141
+      },
+      "status": {
+        "decompiled": 10
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "0899db057bf6a3dcf409d3d484e7e8c41b397ee3ca6c19b7827484d0277c7724",
+          "size": 6127
+        },
+        "disassembly.asm": {
+          "sha256": "7d9be99d72ca931c56f0ed7b8cd3dd88aae5e43030c54e8f566d99140ebbbf7e",
+          "size": 5243
+        },
+        "functions.tsv": {
+          "sha256": "d568274971b0d17a23e67c573f8532e8424db2dc124e315ba07f5dd0ffe93626",
+          "size": 515
+        },
+        "references.tsv": {
+          "sha256": "9063a021c01a6c35f15c00186e99d36fb7445795e6cb8bb00eb8fbfad44916eb",
+          "size": 2164
+        },
+        "seeds.tsv": {
+          "sha256": "ecf8d78a8ac8b38d46f2b349d586cae20567c8b57d133d1567d537d40e785f16",
+          "size": 2478
+        },
+        "source.sha256": {
+          "sha256": "758ce0945e90179c57b0da3cee52bec6416f5c1bed8bdfd2bdd10ae133f50836",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "f0a99347011eebb5",
+      "sha256": "f0a99347011eebb583f1db10579ff1ba7840ef230be651d0af8ce43c921ce4db",
+      "proposed": 10,
+      "counts": {
+        "candidate_bytes": 420,
+        "instructions": 141
+      },
+      "status": {
+        "decompiled": 10
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "0899db057bf6a3dcf409d3d484e7e8c41b397ee3ca6c19b7827484d0277c7724",
+          "size": 6127
+        },
+        "disassembly.asm": {
+          "sha256": "c4603947bfa73ff177e557b20ce92e28bc6514d62e823fe5595cb0cda9d27455",
+          "size": 5243
+        },
+        "functions.tsv": {
+          "sha256": "d568274971b0d17a23e67c573f8532e8424db2dc124e315ba07f5dd0ffe93626",
+          "size": 515
+        },
+        "references.tsv": {
+          "sha256": "9063a021c01a6c35f15c00186e99d36fb7445795e6cb8bb00eb8fbfad44916eb",
+          "size": 2164
+        },
+        "seeds.tsv": {
+          "sha256": "ecf8d78a8ac8b38d46f2b349d586cae20567c8b57d133d1567d537d40e785f16",
+          "size": 2478
+        },
+        "source.sha256": {
+          "sha256": "ba9d88eddf526dffbfa4c1f6db70ccc7fedcbcd0e4cc0995625b2f3a61fda262",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "f37224c1fcdcc8d6",
+      "sha256": "f37224c1fcdcc8d6b4c2ed8480a5adf6b514415f59f3a30338feaa479d694024",
+      "proposed": 7,
+      "counts": {
+        "candidate_bytes": 506,
+        "instructions": 168
+      },
+      "status": {
+        "decompiled": 7
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "50dfe05374b3749784e88085ab009bcb83170fb5f9ee5480642b2297ff6d9015",
+          "size": 4879
+        },
+        "disassembly.asm": {
+          "sha256": "987aeb3b83b733feb957d85d12701b037d55eec34fc173672ce576ceb91d9de7",
+          "size": 6168
+        },
+        "functions.tsv": {
+          "sha256": "5b5ca931755e5392351f75ea218289267f08d8080a0e6cc6387280c73ae9aa30",
+          "size": 368
+        },
+        "references.tsv": {
+          "sha256": "615e89094df877b5e11cc810d71ce011501f3751624a7ca5c534a959979a0c78",
+          "size": 2329
+        },
+        "seeds.tsv": {
+          "sha256": "7073db2691d41a11f9d051ab23a32f7dc33f3630bd7f42f36379cf6b57e66420",
+          "size": 2402
+        },
+        "source.sha256": {
+          "sha256": "9ddc3f20890385f1ba1262ac6b873cb0f80e210debdfae6c455e7dc34bfde80d",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "f58f69cbe03fe7fd",
+      "sha256": "f58f69cbe03fe7fd88f9711957c223ded7a14ecc8e66c51c344e5dee45bfea97",
+      "proposed": 3,
+      "counts": {
+        "candidate_bytes": 230,
+        "instructions": 66
+      },
+      "status": {
+        "decompiled": 3
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "d3dc1d598155ff47cffce67e72ffede656321e97d808d88ab6061f64ab044268",
+          "size": 2341
+        },
+        "disassembly.asm": {
+          "sha256": "9942c1672f6b22ade67c6e05f2abd5c8da43b298dc3ffed3a46fa23e47040a14",
+          "size": 2551
+        },
+        "functions.tsv": {
+          "sha256": "d6b67cb52e0d13072ee88f1d855d42157ee6877fa89d3df847291fb8fa7b305c",
+          "size": 188
+        },
+        "references.tsv": {
+          "sha256": "536837b040d5254b9d4c89272d3a889b17e47c534101ca6dd6f49bd9d2e27647",
+          "size": 1410
+        },
+        "seeds.tsv": {
+          "sha256": "89e60f899100a9677afce6119ed4ec07661de9e6049820fe585cf16d5f9e70aa",
+          "size": 1082
+        },
+        "source.sha256": {
+          "sha256": "42ccc333da4d72463d63e96fb4b13d6938a8d1ecf9fa0943c3dbddd9fc5114ce",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "f5ad1a1d9d507dea",
+      "sha256": "f5ad1a1d9d507dea3b134ec6879ee81d3fe63bcb52b373c9e1c73258550b73b3",
+      "proposed": 3,
+      "counts": {
+        "candidate_bytes": 230,
+        "instructions": 66
+      },
+      "status": {
+        "decompiled": 3
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "f8341cedbea44823cb67e23f5c1055b8e521fac4f492e972b93fe366537d6bee",
+          "size": 2322
+        },
+        "disassembly.asm": {
+          "sha256": "c77bb445e9016ff6faeaa10b0d9a0a349625b0bcc59691d78689be3bbe3bc8a0",
+          "size": 2553
+        },
+        "functions.tsv": {
+          "sha256": "0f72bd9e7a7bdd0bf3ea4c6c04a505892af5fe09abda9b2995721981b2b3ad8f",
+          "size": 188
+        },
+        "references.tsv": {
+          "sha256": "90e0617d08a95481f9428d678d8b837c38da42d7ada89e879c08bc050ec1151c",
+          "size": 1393
+        },
+        "seeds.tsv": {
+          "sha256": "ce67b0137a9d3ae438ccefde2051a0ffa123c573ad533813cbd5b0616eb94f79",
+          "size": 1082
+        },
+        "source.sha256": {
+          "sha256": "20d0fed39c0c9529b84889f9f2655945b9930f39749daa6b0f6d01be73a3d813",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "f63d3d96683d460d",
+      "sha256": "f63d3d96683d460d557768aeba01340a163ccc916effa64f36bbfe45bfa33604",
+      "proposed": 9,
+      "counts": {
+        "candidate_bytes": 798,
+        "instructions": 216
+      },
+      "status": {
+        "decompiled": 9
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "b6d030e482f4242e231da3f324f6a40af96e1b14dd4f10969ba652996483fde1",
+          "size": 7705
+        },
+        "disassembly.asm": {
+          "sha256": "04904a58f00a4acde7818d618846706cbacae321e8ed10d36e4918fadbd0a905",
+          "size": 8890
+        },
+        "functions.tsv": {
+          "sha256": "b014d77cf20be10180f517f41e4f7de897fbe9842c50a92dee4fe8164602e44a",
+          "size": 464
+        },
+        "references.tsv": {
+          "sha256": "7d6a626fe97b7da0fe8abd491ab6d249f5018e98f28fe9200d55cbf16dbfef87",
+          "size": 106
+        },
+        "seeds.tsv": {
+          "sha256": "adb0dd581313e82d6ca3c2c67eff05bcca6a24fc99db642d2397b0fc1bd670dd",
+          "size": 3117
+        },
+        "source.sha256": {
+          "sha256": "33c4dea6b13ed10660071fbd646083514e31f16f2b6ba2c0709402c82b1b5038",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "fbc685e0f4de317a",
+      "sha256": "fbc685e0f4de317a178e12d4b548331dab40607be77be2b1c53b9c5bbebabeaf",
+      "proposed": 143,
+      "counts": {
+        "candidate_bytes": 9063,
+        "instructions": 3172
+      },
+      "status": {
+        "decompiled": 143
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "b442fd283baf1e8c232896236163a258d4b589de58908e6695e0fe2decc0ae50",
+          "size": 75236
+        },
+        "disassembly.asm": {
+          "sha256": "9763c03e95f6ae9777566e49dba295253edddd75df849d28403660fdbb74bf9c",
+          "size": 112477
+        },
+        "functions.tsv": {
+          "sha256": "dd7d288e38691400aee5ee0982cc1f8c1b16cfdb97b0fcd3cf377a89823758f5",
+          "size": 6563
+        },
+        "references.tsv": {
+          "sha256": "d4d1095bb8e6aa8d6c29d42450187d620f2593c691f3e3e17c8847e44cb47b71",
+          "size": 41353
+        },
+        "seeds.tsv": {
+          "sha256": "8111dd3ed17b90d25f7de25376ed684f9ac5630d9b08a4d4cf148107caa9c9e2",
+          "size": 42933
+        },
+        "source.sha256": {
+          "sha256": "5019b7c76a2b42869559b01f46c93bfad273413c7242b60a9cedbcbe83fb34c5",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "fef8b30d01052906",
+      "sha256": "fef8b30d01052906a0ad695214b22b5122b0e2225d50341dd2c22f5e751cd6a4",
+      "proposed": 3,
+      "counts": {
+        "candidate_bytes": 230,
+        "instructions": 66
+      },
+      "status": {
+        "decompiled": 3
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "36fe7fcb65befb60374a7ccf66765b102ef81fc17f6c5467b45a53c79e45ff92",
+          "size": 2322
+        },
+        "disassembly.asm": {
+          "sha256": "2a6de094eb4b9ae95f6d53f402043383ebfd52ed7daecb3b6b716cf8e9354bff",
+          "size": 2552
+        },
+        "functions.tsv": {
+          "sha256": "112a037ca955aa4676c4631d89eb96f89e100f9da107efd1a581bb5aeff2b612",
+          "size": 188
+        },
+        "references.tsv": {
+          "sha256": "7ab9b18459a4392219c51529ad9613c3337ee91f7a9225d2b50817db0f6d8206",
+          "size": 1393
+        },
+        "seeds.tsv": {
+          "sha256": "6158591183c8752338f724960c953b2f92598aa32ba71b6451fa049f1385b156",
+          "size": 1082
+        },
+        "source.sha256": {
+          "sha256": "004514b01abe7136b44af289e6b6fce65aa197e868d047bc8fe7e9d0aad68bb5",
+          "size": 65
+        }
+      }
+    },
+    {
+      "id": "ff10d7d5ecce1b92",
+      "sha256": "ff10d7d5ecce1b924b099c2aed1214ce1849a297bac52f01723fbe637b6938bd",
+      "proposed": 17,
+      "counts": {
+        "candidate_bytes": 589,
+        "instructions": 181
+      },
+      "status": {
+        "decompiled": 17
+      },
+      "artifacts": {
+        "decompiled.c": {
+          "sha256": "c7b74d577f7aeee216655b3fd21c00927b119ef0d05b2c1795f7dfaab57d488b",
+          "size": 5058
+        },
+        "disassembly.asm": {
+          "sha256": "f9e0a898ad2a1bc8068d181d6da1c1a9c0bb5be1ae189d31b8df5be219e68486",
+          "size": 6707
+        },
+        "functions.tsv": {
+          "sha256": "b3b72aa7767229bcfb376fb32cee4f484ac02e7f2261d300d885107eaca6a19e",
+          "size": 809
+        },
+        "references.tsv": {
+          "sha256": "1c34ad9bc62f6d8714231398e9acdb1ba3607b20a696ef72beac3703d6bc8fde",
+          "size": 2876
+        },
+        "seeds.tsv": {
+          "sha256": "6fce5e349c7524abab5fbc66d029ed9ca5b905b9c7e70a481f831d3d2713e29c",
+          "size": 3499
+        },
+        "source.sha256": {
+          "sha256": "7b080785bbc0d32f3a26e925b8aa1f89b34fa86d19900a0e52d401264e9b9932",
+          "size": 65
+        }
+      }
+    }
+  ]
+}

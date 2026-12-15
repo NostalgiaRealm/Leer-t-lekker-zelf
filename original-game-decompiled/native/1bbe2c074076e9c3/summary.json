@@ -1,0 +1,23 @@
+{
+ "program": "M5IF32.DLL",
+ "language": "x86:LE:32:default",
+ "compiler_spec": "windows",
+ "image_base": "10000000",
+ "ghidra_version": "12.1.4",
+ "functions": 175,
+ "decompiled": 175,
+ "assembly_only": 0,
+ "retried": 0,
+ "decompiled_with_fallback_style": 0,
+ "strings": 285,
+ "instructions": 8595,
+ "executable_bytes": 27648,
+ "executable_bytes_without_instructions": 3360,
+ "gap_padding_bytes": 1515,
+ "gap_defined_data_bytes": 16,
+ "gap_ambiguous_bytes": 1410,
+ "instruction_bytes_outside_functions": 8,
+ "unreachable_after_noreturn_regions": 2,
+ "unreachable_after_noreturn_bytes": 8,
+ "error_bookmarks": 0
+}

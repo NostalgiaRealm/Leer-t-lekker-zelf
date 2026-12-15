@@ -1,0 +1,12 @@
+address	status	flow_ranges	instructions	bytes	message
+1000edf0	decompiled	1000edf0-1000ee82	53	147	
+1000ee90	decompiled	1000ee90-1000eec4	24	53	
+1000eed0	decompiled	1000eed0-1000ef3d	49	110	
+1000ef40	decompiled	1000ef40-1000ef4a	4	11	
+1000ef50	decompiled	1000ef50-1000f00a	73	187	
+1000fc70	decompiled	1000fc70-1000fcac	25	61	
+1000fcb0	decompiled	1000fcb0-1000fd14	37	101	
+1000fd20	decompiled	1000fd20-1000fdbd	56	158	
+1000fe80	decompiled	1000fe80-1000fee7	36	104	
+1000fef0	decompiled	1000fef0-1000ff7f	54	144	
+1000ff80	decompiled	1000ff80-1000ffb2	20	51	

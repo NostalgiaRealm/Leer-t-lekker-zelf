@@ -1,0 +1,9 @@
+address	change	status	primary_ranges	saved_ranges	instructions	message
+78030bf5	added	decompiled		78030bf5-78030c1c	19	
+78030dad	resized	decompiled	78030dad-78030e41;780344fe-7803450a	78030dad-78030e41	42	
+78034460	added	decompiled		78034460-78034474	11	
+780344fe	added	decompiled		780344fe-7803450a	5	
+78034535	resized	decompiled	78034535-78034548;7803455d-78034599;780345c3-780345eb	78034535-78034548	6	
+78034549	added	decompiled		78034549-780345eb	54	
+78034c20	added	decompiled		78034c20-78034e40	187	
+78034e50	added	decompiled		78034e50-78034ed0	49	

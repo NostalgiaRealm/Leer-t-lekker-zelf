@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 144" fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <g id="a">
+   <path transform="rotate(-9 56 70)" d="M37 33v64h38"/>
+   <path transform="rotate(-6 110 70)" d="M91 77l39-9c-10-33-52-15-39 14 6 15 26 19 39 5"/>
+   <path transform="rotate(-3 167 68)" d="M188 49v37m-1-20c-4-31-40-26-40 1s37 31 40-1"/>
+   <path d="M210 45l3 38m-2-14q4-26 24-26"/>
+   <path transform="rotate(-4 276 68)" d="M255 41v39m0-21c4-23 36-32 36 0v19"/>
+   <path d="M314 41l-1 35m1-57v.1"/>
+   <path transform="rotate(4 352 67)" d="M337 40v37m0-21c7-23 37-27 37 2v23"/>
+   <path transform="rotate(5 413 74)" d="M431 47v47c0 20-20 27-35 16m35-43c0-26-39-29-39-1 0 26 39 27 39 1"/>
+  </g>
+  <g id="b" transform="translate(6 -24) scale(.93 1) rotate(6 508 77)">
+   <path d="M493 54v60h32M580 77v37m-1-20c-4-31-40-26-40 1s37 31 40-1M602 78v37m0-21c5-22 35-30 35 0v22"/>
+   <path d="M699 53v61m-1-20c-4-31-40-26-40 1s37 31 40-1"/>
+  </g>
+  <g id="title" transform="translate(8 5) scale(.93 1)">
+   <use href="#a"/><use href="#b"/>
+  </g>
+ </defs>
+ <use href="#title" stroke="#4087ba" opacity=".45" stroke-width="38" y="9"/>
+ <use href="#title" stroke="#fff" stroke-width="38" y="4"/>
+ <use href="#title" stroke="#273d79" stroke-width="29" y="5"/>
+ <use href="#title" stroke="#273d79" stroke-width="28"/><g fill="#273d79"><circle cx="163" cy="68" r="13"/><circle cx="391" cy="72" r="11"/><circle cx="498" cy="82" r="14"/><circle cx="598" cy="93" r="14"/></g>
+ <g transform="translate(8 5) scale(.93 1)">
+  <use href="#a" stroke="#f08c22" stroke-width="17" y="2"/>
+  <use href="#a" stroke="#ffdf4f" stroke-width="17" y="-2"/>
+  <use href="#b" stroke="#de4749" stroke-width="17" y="2"/>
+  <use href="#b" stroke="#ff8269" stroke-width="17" y="-2"/>
+ </g>
+</svg>

@@ -1,0 +1,23 @@
+{
+ "program": "Aprendilandia9.exe",
+ "language": "x86:LE:32:default",
+ "compiler_spec": "windows",
+ "image_base": "00400000",
+ "ghidra_version": "12.1.4",
+ "functions": 6894,
+ "decompiled": 6894,
+ "assembly_only": 0,
+ "retried": 0,
+ "decompiled_with_fallback_style": 0,
+ "strings": 3009,
+ "instructions": 323804,
+ "executable_bytes": 1029120,
+ "executable_bytes_without_instructions": 81357,
+ "gap_padding_bytes": 49510,
+ "gap_defined_data_bytes": 1085,
+ "gap_ambiguous_bytes": 14601,
+ "instruction_bytes_outside_functions": 14,
+ "unreachable_after_noreturn_regions": 2,
+ "unreachable_after_noreturn_bytes": 14,
+ "error_bookmarks": 0
+}

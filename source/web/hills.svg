@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 580" preserveAspectRatio="none">
+ <defs>
+  <path id="grass" d="M0 0l-7-13 12 7 3-14 3 12 14-7-12 15" fill="#6fb646"/>
+  <g id="tree" stroke-linejoin="round">
+   <path d="M-17 2l9-148H8L17 2Z" fill="#b07547"/>
+   <path d="M-8-62l-49-52M7-50l45-40" fill="none" stroke="#ad714b" stroke-width="11"/>
+   <path d="M-31-96c-53 20-82-47-51-77-20-26-4-65 27-67 4-65 107-64 118 4 41 13 40 56 26 67 22 38-15 76-53 71-15 17-44 19-67 2" fill="#58b844"/>
+   <path d="M-89-181c-14-31 13-65 36-60 11-68 100-60 116 5 31 7 41 45 14 69-11-36-63-7-78-30-10 33-47-2-55 37-10 17-24 0-33-21" fill="#87cf46"/>
+   <path d="M-39-238q8-30 41-29m-65 43l-8 9" fill="none" stroke="#bae864" stroke-linecap="round" stroke-width="11"/>
+   <g fill="#f35f41"><circle cx="-49" cy="-184" r="13"/><circle cx="22" cy="-227" r="14"/><circle cx="55" cy="-142" r="13"/></g>
+  </g>
+  <g id="flower">
+   <path d="M0 34Q8 10-1 0M0 31q-15 1-23-14Q-5 14 0 31M1 22Q23 19 24 6 8 6 1 22" fill="#56a849" stroke="#56a849" stroke-width="4" stroke-linejoin="round"/>
+   <g fill="white"><ellipse rx="9" ry="22"/><ellipse rx="9" ry="22" transform="rotate(60)"/><ellipse rx="9" ry="22" transform="rotate(120)"/></g>
+   <circle r="8" fill="#ffb632"/>
+  </g>
+  <path id="post" d="M0 0v-70l11-12 11 12V0" fill="#fff5df"/>
+  <g id="fence">
+   <path d="M0-20h366M0-52h366" fill="none" stroke="#ffe0a2" stroke-width="13"/>
+   <use href="#post"/><use href="#post" x="48"/><use href="#post" x="96"/><use href="#post" x="144"/><use href="#post" x="192"/><use href="#post" x="240"/><use href="#post" x="288"/><use href="#post" x="336"/>
+  </g>
+  <g id="school" stroke-linejoin="round">
+    <path d="M-164 0v-165h328V0" fill="#ffcf66"/>
+    <path d="M-180-165l39-72h282l39 72Z" fill="#ef614b" stroke="#dc5145" stroke-width="8"/>
+    <path d="M-175-165h350" stroke="#fff6d8" stroke-width="12"/>
+    <path d="M-72 0v-176l72-76 72 76V0" fill="#ffe698"/>
+    <path d="M-80-170L0-260l80 90" fill="none" stroke="#d95345" stroke-width="17"/>
+    <path d="M-39 0v-61a39 39 0 0 1 78 0V0" fill="#67b6df" stroke="#fffbe4" stroke-width="9"/>
+    <path d="M0-236v-80" stroke="#ad7542" stroke-width="6"/><path d="M2-317l76 19-76 20Z" fill="#ff755f"/>
+    <g fill="#82c5e0" stroke="#fff8d8" stroke-width="8">
+     <path d="M90-114h53v70H90Zm-180 0h-53v70h53Z"/><path d="M115-114v70m-230-70v70M90-80h53m-286 0h53"/>
+    </g>
+    <circle cy="-164" r="29" fill="#fffee6" stroke="#d98b4f" stroke-width="6"/>
+    <path d="M0-183v19l15 7" fill="none" stroke="#5d6484" stroke-width="6" stroke-linecap="round"/>
+  </g>
+ </defs>
+ <path d="M0 137q118-62 367 55T909 193Q1466 0 1600 113v467H0" fill="#8bd57f"/>
+ <path d="M0 204q213-113 627 91Q1302 51 1600 244v336H0" fill="#72ca68"/>
+ <path d="M0 245q145 94 866-7t734 50v292H0" fill="#bfe960"/>
+ <use href="#tree" transform="translate(294 247) scale(.66)"/>
+ <use href="#fence" transform="translate(-36 344) rotate(-5)"/>
+ <use href="#tree" transform="translate(113 331) scale(1.02)"/>
+ <use href="#school" transform="translate(1460 300) scale(.82)"/>
+ <path d="M0 321Q533 393 1111 322t489-15v273H0" fill="#9dd94e"/>
+ <path d="M1454 291c159 75-392 43-778 289h616c-125-160 530-189 221-289" fill="#ffdf92"/>
+ <path d="M0 455q256-56 770 125H0m1600-174q-282-44-552 174h552" fill="#86cd44"/>
+ <use href="#grass" x="34" y="367"/><use href="#grass" x="245" y="410"/><use href="#grass" x="403" y="473"/><use href="#grass" x="1536" y="493"/><use href="#grass" x="1367" y="552"/><use href="#grass" x="1420" y="461"/>
+ <use href="#flower" x="131" y="437"/><use href="#flower" transform="translate(173 455) scale(.72)"/><use href="#flower" x="55" y="534"/><use href="#flower" x="325" y="522"/>
+ <use href="#flower" x="1454" y="509"/><use href="#flower" x="1554" y="404"/><use href="#flower" transform="translate(1498 533) scale(.58)"/>
+</svg>

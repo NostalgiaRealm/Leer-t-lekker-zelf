@@ -1,0 +1,14 @@
+address	method
+10001000	orphan-instructions
+10001020	orphan-instructions
+10001070	orphan-instructions
+10001100	orphan-instructions
+10001150	orphan-instructions
+100011d0	orphan-instructions
+10001220	orphan-instructions
+100013e0	orphan-instructions
+10002770	orphan-instructions
+100028f0	orphan-instructions
+10002970	orphan-instructions
+100029f0	orphan-instructions
+100069e0	prologue-in-gap

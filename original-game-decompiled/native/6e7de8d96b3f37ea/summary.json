@@ -1,0 +1,23 @@
+{
+ "program": "autorun.exe",
+ "language": "x86:LE:32:default",
+ "compiler_spec": "windows",
+ "image_base": "00400000",
+ "ghidra_version": "12.1.4",
+ "functions": 2011,
+ "decompiled": 2011,
+ "assembly_only": 0,
+ "retried": 0,
+ "decompiled_with_fallback_style": 0,
+ "strings": 932,
+ "instructions": 54459,
+ "executable_bytes": 159744,
+ "executable_bytes_without_instructions": 5306,
+ "gap_padding_bytes": 1911,
+ "gap_defined_data_bytes": 911,
+ "gap_ambiguous_bytes": 2109,
+ "instruction_bytes_outside_functions": 581,
+ "unreachable_after_noreturn_regions": 9,
+ "unreachable_after_noreturn_bytes": 568,
+ "error_bookmarks": 0
+}

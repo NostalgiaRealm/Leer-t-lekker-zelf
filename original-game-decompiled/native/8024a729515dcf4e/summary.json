@@ -1,0 +1,23 @@
+{
+ "program": "QTASSETA.X32",
+ "language": "x86:LE:32:default",
+ "compiler_spec": "windows",
+ "image_base": "6a400000",
+ "ghidra_version": "12.1.4",
+ "functions": 953,
+ "decompiled": 953,
+ "assembly_only": 0,
+ "retried": 0,
+ "decompiled_with_fallback_style": 0,
+ "strings": 283,
+ "instructions": 20894,
+ "executable_bytes": 66048,
+ "executable_bytes_without_instructions": 4111,
+ "gap_padding_bytes": 2789,
+ "gap_defined_data_bytes": 0,
+ "gap_ambiguous_bytes": 1145,
+ "instruction_bytes_outside_functions": 74,
+ "unreachable_after_noreturn_regions": 18,
+ "unreachable_after_noreturn_bytes": 74,
+ "error_bookmarks": 0
+}

@@ -1,0 +1,10 @@
+address,name,body_bytes,external,has_ret_instruction,caller_count
+78007b10,"terminate",93,false,false,10
+78007b87,"abort",5,false,false,1
+78007c2e,"terminate",5,false,false,1
+78007c50,"_CxxThrowException",71,false,true,5
+78008bb0,"exit",18,false,true,2
+78008bd0,"_exit",18,false,true,9
+7800cbf0,"abort",27,false,false,5
+78022e00,"longjmp",120,false,false,3
+780344a5,"__fload_withFB",67,false,true,13

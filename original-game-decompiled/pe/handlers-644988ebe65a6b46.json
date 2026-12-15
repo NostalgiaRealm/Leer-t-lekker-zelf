@@ -1,0 +1,3872 @@
+[
+  {
+    "token": 31000,
+    "name": "ABS",
+    "handler": "0x4c00b0",
+    "write": "0x431b2a",
+    "file": "decompiled.c",
+    "line": 181452,
+    "last": 181496,
+    "status": "decompiled"
+  },
+  {
+    "token": 31001,
+    "name": "INT",
+    "handler": "0x4c0110",
+    "write": "0x431b75",
+    "file": "decompiled.c",
+    "line": 181497,
+    "last": 181516,
+    "status": "decompiled"
+  },
+  {
+    "token": 31002,
+    "name": "ATAN",
+    "handler": "0x4c0130",
+    "write": "0x431b95",
+    "file": "decompiled.c",
+    "line": 181517,
+    "last": 181532,
+    "status": "decompiled"
+  },
+  {
+    "token": 31003,
+    "name": "COS",
+    "handler": "0x4c0140",
+    "write": "0x431bb5",
+    "file": "decompiled.c",
+    "line": 181533,
+    "last": 181548,
+    "status": "decompiled"
+  },
+  {
+    "token": 31004,
+    "name": "SIN",
+    "handler": "0x4c0150",
+    "write": "0x431bd5",
+    "file": "decompiled.c",
+    "line": 181549,
+    "last": 181564,
+    "status": "decompiled"
+  },
+  {
+    "token": 31005,
+    "name": "TAN",
+    "handler": "0x4c0160",
+    "write": "0x431bf5",
+    "file": "decompiled.c",
+    "line": 181565,
+    "last": 181580,
+    "status": "decompiled"
+  },
+  {
+    "token": 31006,
+    "name": "EXP",
+    "handler": "0x4c0170",
+    "write": "0x431c15",
+    "file": "decompiled.c",
+    "line": 181581,
+    "last": 181601,
+    "status": "decompiled"
+  },
+  {
+    "token": 31007,
+    "name": "LN",
+    "handler": "0x4c0190",
+    "write": "0x431c41",
+    "file": "decompiled.c",
+    "line": 181602,
+    "last": 181617,
+    "status": "decompiled"
+  },
+  {
+    "token": 31008,
+    "name": "EXP10",
+    "handler": "0x4c01a0",
+    "write": "0x431c54",
+    "file": "decompiled.c",
+    "line": 181618,
+    "last": 181631,
+    "status": "decompiled"
+  },
+  {
+    "token": 31009,
+    "name": "LOG10",
+    "handler": "0x4c01c0",
+    "write": "0x431ca2",
+    "file": "decompiled.c",
+    "line": 181632,
+    "last": 181647,
+    "status": "decompiled"
+  },
+  {
+    "token": 31010,
+    "name": "Sign",
+    "handler": "0x4c01d0",
+    "write": "0x431cd4",
+    "file": "decompiled.c",
+    "line": 181648,
+    "last": 181676,
+    "status": "decompiled"
+  },
+  {
+    "token": 31011,
+    "name": "SQRT",
+    "handler": "0x4c0220",
+    "write": "0x431d01",
+    "file": "decompiled.c",
+    "line": 181677,
+    "last": 181689,
+    "status": "decompiled"
+  },
+  {
+    "token": 31012,
+    "name": "SubStr",
+    "handler": "0x4c10e0",
+    "write": "0x431d33",
+    "file": "decompiled.c",
+    "line": 182591,
+    "last": 182650,
+    "status": "decompiled"
+  },
+  {
+    "token": 31013,
+    "name": "Round",
+    "handler": "0x4c0230",
+    "write": "0x431d57",
+    "file": "decompiled.c",
+    "line": 181690,
+    "last": 181749,
+    "status": "decompiled"
+  },
+  {
+    "token": 31014,
+    "name": "MOD",
+    "handler": "0x4c0370",
+    "write": "0x431d7b",
+    "file": "decompiled.c",
+    "line": 181750,
+    "last": 181807,
+    "status": "decompiled"
+  },
+  {
+    "token": 31015,
+    "name": "NBF__",
+    "handler": "0x4a4b90",
+    "write": "0x431db5",
+    "file": "decompiled.c",
+    "line": 155167,
+    "last": 155179,
+    "status": "decompiled"
+  },
+  {
+    "token": 31016,
+    "name": "SetCursor",
+    "handler": "0x413710",
+    "write": "0x431ded",
+    "file": "decompiled.c",
+    "line": 15855,
+    "last": 15895,
+    "status": "decompiled"
+  },
+  {
+    "token": 31017,
+    "name": "WaitMouseUp",
+    "handler": "0x4b8710",
+    "write": "0x431e28",
+    "file": "decompiled.c",
+    "line": 174634,
+    "last": 174654,
+    "status": "decompiled"
+  },
+  {
+    "token": 31018,
+    "name": "JumpOutReturn",
+    "handler": "0x47f020",
+    "write": "0x431e3b",
+    "file": "decompiled.c",
+    "line": 113722,
+    "last": 113735,
+    "status": "decompiled"
+  },
+  {
+    "token": 31019,
+    "name": "UpperCase",
+    "handler": "0x4c11b0",
+    "write": "0x431edc",
+    "file": "decompiled.c",
+    "line": 182651,
+    "last": 182664,
+    "status": "decompiled"
+  },
+  {
+    "token": 31020,
+    "name": "LowerCase",
+    "handler": "0x4c11d0",
+    "write": "0x431ef5",
+    "file": "decompiled.c",
+    "line": 182665,
+    "last": 182678,
+    "status": "decompiled"
+  },
+  {
+    "token": 31021,
+    "name": "CharCount",
+    "handler": "0x4c1300",
+    "write": "0x431f0e",
+    "file": "decompiled.c",
+    "line": 182766,
+    "last": 182784,
+    "status": "decompiled"
+  },
+  {
+    "token": 31022,
+    "name": "Strip",
+    "handler": "0x4c1330",
+    "write": "0x431f27",
+    "file": "decompiled.c",
+    "line": 182785,
+    "last": 182835,
+    "status": "decompiled"
+  },
+  {
+    "token": 31023,
+    "name": "Reduce",
+    "handler": "0x4c1410",
+    "write": "0x431f59",
+    "file": "decompiled.c",
+    "line": 182836,
+    "last": 182894,
+    "status": "decompiled"
+  },
+  {
+    "token": 31024,
+    "name": "RepeatString",
+    "handler": "0x4c1530",
+    "write": "0x431f8b",
+    "file": "decompiled.c",
+    "line": 182895,
+    "last": 182941,
+    "status": "decompiled"
+  },
+  {
+    "token": 31025,
+    "name": "Find",
+    "handler": "0x4c15e0",
+    "write": "0x431fbd",
+    "file": "decompiled.c",
+    "line": 182942,
+    "last": 182981,
+    "status": "decompiled"
+  },
+  {
+    "token": 31026,
+    "name": "RFind",
+    "handler": "0x4c1680",
+    "write": "0x431fef",
+    "file": "decompiled.c",
+    "line": 182982,
+    "last": 183032,
+    "status": "decompiled"
+  },
+  {
+    "token": 31027,
+    "name": "Replace",
+    "handler": "0x4c1760",
+    "write": "0x432013",
+    "file": "decompiled.c",
+    "line": 183033,
+    "last": 183046,
+    "status": "decompiled"
+  },
+  {
+    "token": 31028,
+    "name": "ReplaceWord",
+    "handler": "0x4c1990",
+    "write": "0x432029",
+    "file": "decompiled.c",
+    "line": 183145,
+    "last": 183158,
+    "status": "decompiled"
+  },
+  {
+    "token": 31029,
+    "name": "WordCount",
+    "handler": "0x4c19b0",
+    "write": "0x432093",
+    "file": "decompiled.c",
+    "line": 183159,
+    "last": 183177,
+    "status": "decompiled"
+  },
+  {
+    "token": 31030,
+    "name": "GetWord",
+    "handler": "0x4c19e0",
+    "write": "0x4320c8",
+    "file": "decompiled.c",
+    "line": 183178,
+    "last": 183212,
+    "status": "decompiled"
+  },
+  {
+    "token": 31031,
+    "name": "NumCount",
+    "handler": "0x4c1a90",
+    "write": "0x4320ec",
+    "file": "decompiled.c",
+    "line": 183235,
+    "last": 183252,
+    "status": "decompiled"
+  },
+  {
+    "token": 31032,
+    "name": "GetNumber",
+    "handler": "0x4c1b20",
+    "write": "0x4320f7",
+    "file": "decompiled.c",
+    "line": 183289,
+    "last": 183318,
+    "status": "decompiled"
+  },
+  {
+    "token": 31033,
+    "name": "Date",
+    "handler": "0x4c2830",
+    "write": "0x432131",
+    "file": "decompiled.c",
+    "line": 184125,
+    "last": 184149,
+    "status": "decompiled"
+  },
+  {
+    "token": 31034,
+    "name": "FullDate",
+    "handler": "0x4c2890",
+    "write": "0x432160",
+    "file": "decompiled.c",
+    "line": 184150,
+    "last": 184174,
+    "status": "decompiled"
+  },
+  {
+    "token": 31035,
+    "name": "Day",
+    "handler": "0x4c28f0",
+    "write": "0x43218f",
+    "file": "decompiled.c",
+    "line": 184175,
+    "last": 184197,
+    "status": "decompiled"
+  },
+  {
+    "token": 31036,
+    "name": "Month",
+    "handler": "0x4c2930",
+    "write": "0x4321be",
+    "file": "decompiled.c",
+    "line": 184198,
+    "last": 184220,
+    "status": "decompiled"
+  },
+  {
+    "token": 31037,
+    "name": "Year",
+    "handler": "0x4c2970",
+    "write": "0x4321ed",
+    "file": "decompiled.c",
+    "line": 184221,
+    "last": 184243,
+    "status": "decompiled"
+  },
+  {
+    "token": 31038,
+    "name": "DayName",
+    "handler": "0x4c29b0",
+    "write": "0x43220e",
+    "file": "decompiled.c",
+    "line": 184244,
+    "last": 184268,
+    "status": "decompiled"
+  },
+  {
+    "token": 31039,
+    "name": "MonthName",
+    "handler": "0x4c2a10",
+    "write": "0x432252",
+    "file": "decompiled.c",
+    "line": 184269,
+    "last": 184293,
+    "status": "decompiled"
+  },
+  {
+    "token": 31040,
+    "name": "DateToNum",
+    "handler": "0x4c2a70",
+    "write": "0x432273",
+    "file": "decompiled.c",
+    "line": 184294,
+    "last": 184347,
+    "status": "decompiled"
+  },
+  {
+    "token": 31041,
+    "name": "ZoomRect",
+    "handler": "0x4bc4e0",
+    "write": "0x4322ad",
+    "file": "decompiled.c",
+    "line": 177738,
+    "last": 177769,
+    "status": "decompiled"
+  },
+  {
+    "token": 31042,
+    "name": "Random",
+    "handler": "0x4c0430",
+    "write": "0x4322d9",
+    "file": "decompiled.c",
+    "line": 181808,
+    "last": 181892,
+    "status": "decompiled"
+  },
+  {
+    "token": 31043,
+    "name": "Quit",
+    "handler": "0x4bdab0",
+    "write": "0x432313",
+    "file": "decompiled.c",
+    "line": 179048,
+    "last": 179061,
+    "status": "decompiled"
+  },
+  {
+    "token": 31044,
+    "name": "Test",
+    "handler": "0x4a4b90",
+    "write": "0x43234d",
+    "file": "decompiled.c",
+    "line": 155167,
+    "last": 155179,
+    "status": "decompiled"
+  },
+  {
+    "token": 31045,
+    "name": "SetLayer",
+    "handler": "0x4bc3f0",
+    "write": "0x43237c",
+    "file": "decompiled.c",
+    "line": 177620,
+    "last": 177633,
+    "status": "decompiled"
+  },
+  {
+    "token": 31046,
+    "name": "List",
+    "handler": "0x4bed30",
+    "write": "0x43239b",
+    "file": "decompiled.c",
+    "line": 180295,
+    "last": 180400,
+    "status": "decompiled"
+  },
+  {
+    "token": 31047,
+    "name": "ResetBandwidth",
+    "handler": "0x4b82c0",
+    "write": "0x4323e0",
+    "file": "decompiled.c",
+    "line": 174292,
+    "last": 174327,
+    "status": "decompiled"
+  },
+  {
+    "token": 31048,
+    "name": "Bandwidth",
+    "handler": "0x4b81e0",
+    "write": "0x4323fe",
+    "file": "decompiled.c",
+    "line": 174224,
+    "last": 174263,
+    "status": "decompiled"
+  },
+  {
+    "token": 31049,
+    "name": "PostURL",
+    "handler": "0x4b4800",
+    "write": "0x432438",
+    "file": "decompiled.c",
+    "line": 171095,
+    "last": 171117,
+    "status": "decompiled"
+  },
+  {
+    "token": 31050,
+    "name": "IconTitle",
+    "handler": "0x4bd200",
+    "write": "0x43247d",
+    "file": "decompiled.c",
+    "line": 178608,
+    "last": 178631,
+    "status": "decompiled"
+  },
+  {
+    "token": 31051,
+    "name": "Beep",
+    "handler": "0x4b84a0",
+    "write": "0x4324ac",
+    "file": "decompiled.c",
+    "line": 174456,
+    "last": 174497,
+    "status": "decompiled"
+  },
+  {
+    "token": 31052,
+    "name": "JumpFile",
+    "handler": "0x4bd590",
+    "write": "0x4324d8",
+    "file": "decompiled.c",
+    "line": 178781,
+    "last": 178798,
+    "status": "decompiled"
+  },
+  {
+    "token": 31053,
+    "name": "Line",
+    "handler": "0x4bc420",
+    "write": "0x432512",
+    "file": "decompiled.c",
+    "line": 177648,
+    "last": 177662,
+    "status": "decompiled"
+  },
+  {
+    "token": 31054,
+    "name": "Eval",
+    "handler": "0x4b6b20",
+    "write": "0x43253e",
+    "file": "decompiled.c",
+    "line": 173058,
+    "last": 173071,
+    "status": "decompiled"
+  },
+  {
+    "token": 31055,
+    "name": "PressKey",
+    "handler": "0x4b85e0",
+    "write": "0x432583",
+    "file": "decompiled.c",
+    "line": 174545,
+    "last": 174568,
+    "status": "decompiled"
+  },
+  {
+    "token": 31056,
+    "name": "Restart",
+    "handler": "0x4b85a0",
+    "write": "0x4325b2",
+    "file": "decompiled.c",
+    "line": 174526,
+    "last": 174544,
+    "status": "decompiled"
+  },
+  {
+    "token": 31057,
+    "name": "QuitRestart",
+    "handler": "0x4bdb00",
+    "write": "0x4325d3",
+    "file": "decompiled.c",
+    "line": 179083,
+    "last": 179096,
+    "status": "decompiled"
+  },
+  {
+    "token": 31058,
+    "name": "ArrayGet",
+    "handler": "0x45f8e0",
+    "write": "0x4325ff",
+    "file": "decompiled.c",
+    "line": 82419,
+    "last": 82454,
+    "status": "decompiled"
+  },
+  {
+    "token": 31059,
+    "name": "ArraySet",
+    "handler": "0x45f7b0",
+    "write": "0x43263c",
+    "file": "decompiled.c",
+    "line": 82358,
+    "last": 82418,
+    "status": "decompiled"
+  },
+  {
+    "token": 31060,
+    "name": "WriteExtFile",
+    "handler": "0x4b7950",
+    "write": "0x432668",
+    "file": "decompiled.c",
+    "line": 173770,
+    "last": 173783,
+    "status": "decompiled"
+  },
+  {
+    "token": 31061,
+    "name": "ReadExtFile",
+    "handler": "0x4b7180",
+    "write": "0x43269f",
+    "file": "decompiled.c",
+    "line": 173396,
+    "last": 173544,
+    "status": "decompiled"
+  },
+  {
+    "token": 31062,
+    "name": "Char",
+    "handler": "0x4c1b80",
+    "write": "0x432703",
+    "file": "decompiled.c",
+    "line": 183319,
+    "last": 183367,
+    "status": "decompiled"
+  },
+  {
+    "token": 31063,
+    "name": "VideoDisplay",
+    "handler": "0x4d8fd0",
+    "write": "0x43270e",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31064,
+    "name": "VideoSound",
+    "handler": "0x4d8fd0",
+    "write": "0x43272f",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31065,
+    "name": "VideoSpeed",
+    "handler": "0x4d8fd0",
+    "write": "0x432769",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31066,
+    "name": "Box",
+    "handler": "0x4bc460",
+    "write": "0x432798",
+    "file": "decompiled.c",
+    "line": 177678,
+    "last": 177692,
+    "status": "decompiled"
+  },
+  {
+    "token": 31067,
+    "name": "Circle",
+    "handler": "0x4bc4a0",
+    "write": "0x4327c4",
+    "file": "decompiled.c",
+    "line": 177708,
+    "last": 177722,
+    "status": "decompiled"
+  },
+  {
+    "token": 31068,
+    "name": "EvalAssign",
+    "handler": "0x4b6490",
+    "write": "0x4327f0",
+    "file": "decompiled.c",
+    "line": 172723,
+    "last": 172736,
+    "status": "decompiled"
+  },
+  {
+    "token": 31069,
+    "name": "Initialize",
+    "handler": "0x4b8790",
+    "write": "0x43282e",
+    "file": "decompiled.c",
+    "line": 174689,
+    "last": 174726,
+    "status": "decompiled"
+  },
+  {
+    "token": 31070,
+    "name": "ShowCursor",
+    "handler": "0x4136f0",
+    "write": "0x432868",
+    "file": "decompiled.c",
+    "line": 15837,
+    "last": 15854,
+    "status": "decompiled"
+  },
+  {
+    "token": 31071,
+    "name": "Application",
+    "handler": "0x4b8810",
+    "write": "0x4328b3",
+    "file": "decompiled.c",
+    "line": 174727,
+    "last": 174740,
+    "status": "decompiled"
+  },
+  {
+    "token": 31072,
+    "name": "Capitalize",
+    "handler": "0x4c1c90",
+    "write": "0x4328e2",
+    "file": "decompiled.c",
+    "line": 183398,
+    "last": 183449,
+    "status": "decompiled"
+  },
+  {
+    "token": 31073,
+    "name": "GetLine",
+    "handler": "0x4c1d70",
+    "write": "0x4328f8",
+    "file": "decompiled.c",
+    "line": 183450,
+    "last": 183508,
+    "status": "decompiled"
+  },
+  {
+    "token": 31074,
+    "name": "Preload",
+    "handler": "0x4bf5e0",
+    "write": "0x43292a",
+    "file": "decompiled.c",
+    "line": 180796,
+    "last": 180835,
+    "status": "decompiled"
+  },
+  {
+    "token": 31075,
+    "name": "Overlapping",
+    "handler": "0x4b89c0",
+    "write": "0x432956",
+    "file": "decompiled.c",
+    "line": 174841,
+    "last": 174897,
+    "status": "decompiled"
+  },
+  {
+    "token": 31076,
+    "name": "DeleteLine",
+    "handler": "0x4c1ea0",
+    "write": "0x4329ac",
+    "file": "decompiled.c",
+    "line": 183509,
+    "last": 183542,
+    "status": "decompiled"
+  },
+  {
+    "token": 31077,
+    "name": "ReplaceLine",
+    "handler": "0x4c1f30",
+    "write": "0x4329de",
+    "file": "decompiled.c",
+    "line": 183543,
+    "last": 183578,
+    "status": "decompiled"
+  },
+  {
+    "token": 31078,
+    "name": "InsertLine",
+    "handler": "0x4c20d0",
+    "write": "0x4329f4",
+    "file": "decompiled.c",
+    "line": 183646,
+    "last": 183671,
+    "status": "decompiled"
+  },
+  {
+    "token": 31079,
+    "name": "PrintScreen",
+    "handler": "0x4b8b80",
+    "write": "0x432a11",
+    "file": "decompiled.c",
+    "line": 174924,
+    "last": 174945,
+    "status": "decompiled"
+  },
+  {
+    "token": 31080,
+    "name": "ReplaceSelection",
+    "handler": "0x4bd3b0",
+    "write": "0x432a4e",
+    "file": "decompiled.c",
+    "line": 178699,
+    "last": 178780,
+    "status": "decompiled"
+  },
+  {
+    "token": 31081,
+    "name": "DrawLine",
+    "handler": "0x4bc440",
+    "write": "0x432a88",
+    "file": "decompiled.c",
+    "line": 177663,
+    "last": 177677,
+    "status": "decompiled"
+  },
+  {
+    "token": 31082,
+    "name": "DrawBox",
+    "handler": "0x4bc480",
+    "write": "0x432ab4",
+    "file": "decompiled.c",
+    "line": 177693,
+    "last": 177707,
+    "status": "decompiled"
+  },
+  {
+    "token": 31083,
+    "name": "DrawCircle",
+    "handler": "0x4bc4c0",
+    "write": "0x432aee",
+    "file": "decompiled.c",
+    "line": 177723,
+    "last": 177737,
+    "status": "decompiled"
+  },
+  {
+    "token": 31084,
+    "name": "AppendExtFile",
+    "handler": "0x4b7660",
+    "write": "0x432b1a",
+    "file": "decompiled.c",
+    "line": 173630,
+    "last": 173643,
+    "status": "decompiled"
+  },
+  {
+    "token": 31085,
+    "name": "InfoWindRect",
+    "handler": "0x4a4b90",
+    "write": "0x432b51",
+    "file": "decompiled.c",
+    "line": 155167,
+    "last": 155179,
+    "status": "decompiled"
+  },
+  {
+    "token": 31086,
+    "name": "InfoWindFull",
+    "handler": "0x4a4b90",
+    "write": "0x432b8b",
+    "file": "decompiled.c",
+    "line": 155167,
+    "last": 155179,
+    "status": "decompiled"
+  },
+  {
+    "token": 31087,
+    "name": "VideoText",
+    "handler": "0x4d8fd0",
+    "write": "0x432bb7",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31088,
+    "name": "JumpFileReturn",
+    "handler": "0x4bd5c0",
+    "write": "0x432bf1",
+    "file": "decompiled.c",
+    "line": 178799,
+    "last": 178816,
+    "status": "decompiled"
+  },
+  {
+    "token": 31089,
+    "name": "JumpOut",
+    "handler": "0x47f000",
+    "write": "0x432c0f",
+    "file": "decompiled.c",
+    "line": 113708,
+    "last": 113721,
+    "status": "decompiled"
+  },
+  {
+    "token": 31090,
+    "name": "GoTo",
+    "handler": "0x4b8540",
+    "write": "0x432c57",
+    "file": "decompiled.c",
+    "line": 174498,
+    "last": 174525,
+    "status": "decompiled"
+  },
+  {
+    "token": 31091,
+    "name": "MoveWindow",
+    "handler": "0x4b8630",
+    "write": "0x432c86",
+    "file": "decompiled.c",
+    "line": 174569,
+    "last": 174590,
+    "status": "decompiled"
+  },
+  {
+    "token": 31092,
+    "name": "ResizeWindow",
+    "handler": "0x4b8670",
+    "write": "0x432cb2",
+    "file": "decompiled.c",
+    "line": 174591,
+    "last": 174633,
+    "status": "decompiled"
+  },
+  {
+    "token": 31093,
+    "name": "LineCount",
+    "handler": "0x4c2140",
+    "write": "0x432d08",
+    "file": "decompiled.c",
+    "line": 183672,
+    "last": 183742,
+    "status": "decompiled"
+  },
+  {
+    "token": 31094,
+    "name": "ASIN",
+    "handler": "0x4c0620",
+    "write": "0x432d3a",
+    "file": "decompiled.c",
+    "line": 181893,
+    "last": 181906,
+    "status": "decompiled"
+  },
+  {
+    "token": 31095,
+    "name": "ACOS",
+    "handler": "0x4c0630",
+    "write": "0x432d50",
+    "file": "decompiled.c",
+    "line": 181907,
+    "last": 181920,
+    "status": "decompiled"
+  },
+  {
+    "token": 31096,
+    "name": "DeleteFile",
+    "handler": "0x4b7970",
+    "write": "0x432d74",
+    "file": "decompiled.c",
+    "line": 173784,
+    "last": 173853,
+    "status": "decompiled"
+  },
+  {
+    "token": 31097,
+    "name": "FileType",
+    "handler": "0x4b7110",
+    "write": "0x432db9",
+    "file": "decompiled.c",
+    "line": 173367,
+    "last": 173395,
+    "status": "decompiled"
+  },
+  {
+    "token": 31098,
+    "name": "SaveRecords",
+    "handler": "0x4b8b10",
+    "write": "0x432de8",
+    "file": "decompiled.c",
+    "line": 174898,
+    "last": 174923,
+    "status": "decompiled"
+  },
+  {
+    "token": 31099,
+    "name": "Catalog",
+    "handler": "0x4b7ac0",
+    "write": "0x432e06",
+    "file": "decompiled.c",
+    "line": 173854,
+    "last": 174003,
+    "status": "decompiled"
+  },
+  {
+    "token": 31100,
+    "name": "CreateFolder",
+    "handler": "0x4b7dd0",
+    "write": "0x432e52",
+    "file": "decompiled.c",
+    "line": 174004,
+    "last": 174067,
+    "status": "decompiled"
+  },
+  {
+    "token": 31101,
+    "name": "TextCopy",
+    "handler": "0x45ca00",
+    "write": "0x432e8c",
+    "file": "decompiled.c",
+    "line": 79688,
+    "last": 79709,
+    "status": "decompiled"
+  },
+  {
+    "token": 31102,
+    "name": "TextCut",
+    "handler": "0x45ca50",
+    "write": "0x432ebb",
+    "file": "decompiled.c",
+    "line": 79710,
+    "last": 79736,
+    "status": "decompiled"
+  },
+  {
+    "token": 31103,
+    "name": "TextPaste",
+    "handler": "0x45cac0",
+    "write": "0x432eea",
+    "file": "decompiled.c",
+    "line": 79737,
+    "last": 79760,
+    "status": "decompiled"
+  },
+  {
+    "token": 31104,
+    "name": "PostPict",
+    "handler": "0x4bc820",
+    "write": "0x432f0b",
+    "file": "decompiled.c",
+    "line": 177898,
+    "last": 177911,
+    "status": "decompiled"
+  },
+  {
+    "token": 31105,
+    "name": "TimeOutGoTo",
+    "handler": "0x4c2c80",
+    "write": "0x432f45",
+    "file": "decompiled.c",
+    "line": 184425,
+    "last": 184444,
+    "status": "decompiled"
+  },
+  {
+    "token": 31106,
+    "name": "ResumeFile",
+    "handler": "0x4bd9d0",
+    "write": "0x432f71",
+    "file": "decompiled.c",
+    "line": 178991,
+    "last": 179013,
+    "status": "decompiled"
+  },
+  {
+    "token": 31107,
+    "name": "ResumeFileName",
+    "handler": "0x4bd8c0",
+    "write": "0x432fab",
+    "file": "decompiled.c",
+    "line": 178933,
+    "last": 178961,
+    "status": "decompiled"
+  },
+  {
+    "token": 31108,
+    "name": "ShowMenuBar",
+    "handler": "0x4b8730",
+    "write": "0x432fe5",
+    "file": "decompiled.c",
+    "line": 174655,
+    "last": 174674,
+    "status": "decompiled"
+  },
+  {
+    "token": 31109,
+    "name": "KillTrigger",
+    "handler": "0x4a4b90",
+    "write": "0x432ff8",
+    "file": "decompiled.c",
+    "line": 155167,
+    "last": 155179,
+    "status": "decompiled"
+  },
+  {
+    "token": 31110,
+    "name": "DisplayIcon",
+    "handler": "0x4bcce0",
+    "write": "0x433040",
+    "file": "decompiled.c",
+    "line": 178263,
+    "last": 178296,
+    "status": "decompiled"
+  },
+  {
+    "token": 31111,
+    "name": "ShowTitleBar",
+    "handler": "0x4d8fd0",
+    "write": "0x43306f",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31112,
+    "name": "FlushKeys",
+    "handler": "0x4b8bb0",
+    "write": "0x43309e",
+    "file": "decompiled.c",
+    "line": 174946,
+    "last": 174965,
+    "status": "decompiled"
+  },
+  {
+    "token": 31113,
+    "name": "EraseAll",
+    "handler": "0x4bced0",
+    "write": "0x4330cd",
+    "file": "decompiled.c",
+    "line": 178374,
+    "last": 178387,
+    "status": "decompiled"
+  },
+  {
+    "token": 31114,
+    "name": "SetVideoDevice",
+    "handler": "0x4a4b90",
+    "write": "0x4330fc",
+    "file": "decompiled.c",
+    "line": 155167,
+    "last": 155179,
+    "status": "decompiled"
+  },
+  {
+    "token": 31115,
+    "name": "IconLogTitle",
+    "handler": "0x4bd020",
+    "write": "0x433128",
+    "file": "decompiled.c",
+    "line": 178493,
+    "last": 178607,
+    "status": "decompiled"
+  },
+  {
+    "token": 31116,
+    "name": "EraseIcon",
+    "handler": "0x4bcee0",
+    "write": "0x43316d",
+    "file": "decompiled.c",
+    "line": 178388,
+    "last": 178424,
+    "status": "decompiled"
+  },
+  {
+    "token": 31117,
+    "name": "JumpPrintReturn",
+    "handler": "0x47f040",
+    "write": "0x43318e",
+    "file": "decompiled.c",
+    "line": 113736,
+    "last": 113749,
+    "status": "decompiled"
+  },
+  {
+    "token": 31118,
+    "name": "ReplaceString",
+    "handler": "0x4c1fd0",
+    "write": "0x4331c8",
+    "file": "decompiled.c",
+    "line": 183579,
+    "last": 183645,
+    "status": "decompiled"
+  },
+  {
+    "token": 31119,
+    "name": "LayerDisplay",
+    "handler": "0x4bd250",
+    "write": "0x4331ec",
+    "file": "decompiled.c",
+    "line": 178632,
+    "last": 178698,
+    "status": "decompiled"
+  },
+  {
+    "token": 31120,
+    "name": "SyncPoint",
+    "handler": "0x4c2b20",
+    "write": "0x43322d",
+    "file": "decompiled.c",
+    "line": 184348,
+    "last": 184386,
+    "status": "decompiled"
+  },
+  {
+    "token": 31121,
+    "name": "SyncWait",
+    "handler": "0x4c2bd0",
+    "write": "0x433259",
+    "file": "decompiled.c",
+    "line": 184387,
+    "last": 184424,
+    "status": "decompiled"
+  },
+  {
+    "token": 31122,
+    "name": "SetProperty",
+    "handler": "0x4b88d0",
+    "write": "0x433293",
+    "file": "decompiled.c",
+    "line": 174787,
+    "last": 174819,
+    "status": "decompiled"
+  },
+  {
+    "token": 31123,
+    "name": "GetProperty",
+    "handler": "0x4b8820",
+    "write": "0x4332bf",
+    "file": "decompiled.c",
+    "line": 174741,
+    "last": 174772,
+    "status": "decompiled"
+  },
+  {
+    "token": 31124,
+    "name": "CloseWindow",
+    "handler": "0x4b8970",
+    "write": "0x4332f9",
+    "file": "decompiled.c",
+    "line": 174820,
+    "last": 174840,
+    "status": "decompiled"
+  },
+  {
+    "token": 31125,
+    "name": "SetMoov",
+    "handler": "0x4a4b90",
+    "write": "0x433328",
+    "file": "decompiled.c",
+    "line": 155167,
+    "last": 155179,
+    "status": "decompiled"
+  },
+  {
+    "token": 31126,
+    "name": "BackDoor",
+    "handler": "0x4b36f0",
+    "write": "0x433346",
+    "file": "decompiled.c",
+    "line": 169596,
+    "last": 169640,
+    "status": "decompiled"
+  },
+  {
+    "token": 31127,
+    "name": "DisplayIconNoErase",
+    "handler": "0x4bcd80",
+    "write": "0x433396",
+    "file": "decompiled.c",
+    "line": 178297,
+    "last": 178334,
+    "status": "decompiled"
+  },
+  {
+    "token": 31128,
+    "name": "RefreshScreen",
+    "handler": "0x4a4b90",
+    "write": "0x4333b7",
+    "file": "decompiled.c",
+    "line": 155167,
+    "last": 155179,
+    "status": "decompiled"
+  },
+  {
+    "token": 31129,
+    "name": "RenameFile",
+    "handler": "0x4b7f00",
+    "write": "0x4333e3",
+    "file": "decompiled.c",
+    "line": 174068,
+    "last": 174151,
+    "status": "decompiled"
+  },
+  {
+    "token": 31130,
+    "name": "DisableCmdSpace",
+    "handler": "0x4d8fd0",
+    "write": "0x433421",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31131,
+    "name": "CheckVolume",
+    "handler": "0x4a4b90",
+    "write": "0x43345b",
+    "file": "decompiled.c",
+    "line": 155167,
+    "last": 155179,
+    "status": "decompiled"
+  },
+  {
+    "token": 31132,
+    "name": "OpenDigitalMovie",
+    "handler": "0x4a4b90",
+    "write": "0x433487",
+    "file": "decompiled.c",
+    "line": 155167,
+    "last": 155179,
+    "status": "decompiled"
+  },
+  {
+    "token": 31133,
+    "name": "IconLogID",
+    "handler": "0x4bcff0",
+    "write": "0x4334b3",
+    "file": "decompiled.c",
+    "line": 178464,
+    "last": 178492,
+    "status": "decompiled"
+  },
+  {
+    "token": 31134,
+    "name": "VideoPause",
+    "handler": "0x4d8fd0",
+    "write": "0x4334f8",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31135,
+    "name": "VideoPlay",
+    "handler": "0x4d8fd0",
+    "write": "0x433527",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31136,
+    "name": "VideoStep",
+    "handler": "0x4d8fd0",
+    "write": "0x433556",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31137,
+    "name": "VideoSeek",
+    "handler": "0x4d8fd0",
+    "write": "0x433585",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31138,
+    "name": "VideoChromaKey",
+    "handler": "0x4d8fd0",
+    "write": "0x4335b4",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31139,
+    "name": "VideoSend",
+    "handler": "0x4d8fd0",
+    "write": "0x4335e0",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31140,
+    "name": "PageHistoryID",
+    "handler": "0x4b5a30",
+    "write": "0x433605",
+    "file": "decompiled.c",
+    "line": 171919,
+    "last": 171937,
+    "status": "decompiled"
+  },
+  {
+    "token": 31141,
+    "name": "PageHistoryTitle",
+    "handler": "0x4b5a60",
+    "write": "0x43363f",
+    "file": "decompiled.c",
+    "line": 171938,
+    "last": 171951,
+    "status": "decompiled"
+  },
+  {
+    "token": 31142,
+    "name": "PurgePageHistory",
+    "handler": "0x4b5a80",
+    "write": "0x433684",
+    "file": "decompiled.c",
+    "line": 171952,
+    "last": 171965,
+    "status": "decompiled"
+  },
+  {
+    "token": 31143,
+    "name": "PageFoundID",
+    "handler": "0x4b5a90",
+    "write": "0x4336b3",
+    "file": "decompiled.c",
+    "line": 171966,
+    "last": 171987,
+    "status": "decompiled"
+  },
+  {
+    "token": 31144,
+    "name": "PageFoundTitle",
+    "handler": "0x4b5ad0",
+    "write": "0x4336df",
+    "file": "decompiled.c",
+    "line": 171988,
+    "last": 172001,
+    "status": "decompiled"
+  },
+  {
+    "token": 31145,
+    "name": "GetTextContaining",
+    "handler": "0x4b5af0",
+    "write": "0x433716",
+    "file": "decompiled.c",
+    "line": 172002,
+    "last": 172040,
+    "status": "decompiled"
+  },
+  {
+    "token": 31146,
+    "name": "FindText",
+    "handler": "0x4b5b60",
+    "write": "0x433750",
+    "file": "decompiled.c",
+    "line": 172041,
+    "last": 172087,
+    "status": "decompiled"
+  },
+  {
+    "token": 31147,
+    "name": "Keywords",
+    "handler": "0x4b5c80",
+    "write": "0x43378a",
+    "file": "decompiled.c",
+    "line": 172088,
+    "last": 172129,
+    "status": "decompiled"
+  },
+  {
+    "token": 31148,
+    "name": "IconNext",
+    "handler": "0x4bc890",
+    "write": "0x4337b9",
+    "file": "decompiled.c",
+    "line": 177943,
+    "last": 177964,
+    "status": "decompiled"
+  },
+  {
+    "token": 31149,
+    "name": "IconPrev",
+    "handler": "0x4bc8c0",
+    "write": "0x4337e8",
+    "file": "decompiled.c",
+    "line": 177965,
+    "last": 177986,
+    "status": "decompiled"
+  },
+  {
+    "token": 31150,
+    "name": "IconNumChildren",
+    "handler": "0x4bc8f0",
+    "write": "0x4337fb",
+    "file": "decompiled.c",
+    "line": 177987,
+    "last": 178012,
+    "status": "decompiled"
+  },
+  {
+    "token": 31151,
+    "name": "IconFirstChild",
+    "handler": "0x4bc940",
+    "write": "0x433843",
+    "file": "decompiled.c",
+    "line": 178013,
+    "last": 178038,
+    "status": "decompiled"
+  },
+  {
+    "token": 31152,
+    "name": "IconLastChild",
+    "handler": "0x4bc990",
+    "write": "0x43386f",
+    "file": "decompiled.c",
+    "line": 178039,
+    "last": 178068,
+    "status": "decompiled"
+  },
+  {
+    "token": 31153,
+    "name": "IconParent",
+    "handler": "0x4bca00",
+    "write": "0x4338a9",
+    "file": "decompiled.c",
+    "line": 178069,
+    "last": 178090,
+    "status": "decompiled"
+  },
+  {
+    "token": 31154,
+    "name": "ChildIDToNum",
+    "handler": "0x4bca30",
+    "write": "0x4338d8",
+    "file": "decompiled.c",
+    "line": 178091,
+    "last": 178127,
+    "status": "decompiled"
+  },
+  {
+    "token": 31155,
+    "name": "ChildNumToID",
+    "handler": "0x4bcac0",
+    "write": "0x433904",
+    "file": "decompiled.c",
+    "line": 178128,
+    "last": 178156,
+    "status": "decompiled"
+  },
+  {
+    "token": 31156,
+    "name": "IconTypeName",
+    "handler": "0x4bcb50",
+    "write": "0x43393e",
+    "file": "decompiled.c",
+    "line": 178179,
+    "last": 178201,
+    "status": "decompiled"
+  },
+  {
+    "token": 31157,
+    "name": "PageContaining",
+    "handler": "0x4b5d00",
+    "write": "0x43396d",
+    "file": "decompiled.c",
+    "line": 172130,
+    "last": 172168,
+    "status": "decompiled"
+  },
+  {
+    "token": 31158,
+    "name": "IconTitleShort",
+    "handler": "0x4b5d80",
+    "write": "0x4339a7",
+    "file": "decompiled.c",
+    "line": 172169,
+    "last": 172200,
+    "status": "decompiled"
+  },
+  {
+    "token": 31159,
+    "name": "OLEDoVerb",
+    "handler": "0x4c0770",
+    "write": "0x4339c8",
+    "file": "decompiled.c",
+    "line": 181984,
+    "last": 182038,
+    "status": "decompiled"
+  },
+  {
+    "token": 31160,
+    "name": "OLEIconize",
+    "handler": "0x4c0840",
+    "write": "0x4339e6",
+    "file": "decompiled.c",
+    "line": 182039,
+    "last": 182080,
+    "status": "decompiled"
+  },
+  {
+    "token": 31161,
+    "name": "OLESetAutoUpdate",
+    "handler": "0x4c08e0",
+    "write": "0x433a2e",
+    "file": "decompiled.c",
+    "line": 182081,
+    "last": 182122,
+    "status": "decompiled"
+  },
+  {
+    "token": 31162,
+    "name": "OLEUpdateNow",
+    "handler": "0x4c0980",
+    "write": "0x433a68",
+    "file": "decompiled.c",
+    "line": 182123,
+    "last": 182157,
+    "status": "decompiled"
+  },
+  {
+    "token": 31163,
+    "name": "OLESetTrigger",
+    "handler": "0x4c0a00",
+    "write": "0x433a97",
+    "file": "decompiled.c",
+    "line": 182158,
+    "last": 182199,
+    "status": "decompiled"
+  },
+  {
+    "token": 31164,
+    "name": "OLEGetTrigger",
+    "handler": "0x4c0a90",
+    "write": "0x433ad1",
+    "file": "decompiled.c",
+    "line": 182200,
+    "last": 182237,
+    "status": "decompiled"
+  },
+  {
+    "token": 31165,
+    "name": "OLESetTriggerVerb",
+    "handler": "0x4c0b10",
+    "write": "0x433af2",
+    "file": "decompiled.c",
+    "line": 182238,
+    "last": 182285,
+    "status": "decompiled"
+  },
+  {
+    "token": 31166,
+    "name": "OLEGetTriggerVerb",
+    "handler": "0x4c0bc0",
+    "write": "0x433b2c",
+    "file": "decompiled.c",
+    "line": 182286,
+    "last": 182325,
+    "status": "decompiled"
+  },
+  {
+    "token": 31167,
+    "name": "OLEGetObjectVerbs",
+    "handler": "0x4c0640",
+    "write": "0x433b5b",
+    "file": "decompiled.c",
+    "line": 181921,
+    "last": 181983,
+    "status": "decompiled"
+  },
+  {
+    "token": 31168,
+    "name": "MediaPlay",
+    "handler": "0x4b8be0",
+    "write": "0x433b8a",
+    "file": "decompiled.c",
+    "line": 174966,
+    "last": 175003,
+    "status": "decompiled"
+  },
+  {
+    "token": 31169,
+    "name": "MediaPause",
+    "handler": "0x4b8c40",
+    "write": "0x433bb9",
+    "file": "decompiled.c",
+    "line": 175004,
+    "last": 175045,
+    "status": "decompiled"
+  },
+  {
+    "token": 31170,
+    "name": "MediaSeek",
+    "handler": "0x4b8cb0",
+    "write": "0x433bd7",
+    "file": "decompiled.c",
+    "line": 175046,
+    "last": 175097,
+    "status": "decompiled"
+  },
+  {
+    "token": 31171,
+    "name": "Code",
+    "handler": "0x4c1c40",
+    "write": "0x433c49",
+    "file": "decompiled.c",
+    "line": 183368,
+    "last": 183397,
+    "status": "decompiled"
+  },
+  {
+    "token": 31172,
+    "name": "IconType",
+    "handler": "0x4bcb20",
+    "write": "0x433c54",
+    "file": "decompiled.c",
+    "line": 178157,
+    "last": 178178,
+    "status": "decompiled"
+  },
+  {
+    "token": 31173,
+    "name": "SetMode",
+    "handler": "0x4bc380",
+    "write": "0x433c83",
+    "file": "decompiled.c",
+    "line": 177549,
+    "last": 177567,
+    "status": "decompiled"
+  },
+  {
+    "token": 31174,
+    "name": "SetFill",
+    "handler": "0x4bc3a0",
+    "write": "0x433ca4",
+    "file": "decompiled.c",
+    "line": 177568,
+    "last": 177586,
+    "status": "decompiled"
+  },
+  {
+    "token": 31175,
+    "name": "SetFrame",
+    "handler": "0x4bc3c0",
+    "write": "0x433cde",
+    "file": "decompiled.c",
+    "line": 177587,
+    "last": 177605,
+    "status": "decompiled"
+  },
+  {
+    "token": 31176,
+    "name": "SetLine",
+    "handler": "0x4bc3e0",
+    "write": "0x433d18",
+    "file": "decompiled.c",
+    "line": 177606,
+    "last": 177619,
+    "status": "decompiled"
+  },
+  {
+    "token": 31177,
+    "name": "RGB",
+    "handler": "0x4bc400",
+    "write": "0x433d39",
+    "file": "decompiled.c",
+    "line": 177634,
+    "last": 177647,
+    "status": "decompiled"
+  },
+  {
+    "token": 31178,
+    "name": "Trace",
+    "handler": "0x4d8fd0",
+    "write": "0x433d73",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31179,
+    "name": "GetMovieInstance",
+    "handler": "0x4b8d60",
+    "write": "0x433da2",
+    "file": "decompiled.c",
+    "line": 175098,
+    "last": 175139,
+    "status": "decompiled"
+  },
+  {
+    "token": 31180,
+    "name": "Unload",
+    "handler": "0x4bfc90",
+    "write": "0x433dc3",
+    "file": "decompiled.c",
+    "line": 181173,
+    "last": 181200,
+    "status": "decompiled"
+  },
+  {
+    "token": 31181,
+    "name": "ShowTaskBar",
+    "handler": "0x4b8770",
+    "write": "0x433e00",
+    "file": "decompiled.c",
+    "line": 174675,
+    "last": 174688,
+    "status": "decompiled"
+  },
+  {
+    "token": 31182,
+    "name": "GoToNetPage",
+    "handler": "0x4d8fd0",
+    "write": "0x433e2f",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31183,
+    "name": "NetDownload",
+    "handler": "0x4d8fd0",
+    "write": "0x433e5b",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31184,
+    "name": "NetDownloadBackground",
+    "handler": "0x4d8fd0",
+    "write": "0x433e95",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31185,
+    "name": "NetPercentDone",
+    "handler": "0x4b8130",
+    "write": "0x433ecf",
+    "file": "decompiled.c",
+    "line": 174183,
+    "last": 174195,
+    "status": "decompiled"
+  },
+  {
+    "token": 31186,
+    "name": "NetError",
+    "handler": "0x4b8350",
+    "write": "0x433efe",
+    "file": "decompiled.c",
+    "line": 174328,
+    "last": 174340,
+    "status": "decompiled"
+  },
+  {
+    "token": 31187,
+    "name": "NetDownloadName",
+    "handler": "0x4b8360",
+    "write": "0x433f2d",
+    "file": "decompiled.c",
+    "line": 174341,
+    "last": 174367,
+    "status": "decompiled"
+  },
+  {
+    "token": 31188,
+    "name": "TsunamiStatus",
+    "handler": "0x4b83a0",
+    "write": "0x433f4e",
+    "file": "decompiled.c",
+    "line": 174368,
+    "last": 174384,
+    "status": "decompiled"
+  },
+  {
+    "token": 31189,
+    "name": "NetAbort",
+    "handler": "0x4d8fd0",
+    "write": "0x433f88",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31190,
+    "name": null,
+    "handler": "0x4b83d0",
+    "write": "0x433fa9",
+    "file": "decompiled.c",
+    "line": 174385,
+    "last": 174397,
+    "status": "decompiled"
+  },
+  {
+    "token": 31191,
+    "name": "NetFileSize",
+    "handler": "0x4b83d0",
+    "write": "0x433fe3",
+    "file": "decompiled.c",
+    "line": 174385,
+    "last": 174397,
+    "status": "decompiled"
+  },
+  {
+    "token": 31192,
+    "name": "NetLastModDate",
+    "handler": "0x4b83e0",
+    "write": "0x43400f",
+    "file": "decompiled.c",
+    "line": 174398,
+    "last": 174455,
+    "status": "decompiled"
+  },
+  {
+    "token": 31193,
+    "name": "ReadURL",
+    "handler": "0x4b74e0",
+    "write": "0x434043",
+    "file": "decompiled.c",
+    "line": 173545,
+    "last": 173629,
+    "status": "decompiled"
+  },
+  {
+    "token": 31194,
+    "name": "OldStyleScrollBars",
+    "handler": "0x4b8df0",
+    "write": "0x434088",
+    "file": "decompiled.c",
+    "line": 175140,
+    "last": 175153,
+    "status": "decompiled"
+  },
+  {
+    "token": 31195,
+    "name": "NetPreload",
+    "handler": "0x4c0090",
+    "write": "0x4340b7",
+    "file": "decompiled.c",
+    "line": 181438,
+    "last": 181451,
+    "status": "decompiled"
+  },
+  {
+    "token": 31196,
+    "name": "MapChars",
+    "handler": "0x4c1240",
+    "write": "0x4340f1",
+    "file": "decompiled.c",
+    "line": 182709,
+    "last": 182765,
+    "status": "decompiled"
+  },
+  {
+    "token": 31197,
+    "name": "SetPalette",
+    "handler": "0x4c0c50",
+    "write": "0x434115",
+    "file": "decompiled.c",
+    "line": 182326,
+    "last": 182406,
+    "status": "decompiled"
+  },
+  {
+    "token": 31198,
+    "name": "TestPlatform",
+    "handler": "0x4b80e0",
+    "write": "0x434141",
+    "file": "decompiled.c",
+    "line": 174152,
+    "last": 174182,
+    "status": "decompiled"
+  },
+  {
+    "token": 31199,
+    "name": "NewObject",
+    "handler": "0x482d60",
+    "write": "0x434183",
+    "file": "decompiled.c",
+    "line": 117624,
+    "last": 117647,
+    "status": "decompiled"
+  },
+  {
+    "token": 31200,
+    "name": "DeleteObject",
+    "handler": "0x482dc0",
+    "write": "0x4341af",
+    "file": "decompiled.c",
+    "line": 117648,
+    "last": 117674,
+    "status": "decompiled"
+  },
+  {
+    "token": 31201,
+    "name": "CallObject",
+    "handler": "0x482e20",
+    "write": "0x4341d1",
+    "file": "decompiled.c",
+    "line": 117675,
+    "last": 117707,
+    "status": "decompiled"
+  },
+  {
+    "token": 31202,
+    "name": "CallParentObject",
+    "handler": "0x482eb0",
+    "write": "0x434205",
+    "file": "decompiled.c",
+    "line": 117708,
+    "last": 117741,
+    "status": "decompiled"
+  },
+  {
+    "token": 31203,
+    "name": "SetIconProperty",
+    "handler": "0x4b5430",
+    "write": "0x434247",
+    "file": "decompiled.c",
+    "line": 171689,
+    "last": 171739,
+    "status": "decompiled"
+  },
+  {
+    "token": 31204,
+    "name": "GetIconProperty",
+    "handler": "0x4b54c0",
+    "write": "0x434273",
+    "file": "decompiled.c",
+    "line": 171740,
+    "last": 171776,
+    "status": "decompiled"
+  },
+  {
+    "token": 31205,
+    "name": "SetSpriteProperty",
+    "handler": "0x4c2ff0",
+    "write": "0x4342b5",
+    "file": "decompiled.c",
+    "line": 184602,
+    "last": 184633,
+    "status": "decompiled"
+  },
+  {
+    "token": 31206,
+    "name": "GetSpriteProperty",
+    "handler": "0x4c3080",
+    "write": "0x4342d3",
+    "file": "decompiled.c",
+    "line": 184634,
+    "last": 184687,
+    "status": "decompiled"
+  },
+  {
+    "token": 31207,
+    "name": "CallIcon",
+    "handler": "0x4c2f60",
+    "write": "0x434307",
+    "file": "decompiled.c",
+    "line": 184563,
+    "last": 184601,
+    "status": "decompiled"
+  },
+  {
+    "token": 31208,
+    "name": "CallSprite",
+    "handler": "0x4c3140",
+    "write": "0x43433b",
+    "file": "decompiled.c",
+    "line": 184688,
+    "last": 184728,
+    "status": "decompiled"
+  },
+  {
+    "token": 31209,
+    "name": "AddLinear",
+    "handler": "0x4bdb20",
+    "write": "0x434399",
+    "file": "decompiled.c",
+    "line": 179097,
+    "last": 179124,
+    "status": "decompiled"
+  },
+  {
+    "token": 31210,
+    "name": "AddProperty",
+    "handler": "0x4bdb80",
+    "write": "0x4343bd",
+    "file": "decompiled.c",
+    "line": 179125,
+    "last": 179161,
+    "status": "decompiled"
+  },
+  {
+    "token": 31211,
+    "name": "Array",
+    "handler": "0x4be090",
+    "write": "0x4343d3",
+    "file": "decompiled.c",
+    "line": 179518,
+    "last": 179551,
+    "status": "decompiled"
+  },
+  {
+    "token": 31212,
+    "name": "ListCount",
+    "handler": "0x4bdc10",
+    "write": "0x434430",
+    "file": "decompiled.c",
+    "line": 179162,
+    "last": 179182,
+    "status": "decompiled"
+  },
+  {
+    "token": 31213,
+    "name": "DeleteAtIndex",
+    "handler": "0x4bdc40",
+    "write": "0x434462",
+    "file": "decompiled.c",
+    "line": 179183,
+    "last": 179208,
+    "status": "decompiled"
+  },
+  {
+    "token": 31214,
+    "name": "DeleteAtProperty",
+    "handler": "0x4bdc80",
+    "write": "0x434486",
+    "file": "decompiled.c",
+    "line": 179209,
+    "last": 179237,
+    "status": "decompiled"
+  },
+  {
+    "token": 31215,
+    "name": "PropertyAtIndex",
+    "handler": "0x4bdef0",
+    "write": "0x4344aa",
+    "file": "decompiled.c",
+    "line": 179403,
+    "last": 179442,
+    "status": "decompiled"
+  },
+  {
+    "token": 31216,
+    "name": "FindValue",
+    "handler": "0x4bdcd0",
+    "write": "0x434500",
+    "file": "decompiled.c",
+    "line": 179238,
+    "last": 179275,
+    "status": "decompiled"
+  },
+  {
+    "token": 31217,
+    "name": "FindProperty",
+    "handler": "0x4bdd50",
+    "write": "0x434532",
+    "file": "decompiled.c",
+    "line": 179276,
+    "last": 179308,
+    "status": "decompiled"
+  },
+  {
+    "token": 31218,
+    "name": "SetAtIndex",
+    "handler": "0x4bddb0",
+    "write": "0x434564",
+    "file": "decompiled.c",
+    "line": 179309,
+    "last": 179338,
+    "status": "decompiled"
+  },
+  {
+    "token": 31219,
+    "name": "SortByValue",
+    "handler": "0x4bde10",
+    "write": "0x434596",
+    "file": "decompiled.c",
+    "line": 179339,
+    "last": 179370,
+    "status": "decompiled"
+  },
+  {
+    "token": 31220,
+    "name": "SortByProperty",
+    "handler": "0x4bde80",
+    "write": "0x4345ba",
+    "file": "decompiled.c",
+    "line": 179371,
+    "last": 179402,
+    "status": "decompiled"
+  },
+  {
+    "token": 31221,
+    "name": "ValueAtIndex",
+    "handler": "0x4bdf80",
+    "write": "0x4345d0",
+    "file": "decompiled.c",
+    "line": 179443,
+    "last": 179487,
+    "status": "decompiled"
+  },
+  {
+    "token": 31222,
+    "name": "CopyList",
+    "handler": "0x4be030",
+    "write": "0x43460a",
+    "file": "decompiled.c",
+    "line": 179488,
+    "last": 179517,
+    "status": "decompiled"
+  },
+  {
+    "token": 31223,
+    "name": "Min",
+    "handler": "0x4be730",
+    "write": "0x434644",
+    "file": "decompiled.c",
+    "line": 179862,
+    "last": 179953,
+    "status": "decompiled"
+  },
+  {
+    "token": 31224,
+    "name": "Max",
+    "handler": "0x4be870",
+    "write": "0x434670",
+    "file": "decompiled.c",
+    "line": 179954,
+    "last": 180045,
+    "status": "decompiled"
+  },
+  {
+    "token": 31225,
+    "name": "Rect",
+    "handler": "0x4be100",
+    "write": "0x4346aa",
+    "file": "decompiled.c",
+    "line": 179552,
+    "last": 179621,
+    "status": "decompiled"
+  },
+  {
+    "token": 31226,
+    "name": "Point",
+    "handler": "0x4be290",
+    "write": "0x4346d6",
+    "file": "decompiled.c",
+    "line": 179622,
+    "last": 179651,
+    "status": "decompiled"
+  },
+  {
+    "token": 31227,
+    "name": "InflateRect",
+    "handler": "0x4be580",
+    "write": "0x43472c",
+    "file": "decompiled.c",
+    "line": 179770,
+    "last": 179797,
+    "status": "decompiled"
+  },
+  {
+    "token": 31228,
+    "name": "PointInRect",
+    "handler": "0x4be600",
+    "write": "0x434750",
+    "file": "decompiled.c",
+    "line": 179798,
+    "last": 179833,
+    "status": "decompiled"
+  },
+  {
+    "token": 31229,
+    "name": "Intersect",
+    "handler": "0x4be300",
+    "write": "0x434774",
+    "file": "decompiled.c",
+    "line": 179652,
+    "last": 179710,
+    "status": "decompiled"
+  },
+  {
+    "token": 31230,
+    "name": "OffsetRect",
+    "handler": "0x4be6b0",
+    "write": "0x4347ae",
+    "file": "decompiled.c",
+    "line": 179834,
+    "last": 179861,
+    "status": "decompiled"
+  },
+  {
+    "token": 31231,
+    "name": "UnionRect",
+    "handler": "0x4be440",
+    "write": "0x4347c4",
+    "file": "decompiled.c",
+    "line": 179711,
+    "last": 179769,
+    "status": "decompiled"
+  },
+  {
+    "token": 31232,
+    "name": "Sum",
+    "handler": "0x4be9b0",
+    "write": "0x434828",
+    "file": "decompiled.c",
+    "line": 180046,
+    "last": 180096,
+    "status": "decompiled"
+  },
+  {
+    "token": 31233,
+    "name": "Average",
+    "handler": "0x4bea60",
+    "write": "0x43485a",
+    "file": "decompiled.c",
+    "line": 180097,
+    "last": 180153,
+    "status": "decompiled"
+  },
+  {
+    "token": 31234,
+    "name": "Fraction",
+    "handler": "0x4beb80",
+    "write": "0x43487e",
+    "file": "decompiled.c",
+    "line": 180181,
+    "last": 180204,
+    "status": "decompiled"
+  },
+  {
+    "token": 31235,
+    "name": "Symbol",
+    "handler": "0x4bec20",
+    "write": "0x4348a2",
+    "file": "decompiled.c",
+    "line": 180225,
+    "last": 180264,
+    "status": "decompiled"
+  },
+  {
+    "token": 31236,
+    "name": "String",
+    "handler": "0x4becb0",
+    "write": "0x4348ea",
+    "file": "decompiled.c",
+    "line": 180265,
+    "last": 180294,
+    "status": "decompiled"
+  },
+  {
+    "token": 31237,
+    "name": "Real",
+    "handler": "0x4bebe0",
+    "write": "0x43490e",
+    "file": "decompiled.c",
+    "line": 180205,
+    "last": 180224,
+    "status": "decompiled"
+  },
+  {
+    "token": 31238,
+    "name": "Number",
+    "handler": "0x4beb20",
+    "write": "0x434932",
+    "file": "decompiled.c",
+    "line": 180154,
+    "last": 180180,
+    "status": "decompiled"
+  },
+  {
+    "token": 31239,
+    "name": "TypeOf",
+    "handler": "0x4bef50",
+    "write": "0x43495e",
+    "file": "decompiled.c",
+    "line": 180401,
+    "last": 180446,
+    "status": "decompiled"
+  },
+  {
+    "token": 31240,
+    "name": "SetKeyboardFocus",
+    "handler": "0x4b8e00",
+    "write": "0x4349a0",
+    "file": "decompiled.c",
+    "line": 175154,
+    "last": 175195,
+    "status": "decompiled"
+  },
+  {
+    "token": 31241,
+    "name": "SendEventReply",
+    "handler": "0x425ee0",
+    "write": "0x4349c1",
+    "file": "decompiled.c",
+    "line": 34088,
+    "last": 34151,
+    "status": "decompiled"
+  },
+  {
+    "token": 31242,
+    "name": "FlushEventQueue",
+    "handler": "0x4260c0",
+    "write": "0x434a02",
+    "file": "decompiled.c",
+    "line": 34152,
+    "last": 34165,
+    "status": "decompiled"
+  },
+  {
+    "token": 31243,
+    "name": "CallTarget",
+    "handler": "0x4b6df0",
+    "write": "0x434a23",
+    "file": "decompiled.c",
+    "line": 173225,
+    "last": 173366,
+    "status": "decompiled"
+  },
+  {
+    "token": 31244,
+    "name": "PasteModel",
+    "handler": "0x4b4800",
+    "write": "0x434a65",
+    "file": "decompiled.c",
+    "line": 171095,
+    "last": 171117,
+    "status": "decompiled"
+  },
+  {
+    "token": 31245,
+    "name": "GetVariable",
+    "handler": "0x4b4820",
+    "write": "0x434a83",
+    "file": "decompiled.c",
+    "line": 171118,
+    "last": 171140,
+    "status": "decompiled"
+  },
+  {
+    "token": 31246,
+    "name": "SetVariable",
+    "handler": "0x4d8fd0",
+    "write": "0x434ace",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31247,
+    "name": "GetInitialValue",
+    "handler": "0x4b4820",
+    "write": "0x434afa",
+    "file": "decompiled.c",
+    "line": 171118,
+    "last": 171140,
+    "status": "decompiled"
+  },
+  {
+    "token": 31248,
+    "name": "SetInitialValue",
+    "handler": "0x4d8fd0",
+    "write": "0x434b39",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31249,
+    "name": "SetIconTitle",
+    "handler": "0x4d8fd0",
+    "write": "0x434b65",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31250,
+    "name": "SelectIcon",
+    "handler": "0x4d8fd0",
+    "write": "0x434baa",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31251,
+    "name": "CutIcons",
+    "handler": "0x4d8fd0",
+    "write": "0x434bd6",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31252,
+    "name": "CopyIcons",
+    "handler": "0x4d8fd0",
+    "write": "0x434c0c",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31253,
+    "name": "PasteIcons",
+    "handler": "0x4d8fd0",
+    "write": "0x434c3b",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31254,
+    "name": "ClearIcons",
+    "handler": "0x4d8fd0",
+    "write": "0x434c6a",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31255,
+    "name": "SetPasteHand",
+    "handler": "0x4d8fd0",
+    "write": "0x434c99",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31256,
+    "name": "GetCalc",
+    "handler": "0x4d8fd0",
+    "write": "0x434cd3",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31257,
+    "name": "SetCalc",
+    "handler": "0x4d8fd0",
+    "write": "0x434cf4",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31258,
+    "name": "ImportMedia",
+    "handler": "0x4b4800",
+    "write": "0x434d2b",
+    "file": "decompiled.c",
+    "line": 171095,
+    "last": 171117,
+    "status": "decompiled"
+  },
+  {
+    "token": 31259,
+    "name": "SetEmpty",
+    "handler": "0x4d8fd0",
+    "write": "0x434d62",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31260,
+    "name": "ShowWindow",
+    "handler": "0x4d8fd0",
+    "write": "0x434d9c",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31261,
+    "name": "IconID",
+    "handler": "0x4bcba0",
+    "write": "0x434dbd",
+    "file": "decompiled.c",
+    "line": 178202,
+    "last": 178262,
+    "status": "decompiled"
+  },
+  {
+    "token": 31262,
+    "name": "DisplayResponse",
+    "handler": "0x4bce50",
+    "write": "0x434e05",
+    "file": "decompiled.c",
+    "line": 178335,
+    "last": 178373,
+    "status": "decompiled"
+  },
+  {
+    "token": 31263,
+    "name": "EraseResponse",
+    "handler": "0x4bcf70",
+    "write": "0x434e5c",
+    "file": "decompiled.c",
+    "line": 178425,
+    "last": 178463,
+    "status": "decompiled"
+  },
+  {
+    "token": 31264,
+    "name": "CMIGetUserID",
+    "handler": "0x4b3c80",
+    "write": "0x434eb5",
+    "file": "decompiled.c",
+    "line": 170052,
+    "last": 170068,
+    "status": "decompiled"
+  },
+  {
+    "token": 31265,
+    "name": "CMIGetUserName",
+    "handler": "0x4b3cb0",
+    "write": "0x434edc",
+    "file": "decompiled.c",
+    "line": 170069,
+    "last": 170085,
+    "status": "decompiled"
+  },
+  {
+    "token": 31266,
+    "name": "CMIGetLocation",
+    "handler": "0x4b3ce0",
+    "write": "0x434f11",
+    "file": "decompiled.c",
+    "line": 170086,
+    "last": 170102,
+    "status": "decompiled"
+  },
+  {
+    "token": 31267,
+    "name": "CMIGetStatus",
+    "handler": "0x4b3d10",
+    "write": "0x434f38",
+    "file": "decompiled.c",
+    "line": 170103,
+    "last": 170119,
+    "status": "decompiled"
+  },
+  {
+    "token": 31268,
+    "name": "CMIGetScore",
+    "handler": "0x4b3d40",
+    "write": "0x434f6d",
+    "file": "decompiled.c",
+    "line": 170120,
+    "last": 170136,
+    "status": "decompiled"
+  },
+  {
+    "token": 31269,
+    "name": "CMIGetAttempt",
+    "handler": "0x4b3d70",
+    "write": "0x434f94",
+    "file": "decompiled.c",
+    "line": 170137,
+    "last": 170153,
+    "status": "decompiled"
+  },
+  {
+    "token": 31270,
+    "name": "CMIGetData",
+    "handler": "0x4b3da0",
+    "write": "0x434f9f",
+    "file": "decompiled.c",
+    "line": 170154,
+    "last": 170170,
+    "status": "decompiled"
+  },
+  {
+    "token": 31271,
+    "name": "CMIGetConfig",
+    "handler": "0x4b3dd0",
+    "write": "0x434faa",
+    "file": "decompiled.c",
+    "line": 170171,
+    "last": 170187,
+    "status": "decompiled"
+  },
+  {
+    "token": 31272,
+    "name": "CMIGetPath",
+    "handler": "0x4b3e00",
+    "write": "0x43501e",
+    "file": "decompiled.c",
+    "line": 170188,
+    "last": 170204,
+    "status": "decompiled"
+  },
+  {
+    "token": 31273,
+    "name": "CMIGetTime",
+    "handler": "0x4b3e30",
+    "write": "0x435053",
+    "file": "decompiled.c",
+    "line": 170205,
+    "last": 170221,
+    "status": "decompiled"
+  },
+  {
+    "token": 31274,
+    "name": "CMIIsCompleted",
+    "handler": "0x4b3e60",
+    "write": "0x43507a",
+    "file": "decompiled.c",
+    "line": 170222,
+    "last": 170238,
+    "status": "decompiled"
+  },
+  {
+    "token": 31275,
+    "name": "CMIIsStarted",
+    "handler": "0x4b3e90",
+    "write": "0x4350af",
+    "file": "decompiled.c",
+    "line": 170239,
+    "last": 170255,
+    "status": "decompiled"
+  },
+  {
+    "token": 31276,
+    "name": "CMISetLocation",
+    "handler": "0x4b3ec0",
+    "write": "0x4350d6",
+    "file": "decompiled.c",
+    "line": 170256,
+    "last": 170272,
+    "status": "decompiled"
+  },
+  {
+    "token": 31277,
+    "name": "CMISetStatus",
+    "handler": "0x4b3ef0",
+    "write": "0x43510b",
+    "file": "decompiled.c",
+    "line": 170273,
+    "last": 170289,
+    "status": "decompiled"
+  },
+  {
+    "token": 31278,
+    "name": "CMISetScore",
+    "handler": "0x4b3f20",
+    "write": "0x435132",
+    "file": "decompiled.c",
+    "line": 170290,
+    "last": 170306,
+    "status": "decompiled"
+  },
+  {
+    "token": 31279,
+    "name": "CMISetData",
+    "handler": "0x4b3f50",
+    "write": "0x435167",
+    "file": "decompiled.c",
+    "line": 170307,
+    "last": 170323,
+    "status": "decompiled"
+  },
+  {
+    "token": 31280,
+    "name": "CMISetTime",
+    "handler": "0x4b3f80",
+    "write": "0x435172",
+    "file": "decompiled.c",
+    "line": 170324,
+    "last": 170340,
+    "status": "decompiled"
+  },
+  {
+    "token": 31281,
+    "name": "CMISetCompleted",
+    "handler": "0x4b3fb0",
+    "write": "0x43517d",
+    "file": "decompiled.c",
+    "line": 170341,
+    "last": 170357,
+    "status": "decompiled"
+  },
+  {
+    "token": 31282,
+    "name": "CMISetStarted",
+    "handler": "0x4b3fe0",
+    "write": "0x435188",
+    "file": "decompiled.c",
+    "line": 170358,
+    "last": 170374,
+    "status": "decompiled"
+  },
+  {
+    "token": 31283,
+    "name": "CMIReadComplete",
+    "handler": "0x4b4010",
+    "write": "0x43521f",
+    "file": "decompiled.c",
+    "line": 170375,
+    "last": 170391,
+    "status": "decompiled"
+  },
+  {
+    "token": 31284,
+    "name": "CMIIsPassed",
+    "handler": "0x4b4040",
+    "write": "0x435246",
+    "file": "decompiled.c",
+    "line": 170392,
+    "last": 170408,
+    "status": "decompiled"
+  },
+  {
+    "token": 31285,
+    "name": "CMIIsFailed",
+    "handler": "0x4b4070",
+    "write": "0x43527b",
+    "file": "decompiled.c",
+    "line": 170409,
+    "last": 170425,
+    "status": "decompiled"
+  },
+  {
+    "token": 31286,
+    "name": "CMIGetCourseID",
+    "handler": "0x4b40a0",
+    "write": "0x4352a2",
+    "file": "decompiled.c",
+    "line": 170426,
+    "last": 170442,
+    "status": "decompiled"
+  },
+  {
+    "token": 31287,
+    "name": "CMIGetObjCount",
+    "handler": "0x4b40d0",
+    "write": "0x4352d7",
+    "file": "decompiled.c",
+    "line": 170443,
+    "last": 170459,
+    "status": "decompiled"
+  },
+  {
+    "token": 31288,
+    "name": "CMIGetObjID",
+    "handler": "0x4b4100",
+    "write": "0x4352fe",
+    "file": "decompiled.c",
+    "line": 170460,
+    "last": 170476,
+    "status": "decompiled"
+  },
+  {
+    "token": 31289,
+    "name": "CMIGetObjScore",
+    "handler": "0x4b4130",
+    "write": "0x435333",
+    "file": "decompiled.c",
+    "line": 170477,
+    "last": 170493,
+    "status": "decompiled"
+  },
+  {
+    "token": 31290,
+    "name": "CMIGetObjStatus",
+    "handler": "0x4b4160",
+    "write": "0x43533e",
+    "file": "decompiled.c",
+    "line": 170494,
+    "last": 170510,
+    "status": "decompiled"
+  },
+  {
+    "token": 31291,
+    "name": "CMIIsObjCompleted",
+    "handler": "0x4b4190",
+    "write": "0x435349",
+    "file": "decompiled.c",
+    "line": 170511,
+    "last": 170527,
+    "status": "decompiled"
+  },
+  {
+    "token": 31292,
+    "name": "CMIIsObjStarted",
+    "handler": "0x4b41c0",
+    "write": "0x435354",
+    "file": "decompiled.c",
+    "line": 170528,
+    "last": 170544,
+    "status": "decompiled"
+  },
+  {
+    "token": 31293,
+    "name": "CMIIsObjPassed",
+    "handler": "0x4b41f0",
+    "write": "0x4353e4",
+    "file": "decompiled.c",
+    "line": 170545,
+    "last": 170561,
+    "status": "decompiled"
+  },
+  {
+    "token": 31294,
+    "name": "CMIIsObjFailed",
+    "handler": "0x4b4220",
+    "write": "0x435419",
+    "file": "decompiled.c",
+    "line": 170562,
+    "last": 170578,
+    "status": "decompiled"
+  },
+  {
+    "token": 31295,
+    "name": "CMIGetAttemptScore",
+    "handler": "0x4b4250",
+    "write": "0x435440",
+    "file": "decompiled.c",
+    "line": 170579,
+    "last": 170595,
+    "status": "decompiled"
+  },
+  {
+    "token": 31296,
+    "name": "CMIGetAttemptStatus",
+    "handler": "0x4b4280",
+    "write": "0x435475",
+    "file": "decompiled.c",
+    "line": 170596,
+    "last": 170612,
+    "status": "decompiled"
+  },
+  {
+    "token": 31297,
+    "name": "CMIIsAttemptCompleted",
+    "handler": "0x4b42b0",
+    "write": "0x43549c",
+    "file": "decompiled.c",
+    "line": 170613,
+    "last": 170629,
+    "status": "decompiled"
+  },
+  {
+    "token": 31298,
+    "name": "CMIIsAttemptStarted",
+    "handler": "0x4b42e0",
+    "write": "0x4354d1",
+    "file": "decompiled.c",
+    "line": 170630,
+    "last": 170646,
+    "status": "decompiled"
+  },
+  {
+    "token": 31299,
+    "name": "CMIIsAttemptPassed",
+    "handler": "0x4b4310",
+    "write": "0x4354f8",
+    "file": "decompiled.c",
+    "line": 170647,
+    "last": 170663,
+    "status": "decompiled"
+  },
+  {
+    "token": 31300,
+    "name": "CMIIsAttemptFailed",
+    "handler": "0x4b4340",
+    "write": "0x435511",
+    "file": "decompiled.c",
+    "line": 170664,
+    "last": 170680,
+    "status": "decompiled"
+  },
+  {
+    "token": 31301,
+    "name": "CMIGetMasteryScore",
+    "handler": "0x4b4370",
+    "write": "0x43551c",
+    "file": "decompiled.c",
+    "line": 170681,
+    "last": 170697,
+    "status": "decompiled"
+  },
+  {
+    "token": 31302,
+    "name": "CMIGetCustomField",
+    "handler": "0x4b43a0",
+    "write": "0x435527",
+    "file": "decompiled.c",
+    "line": 170698,
+    "last": 170714,
+    "status": "decompiled"
+  },
+  {
+    "token": 31303,
+    "name": "CMIGetDemographics",
+    "handler": "0x4b43d0",
+    "write": "0x4355b4",
+    "file": "decompiled.c",
+    "line": 170715,
+    "last": 170731,
+    "status": "decompiled"
+  },
+  {
+    "token": 31304,
+    "name": "CMISetPassed",
+    "handler": "0x4b4400",
+    "write": "0x4355e9",
+    "file": "decompiled.c",
+    "line": 170732,
+    "last": 170748,
+    "status": "decompiled"
+  },
+  {
+    "token": 31305,
+    "name": "CMISetFailed",
+    "handler": "0x4b4430",
+    "write": "0x435610",
+    "file": "decompiled.c",
+    "line": 170749,
+    "last": 170765,
+    "status": "decompiled"
+  },
+  {
+    "token": 31306,
+    "name": "CMISetTimedOut",
+    "handler": "0x4b4460",
+    "write": "0x435637",
+    "file": "decompiled.c",
+    "line": 170766,
+    "last": 170782,
+    "status": "decompiled"
+  },
+  {
+    "token": 31307,
+    "name": "CMISetLoggedOut",
+    "handler": "0x4b4490",
+    "write": "0x435642",
+    "file": "decompiled.c",
+    "line": 170783,
+    "last": 170799,
+    "status": "decompiled"
+  },
+  {
+    "token": 31308,
+    "name": "CMISetObj",
+    "handler": "0x4b44c0",
+    "write": "0x435669",
+    "file": "decompiled.c",
+    "line": 170800,
+    "last": 170816,
+    "status": "decompiled"
+  },
+  {
+    "token": 31309,
+    "name": "CMIAddComment",
+    "handler": "0x4b44f0",
+    "write": "0x43569b",
+    "file": "decompiled.c",
+    "line": 170817,
+    "last": 170833,
+    "status": "decompiled"
+  },
+  {
+    "token": 31310,
+    "name": "CMIAddInteraction",
+    "handler": "0x4b4520",
+    "write": "0x4356cd",
+    "file": "decompiled.c",
+    "line": 170834,
+    "last": 170850,
+    "status": "decompiled"
+  },
+  {
+    "token": 31311,
+    "name": "CMIAddInteractionEx",
+    "handler": "0x4b4550",
+    "write": "0x4356f1",
+    "file": "decompiled.c",
+    "line": 170851,
+    "last": 170867,
+    "status": "decompiled"
+  },
+  {
+    "token": 31312,
+    "name": "CMISetCustomField",
+    "handler": "0x4b4580",
+    "write": "0x435707",
+    "file": "decompiled.c",
+    "line": 170868,
+    "last": 170884,
+    "status": "decompiled"
+  },
+  {
+    "token": 31313,
+    "name": "CMINewLesson",
+    "handler": "0x4b45b0",
+    "write": "0x435747",
+    "file": "decompiled.c",
+    "line": 170885,
+    "last": 170901,
+    "status": "decompiled"
+  },
+  {
+    "token": 31314,
+    "name": "GetPostPoint",
+    "handler": "0x4b4e30",
+    "write": "0x435768",
+    "file": "decompiled.c",
+    "line": 171429,
+    "last": 171530,
+    "status": "decompiled"
+  },
+  {
+    "token": 31315,
+    "name": "SetPostPoint",
+    "handler": "0x4d8fd0",
+    "write": "0x4357aa",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31316,
+    "name": "GetPostSize",
+    "handler": "0x4b5090",
+    "write": "0x4357c8",
+    "file": "decompiled.c",
+    "line": 171531,
+    "last": 171641,
+    "status": "decompiled"
+  },
+  {
+    "token": 31317,
+    "name": "SetPostSize",
+    "handler": "0x4b5350",
+    "write": "0x43580a",
+    "file": "decompiled.c",
+    "line": 171642,
+    "last": 171688,
+    "status": "decompiled"
+  },
+  {
+    "token": 31318,
+    "name": "CMIInitialize",
+    "handler": "0x4b45e0",
+    "write": "0x435898",
+    "file": "decompiled.c",
+    "line": 170902,
+    "last": 170918,
+    "status": "decompiled"
+  },
+  {
+    "token": 31319,
+    "name": "CMIFinish",
+    "handler": "0x4b4610",
+    "write": "0x4358b1",
+    "file": "decompiled.c",
+    "line": 170919,
+    "last": 170935,
+    "status": "decompiled"
+  },
+  {
+    "token": 31320,
+    "name": "CMIFlush",
+    "handler": "0x4b4640",
+    "write": "0x4358ca",
+    "file": "decompiled.c",
+    "line": 170936,
+    "last": 170952,
+    "status": "decompiled"
+  },
+  {
+    "token": 31321,
+    "name": "CMILogin",
+    "handler": "0x4b4670",
+    "write": "0x4358e3",
+    "file": "decompiled.c",
+    "line": 170953,
+    "last": 170969,
+    "status": "decompiled"
+  },
+  {
+    "token": 31322,
+    "name": "CMILogout",
+    "handler": "0x4b46a0",
+    "write": "0x4358f9",
+    "file": "decompiled.c",
+    "line": 170970,
+    "last": 170986,
+    "status": "decompiled"
+  },
+  {
+    "token": 31323,
+    "name": "CMIGetLastError",
+    "handler": "0x4b46d0",
+    "write": "0x43594a",
+    "file": "decompiled.c",
+    "line": 170987,
+    "last": 171003,
+    "status": "decompiled"
+  },
+  {
+    "token": 31324,
+    "name": "NewVariable",
+    "handler": "0x4d8fd0",
+    "write": "0x435955",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31325,
+    "name": "GetFileProperty",
+    "handler": "0x4b4820",
+    "write": "0x43597e",
+    "file": "decompiled.c",
+    "line": 171118,
+    "last": 171140,
+    "status": "decompiled"
+  },
+  {
+    "token": 31326,
+    "name": "SetFileProperty",
+    "handler": "0x4d8fd0",
+    "write": "0x4359c0",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31327,
+    "name": "SaveFile",
+    "handler": "0x4d8fd0",
+    "write": "0x4359ec",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31328,
+    "name": "GetDispText",
+    "handler": "0x4b8fa0",
+    "write": "0x435a31",
+    "file": "decompiled.c",
+    "line": 175265,
+    "last": 175318,
+    "status": "decompiled"
+  },
+  {
+    "token": 31329,
+    "name": "SetDispText",
+    "handler": "0x4d8fd0",
+    "write": "0x435a5d",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31330,
+    "name": "CMIShowErrors",
+    "handler": "0x4b4700",
+    "write": "0x435aa5",
+    "file": "decompiled.c",
+    "line": 171004,
+    "last": 171020,
+    "status": "decompiled"
+  },
+  {
+    "token": 31331,
+    "name": "GetIconContents",
+    "handler": "0x4b9140",
+    "write": "0x435abe",
+    "file": "decompiled.c",
+    "line": 175356,
+    "last": 175408,
+    "status": "decompiled"
+  },
+  {
+    "token": 31332,
+    "name": "OpenFile",
+    "handler": "0x4d8fd0",
+    "write": "0x435af5",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31333,
+    "name": "OpenLibrary",
+    "handler": "0x4d8fd0",
+    "write": "0x435b21",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31334,
+    "name": "SaveLibrary",
+    "handler": "0x4d8fd0",
+    "write": "0x435b4d",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31335,
+    "name": "PackageFile",
+    "handler": "0x4d8fd0",
+    "write": "0x435b84",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31336,
+    "name": "PackageLibrary",
+    "handler": "0x4d8fd0",
+    "write": "0x435bbb",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31337,
+    "name": "GetLibraryInfo",
+    "handler": "0x4b5550",
+    "write": "0x435c00",
+    "file": "decompiled.c",
+    "line": 171777,
+    "last": 171800,
+    "status": "decompiled"
+  },
+  {
+    "token": 31338,
+    "name": "GetFunctionList",
+    "handler": "0x4b4820",
+    "write": "0x435c1b",
+    "file": "decompiled.c",
+    "line": 171118,
+    "last": 171140,
+    "status": "decompiled"
+  },
+  {
+    "token": 31339,
+    "name": "GetVariableList",
+    "handler": "0x4b4820",
+    "write": "0x435c4f",
+    "file": "decompiled.c",
+    "line": 171118,
+    "last": 171140,
+    "status": "decompiled"
+  },
+  {
+    "token": 31340,
+    "name": "GroupIcons",
+    "handler": "0x4d8fd0",
+    "write": "0x435c9f",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31341,
+    "name": "UngroupIcons",
+    "handler": "0x4d8fd0",
+    "write": "0x435cce",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31342,
+    "name": "GetExternalMedia",
+    "handler": "0x4b5550",
+    "write": "0x435cef",
+    "file": "decompiled.c",
+    "line": 171777,
+    "last": 171800,
+    "status": "decompiled"
+  },
+  {
+    "token": 31343,
+    "name": "IsCourseChanged",
+    "handler": "0x4d8fd0",
+    "write": "0x435d11",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31344,
+    "name": "IsLibraryChanged",
+    "handler": "0x4d8fd0",
+    "write": "0x435d4e",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31345,
+    "name": "CMISetAICCVersion",
+    "handler": "0x4b4730",
+    "write": "0x435db2",
+    "file": "decompiled.c",
+    "line": 171021,
+    "last": 171037,
+    "status": "decompiled"
+  },
+  {
+    "token": 31346,
+    "name": "CMIGetAICCVersion",
+    "handler": "0x4b4760",
+    "write": "0x435dbd",
+    "file": "decompiled.c",
+    "line": 171038,
+    "last": 171054,
+    "status": "decompiled"
+  },
+  {
+    "token": 31347,
+    "name": "GetSelectedIcons",
+    "handler": "0x4b5550",
+    "write": "0x435de4",
+    "file": "decompiled.c",
+    "line": 171777,
+    "last": 171800,
+    "status": "decompiled"
+  },
+  {
+    "token": 31348,
+    "name": "GetPasteHand",
+    "handler": "0x4d8fd0",
+    "write": "0x435e1b",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31349,
+    "name": "SetHotObject",
+    "handler": "0x4b4bc0",
+    "write": "0x435e3c",
+    "file": "decompiled.c",
+    "line": 171325,
+    "last": 171349,
+    "status": "decompiled"
+  },
+  {
+    "token": 31350,
+    "name": "SetTargetObject",
+    "handler": "0x4b4c20",
+    "write": "0x435e76",
+    "file": "decompiled.c",
+    "line": 171350,
+    "last": 171428,
+    "status": "decompiled"
+  },
+  {
+    "token": 31351,
+    "name": "SetMotionObject",
+    "handler": "0x4b4a20",
+    "write": "0x435ea2",
+    "file": "decompiled.c",
+    "line": 171243,
+    "last": 171324,
+    "status": "decompiled"
+  },
+  {
+    "token": 31352,
+    "name": "InsertIcon",
+    "handler": "0x4d8fd0",
+    "write": "0x435edc",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31353,
+    "name": "CommandRefresh",
+    "handler": "0x4d8fd0",
+    "write": "0x435eef",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31354,
+    "name": "KORefresh",
+    "handler": "0x4d8fd0",
+    "write": "0x435f41",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31355,
+    "name": "OpenIcon",
+    "handler": "0x4d8fd0",
+    "write": "0x435f62",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31356,
+    "name": "SetTargetModal",
+    "handler": "0x4d8fd0",
+    "write": "0x435f8e",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31357,
+    "name": "CallScriptIcon",
+    "handler": "0x4b64b0",
+    "write": "0x435fc5",
+    "file": "decompiled.c",
+    "line": 172737,
+    "last": 172871,
+    "status": "decompiled"
+  },
+  {
+    "token": 31358,
+    "name": "URLEncode",
+    "handler": "0x4c1040",
+    "write": "0x43603c",
+    "file": "decompiled.c",
+    "line": 182539,
+    "last": 182564,
+    "status": "decompiled"
+  },
+  {
+    "token": 31359,
+    "name": "URLDecode",
+    "handler": "0x4c1090",
+    "write": "0x436055",
+    "file": "decompiled.c",
+    "line": 182565,
+    "last": 182590,
+    "status": "decompiled"
+  },
+  {
+    "token": 31360,
+    "name": "LaunchCommand",
+    "handler": "0x4b4800",
+    "write": "0x436060",
+    "file": "decompiled.c",
+    "line": 171095,
+    "last": 171117,
+    "status": "decompiled"
+  },
+  {
+    "token": 31361,
+    "name": "CallScriptFile",
+    "handler": "0x4b6770",
+    "write": "0x436095",
+    "file": "decompiled.c",
+    "line": 172872,
+    "last": 172885,
+    "status": "decompiled"
+  },
+  {
+    "token": 31362,
+    "name": "CallScriptString",
+    "handler": "0x4b6790",
+    "write": "0x4360c9",
+    "file": "decompiled.c",
+    "line": 172886,
+    "last": 172899,
+    "status": "decompiled"
+  },
+  {
+    "token": 31363,
+    "name": "MoveCursor",
+    "handler": "0x413690",
+    "write": "0x4360ef",
+    "file": "decompiled.c",
+    "line": 15815,
+    "last": 15836,
+    "status": "decompiled"
+  },
+  {
+    "token": 31364,
+    "name": "SystemMessageBox",
+    "handler": "0x4b4860",
+    "write": "0x43613e",
+    "file": "decompiled.c",
+    "line": 171141,
+    "last": 171242,
+    "status": "decompiled"
+  },
+  {
+    "token": 31365,
+    "name": "EvalJS",
+    "handler": "0x4b6b40",
+    "write": "0x43616a",
+    "file": "decompiled.c",
+    "line": 173072,
+    "last": 173100,
+    "status": "decompiled"
+  },
+  {
+    "token": 31366,
+    "name": "DVDAction",
+    "handler": "0x4b6090",
+    "write": "0x4361a4",
+    "file": "decompiled.c",
+    "line": 172397,
+    "last": 172492,
+    "status": "decompiled"
+  },
+  {
+    "token": 31367,
+    "name": "DVDSetVolume",
+    "handler": "0x4b6060",
+    "write": "0x4361de",
+    "file": "decompiled.c",
+    "line": 172370,
+    "last": 172396,
+    "status": "decompiled"
+  },
+  {
+    "token": 31368,
+    "name": "DVDMute",
+    "handler": "0x4b6040",
+    "write": "0x43620d",
+    "file": "decompiled.c",
+    "line": 172356,
+    "last": 172369,
+    "status": "decompiled"
+  },
+  {
+    "token": 31369,
+    "name": "DVDPlaytime",
+    "handler": "0x4b6290",
+    "write": "0x43622e",
+    "file": "decompiled.c",
+    "line": 172493,
+    "last": 172519,
+    "status": "decompiled"
+  },
+  {
+    "token": 31370,
+    "name": "DVDCreate",
+    "handler": "0x4b5f40",
+    "write": "0x436268",
+    "file": "decompiled.c",
+    "line": 172300,
+    "last": 172355,
+    "status": "decompiled"
+  },
+  {
+    "token": 31371,
+    "name": "DVDPlayChapter",
+    "handler": "0x4b62f0",
+    "write": "0x436294",
+    "file": "decompiled.c",
+    "line": 172520,
+    "last": 172537,
+    "status": "decompiled"
+  },
+  {
+    "token": 31372,
+    "name": "DVDShowWindow",
+    "handler": "0x4b6320",
+    "write": "0x4362ce",
+    "file": "decompiled.c",
+    "line": 172538,
+    "last": 172551,
+    "status": "decompiled"
+  },
+  {
+    "token": 31373,
+    "name": "DVDCaptions",
+    "handler": "0x4b6340",
+    "write": "0x4362e1",
+    "file": "decompiled.c",
+    "line": 172552,
+    "last": 172565,
+    "status": "decompiled"
+  },
+  {
+    "token": 31374,
+    "name": "DVDSelectButton",
+    "handler": "0x4b6360",
+    "write": "0x43632c",
+    "file": "decompiled.c",
+    "line": 172566,
+    "last": 172579,
+    "status": "decompiled"
+  },
+  {
+    "token": 31375,
+    "name": "DVDChapterNum",
+    "handler": "0x4b6380",
+    "write": "0x43635b",
+    "file": "decompiled.c",
+    "line": 172580,
+    "last": 172596,
+    "status": "decompiled"
+  },
+  {
+    "token": 31376,
+    "name": "DVDNumTitles",
+    "handler": "0x4b6390",
+    "write": "0x43638a",
+    "file": "decompiled.c",
+    "line": 172597,
+    "last": 172613,
+    "status": "decompiled"
+  },
+  {
+    "token": 31377,
+    "name": "DVDCurrentTitleNum",
+    "handler": "0x4b63a0",
+    "write": "0x4363b9",
+    "file": "decompiled.c",
+    "line": 172614,
+    "last": 172630,
+    "status": "decompiled"
+  },
+  {
+    "token": 31378,
+    "name": "DVDNumChapters",
+    "handler": "0x4b63b0",
+    "write": "0x4363e8",
+    "file": "decompiled.c",
+    "line": 172631,
+    "last": 172651,
+    "status": "decompiled"
+  },
+  {
+    "token": 31379,
+    "name": "DVDGetVolume",
+    "handler": "0x4b63e0",
+    "write": "0x436417",
+    "file": "decompiled.c",
+    "line": 172652,
+    "last": 172675,
+    "status": "decompiled"
+  },
+  {
+    "token": 31380,
+    "name": "DVDDirectX",
+    "handler": "0x4b6410",
+    "write": "0x436446",
+    "file": "decompiled.c",
+    "line": 172676,
+    "last": 172692,
+    "status": "decompiled"
+  },
+  {
+    "token": 31381,
+    "name": "SaveModel",
+    "handler": "0x4b4800",
+    "write": "0x436475",
+    "file": "decompiled.c",
+    "line": 171095,
+    "last": 171117,
+    "status": "decompiled"
+  },
+  {
+    "token": 31382,
+    "name": "ExportMedia",
+    "handler": "0x4d8fd0",
+    "write": "0x4364a4",
+    "file": "decompiled.c",
+    "line": 206213,
+    "last": 206225,
+    "status": "decompiled"
+  },
+  {
+    "token": 31383,
+    "name": "JSGarbageCollect",
+    "handler": "0x4b6c30",
+    "write": "0x4364c2",
+    "file": "decompiled.c",
+    "line": 173137,
+    "last": 173150,
+    "status": "decompiled"
+  },
+  {
+    "token": 31384,
+    "name": "BuildDisplay",
+    "handler": "0x4ac5e0",
+    "write": "0x4364ff",
+    "file": "decompiled.c",
+    "line": 161975,
+    "last": 161987,
+    "status": "decompiled"
+  },
+  {
+    "token": 31385,
+    "name": "EvalJSFile",
+    "handler": "0x4b6bb0",
+    "write": "0x436539",
+    "file": "decompiled.c",
+    "line": 173101,
+    "last": 173136,
+    "status": "decompiled"
+  },
+  {
+    "token": 31386,
+    "name": "DVDGetDrive",
+    "handler": "0x4b6420",
+    "write": "0x436573",
+    "file": "decompiled.c",
+    "line": 172693,
+    "last": 172722,
+    "status": "decompiled"
+  }
+]

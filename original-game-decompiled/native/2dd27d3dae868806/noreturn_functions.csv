@@ -1,0 +1,3 @@
+address,name,body_bytes,external,has_ret_instruction,caller_count
+004f1188,"_longjmp",120,false,false,1
+004f1630,"_exit",18,false,true,2

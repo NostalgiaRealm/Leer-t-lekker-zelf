@@ -1,0 +1,5 @@
+address,name,body_bytes,external,has_ret_instruction,caller_count
+10004554,"_longjmp",120,false,false,1
+10005c5d,"_abort",5,false,false,1
+10005d20,"__exit",18,false,true,4
+10007c00,"_abort",27,false,false,2

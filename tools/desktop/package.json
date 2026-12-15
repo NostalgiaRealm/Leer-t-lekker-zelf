@@ -1,0 +1,14 @@
+{
+  "name": "learning-land",
+  "description": "Learning Land and Leer ’t lekker zelf with verified local disc import",
+  "private": true,
+  "version": "0.0.0",
+  "author": "NostalgiaRealm",
+  "license": "UNLICENSED",
+  "type": "module",
+  "main": "shell/main.mjs",
+  "devDependencies": {
+    "electron": "45.3.2",
+    "electron-builder": "26.18.0"
+  }
+}

@@ -1,0 +1,830 @@
+[
+  {
+    "id": 483,
+    "language": "nl",
+    "issue": 1,
+    "title": "In de speeltuin",
+    "ms": 22531,
+    "file": "D:\\AUDIO\\LO1_0010.WAV",
+    "sha256": "f90d39d8d5e73b7649452912fb360dc350f19fd7e1a6487400d500d969405521",
+    "codec": 1,
+    "pcmSha256": "48f590a305f1dc49e678839d115c97b004e6f66106a90baf117b5343301119d5",
+    "bytes": 97280,
+    "pcmOffset": 841728,
+    "bytesSubmitted": 2004096,
+    "obtained": true,
+    "prefixOffset": 841728,
+    "errors": [],
+    "state": {
+      "running": true,
+      "paused": false,
+      "draws": 509,
+      "firstDraw": 23869.769999995828,
+      "view": {
+        "w": 960,
+        "h": 680,
+        "x": 52,
+        "y": 19,
+        "sw": 856,
+        "sh": 642,
+        "side": true,
+        "stageWidth": 640,
+        "stageHeight": 480
+      },
+      "frame": 9969,
+      "talk": 0,
+      "skip": 0,
+      "audio": {
+        "submits": 37,
+        "resets": 22,
+        "seconds": 36.736870748299324,
+        "videoOpens": 1,
+        "videoDraws": 1,
+        "waveBytes": 0,
+        "videoBytes": 0,
+        "playing": 0,
+        "videos": [],
+        "dsound": {
+          "buffers": 0,
+          "rawKB": 0,
+          "decodedKB": 0
+        },
+        "context": "running"
+      }
+    },
+    "memory": {
+      "heapInUse": 4096448,
+      "heapTop": 4422800,
+      "pages": 133627904,
+      "headroom": 84247408,
+      "heapHighWater": 4484496,
+      "wasmMemory": 268435456,
+      "files": {
+        "bytesFetched": 5992002,
+        "requests": 31,
+        "filesRead": 15,
+        "cachedBytes": 5992002,
+        "cachedBlocks": 54,
+        "maxBytes": 12582912,
+        "elapsedMs": 22539
+      },
+      "idleMs": 19381.165000371635,
+      "elapsedMs": 22526.094999998808,
+      "page": {
+        "submits": 37,
+        "resets": 22,
+        "seconds": 36.736870748299324,
+        "videoOpens": 1,
+        "videoDraws": 1,
+        "waveBytes": 0,
+        "videoBytes": 0,
+        "playing": 0,
+        "videos": [],
+        "dsound": {
+          "buffers": 0,
+          "rawKB": 0,
+          "decodedKB": 0
+        },
+        "context": "running"
+      }
+    },
+    "returned": true,
+    "screenSha256": "bc0ad76e23ef206db9b6731873c6db9e027e2ea2fa7de249ac6f22fafb69f98a"
+  },
+  {
+    "id": 313,
+    "language": "en",
+    "issue": 1,
+    "title": "At The Playground",
+    "ms": 22956,
+    "file": "D:\\AUDIO\\LO1_0010.WAV",
+    "sha256": "87309684e871ffa69aefce5dd16178651edd09f148167304e7055b0509bdc431",
+    "codec": 1,
+    "pcmSha256": "f4391c34f58a90c7416ab75ef4073d7231bce247beb712f143980f50c665467d",
+    "bytes": 99804,
+    "pcmOffset": 979452,
+    "bytesSubmitted": 2470874,
+    "obtained": true,
+    "prefixOffset": 979452,
+    "errors": [],
+    "state": {
+      "running": true,
+      "paused": false,
+      "draws": 484,
+      "firstDraw": 46752.24499999732,
+      "view": {
+        "w": 960,
+        "h": 680,
+        "x": 52,
+        "y": 19,
+        "sw": 856,
+        "sh": 642,
+        "side": true,
+        "stageWidth": 640,
+        "stageHeight": 480
+      },
+      "frame": 9952,
+      "talk": 0,
+      "skip": 0,
+      "audio": {
+        "submits": 127,
+        "resets": 23,
+        "seconds": 44.923990929705234,
+        "videoOpens": 1,
+        "videoDraws": 1,
+        "waveBytes": 0,
+        "videoBytes": 0,
+        "playing": 0,
+        "videos": [],
+        "dsound": {
+          "buffers": 0,
+          "rawKB": 0,
+          "decodedKB": 0
+        },
+        "context": "running"
+      }
+    },
+    "memory": {
+      "heapInUse": 7287152,
+      "heapTop": 7855584,
+      "pages": 150405120,
+      "headroom": 64037408,
+      "heapHighWater": 7855584,
+      "wasmMemory": 268435456,
+      "files": {
+        "bytesFetched": 6270679,
+        "requests": 33,
+        "filesRead": 15,
+        "cachedBytes": 6270679,
+        "cachedBlocks": 55,
+        "maxBytes": 12582912,
+        "elapsedMs": 22536
+      },
+      "idleMs": 19302.895000316203,
+      "elapsedMs": 22524.329999998212,
+      "page": {
+        "submits": 127,
+        "resets": 23,
+        "seconds": 44.923990929705234,
+        "videoOpens": 1,
+        "videoDraws": 1,
+        "waveBytes": 0,
+        "videoBytes": 0,
+        "playing": 0,
+        "videos": [],
+        "dsound": {
+          "buffers": 0,
+          "rawKB": 0,
+          "decodedKB": 0
+        },
+        "context": "running"
+      }
+    },
+    "returned": true,
+    "screenSha256": "bc0ad76e23ef206db9b6731873c6db9e027e2ea2fa7de249ac6f22fafb69f98a"
+  },
+  {
+    "id": 115,
+    "language": "es",
+    "issue": 1,
+    "title": "En el Parque",
+    "ms": 22195,
+    "file": "D:\\AUDIO\\Lo1_0010.wav",
+    "sha256": "9b30ed1b20b4a213f36a05eac94b93f54e426086409d3882abdb7221838f1b5a",
+    "codec": 2,
+    "pcmSha256": "0444ce74fe6de82d730221cb2c6c376494e89962a482dc1714be864c38a6d485",
+    "bytes": 123464,
+    "pcmOffset": 866444,
+    "bytesSubmitted": 2400636,
+    "obtained": true,
+    "prefixOffset": 866444,
+    "errors": [],
+    "state": {
+      "running": true,
+      "paused": false,
+      "draws": 450,
+      "firstDraw": 70118.0399999991,
+      "view": {
+        "w": 960,
+        "h": 680,
+        "x": 52,
+        "y": 19,
+        "sw": 856,
+        "sh": 642,
+        "side": true,
+        "stageWidth": 640,
+        "stageHeight": 480
+      },
+      "frame": 10847,
+      "talk": 0,
+      "skip": 0,
+      "audio": {
+        "submits": 65,
+        "resets": 22,
+        "seconds": 45.20920634920634,
+        "videoOpens": 1,
+        "videoDraws": 1,
+        "waveBytes": 0,
+        "videoBytes": 0,
+        "playing": 0,
+        "videos": [],
+        "dsound": {
+          "buffers": 0,
+          "rawKB": 0,
+          "decodedKB": 0
+        },
+        "context": "running"
+      }
+    },
+    "memory": {
+      "heapInUse": 8135280,
+      "heapTop": 8587616,
+      "pages": 137822208,
+      "headroom": 75888288,
+      "heapHighWater": 8587616,
+      "wasmMemory": 268435456,
+      "files": {
+        "bytesFetched": 4453977,
+        "requests": 27,
+        "filesRead": 15,
+        "cachedBytes": 4453977,
+        "cachedBlocks": 43,
+        "maxBytes": 12582912,
+        "elapsedMs": 22042
+      },
+      "idleMs": 17801.58500086516,
+      "elapsedMs": 22029.82500000298,
+      "page": {
+        "submits": 65,
+        "resets": 22,
+        "seconds": 45.20920634920634,
+        "videoOpens": 1,
+        "videoDraws": 1,
+        "waveBytes": 0,
+        "videoBytes": 0,
+        "playing": 0,
+        "videos": [],
+        "dsound": {
+          "buffers": 0,
+          "rawKB": 0,
+          "decodedKB": 0
+        },
+        "context": "running"
+      }
+    },
+    "returned": true,
+    "screenSha256": "7edc2c48d1e283bb0873414caa672212204df5e155d3bdee5d031cd862446814"
+  },
+  {
+    "id": 198,
+    "language": "el",
+    "issue": 1,
+    "title": "Στην Παιδική Χαρά",
+    "ms": 22898,
+    "file": "D:\\AUDIO\\Lo1_0010.wav",
+    "sha256": "3731cac2319d6b130f87554b5ee8cfbc7b5bdb255a12b13c0ffad705fb155f05",
+    "codec": 2,
+    "pcmSha256": "16abcd5d238e06095d55e141b349b52b614162789d186b224c79b31e1167f7e7",
+    "bytes": 118272,
+    "pcmOffset": 850432,
+    "bytesSubmitted": 2611350,
+    "obtained": true,
+    "prefixOffset": 850432,
+    "errors": [],
+    "state": {
+      "running": true,
+      "paused": false,
+      "draws": 475,
+      "firstDraw": 111582.98999999464,
+      "view": {
+        "w": 960,
+        "h": 680,
+        "x": 52,
+        "y": 19,
+        "sw": 856,
+        "sh": 642,
+        "side": true,
+        "stageWidth": 640,
+        "stageHeight": 480
+      },
+      "frame": 7359,
+      "talk": 0,
+      "skip": 0,
+      "audio": {
+        "submits": 27,
+        "resets": 23,
+        "seconds": 50.506802721088434,
+        "videoOpens": 1,
+        "videoDraws": 1,
+        "waveBytes": 0,
+        "videoBytes": 0,
+        "playing": 0,
+        "videos": [],
+        "dsound": {
+          "buffers": 0,
+          "rawKB": 0,
+          "decodedKB": 0
+        },
+        "context": "running"
+      }
+    },
+    "memory": {
+      "heapInUse": 4895728,
+      "heapTop": 5463344,
+      "pages": 133627904,
+      "headroom": 83206864,
+      "heapHighWater": 5463344,
+      "wasmMemory": 268435456,
+      "files": {
+        "bytesFetched": 5945213,
+        "requests": 30,
+        "filesRead": 14,
+        "cachedBytes": 5945213,
+        "cachedBlocks": 54,
+        "maxBytes": 12582912,
+        "elapsedMs": 22531
+      },
+      "idleMs": 19482.595000065863,
+      "elapsedMs": 22521.410000003874,
+      "page": {
+        "submits": 27,
+        "resets": 23,
+        "seconds": 50.506802721088434,
+        "videoOpens": 1,
+        "videoDraws": 1,
+        "waveBytes": 0,
+        "videoBytes": 0,
+        "playing": 0,
+        "videos": [],
+        "dsound": {
+          "buffers": 0,
+          "rawKB": 0,
+          "decodedKB": 0
+        },
+        "context": "running"
+      }
+    },
+    "returned": true,
+    "screenSha256": "9597de30e88b28b7c880cdb4b92f97ff6c086c8296f7ba6f890d74d5d3589587"
+  },
+  {
+    "id": 197,
+    "language": "pl",
+    "issue": 1,
+    "title": "Na placu zabaw",
+    "ms": 22467,
+    "file": "D:\\Audio\\Lo1\\0010.wav",
+    "sha256": "849b43cf19ae7edd92dd05d182e410955c347f1c7d5a1b066e3d1000e478d528",
+    "codec": 1,
+    "pcmSha256": "96cfe15c0e69ebba6b2b067f05ab077c3be4b906ab2914e93e19c85d55bac8f8",
+    "bytes": 124864,
+    "pcmOffset": 831488,
+    "bytesSubmitted": 2341682,
+    "obtained": true,
+    "prefixOffset": 831488,
+    "errors": [],
+    "state": {
+      "running": true,
+      "paused": false,
+      "draws": 468,
+      "firstDraw": 134781.9050000012,
+      "view": {
+        "w": 960,
+        "h": 680,
+        "x": 52,
+        "y": 19,
+        "sw": 856,
+        "sh": 642,
+        "side": true,
+        "stageWidth": 640,
+        "stageHeight": 480
+      },
+      "frame": 11152,
+      "talk": 0,
+      "skip": 0,
+      "audio": {
+        "submits": 40,
+        "resets": 22,
+        "seconds": 44.39188208616779,
+        "videoOpens": 1,
+        "videoDraws": 1,
+        "waveBytes": 0,
+        "videoBytes": 0,
+        "playing": 0,
+        "videos": [],
+        "dsound": {
+          "buffers": 0,
+          "rawKB": 0,
+          "decodedKB": 0
+        },
+        "context": "running"
+      }
+    },
+    "memory": {
+      "heapInUse": 2943904,
+      "heapTop": 3335728,
+      "pages": 129433600,
+      "headroom": 89528784,
+      "heapHighWater": 3604816,
+      "wasmMemory": 268435456,
+      "files": {
+        "bytesFetched": 7844532,
+        "requests": 39,
+        "filesRead": 16,
+        "cachedBytes": 7844532,
+        "cachedBlocks": 65,
+        "maxBytes": 12582912,
+        "elapsedMs": 22039
+      },
+      "idleMs": 19046.720000974834,
+      "elapsedMs": 22027.905000001192,
+      "page": {
+        "submits": 40,
+        "resets": 22,
+        "seconds": 44.39188208616779,
+        "videoOpens": 1,
+        "videoDraws": 1,
+        "waveBytes": 0,
+        "videoBytes": 0,
+        "playing": 0,
+        "videos": [],
+        "dsound": {
+          "buffers": 0,
+          "rawKB": 0,
+          "decodedKB": 0
+        },
+        "context": "running"
+      }
+    },
+    "returned": true,
+    "screenSha256": "35adb5f2e0322454e98999ed44c5a6b231e75578c7bfe9b7f161221b6d493de5"
+  },
+  {
+    "id": 381,
+    "language": "ru",
+    "issue": 1,
+    "title": "На детской площадке",
+    "ms": 23083,
+    "file": "D:\\Audio\\LO1_0010.WAV",
+    "sha256": "c0b93bc4405e3ff360afbbc253195a38b789f8b3d5d8fde14ad6c33413ad32ec",
+    "codec": 1,
+    "pcmSha256": "966b1ad4051b6c67190d17a9b179462a6a890886585ede1953745d1dd7ecf64b",
+    "bytes": 117914,
+    "pcmOffset": 913660,
+    "bytesSubmitted": 2397068,
+    "obtained": true,
+    "prefixOffset": 913660,
+    "errors": [],
+    "state": {
+      "running": true,
+      "paused": false,
+      "draws": 580,
+      "firstDraw": 370.75,
+      "view": {
+        "w": 960,
+        "h": 680,
+        "x": 52,
+        "y": 19,
+        "sw": 856,
+        "sh": 642,
+        "side": true,
+        "stageWidth": 1024,
+        "stageHeight": 768
+      },
+      "frame": 24613,
+      "talk": 0,
+      "skip": 0,
+      "audio": {
+        "submits": 51,
+        "resets": 23,
+        "seconds": 45.12829931972789,
+        "videoOpens": 1,
+        "videoDraws": 1,
+        "waveBytes": 0,
+        "videoBytes": 0,
+        "playing": 0,
+        "videos": [],
+        "dsound": {
+          "buffers": 0,
+          "rawKB": 0,
+          "decodedKB": 0
+        },
+        "context": "running"
+      }
+    },
+    "memory": {
+      "heapInUse": 19550624,
+      "heapTop": 20022896,
+      "pages": 47251456,
+      "headroom": 155023760,
+      "heapHighWater": 20196688,
+      "wasmMemory": 268435456,
+      "files": {
+        "bytesFetched": 13756770,
+        "requests": 52,
+        "filesRead": 15,
+        "cachedBytes": 11767650,
+        "cachedBlocks": 96,
+        "maxBytes": 12582912,
+        "elapsedMs": 23115
+      },
+      "idleMs": 18091.685000255704,
+      "elapsedMs": 23094.929999999702,
+      "page": {
+        "submits": 51,
+        "resets": 23,
+        "seconds": 45.12829931972789,
+        "videoOpens": 1,
+        "videoDraws": 1,
+        "waveBytes": 0,
+        "videoBytes": 0,
+        "playing": 0,
+        "videos": [],
+        "dsound": {
+          "buffers": 0,
+          "rawKB": 0,
+          "decodedKB": 0
+        },
+        "context": "running"
+      }
+    },
+    "returned": true,
+    "screenSha256": "567c7e58418019aec5ec3560a69bfaef7c99e93d36c5e0a2700861fee7f8fe67"
+  },
+  {
+    "id": 107,
+    "language": "pt-BR",
+    "issue": 3,
+    "title": "No parque de diversões",
+    "ms": 50772,
+    "file": "D:\\Audio\\Lo3_0020.wav",
+    "sha256": "ea28127e2a203e4b7527e7104d09aeac93ca24d98634ff8911bf845caac2742e",
+    "codec": 1,
+    "pcmSha256": "e0f2fb9eb3c34b3ad80e336b5d8ac04abd53d827d33395b2360adddfc1c8b729",
+    "bytes": 75836,
+    "pcmOffset": 760938,
+    "bytesSubmitted": 1780830,
+    "obtained": true,
+    "prefixOffset": 760938,
+    "errors": [],
+    "state": {
+      "running": true,
+      "paused": false,
+      "draws": 1029,
+      "firstDraw": 157514.4699999988,
+      "view": {
+        "w": 960,
+        "h": 680,
+        "x": 52,
+        "y": 19,
+        "sw": 856,
+        "sh": 642,
+        "side": true,
+        "stageWidth": 640,
+        "stageHeight": 480
+      },
+      "frame": 11983,
+      "talk": 0,
+      "skip": 0,
+      "audio": {
+        "submits": 92,
+        "resets": 22,
+        "seconds": 40.38163265306124,
+        "videoOpens": 1,
+        "videoDraws": 1,
+        "waveBytes": 0,
+        "videoBytes": 0,
+        "playing": 0,
+        "videos": [],
+        "dsound": {
+          "buffers": 0,
+          "rawKB": 0,
+          "decodedKB": 0
+        },
+        "context": "running"
+      }
+    },
+    "memory": {
+      "heapInUse": 4854432,
+      "heapTop": 6447248,
+      "pages": 137822208,
+      "headroom": 78028656,
+      "heapHighWater": 6447248,
+      "wasmMemory": 268435456,
+      "files": {
+        "bytesFetched": 5976394,
+        "requests": 30,
+        "filesRead": 15,
+        "cachedBytes": 5976394,
+        "cachedBlocks": 51,
+        "maxBytes": 12582912,
+        "elapsedMs": 50584
+      },
+      "idleMs": 47029.79000149667,
+      "elapsedMs": 50568.52499999851,
+      "page": {
+        "submits": 92,
+        "resets": 22,
+        "seconds": 40.38163265306124,
+        "videoOpens": 1,
+        "videoDraws": 1,
+        "waveBytes": 0,
+        "videoBytes": 0,
+        "playing": 0,
+        "videos": [],
+        "dsound": {
+          "buffers": 0,
+          "rawKB": 0,
+          "decodedKB": 0
+        },
+        "context": "running"
+      }
+    },
+    "returned": true,
+    "screenSha256": "e1c4838c2c1588cd0007b122fcd375903679d4e947f2b1f55c50fc8b53ce7f7c"
+  },
+  {
+    "id": 407,
+    "language": "pt-PT",
+    "issue": 1,
+    "title": "No parque",
+    "ms": 53123,
+    "file": "D:\\AUDIO\\Lo1_0010.wav",
+    "sha256": "bb05159b9cabc3e8bd5efe6f81c26eebeb67e811926c8b8c090653b181bdd832",
+    "codec": 1,
+    "pcmSha256": "a80de90b4a38119ca4c41af1052663db570a6005877577a6dbfd8eba99068b95",
+    "bytes": 133786,
+    "pcmOffset": 747870,
+    "bytesSubmitted": 2362054,
+    "obtained": true,
+    "prefixOffset": 747870,
+    "errors": [],
+    "state": {
+      "running": true,
+      "paused": false,
+      "draws": 1068,
+      "firstDraw": 208545.8599999994,
+      "view": {
+        "w": 960,
+        "h": 680,
+        "x": 52,
+        "y": 19,
+        "sw": 856,
+        "sh": 642,
+        "side": true,
+        "stageWidth": 640,
+        "stageHeight": 480
+      },
+      "frame": 13172,
+      "talk": 0,
+      "skip": 0,
+      "audio": {
+        "submits": 121,
+        "resets": 22,
+        "seconds": 53.56131519274384,
+        "videoOpens": 1,
+        "videoDraws": 1,
+        "waveBytes": 0,
+        "videoBytes": 0,
+        "playing": 0,
+        "videos": [],
+        "dsound": {
+          "buffers": 0,
+          "rawKB": 0,
+          "decodedKB": 0
+        },
+        "context": "running"
+      }
+    },
+    "memory": {
+      "heapInUse": 5290912,
+      "heapTop": 6766464,
+      "pages": 137822208,
+      "headroom": 77709440,
+      "heapHighWater": 6766464,
+      "wasmMemory": 268435456,
+      "files": {
+        "bytesFetched": 6671848,
+        "requests": 35,
+        "filesRead": 14,
+        "cachedBytes": 6671848,
+        "cachedBlocks": 57,
+        "maxBytes": 12582912,
+        "elapsedMs": 53067
+      },
+      "idleMs": 48479.15000254661,
+      "elapsedMs": 53056.30000000447,
+      "page": {
+        "submits": 121,
+        "resets": 22,
+        "seconds": 53.56131519274384,
+        "videoOpens": 1,
+        "videoDraws": 1,
+        "waveBytes": 0,
+        "videoBytes": 0,
+        "playing": 0,
+        "videos": [],
+        "dsound": {
+          "buffers": 0,
+          "rawKB": 0,
+          "decodedKB": 0
+        },
+        "context": "running"
+      }
+    },
+    "returned": true,
+    "screenSha256": "407ac78e75e80a276342bf9702cb3a5dd9190a0897cf5f18ee5dbd229753b54b"
+  },
+  {
+    "id": 162,
+    "language": "it",
+    "issue": 1,
+    "title": "Al Parco Giochi",
+    "ms": 18746,
+    "file": "D:\\AUDIO\\LO1_0010.WAV",
+    "sha256": "14be938e71e61d37716a23792d7774850adcc6e39bd72f3a54fe117e807e4cef",
+    "codec": 1,
+    "pcmSha256": "afa15524e1f89dc34db04dcd65456ffacf667d8192504e90ac1b2fbaaed9126d",
+    "bytes": 38612,
+    "pcmOffset": 1033512,
+    "bytesSubmitted": 2324296,
+    "obtained": true,
+    "prefixOffset": 1033512,
+    "errors": [],
+    "state": {
+      "running": true,
+      "paused": false,
+      "draws": 346,
+      "firstDraw": 92517.05999999493,
+      "view": {
+        "w": 960,
+        "h": 680,
+        "x": 52,
+        "y": 19,
+        "sw": 856,
+        "sh": 642,
+        "side": true,
+        "stageWidth": 640,
+        "stageHeight": 480
+      },
+      "frame": 9315,
+      "talk": 0,
+      "skip": 0,
+      "audio": {
+        "submits": 41,
+        "resets": 22,
+        "seconds": 43.997641723356,
+        "videoOpens": 1,
+        "videoDraws": 1,
+        "waveBytes": 0,
+        "videoBytes": 0,
+        "playing": 0,
+        "videos": [],
+        "dsound": {
+          "buffers": 0,
+          "rawKB": 0,
+          "decodedKB": 0
+        },
+        "context": "running"
+      }
+    },
+    "memory": {
+      "heapInUse": 6920384,
+      "heapTop": 7493504,
+      "pages": 133627904,
+      "headroom": 81176704,
+      "heapHighWater": 7493504,
+      "wasmMemory": 268435456,
+      "files": {
+        "bytesFetched": 7562210,
+        "requests": 40,
+        "filesRead": 18,
+        "cachedBytes": 7562210,
+        "cachedBlocks": 66,
+        "maxBytes": 12582912,
+        "elapsedMs": 18534
+      },
+      "idleMs": 15707.520000569522,
+      "elapsedMs": 18523.40000000596,
+      "page": {
+        "submits": 41,
+        "resets": 22,
+        "seconds": 43.997641723356,
+        "videoOpens": 1,
+        "videoDraws": 1,
+        "waveBytes": 0,
+        "videoBytes": 0,
+        "playing": 0,
+        "videos": [],
+        "dsound": {
+          "buffers": 0,
+          "rawKB": 0,
+          "decodedKB": 0
+        },
+        "context": "running"
+      }
+    },
+    "returned": true,
+    "screenSha256": "bc0ad76e23ef206db9b6731873c6db9e027e2ea2fa7de249ac6f22fafb69f98a"
+  }
+]

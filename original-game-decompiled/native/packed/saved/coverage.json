@@ -1,0 +1,114 @@
+{
+  "at": "2026-12-15T09:21:44+01:00",
+  "totals": {
+    "unchanged": 6784,
+    "added": 133,
+    "resized": 118,
+    "removed": 0,
+    "decompiled": 251,
+    "listed_instructions": 12544,
+    "listed_bytes": 37424
+  },
+  "modules": [
+    {
+      "id": "213cb695b91280cb",
+      "sha256": "213cb695b91280cb8bec626b0ce7592d6a78aeb80e0317d2b2a938cba3f0a78d",
+      "counts": {
+        "unchanged": 912,
+        "added": 1,
+        "resized": 1,
+        "removed": 0,
+        "decompiled": 2,
+        "listed_instructions": 175,
+        "listed_bytes": 532
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "a2e8944c250bd589596159536a67719aa27d4697ee765405a61921dbe08889f1",
+        "disassembly.asm": "54d5b8b40e22b831f9b360e1c87d756c567e1a2a397183420f0c77b6a0d5ff97",
+        "functions.tsv": "5c68ee54b37e2cc872787ed818d9935234e53044b513bf3487e87a1eb23ed174",
+        "references.tsv": "3bc0b866cbb7f32855e2be85bdef1b89fb6450a771f2b36a2360c75da1c2238b"
+      }
+    },
+    {
+      "id": "61d8945554955678",
+      "sha256": "61d894555495567823ebda52f5586d8b17df77244eb99f09548373ca82af288f",
+      "counts": {
+        "unchanged": 4352,
+        "added": 101,
+        "resized": 90,
+        "removed": 0,
+        "decompiled": 191,
+        "listed_instructions": 9878,
+        "listed_bytes": 29436
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "8a55f9d308644f8e5e2bcb91f26560bb212ca01a17743c26f115490dea46d66d",
+        "disassembly.asm": "22856523814a628306fa53ab240934bcd0d0578a07cdcfd759095b8e7da20672",
+        "functions.tsv": "3cd7a990d37481ef87369811621e37a0c8f1ce83f8bb5f66b64f8517c08cf0bc",
+        "references.tsv": "6d11b7693dbcd0cff5bb7fcfa00a983deee55ac76330c9a627e4337ae0fa0339"
+      }
+    },
+    {
+      "id": "66326bc47d6a17ad",
+      "sha256": "66326bc47d6a17ad4c6f4ba0a375e0135ea3d8827a1669250dce0bd783244667",
+      "counts": {
+        "unchanged": 247,
+        "added": 6,
+        "resized": 6,
+        "removed": 0,
+        "decompiled": 12,
+        "listed_instructions": 421,
+        "listed_bytes": 1209
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "1c6eae047606f6823ecc36b1058ffe54745f3a5bfe2bc63b777464b5b1d08d6e",
+        "disassembly.asm": "75ed5562b653dde0d7552eb931bdf66eb9da715e267db1dd166b0d83ffeb6e35",
+        "functions.tsv": "b2a0ee6114b283cef0981e6e94df666bf319556de144f1913bcee1067869af29",
+        "references.tsv": "4b1f0c16b33cb440feb2fc5e61b55f1bec97d2d4b35b810bb7916efbb9ea2af7"
+      }
+    },
+    {
+      "id": "7acbab03c2662622",
+      "sha256": "7acbab03c26626229fc6e9a81cc4f520090eca25577963adbb480dbd22eac3c4",
+      "counts": {
+        "unchanged": 1039,
+        "added": 22,
+        "resized": 19,
+        "removed": 0,
+        "decompiled": 41,
+        "listed_instructions": 1776,
+        "listed_bytes": 5418
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "2519ea736f321d2d9522a7d46d0b1f7fc83b21d258ff9a61a9dabb1095151ce1",
+        "disassembly.asm": "513670be468c97dee0256defbdd483d2e2ce2af7c0950f17ade29dcc78df7393",
+        "functions.tsv": "dede92f7271748a4b6fb1f60fb34ba66196f6d5abb7981c771f63a418d04216a",
+        "references.tsv": "6e5c0c259109d00d39f3776375ea9b6b2dde73ebebdaee0637ded49c6f43909c"
+      }
+    },
+    {
+      "id": "8312d6f36eae26e0",
+      "sha256": "8312d6f36eae26e093661c22bfbb6bad43a175c50ce18f149bcceaea54c66844",
+      "counts": {
+        "unchanged": 234,
+        "added": 3,
+        "resized": 2,
+        "removed": 0,
+        "decompiled": 5,
+        "listed_instructions": 294,
+        "listed_bytes": 829
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "09c218121c74088d1e7a5d5b2667b741b2c2c90590366de415cbbd3cdd02dc30",
+        "disassembly.asm": "2b4fb6250e43e411f77a560fab07899aa563761ea633fbbfe53003edc4fd172f",
+        "functions.tsv": "cc4567a2572610bd6469018f4f0b01062e6891928cfe9ce217516ab666142725",
+        "references.tsv": "bc9b2130393b37ec007e42d65b4f6ea452b6e1c0cd4c613da8d92287c5ecb8bd"
+      }
+    }
+  ]
+}

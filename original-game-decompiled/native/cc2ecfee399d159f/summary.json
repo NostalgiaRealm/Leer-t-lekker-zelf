@@ -1,0 +1,23 @@
+{
+ "program": "autorun.exe",
+ "language": "x86:LE:32:default",
+ "compiler_spec": "borlanddelphi",
+ "image_base": "00400000",
+ "ghidra_version": "12.1.4",
+ "functions": 10342,
+ "decompiled": 10342,
+ "assembly_only": 0,
+ "retried": 0,
+ "decompiled_with_fallback_style": 0,
+ "strings": 3683,
+ "instructions": 317826,
+ "executable_bytes": 1286144,
+ "executable_bytes_without_instructions": 361171,
+ "gap_padding_bytes": 2110,
+ "gap_defined_data_bytes": 5452,
+ "gap_ambiguous_bytes": 260039,
+ "instruction_bytes_outside_functions": 1,
+ "unreachable_after_noreturn_regions": 1,
+ "unreachable_after_noreturn_bytes": 1,
+ "error_bookmarks": 15
+}

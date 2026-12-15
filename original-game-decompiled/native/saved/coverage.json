@@ -1,0 +1,2078 @@
+{
+  "at": "2026-12-15T09:09:46+01:00",
+  "totals": {
+    "unchanged": 130829,
+    "added": 564,
+    "resized": 521,
+    "removed": 0,
+    "decompiled": 1085,
+    "listed_instructions": 52223,
+    "listed_bytes": 152000,
+    "overlap_candidates": 9,
+    "overlaps_identified": 9
+  },
+  "modules": [
+    {
+      "id": "003dc1b19bb23a18",
+      "sha256": "003dc1b19bb23a187b09ef8f9cc4dc5e287ca76e48f1ea825978c699fd1146c5",
+      "counts": {
+        "unchanged": 301,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "005cd3242d87fc45",
+      "sha256": "005cd3242d87fc459ded5732edd7e19f87891ff662c63a6af9e082c000a5b3f8",
+      "counts": {
+        "unchanged": 229,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "02b21ca28cedb30f",
+      "sha256": "02b21ca28cedb30fa1e0f11bd924d0137ad00006c0baadcb54e5d7e37fb98788",
+      "counts": {
+        "unchanged": 718,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "02c36e9aa9db88dc",
+      "sha256": "02c36e9aa9db88dce613a79b473899e69582d5c896634549ce499dd974fa4f5d",
+      "counts": {
+        "unchanged": 436,
+        "added": 1,
+        "resized": 1,
+        "removed": 0,
+        "decompiled": 2,
+        "listed_instructions": 24,
+        "listed_bytes": 92
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "002461afe10810df04b79ff2afd7c040f951e36a51c10785cf8fd0aa5c789d91",
+        "disassembly.asm": "04b60c1692c9298b07fe4fee0049bae37c35f9c4f2ec16b0ceabb1beb1861683",
+        "functions.tsv": "2a23435f7593dc8991e42d742ff31d5c278a2c2385514aebc4d27c811610e913",
+        "references.tsv": "3a59b27ea49a61960bbb59dcf6ea4b9c731312d5a0f7216d349625d6b5f303a7"
+      }
+    },
+    {
+      "id": "064b751a2ba3a9ae",
+      "sha256": "064b751a2ba3a9ae02ec74483ae1a298ff4544f56606a70f1e8e2a0e509509a3",
+      "counts": {
+        "unchanged": 115,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "082be2350e7f3e71",
+      "sha256": "082be2350e7f3e71753b32edf24184e56a8564bf8aa20eebe4f94d66ba329219",
+      "counts": {
+        "unchanged": 815,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "09143700bb9f243d",
+      "sha256": "09143700bb9f243dc01399f5992b746c5ac41ca03d5df08c6290fc8150e02cd5",
+      "counts": {
+        "unchanged": 349,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "092af393a8e01e85",
+      "sha256": "092af393a8e01e8588cc0f427fff080126d0081fc923e4e2bfe3ea714cc43b6f",
+      "counts": {
+        "unchanged": 272,
+        "added": 3,
+        "resized": 2,
+        "removed": 0,
+        "decompiled": 5,
+        "listed_instructions": 294,
+        "listed_bytes": 829
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "c11b8f992ed4b882c4e81c31ceea8d1f985fa59bf968c447a85ad67d0e45a4fd",
+        "disassembly.asm": "cae38ba92135a1ac220fa83b59c8703140a9c1e750393f210dc75ad0b12b1679",
+        "functions.tsv": "223d2aed4fb37bd51298db7f6969dbb5d849c56484ea4b6410fc65eb10ba1fa9",
+        "references.tsv": "91ac3e1d5a04575f36863cca0fd9aa3c9384a3caba152d58c0cd1f03b888c5d2"
+      }
+    },
+    {
+      "id": "09cef8b1346c3adc",
+      "sha256": "09cef8b1346c3adc5aa83af9a95046d9fdee1feb77078c76aafa9dc6bbd9a278",
+      "counts": {
+        "unchanged": 137,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "0b93e9542a5dd68d",
+      "sha256": "0b93e9542a5dd68d802dc3b88fecf7ca2374e40d296d8fc96357e939de9438b8",
+      "counts": {
+        "unchanged": 134,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "0cd20ec95c6510c6",
+      "sha256": "0cd20ec95c6510c6334673ddf05711260c7ee6accfb3dc65ccab12b9ba5c9f78",
+      "counts": {
+        "unchanged": 333,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "0d71cd55b68b0247",
+      "sha256": "0d71cd55b68b02475d652b4e2d5d583bf36d30c73a743d5c60ca5ed9ca9d3458",
+      "counts": {
+        "unchanged": 668,
+        "added": 1,
+        "resized": 1,
+        "removed": 0,
+        "decompiled": 2,
+        "listed_instructions": 25,
+        "listed_bytes": 93
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "9c8614f506427ba4ef616750571e310e3833962fb5cbf070272095cc8ad0d6d1",
+        "disassembly.asm": "b0cf99b0c298c549d26ba6b9bba24064e785c63dcbcae2c860a995dbeafa5eb2",
+        "functions.tsv": "f0d22900a0cb3436c3929529baaa535ce265376161f33fce366d2f7e35f8a190",
+        "references.tsv": "0a64fe1e3d0c279617af600db88d43f68ac00a6c62ebf41c3108a94260e1d662"
+      }
+    },
+    {
+      "id": "0d8db2501e7b755a",
+      "sha256": "0d8db2501e7b755a7142cbda3ce52ca3c5a8d8732e67f51fb3d8c69e031addaf",
+      "counts": {
+        "unchanged": 76,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "0ed3f922d37b142b",
+      "sha256": "0ed3f922d37b142b4dee3f3af590c26e6d7712fff7a59db0a8c5e443d8fa0ce6",
+      "counts": {
+        "unchanged": 701,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "0fc1f920df6a50a6",
+      "sha256": "0fc1f920df6a50a6ed342b11c7be7b2264ad3fde599676768c0a2b621d71c955",
+      "counts": {
+        "unchanged": 229,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "11b4650f290b4e7a",
+      "sha256": "11b4650f290b4e7a711414359f2a40268fd1618b135cf923abc482c04bf5a39c",
+      "counts": {
+        "unchanged": 229,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "11c94bdbd4999da2",
+      "sha256": "11c94bdbd4999da2241b1ecbc84b7a90b17a23c8d727e3b9d8247f74e54efcb6",
+      "counts": {
+        "unchanged": 254,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "11f036df4ba5bc86",
+      "sha256": "11f036df4ba5bc863a7450d8e02a8e5b0375721030276b8de6660a9928ae3814",
+      "counts": {
+        "unchanged": 775,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "15dc5407f3341857",
+      "sha256": "15dc5407f3341857e42917782e11964dd658dc1889f738bb461dc03f079cd73d",
+      "counts": {
+        "unchanged": 248,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "1615497ee0187547",
+      "sha256": "1615497ee018754757fd7eb1c9adab44aa34b4e8fd8dbdb7ad0db7579b8f776b",
+      "counts": {
+        "unchanged": 329,
+        "added": 1,
+        "resized": 1,
+        "removed": 0,
+        "decompiled": 2,
+        "listed_instructions": 25,
+        "listed_bytes": 93
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "aa8defeb161e95e8b59d767de1db9ff750c8a82c713e9939b7accbdd7f8f95f0",
+        "disassembly.asm": "ff893621ff387b52a898998c19d02581f6b38f3beb16029c3b4ca94940ad5539",
+        "functions.tsv": "9017cbda037e8d3699961a1d4702d650d460033dfe4ca3762e564daa26625995",
+        "references.tsv": "5af9b3da6af2a14339cf3bd9b53d5ceb4041df163a612ee2a7e291bc71ea1720"
+      }
+    },
+    {
+      "id": "1a01cc3b2a622d9f",
+      "sha256": "1a01cc3b2a622d9f55179f5eb46cf82e9d4aa8bb5e03f81a48031767ee8fceab",
+      "counts": {
+        "unchanged": 141,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "1bbe2c074076e9c3",
+      "sha256": "1bbe2c074076e9c3bece877d717677b5501286d6d191c761cf95e85a6325a0c9",
+      "counts": {
+        "unchanged": 175,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "2388d30cf0d58ba7",
+      "sha256": "2388d30cf0d58ba79e8f58524af7bbe25eb6f89349f77f1705388ba68ddace71",
+      "counts": {
+        "unchanged": 326,
+        "added": 1,
+        "resized": 1,
+        "removed": 0,
+        "decompiled": 2,
+        "listed_instructions": 24,
+        "listed_bytes": 92
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "a939b1f9322935b3f1c45cdc5921133700ceb93501df11ef5c25cfc05cc93dcd",
+        "disassembly.asm": "724ca9b51432ec64bc3ddf3c6555d7b5d3565e6b908d8c791373f53869913538",
+        "functions.tsv": "413220be5ebcb4b53a8913d7128be05193f7a6c8ccb670a7167840f42da67feb",
+        "references.tsv": "1b13283cd176910051d6e0f8341beee3c8d58b5b77d9ad4b99b3087341243a3b"
+      }
+    },
+    {
+      "id": "23fb5e01cf37d347",
+      "sha256": "23fb5e01cf37d3473b34ed2f2578881f8486b27778cb588196ff4bfcb477cb5b",
+      "counts": {
+        "unchanged": 336,
+        "added": 1,
+        "resized": 1,
+        "removed": 0,
+        "decompiled": 2,
+        "listed_instructions": 24,
+        "listed_bytes": 92
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "af48469af7fae73821d858296dd68b48ebb81815b0194aa4475256701fcc83e2",
+        "disassembly.asm": "173714b4d7664abcc519f1898a813671ae30c25e0fddd27dcc5ecbed6aeeb775",
+        "functions.tsv": "900318dab2eae817c1d05308bc6cc2f824b5893758b36718b68a58d40bf247ea",
+        "references.tsv": "cdeb7f020324628541b3670623904ac3ff4143f4d2c4b51df8a2bb9261ca40ab"
+      }
+    },
+    {
+      "id": "245ad85dfdfa6336",
+      "sha256": "245ad85dfdfa6336001aedd6ce1e06b21f1021f0cad474bda1da2168dcfad16a",
+      "counts": {
+        "unchanged": 348,
+        "added": 1,
+        "resized": 1,
+        "removed": 0,
+        "decompiled": 2,
+        "listed_instructions": 24,
+        "listed_bytes": 92
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "3b3df3793b57b91f1ea4354d76763eb8246e9959e95366c45b950b4dd31c3172",
+        "disassembly.asm": "a4611aa10929342ab413b8ab9dcd6e70987d79454f01a0df811f0999cd67e59e",
+        "functions.tsv": "d64c1f14ae473dc3da1330e667909317d14a344d99806b73df93afef597c2984",
+        "references.tsv": "d525ef8b7a8bf2e69d9e5e108c96323c12cf761991f395fb17e2115d60f3c0df"
+      }
+    },
+    {
+      "id": "2674f7778181bc40",
+      "sha256": "2674f7778181bc40e0b44b82a3184a8f03ecbbb66bb71dddf79d9e570a41cac7",
+      "counts": {
+        "unchanged": 329,
+        "added": 1,
+        "resized": 1,
+        "removed": 0,
+        "decompiled": 2,
+        "listed_instructions": 24,
+        "listed_bytes": 92
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "9e4cb696dee2de025ba9869c2143443df8b669db6486d152553ac995dcfdabf1",
+        "disassembly.asm": "857ec7afda6ca5b447f16a9037bc2359de282c9c3d2a5805565cfddb80a12ab1",
+        "functions.tsv": "cf5e6967951aaf09245bf05e9284b9ab009ce142cdb717794daf8c00f10480d5",
+        "references.tsv": "91d9c42dbe6fed0ae5c9806642c09088b456764ce8a8e4d1c0ac6198fd6707ef"
+      }
+    },
+    {
+      "id": "2bb8573a847fddaa",
+      "sha256": "2bb8573a847fddaad0aa937acfc3508669fac70f0eeaf82daadeace83047487e",
+      "counts": {
+        "unchanged": 2202,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "2cb577ef95dc3c73",
+      "sha256": "2cb577ef95dc3c739d630edb7a7a1131df10f551317ac139a11004f9b52f9902",
+      "counts": {
+        "unchanged": 5827,
+        "added": 159,
+        "resized": 143,
+        "removed": 0,
+        "decompiled": 302,
+        "overlap_candidates": 2,
+        "overlaps_identified": 2,
+        "listed_instructions": 13439,
+        "listed_bytes": 38544
+      },
+      "overlaps": [
+        {
+          "candidate": "0044c308",
+          "saved_functions": [
+            "0044c308"
+          ],
+          "same_extent": true
+        },
+        {
+          "candidate": "0044c654",
+          "saved_functions": [
+            "0044c654"
+          ],
+          "same_extent": true
+        }
+      ],
+      "artifacts": {
+        "decompiled.c": "2f19c671cae4e4088977abe9a5d0ffc3ffdfa14ac28b5e015558477fe375f0ca",
+        "disassembly.asm": "8a95a1ba8486105d5a5621ba693c626624190c2ff6871eaa963bee074cd561e3",
+        "functions.tsv": "0adf3faa8df2fc3e5c35e0144da17aab6c5ca3e3d9cfcbfbb44a60a06a67e6c5",
+        "references.tsv": "f67b280f1ac2b72b1d38864a864a3a0948e40f9cf712dc1ab948110789884d8b"
+      }
+    },
+    {
+      "id": "2cc1428e33eed63f",
+      "sha256": "2cc1428e33eed63f835c28ed890493266cd9d0e51d65c2c18f3d8dbfceef0f64",
+      "counts": {
+        "unchanged": 4,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "2d99b3564f0f2af8",
+      "sha256": "2d99b3564f0f2af896dc099cc60b49a918402f21d027dbe2457084c8d2e076dd",
+      "counts": {
+        "unchanged": 279,
+        "added": 1,
+        "resized": 1,
+        "removed": 0,
+        "decompiled": 2,
+        "listed_instructions": 24,
+        "listed_bytes": 92
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "d2fb7f00ee3be1c449b8b15f89693f52f21caed80fc7d297ec666a588ed1c711",
+        "disassembly.asm": "15c6cc1be4803de0bded5f2dd8a6669096d44c9f86718bf064d59a8db330ae00",
+        "functions.tsv": "8b1c8801a21c5e5ddfe7a07ad0f9660c646ca1a656f8d6c9395fbacb92ca32c7",
+        "references.tsv": "5f886b988a948de81b68bb0130bfb9f685cb74e28371412a8f11caac3205ece3"
+      }
+    },
+    {
+      "id": "2dd27d3dae868806",
+      "sha256": "2dd27d3dae8688066aa0ba1c0ada0d7da0df5cc86b8bc2fd973a95688742c26b",
+      "counts": {
+        "unchanged": 6892,
+        "added": 2,
+        "resized": 2,
+        "removed": 0,
+        "decompiled": 4,
+        "listed_instructions": 19,
+        "listed_bytes": 46
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "dc6cf2eb87a0d51fede80ecc9750938f0a8fb9107ac076617361ed420b67efdf",
+        "disassembly.asm": "bc7a5913738d41cc3519323c5b131705b74b037f65a46650de6de27aa5547216",
+        "functions.tsv": "a9bd6dea08fd288aa3874641b8c193c76f7a42859bafb3c919dc193c58af1cfd",
+        "references.tsv": "8dd9ac001d91e45df0fcb25b0b89605a16982209ab767ae778e81b7792484632"
+      }
+    },
+    {
+      "id": "2fa45e13ea1a9311",
+      "sha256": "2fa45e13ea1a93118c18d5206c7fa08164f706464e2156a57ce6148ea6a427f5",
+      "counts": {
+        "unchanged": 6338,
+        "added": 3,
+        "resized": 3,
+        "removed": 0,
+        "decompiled": 6,
+        "listed_instructions": 60,
+        "listed_bytes": 159
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "06eea956687634fad285a08c34b14b6300fdefb56c267251daffe878e0444171",
+        "disassembly.asm": "b46b478855162286e4f085cf63a737ccfdd0a2dc36e0b3a524ac6d00be6ba0e2",
+        "functions.tsv": "42eff1bfea6d10a0d9b40bd20dea4baf5e93235177805576b5de55eb06161af2",
+        "references.tsv": "45d5edc56171ce0f19cd73d455b24a75c2983b3153dc48b56bbb49d3ac43ae3a"
+      }
+    },
+    {
+      "id": "3363bc51485a1d7d",
+      "sha256": "3363bc51485a1d7d6acd1fdca2e7b1fe36cbae0eac80284383ba3323f410ba92",
+      "counts": {
+        "unchanged": 115,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "338e065c184713ad",
+      "sha256": "338e065c184713ad07d101dbadbb9db13021c10fd2249465b382812346b2a526",
+      "counts": {
+        "unchanged": 122,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "3400f3922561a119",
+      "sha256": "3400f3922561a119b796949f133c913a95990a6ff91decc8bf76800bc5f8d5f7",
+      "counts": {
+        "unchanged": 310,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "38a78f903e8bccec",
+      "sha256": "38a78f903e8bccec399b8fb2d33530f778513b7c31fc1ddc0e18d8adf08999b3",
+      "counts": {
+        "unchanged": 256,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "3b1d09bd6678190b",
+      "sha256": "3b1d09bd6678190b0416941d36f97ba668039aac3bcb16bddc13e91f6773f488",
+      "counts": {
+        "unchanged": 1175,
+        "added": 1,
+        "resized": 0,
+        "removed": 0,
+        "decompiled": 1,
+        "listed_instructions": 56,
+        "listed_bytes": 140
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "bf7dd0b1aeb447d5e7b4e57d799057c72c8491d0aad93d7125bbb0c34cbc5002",
+        "disassembly.asm": "3e9588dcf4665361ca18119ff1bc0da485c6e3953f966481805f43433a2c4d9b",
+        "functions.tsv": "1bd120a9e1966d1598fe13567ddb53fed5cac7606ce4e063323c35a0824406ae",
+        "references.tsv": "0a037d9622002779314030da759b263135a1dc57eef90c95df675968a60a8b8c"
+      }
+    },
+    {
+      "id": "3d2e59ce4d2de200",
+      "sha256": "3d2e59ce4d2de200ad17964771977687fb37abdcb83652b62bfb60e12f6a10b4",
+      "counts": {
+        "unchanged": 218,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "3d78377687e9c5be",
+      "sha256": "3d78377687e9c5be822ff1cdb78a145e515b815ac2721f3b233e38c79ac6c73e",
+      "counts": {
+        "unchanged": 284,
+        "added": 1,
+        "resized": 1,
+        "removed": 0,
+        "decompiled": 2,
+        "listed_instructions": 24,
+        "listed_bytes": 92
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "d880b91693df92fbb3b9ec01be0628415356b7993c77d3a185565051f56baf04",
+        "disassembly.asm": "4299b2199cd298df63ce81a565c8c5bb35e230751505baabd88b7999f122a9b0",
+        "functions.tsv": "3948c602f07c37b2165259198dc4a9af0dfd8ad1a85af7ffba8e1e0903d06955",
+        "references.tsv": "d3ffb66f83c83e680a3706683693b65274e9b4dd6caef02d1ccabbdd46cb4cad"
+      }
+    },
+    {
+      "id": "426e48a49692cc24",
+      "sha256": "426e48a49692cc24fc003b598ec0e36c12b946877e97565a272de125370da15f",
+      "counts": {
+        "unchanged": 83,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "42d6b465ba221bea",
+      "sha256": "42d6b465ba221beaf0b950ed3558c72488a77687622242ae80d8ff40a86e7115",
+      "counts": {
+        "unchanged": 135,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "444f26f965213da3",
+      "sha256": "444f26f965213da3a381c17198c295924931f3e0a83c444ee50133ee5b65f0cb",
+      "counts": {
+        "unchanged": 320,
+        "added": 1,
+        "resized": 1,
+        "removed": 0,
+        "decompiled": 2,
+        "listed_instructions": 24,
+        "listed_bytes": 92
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "a25394ca180ab3400fb328ac69a6e510a55e7db32517a909d0a93e475750885b",
+        "disassembly.asm": "07ace53ec4dabff4a04c66c44a5c79455d04f76e6fca21e5629274b60dd24f00",
+        "functions.tsv": "6e21c70606f65bfb4e824cb2c6787d28ac63a65945ae039fddfc0be7a154b1ac",
+        "references.tsv": "bca0dd7d7ce6ccb8b0f7ab25174e5e48e7129fd452ed68e6934e07add5e597f6"
+      }
+    },
+    {
+      "id": "47de0ce7f774cad2",
+      "sha256": "47de0ce7f774cad28ab03efe6f799693a81af73268cfe3b9351aaa051119313b",
+      "counts": {
+        "unchanged": 402,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "47fb5d7078a0b6fe",
+      "sha256": "47fb5d7078a0b6fed91f65218e4de08399c0502d33339e925de45a81cad8e712",
+      "counts": {
+        "unchanged": 104,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "480f8c9d33ece7e0",
+      "sha256": "480f8c9d33ece7e0c1a3fa1f8ed05b5cc91a71a43ccaa4008173810ad73ba278",
+      "counts": {
+        "unchanged": 143,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "4ac435ea8c74ea1b",
+      "sha256": "4ac435ea8c74ea1b8951d23a987f906bdc8ba74364754607901eaf1e81d373e4",
+      "counts": {
+        "unchanged": 83,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "4c29313ea8deb6b7",
+      "sha256": "4c29313ea8deb6b7689d0af86596fb0967a92b4aba8628cae7b83d4ed64cb881",
+      "counts": {
+        "unchanged": 230,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "4c4550366a811e53",
+      "sha256": "4c4550366a811e535e96aaca9abb72bb7b8d47134edb5be7a11917641114eace",
+      "counts": {
+        "unchanged": 6823,
+        "added": 2,
+        "resized": 2,
+        "removed": 0,
+        "decompiled": 4,
+        "listed_instructions": 19,
+        "listed_bytes": 46
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "3b4067ee43dba1b951f6db74592860b9d125730e0b577484bbca68d2b9e62af0",
+        "disassembly.asm": "e79bddbab1bc8ee6a3954530e36dfe8205e9f85566015a077fb43ac93cb4dca4",
+        "functions.tsv": "162c1fe17dab961a5c06e5a6ad9c6d7cf7bdcbc4c0bafb5c7035e71c0ef9cc8c",
+        "references.tsv": "1fe35c43bdca20581ba8c5e8f453f19e2f7958de57a3519b2c483f40deb20090"
+      }
+    },
+    {
+      "id": "4d916a8dcc078e71",
+      "sha256": "4d916a8dcc078e716c17f266d5bdf9b9dc6df4734d17523df0e6a16e5c9b9aa9",
+      "counts": {
+        "unchanged": 122,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "52c9d5a0c400f164",
+      "sha256": "52c9d5a0c400f164c0f6286efd5a91000e205dc74b07084f6486365900e1d801",
+      "counts": {
+        "unchanged": 455,
+        "added": 1,
+        "resized": 1,
+        "removed": 0,
+        "decompiled": 2,
+        "listed_instructions": 24,
+        "listed_bytes": 92
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "744468557a20f3b9a76e5208564bc831020a711d6cad136cce286fb407cff5cd",
+        "disassembly.asm": "177420bf1a48e6078e51f1e1d5bfd88b69020ef16841fb01b2d4ea2ab981e279",
+        "functions.tsv": "b55a4e5aacd38b28445269317f315dd8fa98d255c404f68043bf210ee7763944",
+        "references.tsv": "fb0bfa525db007367efcfd6d5c8128e325c87cf800d2757fad6f4edda7fad1ac"
+      }
+    },
+    {
+      "id": "52f8d9dea27edff3",
+      "sha256": "52f8d9dea27edff3ab181e2d55c365fc6221d2a2c70a5afc0d6cde33b253d858",
+      "counts": {
+        "unchanged": 254,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "5434a7d2673103e3",
+      "sha256": "5434a7d2673103e3a3b2d1e39a64c9c8cfefbf6113da129bced9934dd8be25d8",
+      "counts": {
+        "unchanged": 320,
+        "added": 1,
+        "resized": 1,
+        "removed": 0,
+        "decompiled": 2,
+        "listed_instructions": 24,
+        "listed_bytes": 92
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "934afafcfc69b73fd657908ce1ef0bfdf785dd322a7b01f795695002a92bfc25",
+        "disassembly.asm": "76aa848e0ebd2bbdd1e9689cf160db086751dff3dbc99600da588a00948d56f3",
+        "functions.tsv": "6e21c70606f65bfb4e824cb2c6787d28ac63a65945ae039fddfc0be7a154b1ac",
+        "references.tsv": "670a7a46581649bd7d41e4151ca257658e9adb21a8a026825016da608a128627"
+      }
+    },
+    {
+      "id": "583ef44125bb7f60",
+      "sha256": "583ef44125bb7f602d2d0ff8a9f8dfa2e9c29dedf8b849d2acc6bb9e5e093adf",
+      "counts": {
+        "unchanged": 621,
+        "added": 1,
+        "resized": 1,
+        "removed": 0,
+        "decompiled": 2,
+        "listed_instructions": 24,
+        "listed_bytes": 92
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "82bda5c1bed843a394077e84b393155c9075ee91a8310a7de8583737552bfd33",
+        "disassembly.asm": "c98f9759b6eefcf9ee703267fc0b48ef54c754b178a635b86e2b5bcb73a7ba5d",
+        "functions.tsv": "21ae45b1be70028c0f443cedc7501418c72d2a95e261bfdea8c6c8716b6111c7",
+        "references.tsv": "911123242fb431e575ae289d9b87c466b7c4b90e813814f97013918139c4b80e"
+      }
+    },
+    {
+      "id": "58679fbacbd1b39f",
+      "sha256": "58679fbacbd1b39fb2ebb760e99931d054067cd89db643bb65308d6154bf24a4",
+      "counts": {
+        "unchanged": 467,
+        "added": 1,
+        "resized": 1,
+        "removed": 0,
+        "decompiled": 2,
+        "listed_instructions": 24,
+        "listed_bytes": 92
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "d8c213258f0c211ade4d61f03ae256dddcd3d5559c9ea4f582c009bf48c9ff00",
+        "disassembly.asm": "87bd212a0ab4559f4f0b97fcb692a67bdb6d1dd7b24902c42e720c98ac052de9",
+        "functions.tsv": "9f141d7b449d12eeb5361c7253201063f5cf7644b43fa3fdbd62d3b40b817d4a",
+        "references.tsv": "2b6da1b61db5292326bc35a4104a5b468fb5ad7b381be3e8543f06164e5e4fa7"
+      }
+    },
+    {
+      "id": "5b760494627a0144",
+      "sha256": "5b760494627a0144be93d2879e5af086764da057e4993659cfaba385e339df06",
+      "counts": {
+        "unchanged": 422,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "5c0183313682de67",
+      "sha256": "5c0183313682de67884f6d9c18f16575476ff5e05504ef21bdb88d3b7ee9cc3b",
+      "counts": {
+        "unchanged": 1125,
+        "added": 0,
+        "resized": 1,
+        "removed": 0,
+        "decompiled": 1,
+        "listed_instructions": 412,
+        "listed_bytes": 1183
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "849606a65b32fd437d5367fd49b77aa6b38fcddc711dce2f30e0a5605b95f9bf",
+        "disassembly.asm": "ac9fe27aa39d077e9ca44384e69b125c6a84ce3e6614cb87e777ff075a193b52",
+        "functions.tsv": "16aa97d9496008daba3b7fafad379ea1069415f7d3b14950b6564164192b1adf",
+        "references.tsv": "b4e1972705b4b552379a288b526f57cde4140f39746cba660223615f6e91add6"
+      }
+    },
+    {
+      "id": "5cb60268a15a9b5a",
+      "sha256": "5cb60268a15a9b5a1c0d4914b3305a51b089fe0243c52fe68af6fa659c7d0edf",
+      "counts": {
+        "unchanged": 303,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "5dfe470548d34ad1",
+      "sha256": "5dfe470548d34ad163287d39540a30375bdd910102389df50f88f76e0c52aed4",
+      "counts": {
+        "unchanged": 88,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "5e076eb4248a08c3",
+      "sha256": "5e076eb4248a08c3f28a7070cc1714dc0b0d43821c98b3fdc63c0472b31ea58e",
+      "counts": {
+        "unchanged": 256,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "6173864da94f2601",
+      "sha256": "6173864da94f2601f248b0b48e0ffad712783fd509d68ee2d642402411a7d0fd",
+      "counts": {
+        "unchanged": 348,
+        "added": 1,
+        "resized": 1,
+        "removed": 0,
+        "decompiled": 2,
+        "listed_instructions": 24,
+        "listed_bytes": 92
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "3b3df3793b57b91f1ea4354d76763eb8246e9959e95366c45b950b4dd31c3172",
+        "disassembly.asm": "12bf0700c0d4f6585dce87ce807a505e030f7fba8de75dd9e980556e19a10b78",
+        "functions.tsv": "d64c1f14ae473dc3da1330e667909317d14a344d99806b73df93afef597c2984",
+        "references.tsv": "d525ef8b7a8bf2e69d9e5e108c96323c12cf761991f395fb17e2115d60f3c0df"
+      }
+    },
+    {
+      "id": "61f3c5a90e33b746",
+      "sha256": "61f3c5a90e33b746586be9c974a3a58c6a59d639016e4e84c13d912f2b1c209f",
+      "counts": {
+        "unchanged": 143,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "644988ebe65a6b46",
+      "sha256": "644988ebe65a6b465fd191f24d3347235cc5b332c9273b222e09b5d724cebf1b",
+      "counts": {
+        "unchanged": 6558,
+        "added": 3,
+        "resized": 2,
+        "removed": 0,
+        "decompiled": 5,
+        "overlap_candidates": 1,
+        "overlaps_identified": 1,
+        "listed_instructions": 47,
+        "listed_bytes": 117
+      },
+      "overlaps": [
+        {
+          "candidate": "004d0dd0",
+          "saved_functions": [
+            "004d0dd0"
+          ],
+          "same_extent": true
+        }
+      ],
+      "artifacts": {
+        "decompiled.c": "60e2db45f1d7999796f43efd65e1efdbd7828fecff178a824d132dd81dddae2c",
+        "disassembly.asm": "ed009a288fe7e73b2e082d8b8ac6a7c209a431a7d5c600d4f9f0d37a6d1f385d",
+        "functions.tsv": "63a9a7e290f9e7c5e2d3f51ef9cc0d1513fa0476bb80525dcb304471e3839beb",
+        "references.tsv": "f06e0260bb48bdc00d4aa810305ffb8456b756230fa9282dc06fda9b974c77c6"
+      }
+    },
+    {
+      "id": "699034fd1aea21ba",
+      "sha256": "699034fd1aea21ba958d5dd74e6e07896b0666bc0a84f907275c25218326f111",
+      "counts": {
+        "unchanged": 775,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "6a80690b12522d5c",
+      "sha256": "6a80690b12522d5c359801801e10a0789b066a99b46e5ae0801d761e5c15fcec",
+      "counts": {
+        "unchanged": 3679,
+        "added": 4,
+        "resized": 4,
+        "removed": 0,
+        "decompiled": 8,
+        "listed_instructions": 972,
+        "listed_bytes": 3519
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "93220071f045b8344db9c75b39159150b405000c5a210464b874c4191af2bad2",
+        "disassembly.asm": "5802b9731d2ba090825b21fcf9d7a0af14ca1ba49c8d3113fedb23596fbb2b90",
+        "functions.tsv": "d2b1fd281ebd795a1dfa994c4bf4080f6c5f67d3662a76ede67519161a5e8924",
+        "references.tsv": "11e7d33518df7360910276dde8785af39de47cc29d4b07c633694a14e83fe698"
+      }
+    },
+    {
+      "id": "6bdc52f5b47d91df",
+      "sha256": "6bdc52f5b47d91dfb57c2c97e6361fea81caf0a5f53d2ce6ffff44646a485c85",
+      "counts": {
+        "unchanged": 320,
+        "added": 1,
+        "resized": 1,
+        "removed": 0,
+        "decompiled": 2,
+        "listed_instructions": 24,
+        "listed_bytes": 92
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "934afafcfc69b73fd657908ce1ef0bfdf785dd322a7b01f795695002a92bfc25",
+        "disassembly.asm": "c2bebccc2ce52b82ca853778c30f0d52d6e3b9baacdad2fcc8cce22edc19d8cc",
+        "functions.tsv": "6e21c70606f65bfb4e824cb2c6787d28ac63a65945ae039fddfc0be7a154b1ac",
+        "references.tsv": "670a7a46581649bd7d41e4151ca257658e9adb21a8a026825016da608a128627"
+      }
+    },
+    {
+      "id": "6e7de8d96b3f37ea",
+      "sha256": "6e7de8d96b3f37eaa407e75744b0c709e1ce929a57114981d7a9d0d95a183361",
+      "counts": {
+        "unchanged": 2008,
+        "added": 5,
+        "resized": 3,
+        "removed": 0,
+        "decompiled": 8,
+        "listed_instructions": 52,
+        "listed_bytes": 168
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "62324ceb2c524d732983c8a827e5fe4e26d309e26bacab9b4a1c3504a59e21f5",
+        "disassembly.asm": "0fa1a142e8e0fdcc19c15421c2cc07e7dad7903720ce4949988ecd43593f1055",
+        "functions.tsv": "3c44eef7e455cca62048a2ce145f135081dcf0148a650ef9b244bd5f09a19c6c",
+        "references.tsv": "905ae435624155f094bcf374903ed7894fc80514d87345217d07da36149365df"
+      }
+    },
+    {
+      "id": "71ee811d529698b0",
+      "sha256": "71ee811d529698b0ee9e59bc878c2fbe5e9712829f7d25801a0ece5dff6ace64",
+      "counts": {
+        "unchanged": 248,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "722d02354da072a9",
+      "sha256": "722d02354da072a96f42914288d2a52b2e633971b19d0dc54d8de989d0b31e31",
+      "counts": {
+        "unchanged": 265,
+        "added": 1,
+        "resized": 1,
+        "removed": 0,
+        "decompiled": 2,
+        "listed_instructions": 23,
+        "listed_bytes": 84
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "a46a826d5479a496e566feeeac9def944e8606e0e854524c0a95ee061472f58b",
+        "disassembly.asm": "feb6e7af16a960a22efb87e0d4f3fb4b0e886e9eb5495aec5a991c3da939b3e1",
+        "functions.tsv": "5f00e747dd95ce1e1d43c008d050df6905a76c328b4eb868c3b9372a36868aa4",
+        "references.tsv": "94786f3b020f4dc470c1dc8d0c019830e0120e5a98782ef36db5e12da79e0afb"
+      }
+    },
+    {
+      "id": "780c9c850a88a1d4",
+      "sha256": "780c9c850a88a1d47eb2194d12222b418983646ab34d9413bd3860a3501dcbef",
+      "counts": {
+        "unchanged": 256,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "8024a729515dcf4e",
+      "sha256": "8024a729515dcf4e22e5d8b9164300a4490115bb83ec88d7e9899f9df85e9349",
+      "counts": {
+        "unchanged": 953,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "808d16029940b480",
+      "sha256": "808d16029940b48004455ad0f75322d80ea32785302b35db6652729631ca9dd2",
+      "counts": {
+        "unchanged": 248,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "874d7495ae169089",
+      "sha256": "874d7495ae1690892ac3464a771c2d2cf883b10907e16a9d09bc321d101a2d45",
+      "counts": {
+        "unchanged": 285,
+        "added": 1,
+        "resized": 1,
+        "removed": 0,
+        "decompiled": 2,
+        "listed_instructions": 24,
+        "listed_bytes": 92
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "97f3524b74132f34594b6f58bd9cee0407c5bbe43e57cd27a9dcc739d1dfbf90",
+        "disassembly.asm": "edbe2d1b5f44c8a9047dfd74f99a58701982fcdce3eeb5ea7e4915eaac135f99",
+        "functions.tsv": "1d2125cda4d8318635d2cdb1d2dd2bd3ca1148d3a91bee588c759c3583ca19d0",
+        "references.tsv": "93fef881a282c2f431ac2d80236269e8aa07c11e303a2766aab6a8d36408be7c"
+      }
+    },
+    {
+      "id": "89e61f91ade60ba9",
+      "sha256": "89e61f91ade60ba9dd6e668d8832bf4ef20530a509967f8a2c8a3ec9155a5cc5",
+      "counts": {
+        "unchanged": 610,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "91dd9a9ea7fc2d77",
+      "sha256": "91dd9a9ea7fc2d774f4d641ea9a89ee5786803a62af6665674a307817ff69445",
+      "counts": {
+        "unchanged": 104,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "91f6230fae8bcc90",
+      "sha256": "91f6230fae8bcc906180445aa213cc226a38f62c6bf3832c416f16f8e0d3cdef",
+      "counts": {
+        "unchanged": 229,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "923bd19718853d3c",
+      "sha256": "923bd19718853d3ccf4092af84ad3a2a89ed59ba611c9ea3e42ebec971ea25f6",
+      "counts": {
+        "unchanged": 224,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "9353ce0471dae2ff",
+      "sha256": "9353ce0471dae2ff6eab112f6edd79f879ddf32048a27c12b86dea03757b1090",
+      "counts": {
+        "unchanged": 180,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "94a9a5317174c073",
+      "sha256": "94a9a5317174c073aaa3db6a5f2b5289ae9415e9e789b88efdb5c22c67da112d",
+      "counts": {
+        "unchanged": 103,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "9720dafbbf647246",
+      "sha256": "9720dafbbf6472461438b3799a1bd686b388a4e76f185197f9f6e5827ad34f00",
+      "counts": {
+        "unchanged": 825,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "9a1b2c065df02e46",
+      "sha256": "9a1b2c065df02e46a1bccf922fa1b11a26a338b518d014f1cb523d7356eb0d42",
+      "counts": {
+        "unchanged": 855,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "9afaed5f4fa0b6bf",
+      "sha256": "9afaed5f4fa0b6bfe6a30840ca62222700e5efec97b619421094be0b727ef2db",
+      "counts": {
+        "unchanged": 122,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "9c6df3feefde26d4",
+      "sha256": "9c6df3feefde26d4e41d4a4fe5db2a89f9123a772594d7f59afd062625cd204e",
+      "counts": {
+        "unchanged": 158,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "9c7c2d6815b08088",
+      "sha256": "9c7c2d6815b0808890a98e4c57531b8af2ebff5cdc77aab91a10c44dc80f2117",
+      "counts": {
+        "unchanged": 546,
+        "added": 3,
+        "resized": 0,
+        "removed": 0,
+        "decompiled": 3,
+        "overlap_candidates": 3,
+        "overlaps_identified": 3,
+        "listed_instructions": 53,
+        "listed_bytes": 167
+      },
+      "overlaps": [
+        {
+          "candidate": "1000bf10",
+          "saved_functions": [
+            "1000bf10"
+          ],
+          "same_extent": true
+        },
+        {
+          "candidate": "100106d0",
+          "saved_functions": [
+            "100106d0"
+          ],
+          "same_extent": true
+        },
+        {
+          "candidate": "10012450",
+          "saved_functions": [
+            "10012450"
+          ],
+          "same_extent": true
+        }
+      ],
+      "artifacts": {
+        "decompiled.c": "6b6d75f63aa418790584b24b8614506418f5f9292f8591993f4b7d587ccf2daf",
+        "disassembly.asm": "1ff2b5427c8bb7c2136d1081c829778fe613d3a6c7a2653019d2e37c11f6fe64",
+        "functions.tsv": "b3545c4d76dd915d23451af78956d2bfa2c405e9e2d49b2254afc105ff19bb1c",
+        "references.tsv": "66e3d76e4c1b311c6e79ebaa364230031a7ef3e2ffdba902f3216e63febc1226"
+      }
+    },
+    {
+      "id": "9cb4c733aef1c491",
+      "sha256": "9cb4c733aef1c491e5ed75a3f56041b0ae91799955728c8795f546c479a5ff95",
+      "counts": {
+        "unchanged": 479,
+        "added": 1,
+        "resized": 2,
+        "removed": 0,
+        "decompiled": 3,
+        "listed_instructions": 423,
+        "listed_bytes": 1220
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "12e66b1b192bf502e280ed0f3e2c5c90b041047e9d16ba21b4ab4f98334630e3",
+        "disassembly.asm": "ead99238bf14ac4a1b6f03fe6f1180deb28fdade3122835ba90aee1c005890f8",
+        "functions.tsv": "2a43a8e725828c8e38795e7d7f6ce8c18b318caf8dc47281d2c214436ebbae01",
+        "references.tsv": "0a327a2ce1500e4420b7e73aeb6abbdbd98991632866ad3f3b3d80815f60fb8f"
+      }
+    },
+    {
+      "id": "9e380c84320313ab",
+      "sha256": "9e380c84320313abb9e33b2a90aa7437245ee364dabb5b3ed61ad89d14e8e95b",
+      "counts": {
+        "unchanged": 1149,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "9fe9f8fb976fd6a7",
+      "sha256": "9fe9f8fb976fd6a7b979c1122e5208b9a3e572b594af74d38bdeb4b426e5a25a",
+      "counts": {
+        "unchanged": 6557,
+        "added": 3,
+        "resized": 2,
+        "removed": 0,
+        "decompiled": 5,
+        "overlap_candidates": 1,
+        "overlaps_identified": 1,
+        "listed_instructions": 47,
+        "listed_bytes": 117
+      },
+      "overlaps": [
+        {
+          "candidate": "004d0dd0",
+          "saved_functions": [
+            "004d0dd0"
+          ],
+          "same_extent": true
+        }
+      ],
+      "artifacts": {
+        "decompiled.c": "411ceeb941620d32fc625872cd4a8406fafbdd5e5a03ca2061dad5161ab2e4ba",
+        "disassembly.asm": "129e30c2cba2778ff6184f7965ed0936863bc5d53de4f109f52e2fbb8816028f",
+        "functions.tsv": "095abd09b40997b134d04a3405f4ce3ca2a23fa76ccc7dc4d9a3ad1bcc597f46",
+        "references.tsv": "43a4bb488dd30333a9581668e299904fc75262f6c2dad1440eceeb1e2a87c2d7"
+      }
+    },
+    {
+      "id": "a103c88252f47941",
+      "sha256": "a103c88252f479414e6d36a37dddd711393bcfc518e3d4817d7c01a6705c9275",
+      "counts": {
+        "unchanged": 229,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "a3a0f90acf62598b",
+      "sha256": "a3a0f90acf62598b29bbe932f4447c3ffd8c5929580e93239e42627282470e87",
+      "counts": {
+        "unchanged": 317,
+        "added": 1,
+        "resized": 1,
+        "removed": 0,
+        "decompiled": 2,
+        "listed_instructions": 153,
+        "listed_bytes": 315
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "9b3861764874b5094c8433d952beef56ba9095d3ad6f57ca338146e9341901d6",
+        "disassembly.asm": "06cd65c2f8bdaf4f4a43e1d9eb183524054e1ac214bd7bb3730c19403910514d",
+        "functions.tsv": "625e77d822163ef0039e9f73ca135166b81aea494673ae3dd8e5a754ac4625a6",
+        "references.tsv": "c250b74ca4fc46c1882ec19f092d68c87e65431778e3fe3fe5a222c1a236fcfa"
+      }
+    },
+    {
+      "id": "a8ea6a18ae318bf3",
+      "sha256": "a8ea6a18ae318bf3828c1f5ab6cc0b61b537bbbb3dfec803d5d6507969b3587a",
+      "counts": {
+        "unchanged": 350,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "b11ced01e1deccc5",
+      "sha256": "b11ced01e1deccc5281d5c41e6eab07e99505aca7514c195ed3869afd992a146",
+      "counts": {
+        "unchanged": 6842,
+        "added": 2,
+        "resized": 2,
+        "removed": 0,
+        "decompiled": 4,
+        "listed_instructions": 19,
+        "listed_bytes": 46
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "4597175ed281a6556ed4a9184092332774acc3278db8a7c3b81ca266ba2240b1",
+        "disassembly.asm": "86349fb734fc3464ebd5ffc3ad614619d996e3f98ac245fce03dbec7b59f641a",
+        "functions.tsv": "e15a57e76dffff477193983405c2abb862d6aa679c5d52dc74fc77ff2402f071",
+        "references.tsv": "bf88228a0fcb5e3bebf3c548e95ab1b30cb5464d3da55df6294becb3830f5574"
+      }
+    },
+    {
+      "id": "b37248b3bc7a62fe",
+      "sha256": "b37248b3bc7a62fe1a20504970a4b6cb497a721a72db8467c1220ce398d23ea4",
+      "counts": {
+        "unchanged": 57,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "b3d5e7b6287413b6",
+      "sha256": "b3d5e7b6287413b6820c7831481559bc3f01664265c4d6abaa65c981f58e72a4",
+      "counts": {
+        "unchanged": 325,
+        "added": 1,
+        "resized": 1,
+        "removed": 0,
+        "decompiled": 2,
+        "listed_instructions": 25,
+        "listed_bytes": 93
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "c80a2f2028c40a084508c2bca694700b158d1f089a6e85ca05576a8d4cc65f7c",
+        "disassembly.asm": "9e0d507c73b1bdc34dba06a1a5ee6fddbb53162f34d0e32ff8069f36f4cad259",
+        "functions.tsv": "4503c68dcd99710552e63a2c1681fb2ceb89b93353c2c7f2cd816f105d9a0aac",
+        "references.tsv": "369f52ecafabdbfa298ce8cfc8f4c92bb4702929512010910ae7ca1c9a50489d"
+      }
+    },
+    {
+      "id": "b4df52cfd0cbd353",
+      "sha256": "b4df52cfd0cbd35354a41445e36717d05de565955c9113ef0344742825bc3ce1",
+      "counts": {
+        "unchanged": 322,
+        "added": 3,
+        "resized": 3,
+        "removed": 0,
+        "decompiled": 6,
+        "listed_instructions": 310,
+        "listed_bytes": 980
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "bb206398d54b7f237a9676aedad744915e44931958fcac81802731bd12b44f82",
+        "disassembly.asm": "0f278753ab73a188c425f4daded028b766abf23af85b652c7341a04b296aec2d",
+        "functions.tsv": "08bb95ffc2ff0b34c7b727e0c74333c46e3e444d838dfc92f330003b99f8c23d",
+        "references.tsv": "57c58484fd61e45524333c9ea0b27f5ab92e4bc5fa72632410ae62a241358192"
+      }
+    },
+    {
+      "id": "b5c71c256c1d1553",
+      "sha256": "b5c71c256c1d1553f807959a56b26085bd63762c2450e63989b5d2d950a02613",
+      "counts": {
+        "unchanged": 797,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "b5d59213eaf597b6",
+      "sha256": "b5d59213eaf597b60d7e4b9957ab24f8791965e1b50e38327928ad5f10ba400d",
+      "counts": {
+        "unchanged": 412,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "b6a5f0f53bdc72d5",
+      "sha256": "b6a5f0f53bdc72d5cea82bf2140d0c18042a38c54b19cb144dc92dea01d1cec5",
+      "counts": {
+        "unchanged": 314,
+        "added": 1,
+        "resized": 1,
+        "removed": 0,
+        "decompiled": 2,
+        "listed_instructions": 23,
+        "listed_bytes": 84
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "e7c7b651113bf0d7c1a05ba1dd26c05a60e1ca1e0a4faf3e7f249a02d0b6964b",
+        "disassembly.asm": "5e9bc500666f19b1ad235c18769605a6d8519f538007c341c66f8a901df5cfb3",
+        "functions.tsv": "37b8ae35e03e870aca016d7934ba0ef9100e8e4058d70741bb8bbf89cf41b7e5",
+        "references.tsv": "4cbfc572f619848db963285702daf0c27066d11c6dcc340cc578b9a7d6b9eed2"
+      }
+    },
+    {
+      "id": "b98700d106621668",
+      "sha256": "b98700d106621668cdd3d5c8e97d3858115760721820aab6f8f35f95363c40da",
+      "counts": {
+        "unchanged": 467,
+        "added": 1,
+        "resized": 1,
+        "removed": 0,
+        "decompiled": 2,
+        "listed_instructions": 24,
+        "listed_bytes": 92
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "d8c213258f0c211ade4d61f03ae256dddcd3d5559c9ea4f582c009bf48c9ff00",
+        "disassembly.asm": "92eb5bcefb173edaa70b19f4c0a07c98411f9a43022fc5e3fb793edd5e700e2d",
+        "functions.tsv": "9f141d7b449d12eeb5361c7253201063f5cf7644b43fa3fdbd62d3b40b817d4a",
+        "references.tsv": "2b6da1b61db5292326bc35a4104a5b468fb5ad7b381be3e8543f06164e5e4fa7"
+      }
+    },
+    {
+      "id": "bd515ee1c12401ba",
+      "sha256": "bd515ee1c12401ba77c2625b8e439413c1f788380f9135ecd13eaa22141b3e29",
+      "counts": {
+        "unchanged": 229,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "bd8f1a63e89e7eb7",
+      "sha256": "bd8f1a63e89e7eb7feb9a462665ab593ad087c1a2c9e60c1b082cf2da62692ea",
+      "counts": {
+        "unchanged": 173,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "bf7b70a8241a33e0",
+      "sha256": "bf7b70a8241a33e0eea261b8a7b64b49e45413396f308cae6aee75f70564fd1f",
+      "counts": {
+        "unchanged": 1604,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "c247522f704ff56d",
+      "sha256": "c247522f704ff56d52ddfdc5979969777215601d9f875ae8e14534374c36295b",
+      "counts": {
+        "unchanged": 6324,
+        "added": 3,
+        "resized": 3,
+        "removed": 0,
+        "decompiled": 6,
+        "listed_instructions": 59,
+        "listed_bytes": 157
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "034b8afadc829820b32376f399864b04236ac3a5732a752b1a85d4b5f44bee32",
+        "disassembly.asm": "e5a7c251a69b38780a2f90ef5faa6ef806e5ba793e0e5759ba624e0613786829",
+        "functions.tsv": "bb2658acd7abdd36dbd1716bd8a6c4d8fdb5794e2fbcfb4fb64d0ab52b65501b",
+        "references.tsv": "e5d99840427864f19aa4ad4418026b3bfc5a92aeb85aa113dcccfd6d3f42936d"
+      }
+    },
+    {
+      "id": "c2ab2a4322482c1f",
+      "sha256": "c2ab2a4322482c1f8e346fe8ee6ed68fcd56c0955859333eaaa90fba8816b82f",
+      "counts": {
+        "unchanged": 229,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "c5b1170844bb1dea",
+      "sha256": "c5b1170844bb1deac4352e529305951decb5f3ed74463da0e6e001db7697513b",
+      "counts": {
+        "unchanged": 1376,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "c5fce2284dc5b798",
+      "sha256": "c5fce2284dc5b7980a6e6915d955fb51ebc96b9e86013e3dc4a95c764264363f",
+      "counts": {
+        "unchanged": 254,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "c9309ed5a331c081",
+      "sha256": "c9309ed5a331c0819a30712c01a7986b312a86f977e936d86c1ca1a03c6d2ff5",
+      "counts": {
+        "unchanged": 240,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "cc2ecfee399d159f",
+      "sha256": "cc2ecfee399d159fb972f826906ca400df35f39646451ffa73174441a82d7de0",
+      "counts": {
+        "unchanged": 10088,
+        "added": 267,
+        "resized": 254,
+        "removed": 0,
+        "decompiled": 521,
+        "overlap_candidates": 2,
+        "overlaps_identified": 2,
+        "listed_instructions": 28747,
+        "listed_bytes": 82937
+      },
+      "overlaps": [
+        {
+          "candidate": "004ac2d8",
+          "saved_functions": [
+            "004ac2d8"
+          ],
+          "same_extent": true
+        },
+        {
+          "candidate": "00502af4",
+          "saved_functions": [
+            "00502af4"
+          ],
+          "same_extent": true
+        }
+      ],
+      "artifacts": {
+        "decompiled.c": "34500f0308f20ec4380a67cebe1a1a2847d5f0552e0ed78f0be4416e7c2b1d97",
+        "disassembly.asm": "b7412e63c9820a5357ba7fdc8fb019d9d16f34d3d3bfc940b35b3984abe3823a",
+        "functions.tsv": "5333e3d2708f53e9a6bdbf88dc5a8cccf6bcec0e2be744bf55532eb3567476e5",
+        "references.tsv": "6f90791b8c263b9b034d84d1ddc30b9517f240b30fd2d40acbf6277fbf4c5df7"
+      }
+    },
+    {
+      "id": "cd1ea7ab88bc2a3d",
+      "sha256": "cd1ea7ab88bc2a3d8fe730e3cca18c0e3318620801222fa56ed802602a908472",
+      "counts": {
+        "unchanged": 8862,
+        "added": 2,
+        "resized": 2,
+        "removed": 0,
+        "decompiled": 4,
+        "listed_instructions": 124,
+        "listed_bytes": 378
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "5d0e751570b06f5d0cd74d5d6d36120087eb1afd178689d6e7c9e7e84a217c4a",
+        "disassembly.asm": "80327c0faace150cc06cd996783ac4d53e1156e0a0cad848758921ea4589964e",
+        "functions.tsv": "139ec9af9beebd10b4b7eea46f900f5cd92a440d880191f0f981f5ddafd12800",
+        "references.tsv": "d807adc19aaf6bcf5eeb09ec2be1be9eca00f1b32dd6ddabcec969d62f1433a5"
+      }
+    },
+    {
+      "id": "cfad58b95dc2851e",
+      "sha256": "cfad58b95dc2851e7d55bac3ba39e211dd94308181833c93d636ce5d213e7ad1",
+      "counts": {
+        "unchanged": 326,
+        "added": 1,
+        "resized": 1,
+        "removed": 0,
+        "decompiled": 2,
+        "listed_instructions": 24,
+        "listed_bytes": 92
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "8326a1095ddf346bf13551433185d63c1291fd62419ba9780a4fd8b02b72bcaa",
+        "disassembly.asm": "56516844f67da005752944342acc8a4fae76b04eedbd3d23a5681bdb10b23095",
+        "functions.tsv": "63a8a63e7f19d8806f0a7c2883a88994f9f61ebd00456b144a62d19ee2ad91d7",
+        "references.tsv": "31fe2909322c2e09df25cf43c09d8b7598fdf7bc87b02d0d704fbc12e305c847"
+      }
+    },
+    {
+      "id": "d259f69301227d76",
+      "sha256": "d259f69301227d767b49da99ccf0cc2cd011c8bdb6638b9749824f737f144f9a",
+      "counts": {
+        "unchanged": 115,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "d2ec62089c28968d",
+      "sha256": "d2ec62089c28968d949b777f9d6c9ed91566bc83cc14474d3e044ef8ca34df0f",
+      "counts": {
+        "unchanged": 10,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "d5a7a262ee3d6b86",
+      "sha256": "d5a7a262ee3d6b868760bd4165136ef4804193c1b6161468a3ae7966d39e33a3",
+      "counts": {
+        "unchanged": 6842,
+        "added": 2,
+        "resized": 2,
+        "removed": 0,
+        "decompiled": 4,
+        "listed_instructions": 19,
+        "listed_bytes": 46
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "4597175ed281a6556ed4a9184092332774acc3278db8a7c3b81ca266ba2240b1",
+        "disassembly.asm": "4eb9ae225644d817258b4f2cb38ab221be66f1f12c765ac0d4a54a430adfc6a0",
+        "functions.tsv": "e15a57e76dffff477193983405c2abb862d6aa679c5d52dc74fc77ff2402f071",
+        "references.tsv": "bf88228a0fcb5e3bebf3c548e95ab1b30cb5464d3da55df6294becb3830f5574"
+      }
+    },
+    {
+      "id": "dd3faa807bc31859",
+      "sha256": "dd3faa807bc31859dd4c2fefff7def3fce43f8a46e752798f9ceff293c4b5aa6",
+      "counts": {
+        "unchanged": 326,
+        "added": 1,
+        "resized": 1,
+        "removed": 0,
+        "decompiled": 2,
+        "listed_instructions": 24,
+        "listed_bytes": 92
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "a939b1f9322935b3f1c45cdc5921133700ceb93501df11ef5c25cfc05cc93dcd",
+        "disassembly.asm": "e853faa97134925881412531a2935e926121fbb2bf879a2f78319a0e87ad0acd",
+        "functions.tsv": "413220be5ebcb4b53a8913d7128be05193f7a6c8ccb670a7167840f42da67feb",
+        "references.tsv": "1b13283cd176910051d6e0f8341beee3c8d58b5b77d9ad4b99b3087341243a3b"
+      }
+    },
+    {
+      "id": "dd72a260a01d177b",
+      "sha256": "dd72a260a01d177b29febabb894e3e7ed9458204a2d645c1b69b17f4e9676928",
+      "counts": {
+        "unchanged": 357,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "df9f2aab7f7119f2",
+      "sha256": "df9f2aab7f7119f214c5d743d961fde4bf324f19011fbbb7e9cf666856fba0ba",
+      "counts": {
+        "unchanged": 1187,
+        "added": 6,
+        "resized": 2,
+        "removed": 0,
+        "decompiled": 8,
+        "listed_instructions": 373,
+        "listed_bytes": 1080
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "9bce2cacfb7cd915e3301656071fcb1fae3b409db020ecbd0051f09e5e9f61a9",
+        "disassembly.asm": "20bee96630358855e76797b0361bc932d259ede292a50f5346abecae59ba8f85",
+        "functions.tsv": "2efe3f7e9c9c65db509880286cefab22af73be6af7e62a425dbc59a1cf866f24",
+        "references.tsv": "527155469ecb5af80d65b68c4524e5d9bec23dd9e0cf06f670e8b6c7626aa243"
+      }
+    },
+    {
+      "id": "e7d6a2366e52e3df",
+      "sha256": "e7d6a2366e52e3df2fc9977c454b6ca1f4e2f5311dbcdcdaea940422d5c928fd",
+      "counts": {
+        "unchanged": 121,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "e86510607bac6511",
+      "sha256": "e86510607bac6511ab8268ab0848e14996fd7ebf921231dbdd64c2afc31872d5",
+      "counts": {
+        "unchanged": 311,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "e8f1dc3ea822feeb",
+      "sha256": "e8f1dc3ea822feebd10cf6a3cf8b88078803bd1c336aaeaeb0e65c64a11f5351",
+      "counts": {
+        "unchanged": 283,
+        "added": 1,
+        "resized": 1,
+        "removed": 0,
+        "decompiled": 2,
+        "listed_instructions": 24,
+        "listed_bytes": 92
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "5edf296e248571af9cec8ba8a8808785ee3a0e6c0de313192bc370b72a124a91",
+        "disassembly.asm": "0954b1845605f745cf692568ed9fe71d9bd6bbb9ac9c8ea791eaa477e810ccb3",
+        "functions.tsv": "24c9f8ef06ef330e07983708437aa195e4978cb744d06d542ef5e428d40d86f1",
+        "references.tsv": "31f69c998515764dde4db790c3fac1bfef970264d771ec485a341c61b7e37b16"
+      }
+    },
+    {
+      "id": "ea06bc93a2f3c21d",
+      "sha256": "ea06bc93a2f3c21d23a27e0cfb2a62f8fc3bf444ee77f785e29fda939bac3318",
+      "counts": {
+        "unchanged": 608,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "ea55c34a14e8428a",
+      "sha256": "ea55c34a14e8428af50d1c77892a4036164ea6dde1c5d5abdeb3461c32a339be",
+      "counts": {
+        "unchanged": 173,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "eb0107f70dbd1b52",
+      "sha256": "eb0107f70dbd1b52e93a267b0e0e6e06dc537446721fd1e608793819483b96fc",
+      "counts": {
+        "unchanged": 250,
+        "added": 1,
+        "resized": 1,
+        "removed": 0,
+        "decompiled": 2,
+        "listed_instructions": 24,
+        "listed_bytes": 92
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "79ffd3612f6187fc2e46a6374f42e41f74362c6e84acffe4259db373e38200e7",
+        "disassembly.asm": "43e62c9e281e5f2259db84d29d0bd178dd12bac175d46c1d48499bfcbabb759a",
+        "functions.tsv": "409d5f7b14c762c886cbd962059591da8ead23fea03241c7ebf3a9c8505d1aff",
+        "references.tsv": "afc5c9ee297eaac6b8769329718d6153c279968ce5e59b8bb24f4937e0b8b788"
+      }
+    },
+    {
+      "id": "eb9bef7aa68f7a65",
+      "sha256": "eb9bef7aa68f7a65d1276eb6183a3a951bb627227565d273ab098fecf37a86f0",
+      "counts": {
+        "unchanged": 348,
+        "added": 1,
+        "resized": 1,
+        "removed": 0,
+        "decompiled": 2,
+        "listed_instructions": 24,
+        "listed_bytes": 92
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "3b3df3793b57b91f1ea4354d76763eb8246e9959e95366c45b950b4dd31c3172",
+        "disassembly.asm": "903890af1900eec12ff4a34fdba78b6662e4c3937c87f1e01acedca9635e8ac3",
+        "functions.tsv": "d64c1f14ae473dc3da1330e667909317d14a344d99806b73df93afef597c2984",
+        "references.tsv": "d525ef8b7a8bf2e69d9e5e108c96323c12cf761991f395fb17e2115d60f3c0df"
+      }
+    },
+    {
+      "id": "efc0aa9d5244a917",
+      "sha256": "efc0aa9d5244a917a4e4ef5f54bb3019cc39fca1e89bbecc269adc687d39a811",
+      "counts": {
+        "unchanged": 368,
+        "added": 1,
+        "resized": 1,
+        "removed": 0,
+        "decompiled": 2,
+        "listed_instructions": 24,
+        "listed_bytes": 92
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "8666bc18c2c20b99998d057f9e9961c1c0cb52474aef1aeac35ba79dd57e749c",
+        "disassembly.asm": "1e2829fc9f09e7e14ae09eedffd1e416ea7eef4cf6f5ad739fe26b60f4070dfe",
+        "functions.tsv": "966ea1ce4ba1c3c6261641f5443ee38b61eac239ea47a5eb03d0b05770eab049",
+        "references.tsv": "9395891dca1e809788d0d4af9079ce2b27bb79d3446234925acdd0f015cad95a"
+      }
+    },
+    {
+      "id": "f0a99347011eebb5",
+      "sha256": "f0a99347011eebb583f1db10579ff1ba7840ef230be651d0af8ce43c921ce4db",
+      "counts": {
+        "unchanged": 368,
+        "added": 1,
+        "resized": 1,
+        "removed": 0,
+        "decompiled": 2,
+        "listed_instructions": 24,
+        "listed_bytes": 92
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "8666bc18c2c20b99998d057f9e9961c1c0cb52474aef1aeac35ba79dd57e749c",
+        "disassembly.asm": "426cf407372246045cfed1cf281462dc7e46f06a187888cc44ffc131b73acc87",
+        "functions.tsv": "966ea1ce4ba1c3c6261641f5443ee38b61eac239ea47a5eb03d0b05770eab049",
+        "references.tsv": "9395891dca1e809788d0d4af9079ce2b27bb79d3446234925acdd0f015cad95a"
+      }
+    },
+    {
+      "id": "f37224c1fcdcc8d6",
+      "sha256": "f37224c1fcdcc8d6b4c2ed8480a5adf6b514415f59f3a30338feaa479d694024",
+      "counts": {
+        "unchanged": 236,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "f58f69cbe03fe7fd",
+      "sha256": "f58f69cbe03fe7fd88f9711957c223ded7a14ecc8e66c51c344e5dee45bfea97",
+      "counts": {
+        "unchanged": 618,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "f5ad1a1d9d507dea",
+      "sha256": "f5ad1a1d9d507dea3b134ec6879ee81d3fe63bcb52b373c9e1c73258550b73b3",
+      "counts": {
+        "unchanged": 104,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "f5f537a521085c82",
+      "sha256": "f5f537a521085c82755959efa07ddd5ddb78d72b09047af8e6968a85525737e7",
+      "counts": {
+        "unchanged": 39,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "f63d3d96683d460d",
+      "sha256": "f63d3d96683d460d557768aeba01340a163ccc916effa64f36bbfe45bfa33604",
+      "counts": {
+        "unchanged": 571,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "fad1818b458b0f97",
+      "sha256": "fad1818b458b0f972b260ea22abb6aa7ef4587d3a22845a6aeac5f26c3498ed1",
+      "counts": {
+        "unchanged": 98,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "fbc685e0f4de317a",
+      "sha256": "fbc685e0f4de317a178e12d4b548331dab40607be77be2b1c53b9c5bbebabeaf",
+      "counts": {
+        "unchanged": 2867,
+        "added": 61,
+        "resized": 58,
+        "removed": 0,
+        "decompiled": 119,
+        "listed_instructions": 5853,
+        "listed_bytes": 17243
+      },
+      "overlaps": [],
+      "artifacts": {
+        "decompiled.c": "edc9df1e1e90b89c02bd46a1c1a3b524539c89bfc20b16967d7c01a6412728ec",
+        "disassembly.asm": "078bfffdc9a7199a40b22228f599dcccab8896fde01f584c433e4c47c7de4c11",
+        "functions.tsv": "cf0a1a5761e59597c84d4994b73f84197c9e8a66db699d80f15d8a1164962dd8",
+        "references.tsv": "ac406c14400d4b0258d36f2900294cc925faf7bcdad63bbd1767da04fc9a9b5a"
+      }
+    },
+    {
+      "id": "fef8b30d01052906",
+      "sha256": "fef8b30d01052906a0ad695214b22b5122b0e2225d50341dd2c22f5e751cd6a4",
+      "counts": {
+        "unchanged": 173,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    },
+    {
+      "id": "ff10d7d5ecce1b92",
+      "sha256": "ff10d7d5ecce1b924b099c2aed1214ce1849a297bac52f01723fbe637b6938bd",
+      "counts": {
+        "unchanged": 311,
+        "added": 0,
+        "resized": 0,
+        "removed": 0
+      },
+      "overlaps": [],
+      "artifacts": {}
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+address,name,body_bytes,external,has_ret_instruction,caller_count
+0040123c,"KERNEL32.DLL::ExitProcess",6,false,false,1
+004038b4,"FUN_004038b4",234,false,false,5

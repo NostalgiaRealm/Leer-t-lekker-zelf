@@ -1,0 +1,22 @@
+Learning Land uses FFmpeg 9.0.3 in legacy-avi.wasm for optional decoding of
+Cinepak, Indeo Video 5 and Microsoft ADPCM. Copyright the FFmpeg developers.
+This independently replaceable component and its C interface are offered
+under GNU LGPL 2.1 or later, without warranty. See LGPL-2.1.txt and
+FFmpeg-license.txt alongside this notice. No GPL or nonfree options are enabled.
+
+This release includes the complete upstream source, the C interface and
+a reproducible link command in its corresponding source tree.
+
+  tools/web/ffmpeg-9.0.3.tar.xz
+  tools/web/ffmpeg-9.0.3.tar.xz.asc
+  tools/web/codecs.c
+  tools/web/build-codecs.sh
+
+Upstream source and project information
+  https://ffmpeg.org/releases/ffmpeg-9.0.3.tar.xz
+  https://ffmpeg.org/
+
+The upstream source is unchanged. The build disables mmap in the generated
+configuration for WASI. Rebuild and replace this file using the script above.
+Modifications, relinking and reverse engineering to debug modifications are
+permitted. See Zig-WASI-licenses.txt for toolchain runtime notices.

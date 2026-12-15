@@ -1,0 +1,11 @@
+address,end_address,body_bytes,instruction_count,name,namespace,signature,calling_convention,is_thunk,thunk_target,source,caller_count,callee_count,status,attempts,c_file,c_line_start,c_line_end,per_function_file,body_ranges,error
+10001810,10001824,21,9,FUN_10001810,Global,undefined FUN_10001810(void),unknown,false,,DEFAULT,0,0,decompiled,1,decompiled.c,4,21,,10001810-10001824,
+10001ae0,10001aeb,12,5,FUN_10001ae0,Global,undefined FUN_10001ae0(void),unknown,false,,DEFAULT,0,0,decompiled,1,decompiled.c,22,44,,10001ae0-10001aeb,
+10001b40,10001b59,26,13,FUN_10001b40,Global,undefined FUN_10001b40(void),unknown,false,,DEFAULT,0,0,decompiled,1,decompiled.c,45,67,,10001b40-10001b59,
+10001fe0,10002000,33,14,DllGetClassInfo,Global,"undefined __fastcall DllGetClassInfo(uint * param_1, undefined2 param_2)",__fastcall,false,,IMPORTED,0,0,decompiled,1,decompiled.c,68,94,,10001fe0-10002000,
+10012160,10012194,53,19,Rsrc_Bitmap_65_409,Global,undefined Rsrc_Bitmap_65_409(void),unknown,false,,IMPORTED,0,0,decompiled,1,decompiled.c,95,125,,10012160-10012194,
+10019001,1001900b,10,3,entry,Global,undefined __stdcall entry(void),__stdcall,false,,IMPORTED,0,0,decompiled,1,decompiled.c,126,143,,10019001-10019009;1001900b-1001900b,
+100197b3,100197d7,37,8,FUN_100197b3,Global,"int __thiscall FUN_100197b3(void * this, int param_1, int param_2)",__thiscall,false,,DEFAULT,1,0,decompiled,1,decompiled.c,144,162,,100197b3-100197d7,
+10019a28,10019aa5,126,42,FUN_10019a28,Global,"int __thiscall FUN_10019a28(void * this, int param_1)",__thiscall,false,,DEFAULT,0,2,decompiled,1,decompiled.c,163,196,,10019a28-10019aa5,
+10019c96,10019c9b,6,2,FUN_10019c96,Global,undefined __stdcall FUN_10019c96(void),__stdcall,false,,DEFAULT,1,1,decompiled,1,decompiled.c,197,210,,10019c96-10019c9b,
+10019c9c,10019ca3,8,3,FUN_10019c9c,Global,undefined __stdcall FUN_10019c9c(void),__stdcall,false,,DEFAULT,1,0,decompiled,1,decompiled.c,211,223,,10019c9c-10019ca3,

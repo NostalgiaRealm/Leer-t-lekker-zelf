@@ -1,0 +1,23 @@
+{
+ "program": "Mfont.u32",
+ "language": "x86:LE:32:default",
+ "compiler_spec": "borlanddelphi",
+ "image_base": "00400000",
+ "ghidra_version": "12.1.4",
+ "functions": 325,
+ "decompiled": 325,
+ "assembly_only": 0,
+ "retried": 0,
+ "decompiled_with_fallback_style": 0,
+ "strings": 227,
+ "instructions": 7262,
+ "executable_bytes": 26112,
+ "executable_bytes_without_instructions": 5538,
+ "gap_padding_bytes": 39,
+ "gap_defined_data_bytes": 76,
+ "gap_ambiguous_bytes": 4194,
+ "instruction_bytes_outside_functions": 0,
+ "unreachable_after_noreturn_regions": 0,
+ "unreachable_after_noreturn_bytes": 0,
+ "error_bookmarks": 0
+}

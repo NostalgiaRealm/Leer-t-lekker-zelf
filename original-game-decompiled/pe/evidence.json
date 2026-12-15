@@ -1,0 +1,232 @@
+[
+  {
+    "id": "ev_2bc3d06261f57bdb71315168657f05f3816dd328c6380f56ba4794f24170d4c8",
+    "subject": "4c4550366a811e535e96aaca9abb72bb7b8d47134edb5be7a11917641114eace",
+    "operation": "analyze_function",
+    "confidence": "observed",
+    "authority": "shipped-artifact",
+    "limitations": [
+      "Results depend on Hopper's completed static analysis.",
+      "String values cover native typed objects. Hopper may split long literals into adjacent unterminated fragments; string searches match each object independently.",
+      "Undecodable typed objects retain native display text with an explicit decoding unknown; these values do not establish decoded source literals.",
+      "Reported string encodings are inferred from typed bytes and native display; the original source's intended encoding is unknown."
+    ],
+    "address": "0x4289a0",
+    "coverage": null,
+    "provider": {
+      "id": "hopper",
+      "name": "Hopper Disassembler",
+      "version": "launcher-sha256:1339f9e58377442b0c6fcb0dfc3cec20d593cc557408521fad9a00dbc6b8da13"
+    },
+    "profile": "307ab9d7f0fc528666bb5c7ce27de8444042a28900cf9eba0bd10dadd47927c9",
+    "file": "rea-4289a0.json",
+    "sha256": "34e83a18372fad33b7de8b3608f6168a99af9f9bb3506bb3ff5e56492bc9a675"
+  },
+  {
+    "id": "ev_b62014a776b852ea19f06f419e24ba52956a3e7ac86aa423ca1a51f94c26727e",
+    "subject": "4c4550366a811e535e96aaca9abb72bb7b8d47134edb5be7a11917641114eace",
+    "operation": "analyze_function",
+    "confidence": "observed",
+    "authority": "shipped-artifact",
+    "limitations": [
+      "Results depend on Hopper's completed static analysis.",
+      "String values cover native typed objects. Hopper may split long literals into adjacent unterminated fragments; string searches match each object independently.",
+      "Undecodable typed objects retain native display text with an explicit decoding unknown; these values do not establish decoded source literals.",
+      "Reported string encodings are inferred from typed bytes and native display; the original source's intended encoding is unknown."
+    ],
+    "address": "0x4347e0",
+    "coverage": null,
+    "provider": {
+      "id": "hopper",
+      "name": "Hopper Disassembler",
+      "version": "launcher-sha256:1339f9e58377442b0c6fcb0dfc3cec20d593cc557408521fad9a00dbc6b8da13"
+    },
+    "profile": "307ab9d7f0fc528666bb5c7ce27de8444042a28900cf9eba0bd10dadd47927c9",
+    "file": "rea-4347e0.json",
+    "sha256": "8fd8e90b2eadf533ee357e51d6e9794ebbb0bb7d98fb80c6c07c241922f8f3d2"
+  },
+  {
+    "id": "ev_67edcb0c401f0b707ace0117926798b8699232363153c902d90a3041bceca36f",
+    "subject": "4c4550366a811e535e96aaca9abb72bb7b8d47134edb5be7a11917641114eace",
+    "operation": "analyze_function",
+    "confidence": "observed",
+    "authority": "shipped-artifact",
+    "limitations": [
+      "Results depend on Hopper's completed static analysis.",
+      "String values cover native typed objects. Hopper may split long literals into adjacent unterminated fragments; string searches match each object independently.",
+      "Undecodable typed objects retain native display text with an explicit decoding unknown; these values do not establish decoded source literals.",
+      "Reported string encodings are inferred from typed bytes and native display; the original source's intended encoding is unknown."
+    ],
+    "address": "0x434b10",
+    "coverage": null,
+    "provider": {
+      "id": "hopper",
+      "name": "Hopper Disassembler",
+      "version": "launcher-sha256:1339f9e58377442b0c6fcb0dfc3cec20d593cc557408521fad9a00dbc6b8da13"
+    },
+    "profile": "307ab9d7f0fc528666bb5c7ce27de8444042a28900cf9eba0bd10dadd47927c9",
+    "file": "rea-434b10.json",
+    "sha256": "054b67ebd7cb3b6879c7a302ce9757ccbdca2cf5c1de0660fb58a81d715197b3"
+  },
+  {
+    "id": "ev_e7f4f6debed9775017cffc1bad409f3377ab1329b8a971fbc2947a95b0a735ee",
+    "subject": "4c4550366a811e535e96aaca9abb72bb7b8d47134edb5be7a11917641114eace",
+    "operation": "analyze_function",
+    "confidence": "observed",
+    "authority": "shipped-artifact",
+    "limitations": [
+      "Results depend on Hopper's completed static analysis.",
+      "String values cover native typed objects. Hopper may split long literals into adjacent unterminated fragments; string searches match each object independently.",
+      "Undecodable typed objects retain native display text with an explicit decoding unknown; these values do not establish decoded source literals.",
+      "Reported string encodings are inferred from typed bytes and native display; the original source's intended encoding is unknown."
+    ],
+    "address": "0x4bf6e0",
+    "coverage": null,
+    "provider": {
+      "id": "hopper",
+      "name": "Hopper Disassembler",
+      "version": "launcher-sha256:1339f9e58377442b0c6fcb0dfc3cec20d593cc557408521fad9a00dbc6b8da13"
+    },
+    "profile": "307ab9d7f0fc528666bb5c7ce27de8444042a28900cf9eba0bd10dadd47927c9",
+    "file": "rea-4bf6e0.json",
+    "sha256": "27a8c0edcfc1999401c4a0ab672595cd850631ca2c5deeb05ab48a9d131caf3f"
+  },
+  {
+    "id": "ev_74cc42644601c66a1e149cf1594fee1667a0f22b1f321d8c6901a577ddb63d19",
+    "subject": "4c4550366a811e535e96aaca9abb72bb7b8d47134edb5be7a11917641114eace",
+    "operation": "analyze_function",
+    "confidence": "observed",
+    "authority": "shipped-artifact",
+    "limitations": [
+      "Results depend on Hopper's completed static analysis.",
+      "String values cover native typed objects. Hopper may split long literals into adjacent unterminated fragments; string searches match each object independently.",
+      "Undecodable typed objects retain native display text with an explicit decoding unknown; these values do not establish decoded source literals.",
+      "Reported string encodings are inferred from typed bytes and native display; the original source's intended encoding is unknown."
+    ],
+    "address": "0x4c3540",
+    "coverage": null,
+    "provider": {
+      "id": "hopper",
+      "name": "Hopper Disassembler",
+      "version": "launcher-sha256:1339f9e58377442b0c6fcb0dfc3cec20d593cc557408521fad9a00dbc6b8da13"
+    },
+    "profile": "307ab9d7f0fc528666bb5c7ce27de8444042a28900cf9eba0bd10dadd47927c9",
+    "file": "rea-4c3540.json",
+    "sha256": "9087b7e578dc8d710fcfc3787f92a6a5e9d976b302a3b6d559b9e42e9d9c0734"
+  },
+  {
+    "id": "ev_e619ef0def40cbfa3c462b87dc0f3ad4766308644cb5be6f05c4ee39dc5b287f",
+    "subject": "4c4550366a811e535e96aaca9abb72bb7b8d47134edb5be7a11917641114eace",
+    "operation": "analyze_function",
+    "confidence": "observed",
+    "authority": "shipped-artifact",
+    "limitations": [
+      "Results depend on Hopper's completed static analysis.",
+      "String values cover native typed objects. Hopper may split long literals into adjacent unterminated fragments; string searches match each object independently.",
+      "Undecodable typed objects retain native display text with an explicit decoding unknown; these values do not establish decoded source literals.",
+      "Reported string encodings are inferred from typed bytes and native display; the original source's intended encoding is unknown."
+    ],
+    "address": "0x4d0220",
+    "coverage": null,
+    "provider": {
+      "id": "hopper",
+      "name": "Hopper Disassembler",
+      "version": "launcher-sha256:1339f9e58377442b0c6fcb0dfc3cec20d593cc557408521fad9a00dbc6b8da13"
+    },
+    "profile": "307ab9d7f0fc528666bb5c7ce27de8444042a28900cf9eba0bd10dadd47927c9",
+    "file": "rea-4d0220.json",
+    "sha256": "fa1f0b34b368b369ba27697d77e412274a337653186bc5fff47cdf5f06f0410e"
+  },
+  {
+    "id": "ev_756f7be9086dcf6cda0d4e481f2ee05435e329f0f4b602ebb798628c2cad1199",
+    "subject": "4c4550366a811e535e96aaca9abb72bb7b8d47134edb5be7a11917641114eace",
+    "operation": "analyze_function",
+    "confidence": "observed",
+    "authority": "shipped-artifact",
+    "limitations": [
+      "Results depend on Hopper's completed static analysis.",
+      "String values cover native typed objects. Hopper may split long literals into adjacent unterminated fragments; string searches match each object independently.",
+      "Undecodable typed objects retain native display text with an explicit decoding unknown; these values do not establish decoded source literals.",
+      "Reported string encodings are inferred from typed bytes and native display; the original source's intended encoding is unknown."
+    ],
+    "address": "0x4ee180",
+    "coverage": null,
+    "provider": {
+      "id": "hopper",
+      "name": "Hopper Disassembler",
+      "version": "launcher-sha256:1339f9e58377442b0c6fcb0dfc3cec20d593cc557408521fad9a00dbc6b8da13"
+    },
+    "profile": "307ab9d7f0fc528666bb5c7ce27de8444042a28900cf9eba0bd10dadd47927c9",
+    "file": "rea-entry.json",
+    "sha256": "f272ddf8ce812bf408214ac1c93bd39d04b5e16fde73fa5fd87aaa5095f60338"
+  },
+  {
+    "id": "ev_6f75197609292d07946eb73a90afdd2cbfef2701fa48459069fa42bc87e0a4b0",
+    "subject": "4c4550366a811e535e96aaca9abb72bb7b8d47134edb5be7a11917641114eace",
+    "operation": "analyze_function",
+    "confidence": "observed",
+    "authority": "shipped-artifact",
+    "limitations": [
+      "Results depend on Hopper's completed static analysis.",
+      "String values cover native typed objects. Hopper may split long literals into adjacent unterminated fragments; string searches match each object independently.",
+      "Undecodable typed objects retain native display text with an explicit decoding unknown; these values do not establish decoded source literals.",
+      "Reported string encodings are inferred from typed bytes and native display; the original source's intended encoding is unknown."
+    ],
+    "address": "0x480f70",
+    "coverage": null,
+    "provider": {
+      "id": "hopper",
+      "name": "Hopper Disassembler",
+      "version": "launcher-sha256:1339f9e58377442b0c6fcb0dfc3cec20d593cc557408521fad9a00dbc6b8da13"
+    },
+    "profile": "307ab9d7f0fc528666bb5c7ce27de8444042a28900cf9eba0bd10dadd47927c9",
+    "file": "rea-main.json",
+    "sha256": "43261b2e1bcf488970fe171d9ecee0f39eeb02cc4a8d8f917f4af244a202d8f0"
+  },
+  {
+    "id": "ev_f99fde8614b8d6c0cc1f96e42a304432ca28aa9a16a7b1e6edc79ebd4d1b0a75",
+    "subject": "4c4550366a811e535e96aaca9abb72bb7b8d47134edb5be7a11917641114eace",
+    "operation": "binary_overview",
+    "confidence": "derived",
+    "authority": "shipped-artifact",
+    "limitations": [
+      "Derived by an REA composed workflow."
+    ],
+    "address": null,
+    "coverage": null,
+    "provider": {
+      "id": "rea-workflow",
+      "name": "REA composed investigation workflow",
+      "version": "1"
+    },
+    "profile": "910ae867f7da385488be1be456173b70a59b40f9a7313fc00f8ce9174b49bdd6",
+    "file": "rea-overview.json",
+    "sha256": "6956222b4cc3c4be6922f8e96a2d02d43635610fef84ff8e5e8ef8bb75832a52"
+  },
+  {
+    "id": "ev_f902f1510cda9205d4b82f53c125fe76c5be01b5d853d150e63e0f7a0c86de91",
+    "subject": "4c4550366a811e535e96aaca9abb72bb7b8d47134edb5be7a11917641114eace",
+    "operation": "inspect_pe_resources",
+    "confidence": "observed",
+    "authority": "shipped-artifact",
+    "limitations": [
+      "Static PE32/PE32+ type/name/language resource inventory; payloads other than RT_GROUP_ICON remain opaque.",
+      "Icon candidates are resource-table relationships. Language fallback, image decoding and actual shell/window loading are not observed.",
+      "Exact shared byte ranges are retained; non-identical overlapping resource structures or payloads are rejected."
+    ],
+    "address": null,
+    "coverage": {
+      "status": "complete",
+      "examined_entries": 670,
+      "resources": 327
+    },
+    "provider": {
+      "id": "rea-pe-resources",
+      "name": "REA PE resource parser",
+      "version": "1"
+    },
+    "profile": null,
+    "file": "rea-resources.json",
+    "sha256": "e9cddc35bf2addf6e2e9be78f9aa20d4996491310703493933d173e3ef105198"
+  }
+]

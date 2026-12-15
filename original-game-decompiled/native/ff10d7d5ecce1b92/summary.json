@@ -1,0 +1,23 @@
+{
+ "program": "CROSSIN.X32",
+ "language": "x86:LE:32:default",
+ "compiler_spec": "windows",
+ "image_base": "10000000",
+ "ghidra_version": "12.1.4",
+ "functions": 311,
+ "decompiled": 311,
+ "assembly_only": 0,
+ "retried": 0,
+ "decompiled_with_fallback_style": 0,
+ "strings": 113,
+ "instructions": 9918,
+ "executable_bytes": 38400,
+ "executable_bytes_without_instructions": 9164,
+ "gap_padding_bytes": 6610,
+ "gap_defined_data_bytes": 16,
+ "gap_ambiguous_bytes": 2474,
+ "instruction_bytes_outside_functions": 2,
+ "unreachable_after_noreturn_regions": 1,
+ "unreachable_after_noreturn_bytes": 2,
+ "error_bookmarks": 0
+}

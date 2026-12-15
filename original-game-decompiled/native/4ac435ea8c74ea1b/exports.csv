@@ -1,0 +1,14 @@
+address,name
+10001037,prntfile
+10001041,prntopen
+10001000,prntstring
+1000100a,prntclose
+1000102d,prntfeed
+10001032,prntfont
+10001028,prntscrn
+1000100f,prntdib
+10001046,prntline
+10001014,prntrect
+1000101e,prntellipse
+10001023,prntrrect
+1000361b,entry

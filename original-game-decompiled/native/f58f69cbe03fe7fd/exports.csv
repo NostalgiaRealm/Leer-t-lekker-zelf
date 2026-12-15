@@ -1,0 +1,8 @@
+address,name
+1000ca73,DllCanUnloadNow
+1000ca04,DllGetClassForm
+1000c6bd,DllGetClassInfo
+1000ca88,DllGetClassObject
+1000c999,DllGetInterface
+1000b002,cbFontList
+10010600,entry

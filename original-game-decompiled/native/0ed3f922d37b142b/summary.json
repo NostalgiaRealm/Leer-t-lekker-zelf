@@ -1,0 +1,23 @@
+{
+ "program": "VCT32161.DLL",
+ "language": "x86:LE:32:default",
+ "compiler_spec": "windows",
+ "image_base": "10000000",
+ "ghidra_version": "12.1.4",
+ "functions": 701,
+ "decompiled": 701,
+ "assembly_only": 0,
+ "retried": 0,
+ "decompiled_with_fallback_style": 0,
+ "strings": 663,
+ "instructions": 45049,
+ "executable_bytes": 137728,
+ "executable_bytes_without_instructions": 7292,
+ "gap_padding_bytes": 4922,
+ "gap_defined_data_bytes": 32,
+ "gap_ambiguous_bytes": 872,
+ "instruction_bytes_outside_functions": 8,
+ "unreachable_after_noreturn_regions": 2,
+ "unreachable_after_noreturn_bytes": 8,
+ "error_bookmarks": 0
+}

@@ -1,0 +1,2604 @@
+[
+  {
+    "id": "3778e705ccb046da",
+    "path": "work/nl/files/1/10/xtras/COVERIN.X16",
+    "sha256": "3778e705ccb046da3389bd743929b2035549fa6dc18be99993b6885f5bb30625",
+    "entry": [
+      1,
+      84
+    ],
+    "sections": [
+      {
+        "segment": 1,
+        "start": 3200,
+        "size": 18801,
+        "present": 18801,
+        "flags": 7504,
+        "allocation": 18801,
+        "kind": "code",
+        "sha256": "c40bfe72656d9a36cd3695bce92cd2a7edb60ed1bf9690080cabb0a522918229"
+      },
+      {
+        "segment": 2,
+        "start": 23616,
+        "size": 768,
+        "present": 768,
+        "flags": 3185,
+        "allocation": 768,
+        "kind": "data",
+        "sha256": "7f39b010d88756148d1ad2c692500cbd87695d8268183f3de1eec2a62c0edcae"
+      },
+      {
+        "segment": 3,
+        "start": 0,
+        "size": 0,
+        "present": 0,
+        "flags": 3185,
+        "allocation": 4,
+        "kind": "data",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "segment": 4,
+        "start": 0,
+        "size": 0,
+        "present": 0,
+        "flags": 3185,
+        "allocation": 176,
+        "kind": "data",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "segment": 5,
+        "start": 24416,
+        "size": 2114,
+        "present": 2114,
+        "flags": 3441,
+        "allocation": 2114,
+        "kind": "data",
+        "sha256": "bb1673ce0feebb855b582e4d152a8819f0e76a1e50541231951242ca0ee8b266"
+      }
+    ],
+    "imports": [
+      "KERNEL",
+      "GDI",
+      "USER",
+      "WIN87EM"
+    ],
+    "flags": 33537,
+    "type": 2,
+    "code_bytes": 18801
+  },
+  {
+    "id": "8a4247f71a6ac76b",
+    "path": "work/nl/files/1/10/xtras/COVEROUT.X16",
+    "sha256": "8a4247f71a6ac76b8cc5997630ec17e6d0e02362a74a94806ff2e1e95797dee8",
+    "entry": [
+      1,
+      84
+    ],
+    "sections": [
+      {
+        "segment": 1,
+        "start": 3040,
+        "size": 18945,
+        "present": 18945,
+        "flags": 7504,
+        "allocation": 18945,
+        "kind": "code",
+        "sha256": "952d32add78e0a82207f118f8da204bcaf20523ffd544f2e40cfe9025088f455"
+      },
+      {
+        "segment": 2,
+        "start": 23584,
+        "size": 768,
+        "present": 768,
+        "flags": 3185,
+        "allocation": 768,
+        "kind": "data",
+        "sha256": "be8cce5795c2a181984e1d772dc78cb58869d8a898bb71c29c9a7cea2791a4e2"
+      },
+      {
+        "segment": 3,
+        "start": 0,
+        "size": 0,
+        "present": 0,
+        "flags": 3185,
+        "allocation": 4,
+        "kind": "data",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "segment": 4,
+        "start": 0,
+        "size": 0,
+        "present": 0,
+        "flags": 3185,
+        "allocation": 176,
+        "kind": "data",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "segment": 5,
+        "start": 24384,
+        "size": 2114,
+        "present": 2114,
+        "flags": 3441,
+        "allocation": 2114,
+        "kind": "data",
+        "sha256": "14b25a51801d00625391675a23c5862f683e72dc5166fb8d53e82578cfa0a8e9"
+      }
+    ],
+    "imports": [
+      "KERNEL",
+      "GDI",
+      "USER",
+      "WIN87EM"
+    ],
+    "flags": 33537,
+    "type": 2,
+    "code_bytes": 18945
+  },
+  {
+    "id": "02eb1d1a61868fda",
+    "path": "work/nl/files/1/10/xtras/CROSSIN.X16",
+    "sha256": "02eb1d1a61868fdaec3ea888c49c5cbbb745b7f050122bd4175ae25b7aa5ee88",
+    "entry": [
+      1,
+      84
+    ],
+    "sections": [
+      {
+        "segment": 1,
+        "start": 3040,
+        "size": 18437,
+        "present": 18437,
+        "flags": 7504,
+        "allocation": 18437,
+        "kind": "code",
+        "sha256": "1a25208b789a9212e9707164ca954ea9939c5ef784c6cb3ecc580c086f3b8c25"
+      },
+      {
+        "segment": 2,
+        "start": 22688,
+        "size": 768,
+        "present": 768,
+        "flags": 3185,
+        "allocation": 768,
+        "kind": "data",
+        "sha256": "f5348421119b458b82351e427f40b16345a17cf538384b6d6fc76768bf280008"
+      },
+      {
+        "segment": 3,
+        "start": 0,
+        "size": 0,
+        "present": 0,
+        "flags": 3185,
+        "allocation": 4,
+        "kind": "data",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "segment": 4,
+        "start": 0,
+        "size": 0,
+        "present": 0,
+        "flags": 3185,
+        "allocation": 176,
+        "kind": "data",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "segment": 5,
+        "start": 23488,
+        "size": 2018,
+        "present": 2018,
+        "flags": 3441,
+        "allocation": 2018,
+        "kind": "data",
+        "sha256": "08ece4e1e3202f4fe3bf36d5de3fd39c54726f1ee09fba028c7199ab63b92fb0"
+      }
+    ],
+    "imports": [
+      "KERNEL",
+      "GDI",
+      "USER",
+      "WIN87EM"
+    ],
+    "flags": 33537,
+    "type": 2,
+    "code_bytes": 18437
+  },
+  {
+    "id": "dcd1ac411e0337af",
+    "path": "work/nl/files/1/10/xtras/DIRTRANS.X16",
+    "sha256": "dcd1ac411e0337af4746dc7d3be221090dd8da585ca2645fa781bc6861533506",
+    "entry": [
+      1,
+      47776
+    ],
+    "sections": [
+      {
+        "segment": 1,
+        "start": 3584,
+        "size": 50304,
+        "present": 50304,
+        "flags": 7504,
+        "allocation": 50304,
+        "kind": "code",
+        "sha256": "f3bbfeeb8cda8e892132d63bc4a14282164b19cc3e144e876e80e57666c80f87"
+      },
+      {
+        "segment": 2,
+        "start": 56064,
+        "size": 512,
+        "present": 512,
+        "flags": 3185,
+        "allocation": 512,
+        "kind": "data",
+        "sha256": "a6c05483e9308e02329b7b3cbfae468eff7d156b3fa4a7f966ea649428b7a5ce"
+      },
+      {
+        "segment": 3,
+        "start": 0,
+        "size": 0,
+        "present": 0,
+        "flags": 3185,
+        "allocation": 4,
+        "kind": "data",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "segment": 4,
+        "start": 0,
+        "size": 0,
+        "present": 0,
+        "flags": 3185,
+        "allocation": 176,
+        "kind": "data",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "segment": 5,
+        "start": 56608,
+        "size": 1728,
+        "present": 1728,
+        "flags": 3441,
+        "allocation": 1728,
+        "kind": "data",
+        "sha256": "415f33a4bf79142ef798103c538dc7b28d972ff815af83851a909ec56de0bae7"
+      }
+    ],
+    "imports": [
+      "GDI",
+      "KERNEL",
+      "USER",
+      "MMSYSTEM"
+    ],
+    "flags": 33537,
+    "type": 2,
+    "code_bytes": 50304
+  },
+  {
+    "id": "31dea57e90f912d1",
+    "path": "work/nl/files/1/10/xtras/Fileio.x16",
+    "sha256": "31dea57e90f912d15900631ebe7fd49c8786cc0690e7aa09f4719c4eeac6f113",
+    "entry": [
+      1,
+      84
+    ],
+    "sections": [
+      {
+        "segment": 1,
+        "start": 2592,
+        "size": 31832,
+        "present": 31832,
+        "flags": 7504,
+        "allocation": 31832,
+        "kind": "code",
+        "sha256": "2ef1b411995f47e64db5aebb070184ad733769eb439de23e55710342761c7713"
+      },
+      {
+        "segment": 2,
+        "start": 34720,
+        "size": 1744,
+        "present": 1744,
+        "flags": 3441,
+        "allocation": 1744,
+        "kind": "data",
+        "sha256": "974cada8cc21a97a753f4aa2d70fc2b3102e4bcd02a472fdb1cc975da15a0a91"
+      },
+      {
+        "segment": 3,
+        "start": 0,
+        "size": 0,
+        "present": 0,
+        "flags": 3185,
+        "allocation": 1,
+        "kind": "data",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "segment": 4,
+        "start": 0,
+        "size": 0,
+        "present": 0,
+        "flags": 3185,
+        "allocation": 1,
+        "kind": "data",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "segment": 5,
+        "start": 0,
+        "size": 0,
+        "present": 0,
+        "flags": 3185,
+        "allocation": 32,
+        "kind": "data",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "segment": 6,
+        "start": 36512,
+        "size": 3408,
+        "present": 3408,
+        "flags": 3441,
+        "allocation": 3408,
+        "kind": "data",
+        "sha256": "6b94afe8bd755f3479dd14ad7253b68bd3a4ab919f59b6a6cae6e5266709e7cd"
+      }
+    ],
+    "imports": [
+      "KERNEL",
+      "USER",
+      "COMMDLG"
+    ],
+    "flags": 33537,
+    "type": 2,
+    "code_bytes": 31832
+  },
+  {
+    "id": "dcdccf0fb9d14be0",
+    "path": "work/nl/files/1/10/xtras/GIFIMP.X16",
+    "sha256": "dcdccf0fb9d14be0ea44438aa13e6f5d23b18ee8266800bc1f882a1b9e1b9a2f",
+    "entry": [
+      1,
+      15208
+    ],
+    "sections": [
+      {
+        "segment": 1,
+        "start": 3488,
+        "size": 31990,
+        "present": 31990,
+        "flags": 7504,
+        "allocation": 31990,
+        "kind": "code",
+        "sha256": "ee7b786cd18500596a5c1f8fd5fd44bf4d4182e542e93c7bf20ae2be2d48aa67"
+      },
+      {
+        "segment": 2,
+        "start": 37600,
+        "size": 912,
+        "present": 912,
+        "flags": 3169,
+        "allocation": 912,
+        "kind": "data",
+        "sha256": "922d24ad73d64fc5abc18dcbe88a7a735d4e907919e5312c4964a51fc29337bd"
+      },
+      {
+        "segment": 3,
+        "start": 38528,
+        "size": 3256,
+        "present": 3256,
+        "flags": 3425,
+        "allocation": 3256,
+        "kind": "data",
+        "sha256": "5c34d2853283900abef4707ab8d5d353b4e372b73ce86b93a2a08a79c8807aa7"
+      }
+    ],
+    "imports": [
+      "KERNEL",
+      "USER",
+      "WIN87EM"
+    ],
+    "flags": 33537,
+    "type": 2,
+    "code_bytes": 31990
+  },
+  {
+    "id": "58439959224f0a7e",
+    "path": "work/nl/files/1/10/xtras/INETURL.X16",
+    "sha256": "58439959224f0a7e29b2d1b07361a4e2936783b54a12fe552bb13876893c0b1f",
+    "entry": [
+      1,
+      84
+    ],
+    "sections": [
+      {
+        "segment": 1,
+        "start": 5440,
+        "size": 41942,
+        "present": 41942,
+        "flags": 7504,
+        "allocation": 41942,
+        "kind": "code",
+        "sha256": "19092138c74ce8a620db03ba3a97ed106a416953d2add76deb9318c058b9d7e5"
+      },
+      {
+        "segment": 2,
+        "start": 50560,
+        "size": 704,
+        "present": 704,
+        "flags": 3169,
+        "allocation": 704,
+        "kind": "data",
+        "sha256": "8ca2bc105376a50f2a8b3b21196cceb5385fe856fb84ab5ae4122ea9a969f12c"
+      },
+      {
+        "segment": 3,
+        "start": 51296,
+        "size": 1692,
+        "present": 1692,
+        "flags": 3425,
+        "allocation": 1692,
+        "kind": "data",
+        "sha256": "171f9577a96c865cb506aa22659b12877a7356cbbd97c2e48cafeb253e21a229"
+      }
+    ],
+    "imports": [
+      "KERNEL",
+      "USER"
+    ],
+    "flags": 33537,
+    "type": 2,
+    "code_bytes": 41942
+  },
+  {
+    "id": "abfd539a7254a38b",
+    "path": "work/nl/files/1/10/xtras/JPEGIMP.X16",
+    "sha256": "abfd539a7254a38bdf9360db07ccb2526e94acef5c79af6350b17931f00bd7c6",
+    "entry": [
+      2,
+      15388
+    ],
+    "sections": [
+      {
+        "segment": 1,
+        "start": 4576,
+        "size": 55074,
+        "present": 55074,
+        "flags": 7504,
+        "allocation": 55074,
+        "kind": "code",
+        "sha256": "d100fa785d5e443503425e827cca0191137a9d75b65d94c5cbae92f2e1f6db4c"
+      },
+      {
+        "segment": 2,
+        "start": 61600,
+        "size": 31902,
+        "present": 31902,
+        "flags": 7504,
+        "allocation": 31902,
+        "kind": "code",
+        "sha256": "b3588e327ab478699793cd7cc442db0f07cabc779edbae64fc05dc7acf5fe688"
+      },
+      {
+        "segment": 3,
+        "start": 97280,
+        "size": 912,
+        "present": 912,
+        "flags": 3169,
+        "allocation": 912,
+        "kind": "data",
+        "sha256": "3208cde40d052ad1bc247c038391e3f650c0a83e2baafc4587e8aecbb31fc2e3"
+      },
+      {
+        "segment": 4,
+        "start": 98208,
+        "size": 7128,
+        "present": 7128,
+        "flags": 3425,
+        "allocation": 7128,
+        "kind": "data",
+        "sha256": "ddcbd08e489c4d8c37bda56cc0b20eb3b624b9add8a4ba0f02b93c86e40bdc3c"
+      }
+    ],
+    "imports": [
+      "KERNEL",
+      "USER",
+      "WIN87EM"
+    ],
+    "flags": 33537,
+    "type": 2,
+    "code_bytes": 86976
+  },
+  {
+    "id": "31fca7b7bda52f01",
+    "path": "work/nl/files/1/10/xtras/LRGIMP.X16",
+    "sha256": "31fca7b7bda52f01465ff78ba227b1d3d887a519f255614f30ea287f091f4c56",
+    "entry": [
+      1,
+      84
+    ],
+    "sections": [
+      {
+        "segment": 1,
+        "start": 3648,
+        "size": 26625,
+        "present": 26625,
+        "flags": 7504,
+        "allocation": 26625,
+        "kind": "code",
+        "sha256": "5670c34255be827992b0167544e8903b2c1c75c86ffb0ffe74c23010a3651070"
+      },
+      {
+        "segment": 2,
+        "start": 30560,
+        "size": 816,
+        "present": 816,
+        "flags": 3185,
+        "allocation": 816,
+        "kind": "data",
+        "sha256": "d4a4d321b00256aef915730155ac9ca7847b37076b3406ceb4910b9b7fe52ccc"
+      },
+      {
+        "segment": 3,
+        "start": 31392,
+        "size": 934,
+        "present": 934,
+        "flags": 3185,
+        "allocation": 934,
+        "kind": "data",
+        "sha256": "54aac99a1095e91458e546cc746e80d513f5045987e047255f4ac5d25ae8b6aa"
+      }
+    ],
+    "imports": [
+      "KERNEL",
+      "GDI",
+      "USER"
+    ],
+    "flags": 33537,
+    "type": 2,
+    "code_bytes": 26625
+  },
+  {
+    "id": "063341986f4f4ce2",
+    "path": "work/nl/files/1/10/xtras/MIX16.X16",
+    "sha256": "063341986f4f4ce2552fee7e5e59e15f7becef11616173f9be3b77da264879a0",
+    "entry": [
+      4,
+      84
+    ],
+    "sections": [
+      {
+        "segment": 1,
+        "start": 26336,
+        "size": 52543,
+        "present": 52543,
+        "flags": 7504,
+        "allocation": 52543,
+        "kind": "code",
+        "sha256": "fbc21c02832cb8dc6090c64b6f75601b1b0232ba38784d777f6f7c1124916ac5"
+      },
+      {
+        "segment": 2,
+        "start": 78976,
+        "size": 58430,
+        "present": 58430,
+        "flags": 7504,
+        "allocation": 58430,
+        "kind": "code",
+        "sha256": "e17af2be38ffaf25c1f92cd19c3a0e3dea4c21d2ee16c04b4bf86f48e9ba46d2"
+      },
+      {
+        "segment": 3,
+        "start": 137760,
+        "size": 53444,
+        "present": 53444,
+        "flags": 7504,
+        "allocation": 53444,
+        "kind": "code",
+        "sha256": "5ca56773517192933d38ce65bef9e8a2d3cc7586546ddd209e96ad64cd1900e1"
+      },
+      {
+        "segment": 4,
+        "start": 191424,
+        "size": 30782,
+        "present": 30782,
+        "flags": 7504,
+        "allocation": 30782,
+        "kind": "code",
+        "sha256": "8782df56ada01bd001e43b35b4434d1f573b61d54e36595eee132a3df6370d2d"
+      },
+      {
+        "segment": 5,
+        "start": 0,
+        "size": 0,
+        "present": 0,
+        "flags": 3185,
+        "allocation": 1,
+        "kind": "data",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "segment": 6,
+        "start": 0,
+        "size": 0,
+        "present": 0,
+        "flags": 3185,
+        "allocation": 52,
+        "kind": "data",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "segment": 7,
+        "start": 222784,
+        "size": 4056,
+        "present": 4056,
+        "flags": 3441,
+        "allocation": 4056,
+        "kind": "data",
+        "sha256": "f8b39e52f95fd3842720615a31406c35acee83ddb4e2506b538c424e082dd753"
+      }
+    ],
+    "imports": [
+      "KERNEL",
+      "GDI",
+      "USER",
+      "WIN87EM",
+      "SHELL",
+      "TOOLHELP"
+    ],
+    "flags": 33537,
+    "type": 2,
+    "code_bytes": 195199
+  },
+  {
+    "id": "98c9ec5d30853d0f",
+    "path": "work/nl/files/1/10/xtras/PNGIMP.X16",
+    "sha256": "98c9ec5d30853d0fea99f7273e103e9bbc68fdc74be741c786e3b88949e556c4",
+    "entry": [
+      3,
+      84
+    ],
+    "sections": [
+      {
+        "segment": 1,
+        "start": 3680,
+        "size": 60426,
+        "present": 60426,
+        "flags": 7504,
+        "allocation": 60426,
+        "kind": "code",
+        "sha256": "4dd1d9c9cb3c725fa826f934c8304a9536d99ed993971cfb071ab58a4cb912c7"
+      },
+      {
+        "segment": 2,
+        "start": 66624,
+        "size": 60370,
+        "present": 60370,
+        "flags": 7504,
+        "allocation": 60370,
+        "kind": "code",
+        "sha256": "6f91d6ea058e3ed445f1c9377cf57f90055ed5f13a75fa8af8f412141d9ee7e6"
+      },
+      {
+        "segment": 3,
+        "start": 128160,
+        "size": 42395,
+        "present": 42395,
+        "flags": 7504,
+        "allocation": 42395,
+        "kind": "code",
+        "sha256": "9af5525b79a1863bf10c4d2577b0af7cbfe6b5e88056c2d38547fa41f7d9005e"
+      },
+      {
+        "segment": 4,
+        "start": 172448,
+        "size": 816,
+        "present": 816,
+        "flags": 3185,
+        "allocation": 816,
+        "kind": "data",
+        "sha256": "5dafacd528b4a37e808b7e38756585c88a2b35eb7b75ce598db0fcb9556c9d95"
+      },
+      {
+        "segment": 5,
+        "start": 173280,
+        "size": 16040,
+        "present": 16040,
+        "flags": 3441,
+        "allocation": 16040,
+        "kind": "data",
+        "sha256": "a325ab19458651ea85a5a88c3bb57b5d6c5b1c43d13df7f6fdf8ca37a1318d61"
+      }
+    ],
+    "imports": [
+      "KERNEL",
+      "GDI",
+      "USER",
+      "WIN87EM"
+    ],
+    "flags": 33537,
+    "type": 2,
+    "code_bytes": 163191
+  },
+  {
+    "id": "862d501a46609807",
+    "path": "work/nl/files/1/10/xtras/PS3IMP.X16",
+    "sha256": "862d501a466098072a3e88d648922a03432c7b4145067947825be5fd9081158b",
+    "entry": [
+      1,
+      84
+    ],
+    "sections": [
+      {
+        "segment": 1,
+        "start": 2752,
+        "size": 23983,
+        "present": 23983,
+        "flags": 7504,
+        "allocation": 23983,
+        "kind": "code",
+        "sha256": "cb380254561b82de8ec0349e94fbd78c5a54088f1e4f9c857ae9dafb9e4f1263"
+      },
+      {
+        "segment": 2,
+        "start": 28416,
+        "size": 784,
+        "present": 784,
+        "flags": 3185,
+        "allocation": 784,
+        "kind": "data",
+        "sha256": "a4752fdbfbc828a8cf0df29656cc114a99f384f15302092ef93b3b7917d551a4"
+      },
+      {
+        "segment": 3,
+        "start": 29216,
+        "size": 1912,
+        "present": 1912,
+        "flags": 3441,
+        "allocation": 1912,
+        "kind": "data",
+        "sha256": "42c19aa4e643e8d3880fb3ee72767c2b162d6615a8858eda5cd3acca860372d5"
+      }
+    ],
+    "imports": [
+      "KERNEL",
+      "USER",
+      "WIN87EM"
+    ],
+    "flags": 33537,
+    "type": 2,
+    "code_bytes": 23983
+  },
+  {
+    "id": "6bccc1785763447d",
+    "path": "work/nl/files/1/10/xtras/SWADCMPR.X16",
+    "sha256": "6bccc1785763447d48a1522c8f59815faa275e5e982e6971d1ee489cc7708b28",
+    "entry": [
+      1,
+      9154
+    ],
+    "sections": [
+      {
+        "segment": 1,
+        "start": 4688,
+        "size": 60910,
+        "present": 60910,
+        "flags": 7504,
+        "allocation": 60910,
+        "kind": "code",
+        "sha256": "138c570fbd4067f9c416ba06a4e2a0fb32abbe97627942563b3d761f286bf892"
+      },
+      {
+        "segment": 2,
+        "start": 73376,
+        "size": 496,
+        "present": 496,
+        "flags": 3169,
+        "allocation": 496,
+        "kind": "data",
+        "sha256": "5abab4589bd8d965c70cc6569480816908b01e912a239931571ebf943f8a23a4"
+      },
+      {
+        "segment": 3,
+        "start": 73872,
+        "size": 17536,
+        "present": 17536,
+        "flags": 3425,
+        "allocation": 51390,
+        "kind": "data",
+        "sha256": "98784f7c2bb83178bbd5e4790a6cef6c5e7b9f7761f4ae1701b591ba07e878a8"
+      }
+    ],
+    "imports": [
+      "KERNEL",
+      "USER",
+      "WIN87EM",
+      "MMSYSTEM"
+    ],
+    "flags": 33537,
+    "type": 2,
+    "code_bytes": 60910
+  },
+  {
+    "id": "662e5b5aa63182f2",
+    "path": "work/nl/files/1/10/xtras/SWAREAD.X16",
+    "sha256": "662e5b5aa63182f24b1c318c5f1ad891b7fb4ae6f2e3c37634e2fb9d305ce3d8",
+    "entry": [
+      1,
+      84
+    ],
+    "sections": [
+      {
+        "segment": 1,
+        "start": 4576,
+        "size": 21628,
+        "present": 21628,
+        "flags": 7504,
+        "allocation": 21628,
+        "kind": "code",
+        "sha256": "ea2d27a5fa2f3e90616f6d2e5077f125ad3c527720eaef61130f511313f8fad0"
+      },
+      {
+        "segment": 2,
+        "start": 27872,
+        "size": 1088,
+        "present": 1088,
+        "flags": 3169,
+        "allocation": 1088,
+        "kind": "data",
+        "sha256": "a45409a398e8aeeaaa2dac6e55fe7c006aa31b85768ac78dbdcf7aeb5a704f7f"
+      },
+      {
+        "segment": 3,
+        "start": 28992,
+        "size": 1544,
+        "present": 1544,
+        "flags": 3425,
+        "allocation": 1544,
+        "kind": "data",
+        "sha256": "16c65c5d2472020359d5e00fea49cec809c40bfc7cf4f4c26f0fe6498f829fcc"
+      }
+    ],
+    "imports": [
+      "USER",
+      "WIN87EM",
+      "KERNEL"
+    ],
+    "flags": 33537,
+    "type": 2,
+    "code_bytes": 21628
+  },
+  {
+    "id": "89c21a92f8bdd249",
+    "path": "work/nl/files/1/10/xtras/TARGAIMP.X16",
+    "sha256": "89c21a92f8bdd249ee2024777f23dbb1499c48e95dfe730724e452494ff01b61",
+    "entry": [
+      1,
+      84
+    ],
+    "sections": [
+      {
+        "segment": 1,
+        "start": 5088,
+        "size": 25530,
+        "present": 25530,
+        "flags": 7504,
+        "allocation": 25530,
+        "kind": "code",
+        "sha256": "98470e6e26215b141ada519ed65bfd83564144f33badf4108d547b416d16985a"
+      },
+      {
+        "segment": 2,
+        "start": 32160,
+        "size": 816,
+        "present": 816,
+        "flags": 3169,
+        "allocation": 816,
+        "kind": "data",
+        "sha256": "626e01c5b724b0c29c90fc8e94c5ad5a47c28edd77f35b5a9e81f2fb4b90760b"
+      },
+      {
+        "segment": 3,
+        "start": 32992,
+        "size": 686,
+        "present": 686,
+        "flags": 3169,
+        "allocation": 686,
+        "kind": "data",
+        "sha256": "cc9007d96e862f9c9b999a2d2618da75e7a32ec24842fea6160ac9fb4b14bfc9"
+      }
+    ],
+    "imports": [
+      "GDI",
+      "USER",
+      "KERNEL"
+    ],
+    "flags": 33537,
+    "type": 2,
+    "code_bytes": 25530
+  },
+  {
+    "id": "bbe5c866f42b7322",
+    "path": "work/nl/files/1/10/xtras/TIFFIMP.X16",
+    "sha256": "bbe5c866f42b7322331dc9940fdbf07593fe36dac63af750eb59376cad8de914",
+    "entry": [
+      1,
+      84
+    ],
+    "sections": [
+      {
+        "segment": 1,
+        "start": 2752,
+        "size": 15096,
+        "present": 15096,
+        "flags": 7504,
+        "allocation": 15096,
+        "kind": "code",
+        "sha256": "e51b11608b738e53dc21523e098a73a9f0a166920f3c6d1ba3199c54eabc762c"
+      },
+      {
+        "segment": 2,
+        "start": 19328,
+        "size": 60836,
+        "present": 60836,
+        "flags": 7504,
+        "allocation": 60836,
+        "kind": "code",
+        "sha256": "ed02ab0645b4a1f099509fcc44519219b262c707fa35a4720ee0405b887c1897"
+      },
+      {
+        "segment": 3,
+        "start": 81280,
+        "size": 47223,
+        "present": 47223,
+        "flags": 7504,
+        "allocation": 47223,
+        "kind": "code",
+        "sha256": "095b49d17269419394f1a90ae60bfd9b7722f1d0e48be7d4ed0c7f48b1ca2792"
+      },
+      {
+        "segment": 4,
+        "start": 129184,
+        "size": 816,
+        "present": 816,
+        "flags": 3185,
+        "allocation": 816,
+        "kind": "data",
+        "sha256": "b74dbf2ac77d643be06c51124f3fc0d6ae1e955f44633e141f710a90fa04c4f3"
+      },
+      {
+        "segment": 5,
+        "start": 130016,
+        "size": 256,
+        "present": 256,
+        "flags": 3185,
+        "allocation": 256,
+        "kind": "data",
+        "sha256": "f0b5e3631057288536d2367f5330f1a36dcb48eb8d89056e704f8e8d342f355e"
+      },
+      {
+        "segment": 6,
+        "start": 130304,
+        "size": 32768,
+        "present": 32768,
+        "flags": 3185,
+        "allocation": 32768,
+        "kind": "data",
+        "sha256": "415132b4b9648dd870a29ea547aab7e90585e8c24bf27d8db85b7268e9e79bf9"
+      },
+      {
+        "segment": 7,
+        "start": 163104,
+        "size": 24264,
+        "present": 24264,
+        "flags": 3441,
+        "allocation": 24264,
+        "kind": "data",
+        "sha256": "3ebcae49685f0d2bf1bd85747b36c6a3173f4c431550868c6835fd692a1f8a1c"
+      }
+    ],
+    "imports": [
+      "WIN87EM",
+      "KERNEL",
+      "GDI",
+      "USER"
+    ],
+    "flags": 33537,
+    "type": 2,
+    "code_bytes": 123155
+  },
+  {
+    "id": "b3aa1cd03cf489e8",
+    "path": "work/nl/files/1/10/xtras/a3sread.x16",
+    "sha256": "b3aa1cd03cf489e8eb6ace5e8433a30f1e6153ba3fbe1645ddba0345f3c834e9",
+    "entry": [
+      1,
+      3912
+    ],
+    "sections": [
+      {
+        "segment": 1,
+        "start": 6144,
+        "size": 30810,
+        "present": 30810,
+        "flags": 7504,
+        "allocation": 30810,
+        "kind": "code",
+        "sha256": "f355d5517b030255af383021777386448cdd3e57fd827fb6d4b513e95b62ac13"
+      },
+      {
+        "segment": 2,
+        "start": 39296,
+        "size": 1360,
+        "present": 1360,
+        "flags": 3169,
+        "allocation": 1360,
+        "kind": "data",
+        "sha256": "e23fe6d71a9564111f6c749cc7132e83affa94a74bbf9dba8e1a4c415d3f9ba1"
+      },
+      {
+        "segment": 3,
+        "start": 40672,
+        "size": 5000,
+        "present": 5000,
+        "flags": 3425,
+        "allocation": 5000,
+        "kind": "data",
+        "sha256": "3281b5ac8cc49a9ad8e0a3388f2ae3eeb4b5c8353518b395cb362f10eed0a912"
+      }
+    ],
+    "imports": [
+      "USER",
+      "WIN87EM",
+      "KERNEL"
+    ],
+    "flags": 33537,
+    "type": 2,
+    "code_bytes": 30810
+  },
+  {
+    "id": "0fc140ca9af717b1",
+    "path": "work/nl/files/1/10/xtras/aiffread.x16",
+    "sha256": "0fc140ca9af717b167712d9ff5d367e99c4dd9aa68c1ae3aabd6fea63a73d6c1",
+    "entry": [
+      1,
+      84
+    ],
+    "sections": [
+      {
+        "segment": 1,
+        "start": 6528,
+        "size": 42222,
+        "present": 42222,
+        "flags": 7504,
+        "allocation": 42222,
+        "kind": "code",
+        "sha256": "23b3b6b5f0f16e2b327c5e688b2a1d3faf9260578d2175d8c0bf1f482420d6ce"
+      },
+      {
+        "segment": 2,
+        "start": 51104,
+        "size": 1088,
+        "present": 1088,
+        "flags": 3169,
+        "allocation": 1088,
+        "kind": "data",
+        "sha256": "16ef580e1b216936e2f9e156f920666cb5b23d19e6e2e01c8c88be3229c2b734"
+      },
+      {
+        "segment": 3,
+        "start": 52224,
+        "size": 2248,
+        "present": 2248,
+        "flags": 3425,
+        "allocation": 2248,
+        "kind": "data",
+        "sha256": "f0cb2ebd2baaca026cde3bc73d170d4267afe31da7a529d547cf3878c69772b3"
+      }
+    ],
+    "imports": [
+      "KERNEL",
+      "USER",
+      "WIN87EM"
+    ],
+    "flags": 33537,
+    "type": 2,
+    "code_bytes": 42222
+  },
+  {
+    "id": "ff23da1fa47c0b2a",
+    "path": "work/nl/files/1/10/xtras/bmpview.x16",
+    "sha256": "ff23da1fa47c0b2a3f1e835c7c0ed209260ddd7c896a1d00e0c3bb5d77d9536d",
+    "entry": [
+      1,
+      84
+    ],
+    "sections": [
+      {
+        "segment": 1,
+        "start": 9088,
+        "size": 25798,
+        "present": 25798,
+        "flags": 7504,
+        "allocation": 25798,
+        "kind": "code",
+        "sha256": "a87255c98f59d43383b16bda605192312848d7d0b113ed44ed678f71b0c9649c"
+      },
+      {
+        "segment": 2,
+        "start": 37056,
+        "size": 1664,
+        "present": 1664,
+        "flags": 3169,
+        "allocation": 1664,
+        "kind": "data",
+        "sha256": "f008d8aa2a90ddfeb215bdd7d4d28ec9be8dd9ad828f7ebf2878c760364c4bcc"
+      },
+      {
+        "segment": 3,
+        "start": 38752,
+        "size": 442,
+        "present": 442,
+        "flags": 3425,
+        "allocation": 442,
+        "kind": "data",
+        "sha256": "3dd631a4af96962ddeddab57cd0e3f7d70231e28944b082b7cb977e1422c25fe"
+      }
+    ],
+    "imports": [
+      "USER",
+      "KERNEL"
+    ],
+    "flags": 33537,
+    "type": 2,
+    "code_bytes": 25798
+  },
+  {
+    "id": "a0624b62a8cf4f70",
+    "path": "work/nl/files/1/10/xtras/ima4dcmp.x16",
+    "sha256": "a0624b62a8cf4f70af10a22256cfa1d04879ebcd01b48ae5fc0f246a501e13e7",
+    "entry": [
+      1,
+      84
+    ],
+    "sections": [
+      {
+        "segment": 1,
+        "start": 1728,
+        "size": 7464,
+        "present": 7464,
+        "flags": 7504,
+        "allocation": 7464,
+        "kind": "code",
+        "sha256": "cbb94f534d2bddfadb95410661d4bc18386bf139f1dccfbb6c2edd6ef296f678"
+      },
+      {
+        "segment": 2,
+        "start": 9792,
+        "size": 768,
+        "present": 768,
+        "flags": 3169,
+        "allocation": 768,
+        "kind": "data",
+        "sha256": "e5bc1f9bc61169ffb48ca90223d131eeebcbe5c7748925c47287cab53f42cba3"
+      },
+      {
+        "segment": 3,
+        "start": 10592,
+        "size": 624,
+        "present": 624,
+        "flags": 3169,
+        "allocation": 624,
+        "kind": "data",
+        "sha256": "e68db5e4b5027eca3d3269e7d2cd5d83e71403320193d0e972b46fb963b9218a"
+      }
+    ],
+    "imports": [
+      "KERNEL",
+      "USER"
+    ],
+    "flags": 33537,
+    "type": 2,
+    "code_bytes": 7464
+  },
+  {
+    "id": "6b43e3959063d0a2",
+    "path": "work/nl/files/1/10/xtras/macedcmp.x16",
+    "sha256": "6b43e3959063d0a2bd61a99a8226e0496283e980ef1fece4998394ab1b677cc2",
+    "entry": [
+      1,
+      14568
+    ],
+    "sections": [
+      {
+        "segment": 1,
+        "start": 2336,
+        "size": 17728,
+        "present": 17728,
+        "flags": 7504,
+        "allocation": 17728,
+        "kind": "code",
+        "sha256": "227c5185b15613f2866beb7f8880342daef8b20bf9f436fb8de09075e451ce2c"
+      },
+      {
+        "segment": 2,
+        "start": 20896,
+        "size": 784,
+        "present": 784,
+        "flags": 3169,
+        "allocation": 784,
+        "kind": "data",
+        "sha256": "cab87c2e3b3055323fb60cf58172af20b6a3f8d8a7e8fa53b02bb43c79a55a73"
+      },
+      {
+        "segment": 3,
+        "start": 21696,
+        "size": 3890,
+        "present": 3890,
+        "flags": 3169,
+        "allocation": 3890,
+        "kind": "data",
+        "sha256": "e0dfe2b6346b5c32cacfe7da04285133178a8b0f3398c0f3e0956904f8468767"
+      }
+    ],
+    "imports": [
+      "USER",
+      "KERNEL"
+    ],
+    "flags": 33537,
+    "type": 2,
+    "code_bytes": 17728
+  },
+  {
+    "id": "2407401a526b80f6",
+    "path": "work/nl/files/1/10/xtras/mixview.x16",
+    "sha256": "2407401a526b80f60935f519be2ccb30d8f53c236fb98942ae35ef34a2624f06",
+    "entry": [
+      1,
+      84
+    ],
+    "sections": [
+      {
+        "segment": 1,
+        "start": 10816,
+        "size": 31578,
+        "present": 31578,
+        "flags": 7504,
+        "allocation": 31578,
+        "kind": "code",
+        "sha256": "0e2128fa0609fc8ea882137a995ad5640353259b3befccd9d8963fb82312ba08"
+      },
+      {
+        "segment": 2,
+        "start": 45248,
+        "size": 1680,
+        "present": 1680,
+        "flags": 3169,
+        "allocation": 1680,
+        "kind": "data",
+        "sha256": "8b89a330ad604d72bbb8bf41fa628c72a6c87a93c0d91827993d186e1d91858b"
+      },
+      {
+        "segment": 3,
+        "start": 46944,
+        "size": 446,
+        "present": 446,
+        "flags": 3425,
+        "allocation": 446,
+        "kind": "data",
+        "sha256": "29029915aa7b2ba48b43ed726520e2a4e3b084c6dc6998ccd003432fede49ddc"
+      }
+    ],
+    "imports": [
+      "USER",
+      "KERNEL"
+    ],
+    "flags": 33537,
+    "type": 2,
+    "code_bytes": 31578
+  },
+  {
+    "id": "68a43f56813c9e92",
+    "path": "work/nl/files/1/10/xtras/pcmread.x16",
+    "sha256": "68a43f56813c9e921ffd794c29a784fac28dfb4bcd0278426dde3bf2d6ff09a5",
+    "entry": [
+      1,
+      84
+    ],
+    "sections": [
+      {
+        "segment": 1,
+        "start": 5984,
+        "size": 22282,
+        "present": 22282,
+        "flags": 7504,
+        "allocation": 22282,
+        "kind": "code",
+        "sha256": "ac5e80ef021bf8b1733dbfdf731d6d3c4e59f45d30725fb5a6fc5411cb6f3711"
+      },
+      {
+        "segment": 2,
+        "start": 30464,
+        "size": 1360,
+        "present": 1360,
+        "flags": 3169,
+        "allocation": 1360,
+        "kind": "data",
+        "sha256": "749f649a496e20b5e218b7e11ee7771c2cc5f6343afbab9974041aa44d02242f"
+      },
+      {
+        "segment": 3,
+        "start": 31840,
+        "size": 1656,
+        "present": 1656,
+        "flags": 3425,
+        "allocation": 1656,
+        "kind": "data",
+        "sha256": "10ae68816163456597a3e2ba84e2f7e5cc66df5ce2561141c4d0365ff0acd79a"
+      }
+    ],
+    "imports": [
+      "KERNEL",
+      "USER",
+      "WIN87EM"
+    ],
+    "flags": 33537,
+    "type": 2,
+    "code_bytes": 22282
+  },
+  {
+    "id": "2fd073b4091d52ae",
+    "path": "work/nl/files/1/10/xtras/pictview.x16",
+    "sha256": "2fd073b4091d52aed0a188503e96cee98c53947716c6c99ac42e55d6d5597cd5",
+    "entry": [
+      1,
+      2552
+    ],
+    "sections": [
+      {
+        "segment": 1,
+        "start": 9792,
+        "size": 28236,
+        "present": 28236,
+        "flags": 7504,
+        "allocation": 28236,
+        "kind": "code",
+        "sha256": "8b713862ea482a838e999909e86d5e1591872765a5e748241379847dddb8ea45"
+      },
+      {
+        "segment": 2,
+        "start": 40416,
+        "size": 1520,
+        "present": 1520,
+        "flags": 3169,
+        "allocation": 1520,
+        "kind": "data",
+        "sha256": "7ffd2145653451b3dfae999d17b4ed92f13d294e05ea03cfe3c6ad6f2dbf5803"
+      },
+      {
+        "segment": 3,
+        "start": 41952,
+        "size": 588,
+        "present": 588,
+        "flags": 3425,
+        "allocation": 588,
+        "kind": "data",
+        "sha256": "aabd522652b13c49555a876a65b7839764d7a1d5200462e84f7eadf4a8e0db12"
+      }
+    ],
+    "imports": [
+      "KERNEL",
+      "GDI",
+      "USER"
+    ],
+    "flags": 33537,
+    "type": 2,
+    "code_bytes": 28236
+  },
+  {
+    "id": "bff1048556940827",
+    "path": "work/nl/files/1/10/xtras/viewsvc.x16",
+    "sha256": "bff104855694082791a53df1476d03aa29dc90eb022e169dfc6188eef7072272",
+    "entry": [
+      1,
+      84
+    ],
+    "sections": [
+      {
+        "segment": 1,
+        "start": 9920,
+        "size": 9996,
+        "present": 9996,
+        "flags": 7504,
+        "allocation": 9996,
+        "kind": "code",
+        "sha256": "f73f8f52d5d40bd8e9eec6a1bf50d5d171fa207fdb2ae0dd00e24a7e0007c38a"
+      },
+      {
+        "segment": 2,
+        "start": 20672,
+        "size": 34838,
+        "present": 34838,
+        "flags": 7504,
+        "allocation": 34838,
+        "kind": "code",
+        "sha256": "4dcb19893edf59ec0c03a8c7a3d56b899d4fb5e39544f72b158694f1ef2902d9"
+      },
+      {
+        "segment": 3,
+        "start": 58528,
+        "size": 1680,
+        "present": 1680,
+        "flags": 3169,
+        "allocation": 1680,
+        "kind": "data",
+        "sha256": "7d799eabe95daf69737a00996651a23d0c433c6a00cebe87fdb5bf7cae18ec4d"
+      },
+      {
+        "segment": 4,
+        "start": 0,
+        "size": 0,
+        "present": 0,
+        "flags": 3169,
+        "allocation": 356,
+        "kind": "data",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "segment": 5,
+        "start": 0,
+        "size": 0,
+        "present": 0,
+        "flags": 3169,
+        "allocation": 16,
+        "kind": "data",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "segment": 6,
+        "start": 60224,
+        "size": 1736,
+        "present": 1736,
+        "flags": 3425,
+        "allocation": 1736,
+        "kind": "data",
+        "sha256": "c97e989a8eb3c168aa2f532754347906bdad716e11eae641c28f2ef93d459f57"
+      }
+    ],
+    "imports": [
+      "KERNEL",
+      "GDI",
+      "USER",
+      "WIN87EM"
+    ],
+    "flags": 33537,
+    "type": 2,
+    "code_bytes": 44834
+  },
+  {
+    "id": "fc327a8b27e6abaa",
+    "path": "work/nl/files/1/10/xtras/wavread.x16",
+    "sha256": "fc327a8b27e6abaac7c22a5ca7b1e820ee73cec36d64ea6b0890fb500e05c1c9",
+    "entry": [
+      1,
+      84
+    ],
+    "sections": [
+      {
+        "segment": 1,
+        "start": 5984,
+        "size": 23370,
+        "present": 23370,
+        "flags": 7504,
+        "allocation": 23370,
+        "kind": "code",
+        "sha256": "2c48bed0692b28f51e0cdefd979f3b1a275388faf9b6378232862dbd110f7ddd"
+      },
+      {
+        "segment": 2,
+        "start": 31616,
+        "size": 1360,
+        "present": 1360,
+        "flags": 3169,
+        "allocation": 1360,
+        "kind": "data",
+        "sha256": "4d66f18545a5046443a87506239285a551b51e4656ec6e1e996ee0ccfef622b4"
+      },
+      {
+        "segment": 3,
+        "start": 32992,
+        "size": 1656,
+        "present": 1656,
+        "flags": 3425,
+        "allocation": 1656,
+        "kind": "data",
+        "sha256": "70127a8bec6ca70e0ed6575d2ad1dc805d3dd97fa2ffabe482faab76fc3019dd"
+      }
+    ],
+    "imports": [
+      "KERNEL",
+      "USER",
+      "WIN87EM"
+    ],
+    "flags": 33537,
+    "type": 2,
+    "code_bytes": 23370
+  },
+  {
+    "id": "840eae6e6b09f2e0",
+    "path": "work/nl/files/1/10/xtras/wmfview.x16",
+    "sha256": "840eae6e6b09f2e0d366c2635d63fa1cbbed962fd5a2567e02e73c26f042049a",
+    "entry": [
+      1,
+      84
+    ],
+    "sections": [
+      {
+        "segment": 1,
+        "start": 9184,
+        "size": 24448,
+        "present": 24448,
+        "flags": 7504,
+        "allocation": 24448,
+        "kind": "code",
+        "sha256": "77ff76ec68e5b77598ec4a1dc6099dd6245422dd74975255ccdc1ee20d2f05a6"
+      },
+      {
+        "segment": 2,
+        "start": 35808,
+        "size": 1520,
+        "present": 1520,
+        "flags": 3169,
+        "allocation": 1520,
+        "kind": "data",
+        "sha256": "d673d6eb44a4b2e2a826a9b724c0e3708e2e0dfe5fa89254f5d449ca5ec6bb08"
+      },
+      {
+        "segment": 3,
+        "start": 37344,
+        "size": 442,
+        "present": 442,
+        "flags": 3425,
+        "allocation": 442,
+        "kind": "data",
+        "sha256": "3dd631a4af96962ddeddab57cd0e3f7d70231e28944b082b7cb977e1422c25fe"
+      }
+    ],
+    "imports": [
+      "KERNEL",
+      "GDI",
+      "USER"
+    ],
+    "flags": 33537,
+    "type": 2,
+    "code_bytes": 24448
+  },
+  {
+    "id": "400a0f6851300e39",
+    "path": "work/nl/files/2/16/XTRAS/A3SREAD.X16",
+    "sha256": "400a0f6851300e39aa717f6013d4306702ba240a079c84548b467d0feedd47a4",
+    "entry": [
+      1,
+      3912
+    ],
+    "sections": [
+      {
+        "segment": 1,
+        "start": 6144,
+        "size": 30872,
+        "present": 30872,
+        "flags": 7504,
+        "allocation": 30872,
+        "kind": "code",
+        "sha256": "671c46ef0fe5bdc62b1cf1f792ad6dc2f8d9998046a469499a1b0adbb6046d41"
+      },
+      {
+        "segment": 2,
+        "start": 39360,
+        "size": 1376,
+        "present": 1376,
+        "flags": 3169,
+        "allocation": 1376,
+        "kind": "data",
+        "sha256": "b6ed12b39c53d89f447b9fa31fc94b79c98e0351c918f5d4eda05d16fd2f7644"
+      },
+      {
+        "segment": 3,
+        "start": 40768,
+        "size": 5000,
+        "present": 5000,
+        "flags": 3425,
+        "allocation": 5000,
+        "kind": "data",
+        "sha256": "3281b5ac8cc49a9ad8e0a3388f2ae3eeb4b5c8353518b395cb362f10eed0a912"
+      }
+    ],
+    "imports": [
+      "USER",
+      "WIN87EM",
+      "KERNEL"
+    ],
+    "flags": 33537,
+    "type": 2,
+    "code_bytes": 30872
+  },
+  {
+    "id": "54e27b000aa0983e",
+    "path": "work/nl/files/2/16/XTRAS/BMPVIEW.X16",
+    "sha256": "54e27b000aa0983e5bb89dec76be4a1c631b48bffeec425b48c0e973fbf9181a",
+    "entry": [
+      1,
+      84
+    ],
+    "sections": [
+      {
+        "segment": 1,
+        "start": 9088,
+        "size": 25798,
+        "present": 25798,
+        "flags": 7504,
+        "allocation": 25798,
+        "kind": "code",
+        "sha256": "4560276aad5e51b73f71369fc19c4864c1ddfd4886f0f2ef978656baba14cdc2"
+      },
+      {
+        "segment": 2,
+        "start": 37056,
+        "size": 1728,
+        "present": 1728,
+        "flags": 3169,
+        "allocation": 1728,
+        "kind": "data",
+        "sha256": "1ab32428e5609da719b1062b6bda586cb4124d93e85eb0e5d7449415f9f3f608"
+      },
+      {
+        "segment": 3,
+        "start": 38816,
+        "size": 442,
+        "present": 442,
+        "flags": 3425,
+        "allocation": 442,
+        "kind": "data",
+        "sha256": "3dd631a4af96962ddeddab57cd0e3f7d70231e28944b082b7cb977e1422c25fe"
+      }
+    ],
+    "imports": [
+      "USER",
+      "KERNEL"
+    ],
+    "flags": 33537,
+    "type": 2,
+    "code_bytes": 25798
+  },
+  {
+    "id": "dacdaf78b1003603",
+    "path": "work/nl/files/2/16/XTRAS/INETURL.X16",
+    "sha256": "dacdaf78b10036037b343d7b47253ec7b3c73e09fd14dacd56f80007d7a3fdd9",
+    "entry": [
+      1,
+      84
+    ],
+    "sections": [
+      {
+        "segment": 1,
+        "start": 3744,
+        "size": 41524,
+        "present": 41524,
+        "flags": 7504,
+        "allocation": 41524,
+        "kind": "code",
+        "sha256": "0880775a184aad759a3a922066707a5c169cf1ba591be0594068dac7b5ad5f8a"
+      },
+      {
+        "segment": 2,
+        "start": 45600,
+        "size": 768,
+        "present": 768,
+        "flags": 3185,
+        "allocation": 768,
+        "kind": "data",
+        "sha256": "cb133bdbe010a2434bf26424558266969415286b31ae2aa261935a8ce56dab1e"
+      },
+      {
+        "segment": 3,
+        "start": 46400,
+        "size": 1676,
+        "present": 1676,
+        "flags": 3441,
+        "allocation": 1676,
+        "kind": "data",
+        "sha256": "52f87e0280d11e7fc5e2b47f2cf1346134412ec83823ed642b38427d32bd14f6"
+      }
+    ],
+    "imports": [
+      "KERNEL",
+      "USER"
+    ],
+    "flags": 33537,
+    "type": 2,
+    "code_bytes": 41524
+  },
+  {
+    "id": "9fdaca5a813b3182",
+    "path": "work/nl/files/2/16/XTRAS/MACEDCMP.X16",
+    "sha256": "9fdaca5a813b3182ab799d54bb8e03241516a441e207cd516c67e3b0ed8560d3",
+    "entry": [
+      1,
+      14324
+    ],
+    "sections": [
+      {
+        "segment": 1,
+        "start": 2336,
+        "size": 17472,
+        "present": 17472,
+        "flags": 7504,
+        "allocation": 17472,
+        "kind": "code",
+        "sha256": "b6476ad08d685f741bef128655ef89cf1d1033d157b83c38edad2b48c29a076c"
+      },
+      {
+        "segment": 2,
+        "start": 20640,
+        "size": 784,
+        "present": 784,
+        "flags": 3169,
+        "allocation": 784,
+        "kind": "data",
+        "sha256": "cab87c2e3b3055323fb60cf58172af20b6a3f8d8a7e8fa53b02bb43c79a55a73"
+      },
+      {
+        "segment": 3,
+        "start": 21440,
+        "size": 3890,
+        "present": 3890,
+        "flags": 3169,
+        "allocation": 3890,
+        "kind": "data",
+        "sha256": "e0dfe2b6346b5c32cacfe7da04285133178a8b0f3398c0f3e0956904f8468767"
+      }
+    ],
+    "imports": [
+      "USER",
+      "KERNEL"
+    ],
+    "flags": 33537,
+    "type": 2,
+    "code_bytes": 17472
+  },
+  {
+    "id": "5a53deae42d9e99b",
+    "path": "work/nl/files/2/16/XTRAS/MIXVIEW.X16",
+    "sha256": "5a53deae42d9e99bdbac851505f095eba1a95513f17d857adc67e61916b82a28",
+    "entry": [
+      1,
+      84
+    ],
+    "sections": [
+      {
+        "segment": 1,
+        "start": 10816,
+        "size": 31938,
+        "present": 31938,
+        "flags": 7504,
+        "allocation": 31938,
+        "kind": "code",
+        "sha256": "818facc950d4414d8614936f4b39f6c07b8cc44ef5d73608ba1201c247a962b7"
+      },
+      {
+        "segment": 2,
+        "start": 45600,
+        "size": 1760,
+        "present": 1760,
+        "flags": 3169,
+        "allocation": 1760,
+        "kind": "data",
+        "sha256": "eeaaf2f7ad8f8b92c1278ffb9fb1e225bbe5336e721bbf084a487765a34fb2ac"
+      },
+      {
+        "segment": 3,
+        "start": 47392,
+        "size": 446,
+        "present": 446,
+        "flags": 3425,
+        "allocation": 446,
+        "kind": "data",
+        "sha256": "29029915aa7b2ba48b43ed726520e2a4e3b084c6dc6998ccd003432fede49ddc"
+      }
+    ],
+    "imports": [
+      "USER",
+      "KERNEL"
+    ],
+    "flags": 33537,
+    "type": 2,
+    "code_bytes": 31938
+  },
+  {
+    "id": "531f056b23654e3f",
+    "path": "work/nl/files/2/16/XTRAS/PCMREAD.X16",
+    "sha256": "531f056b23654e3f7e9c88303e9c7701a92c54b8d52622e660ca0b1882b0cdaa",
+    "entry": [
+      1,
+      84
+    ],
+    "sections": [
+      {
+        "segment": 1,
+        "start": 5984,
+        "size": 22282,
+        "present": 22282,
+        "flags": 7504,
+        "allocation": 22282,
+        "kind": "code",
+        "sha256": "8af1bc7e74efdcd1386d7016182f279f0ac5e82c67dee685f4447a81c2bf15b8"
+      },
+      {
+        "segment": 2,
+        "start": 30464,
+        "size": 1376,
+        "present": 1376,
+        "flags": 3169,
+        "allocation": 1376,
+        "kind": "data",
+        "sha256": "14f745cdbbf871cfc92019fca5cfb421a3252c0d8115ca5780de1ecc8f9573b9"
+      },
+      {
+        "segment": 3,
+        "start": 31872,
+        "size": 1656,
+        "present": 1656,
+        "flags": 3425,
+        "allocation": 1656,
+        "kind": "data",
+        "sha256": "10ae68816163456597a3e2ba84e2f7e5cc66df5ce2561141c4d0365ff0acd79a"
+      }
+    ],
+    "imports": [
+      "KERNEL",
+      "USER",
+      "WIN87EM"
+    ],
+    "flags": 33537,
+    "type": 2,
+    "code_bytes": 22282
+  },
+  {
+    "id": "b300d26b167d931e",
+    "path": "work/nl/files/2/16/XTRAS/PICTVIEW.X16",
+    "sha256": "b300d26b167d931ed16d561bb4a08031baa4cea2a99be29aa73aaf7055e21d22",
+    "entry": [
+      1,
+      2552
+    ],
+    "sections": [
+      {
+        "segment": 1,
+        "start": 9792,
+        "size": 28314,
+        "present": 28314,
+        "flags": 7504,
+        "allocation": 28314,
+        "kind": "code",
+        "sha256": "52cc17d8f12f71dbd0daa7da34c34da41b733824a7dda1fc830799869988857c"
+      },
+      {
+        "segment": 2,
+        "start": 40480,
+        "size": 1552,
+        "present": 1552,
+        "flags": 3169,
+        "allocation": 1552,
+        "kind": "data",
+        "sha256": "5ae8e62af47487fb17cf216804eb68ff50541cd2323d10ba4c339cc5fbc4f051"
+      },
+      {
+        "segment": 3,
+        "start": 42048,
+        "size": 588,
+        "present": 588,
+        "flags": 3425,
+        "allocation": 588,
+        "kind": "data",
+        "sha256": "aabd522652b13c49555a876a65b7839764d7a1d5200462e84f7eadf4a8e0db12"
+      }
+    ],
+    "imports": [
+      "KERNEL",
+      "GDI",
+      "USER"
+    ],
+    "flags": 33537,
+    "type": 2,
+    "code_bytes": 28314
+  },
+  {
+    "id": "4455ddb2efe2c66a",
+    "path": "work/nl/files/2/16/XTRAS/SECURE.X16",
+    "sha256": "4455ddb2efe2c66aaabc2c0390cc2bd2c8c4291dc9daa53bd6e73d06d29d6810",
+    "entry": [
+      1,
+      84
+    ],
+    "sections": [
+      {
+        "segment": 1,
+        "start": 2592,
+        "size": 33749,
+        "present": 33749,
+        "flags": 7504,
+        "allocation": 33749,
+        "kind": "code",
+        "sha256": "b77baf7842e820913919bc044db4b6edd5a06d37b1cd917f734d97867edc44ad"
+      },
+      {
+        "segment": 2,
+        "start": 38272,
+        "size": 592,
+        "present": 592,
+        "flags": 3169,
+        "allocation": 592,
+        "kind": "data",
+        "sha256": "8fcfa5db8617c1d650e747733520e4243760a55dea55efe9d7247be1af64e2fd"
+      },
+      {
+        "segment": 3,
+        "start": 38880,
+        "size": 2254,
+        "present": 2254,
+        "flags": 3425,
+        "allocation": 2254,
+        "kind": "data",
+        "sha256": "64c4713b0171eba39c49b0576d4a394361a5e93496ac68af8bc68d539370c7af"
+      }
+    ],
+    "imports": [
+      "KERNEL",
+      "GDI",
+      "USER"
+    ],
+    "flags": 33537,
+    "type": 2,
+    "code_bytes": 33749
+  },
+  {
+    "id": "16114b7a55f58a29",
+    "path": "work/nl/files/2/16/XTRAS/VIEWSVC.X16",
+    "sha256": "16114b7a55f58a291f7852a24e29f955f576122da1d16310384623cdd09cc82a",
+    "entry": [
+      1,
+      84
+    ],
+    "sections": [
+      {
+        "segment": 1,
+        "start": 10432,
+        "size": 9996,
+        "present": 9996,
+        "flags": 7504,
+        "allocation": 9996,
+        "kind": "code",
+        "sha256": "f09e73e258cba294b6108a569e881e89bd0f762b49f0d2ee40741d6b6ecc8563"
+      },
+      {
+        "segment": 2,
+        "start": 21184,
+        "size": 39756,
+        "present": 39756,
+        "flags": 7504,
+        "allocation": 39756,
+        "kind": "code",
+        "sha256": "5629e7bebb86278f0ab9eb3c74206e3ad99c673baf39b68e08684ba7265ceb77"
+      },
+      {
+        "segment": 3,
+        "start": 64288,
+        "size": 13014,
+        "present": 13014,
+        "flags": 7504,
+        "allocation": 13014,
+        "kind": "code",
+        "sha256": "e3127b34d3e0f84152b20934521ce033833fd361ef02dff3363553aea855cfb5"
+      },
+      {
+        "segment": 4,
+        "start": 77664,
+        "size": 1744,
+        "present": 1744,
+        "flags": 3169,
+        "allocation": 1744,
+        "kind": "data",
+        "sha256": "042a8ed0645b8e0342e9a9ddd63c0c26f3670b804fa5c2e7ad12605e26b38d6d"
+      },
+      {
+        "segment": 5,
+        "start": 0,
+        "size": 0,
+        "present": 0,
+        "flags": 3169,
+        "allocation": 356,
+        "kind": "data",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "segment": 6,
+        "start": 0,
+        "size": 0,
+        "present": 0,
+        "flags": 3169,
+        "allocation": 16,
+        "kind": "data",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "segment": 7,
+        "start": 79424,
+        "size": 8,
+        "present": 8,
+        "flags": 3169,
+        "allocation": 8,
+        "kind": "data",
+        "sha256": "b2a53c0455454d643e3e55764123c5d08c780deabdbf015a599a1f93a1795a19"
+      },
+      {
+        "segment": 8,
+        "start": 79456,
+        "size": 1800,
+        "present": 1800,
+        "flags": 3425,
+        "allocation": 1800,
+        "kind": "data",
+        "sha256": "2f70686ce27e8ba9fca93ede72b2c4b815ead72ce73a88c361343f31b2b738fb"
+      }
+    ],
+    "imports": [
+      "KERNEL",
+      "GDI",
+      "USER",
+      "WIN87EM"
+    ],
+    "flags": 33537,
+    "type": 2,
+    "code_bytes": 62766
+  },
+  {
+    "id": "f83e5dd33095ce94",
+    "path": "work/nl/files/2/16/XTRAS/VOXDCMP.X16",
+    "sha256": "f83e5dd33095ce945bcf1cee856decfdeee09474c25cd183dfb516d7845a280d",
+    "entry": [
+      1,
+      9236
+    ],
+    "sections": [
+      {
+        "segment": 1,
+        "start": 2400,
+        "size": 13218,
+        "present": 13218,
+        "flags": 7504,
+        "allocation": 13218,
+        "kind": "code",
+        "sha256": "30e77a298868457a29fe3afe397df9f17d187a7775cc28418b73e4e6936f1d85"
+      },
+      {
+        "segment": 2,
+        "start": 16576,
+        "size": 1552,
+        "present": 1552,
+        "flags": 3169,
+        "allocation": 1552,
+        "kind": "data",
+        "sha256": "f817e20c16d6aed571bfa9d874c10b9f60c30afebdb80bd15c8d442867a6584a"
+      },
+      {
+        "segment": 3,
+        "start": 0,
+        "size": 0,
+        "present": 0,
+        "flags": 3169,
+        "allocation": 98,
+        "kind": "data",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "segment": 4,
+        "start": 18144,
+        "size": 578,
+        "present": 578,
+        "flags": 3425,
+        "allocation": 578,
+        "kind": "data",
+        "sha256": "9498e4a6b811c2db4609aa74896b4a4c6536b2c9c5b9f8a3934d7dbf0797220b"
+      }
+    ],
+    "imports": [
+      "KERNEL",
+      "USER",
+      "VCT16151"
+    ],
+    "flags": 33537,
+    "type": 2,
+    "code_bytes": 13218
+  },
+  {
+    "id": "2f07fd7d1ccd2dd1",
+    "path": "work/nl/files/2/16/XTRAS/VOXREAD.X16",
+    "sha256": "2f07fd7d1ccd2dd18c0c16367313e3f8eeba88507d6ea63251885da02c1d73c1",
+    "entry": [
+      1,
+      28970
+    ],
+    "sections": [
+      {
+        "segment": 1,
+        "start": 6528,
+        "size": 40990,
+        "present": 40990,
+        "flags": 7504,
+        "allocation": 40990,
+        "kind": "code",
+        "sha256": "95eedbfff070ab6dbb4e1f2b3ff2f51de292fd4ee19d2c04e3e9150918c215d8"
+      },
+      {
+        "segment": 2,
+        "start": 50016,
+        "size": 1568,
+        "present": 1568,
+        "flags": 3169,
+        "allocation": 1568,
+        "kind": "data",
+        "sha256": "ebc151c2a1841949dabdd47649d21dd9ad49b152d9978d3acf6b668b02f12f85"
+      },
+      {
+        "segment": 3,
+        "start": 0,
+        "size": 0,
+        "present": 0,
+        "flags": 3169,
+        "allocation": 98,
+        "kind": "data",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "segment": 4,
+        "start": 51616,
+        "size": 1928,
+        "present": 1928,
+        "flags": 3425,
+        "allocation": 1928,
+        "kind": "data",
+        "sha256": "152ea89d1fa2f48a19fb6ddaa6a2eaeeb0e0ceca54dfc831f1866f11a4a24be5"
+      }
+    ],
+    "imports": [
+      "KERNEL",
+      "USER",
+      "WIN87EM",
+      "VCT16151"
+    ],
+    "flags": 33537,
+    "type": 2,
+    "code_bytes": 40990
+  },
+  {
+    "id": "63b1d28b5a348b82",
+    "path": "work/nl/files/2/16/XTRAS/WAVREAD.X16",
+    "sha256": "63b1d28b5a348b82f29e7af37387c63f0875bf01bc2af17fe3ffffb673dc9947",
+    "entry": [
+      1,
+      84
+    ],
+    "sections": [
+      {
+        "segment": 1,
+        "start": 5984,
+        "size": 23370,
+        "present": 23370,
+        "flags": 7504,
+        "allocation": 23370,
+        "kind": "code",
+        "sha256": "710a563c5560e40c6bed351d67800c72b3940e68df765202f2fdaf5e4e6e2db3"
+      },
+      {
+        "segment": 2,
+        "start": 31616,
+        "size": 1376,
+        "present": 1376,
+        "flags": 3169,
+        "allocation": 1376,
+        "kind": "data",
+        "sha256": "1c4f72929db5054cc685ae20d8d92d40407ac76ab7ee0ac063895d8b902a6c6b"
+      },
+      {
+        "segment": 3,
+        "start": 33024,
+        "size": 1656,
+        "present": 1656,
+        "flags": 3425,
+        "allocation": 1656,
+        "kind": "data",
+        "sha256": "70127a8bec6ca70e0ed6575d2ad1dc805d3dd97fa2ffabe482faab76fc3019dd"
+      }
+    ],
+    "imports": [
+      "KERNEL",
+      "USER",
+      "WIN87EM"
+    ],
+    "flags": 33537,
+    "type": 2,
+    "code_bytes": 23370
+  },
+  {
+    "id": "effce9d8a506d9ed",
+    "path": "work/nl/files/2/16/XTRAS/WMFVIEW.X16",
+    "sha256": "effce9d8a506d9ed0a23c0464bc36780848541fc1f0aa937dd811fd9d5db0af8",
+    "entry": [
+      1,
+      84
+    ],
+    "sections": [
+      {
+        "segment": 1,
+        "start": 9184,
+        "size": 24526,
+        "present": 24526,
+        "flags": 7504,
+        "allocation": 24526,
+        "kind": "code",
+        "sha256": "812e9d44013ef52aaa09069765efa87dbd4af7b9e4a297ebdd09ff587df9015e"
+      },
+      {
+        "segment": 2,
+        "start": 35872,
+        "size": 1552,
+        "present": 1552,
+        "flags": 3169,
+        "allocation": 1552,
+        "kind": "data",
+        "sha256": "1adae4bad1d1f7cb57236ce922aaad42807b53a712905a024f92066ff5c2c36c"
+      },
+      {
+        "segment": 3,
+        "start": 37440,
+        "size": 442,
+        "present": 442,
+        "flags": 3425,
+        "allocation": 442,
+        "kind": "data",
+        "sha256": "3dd631a4af96962ddeddab57cd0e3f7d70231e28944b082b7cb977e1422c25fe"
+      }
+    ],
+    "imports": [
+      "KERNEL",
+      "GDI",
+      "USER"
+    ],
+    "flags": 33537,
+    "type": 2,
+    "code_bytes": 24526
+  },
+  {
+    "id": "5007ca847ff4a022",
+    "path": "work/nl/files/4/Leer-het-zelf-DVD4/39/LL_ICON.icl",
+    "sha256": "5007ca847ff4a022c19cabcb802f9db6019ef05fb67b2ca95d5b15dae9b66e7e",
+    "entry": [
+      0,
+      0
+    ],
+    "sections": [],
+    "imports": [],
+    "flags": 0,
+    "type": 2,
+    "code_bytes": 0
+  },
+  {
+    "id": "2ffedea34e0c49f1",
+    "path": "work/nl/files/5/57/LL_ICON.ICL",
+    "sha256": "2ffedea34e0c49f16d829e0dbcb54c2f916684833c2b34c9423cf530568ffb6f",
+    "entry": [
+      0,
+      0
+    ],
+    "sections": [],
+    "imports": [],
+    "flags": 0,
+    "type": 2,
+    "code_bytes": 0
+  },
+  {
+    "id": "ca4ac528106e8017",
+    "path": "work/editions/archive.org/Aprendilandia1a10/aprendilandia_1_al_10.rar.files/aprendilandia 1 al 10.iso.files/Aprendilandia1/LL_ICON.ICL",
+    "sha256": "ca4ac528106e8017352c6bd825e669554723b096ea093e374f86d2f45680c52b",
+    "entry": [
+      0,
+      0
+    ],
+    "sections": [],
+    "imports": [],
+    "flags": 0,
+    "type": 2,
+    "code_bytes": 0
+  },
+  {
+    "id": "d0e12ae46cdad181",
+    "path": "work/editions/archive.org/giocoeimparo-collezione/GIOCOEIMPARO06 - Tutti al Mare.iso.files/VCT16151.dll",
+    "sha256": "d0e12ae46cdad1817ada8b6ff10791999faa0f0b2edd74ec778c36317d6c0356",
+    "entry": [
+      1,
+      0
+    ],
+    "sections": [
+      {
+        "segment": 1,
+        "start": 4640,
+        "size": 65070,
+        "present": 65070,
+        "flags": 7472,
+        "allocation": 65070,
+        "kind": "code",
+        "sha256": "4311c832c981f9f1c15ae8faa1bf38a9cc280f9b5bdcfec37614f7bfe4e7b23c"
+      },
+      {
+        "segment": 2,
+        "start": 77728,
+        "size": 64904,
+        "present": 64904,
+        "flags": 7472,
+        "allocation": 64904,
+        "kind": "code",
+        "sha256": "2e03b7d92e0ad0b9b57b2991fd82c15c3487ca9da94c72c2a600aef54e3f89ab"
+      },
+      {
+        "segment": 3,
+        "start": 145604,
+        "size": 64990,
+        "present": 64990,
+        "flags": 7472,
+        "allocation": 64990,
+        "kind": "code",
+        "sha256": "391418825b1202a2f9d3d11aedb74b189ae9aa556ed1d09b54238837ad770282"
+      },
+      {
+        "segment": 4,
+        "start": 216188,
+        "size": 24728,
+        "present": 24728,
+        "flags": 7472,
+        "allocation": 24728,
+        "kind": "code",
+        "sha256": "5363d566258dbb76313ad4d10d86389068e5f5c7ac4d1e3ece0f4c48dd134122"
+      },
+      {
+        "segment": 5,
+        "start": 242128,
+        "size": 5180,
+        "present": 5180,
+        "flags": 3441,
+        "allocation": 5232,
+        "kind": "data",
+        "sha256": "481565d391f1d352e45159662a36ff7e7fe675c4204036577972dafecd557f77"
+      }
+    ],
+    "imports": [
+      "KERNEL",
+      "USER",
+      "MMSYSTEM",
+      "win87em"
+    ],
+    "flags": 33281,
+    "type": 2,
+    "code_bytes": 219692
+  },
+  {
+    "id": "21a60456f0676ae5",
+    "path": "work/editions/archive.org/giocoeimparo-collezione/GIOCOEIMPARO06 - Tutti al Mare.iso.files/XTRAS/budapi.x16",
+    "sha256": "21a60456f0676ae56219ed3f5d410be888e60029a56bc8e76b29f515964479de",
+    "entry": [
+      2,
+      12158
+    ],
+    "sections": [
+      {
+        "segment": 1,
+        "start": 3008,
+        "size": 60754,
+        "present": 60754,
+        "flags": 7504,
+        "allocation": 60754,
+        "kind": "code",
+        "sha256": "680c6b348ae0f4790496e84fa270e4faae7a94d3e974ab155a6b5f6dd6dc89bc"
+      },
+      {
+        "segment": 2,
+        "start": 64256,
+        "size": 28004,
+        "present": 28004,
+        "flags": 7504,
+        "allocation": 28004,
+        "kind": "code",
+        "sha256": "1414a39b1a8ebf75b0927b586e9accb8f484c02367af514466cffa31ad8d93f6"
+      },
+      {
+        "segment": 3,
+        "start": 92512,
+        "size": 752,
+        "present": 752,
+        "flags": 3185,
+        "allocation": 752,
+        "kind": "data",
+        "sha256": "570f43ff7470b214abb2dd5e49e6b8fea47b2eea43361013066b6b6565c0de80"
+      },
+      {
+        "segment": 4,
+        "start": 0,
+        "size": 0,
+        "present": 0,
+        "flags": 3185,
+        "allocation": 2,
+        "kind": "data",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "segment": 5,
+        "start": 0,
+        "size": 0,
+        "present": 0,
+        "flags": 3185,
+        "allocation": 2,
+        "kind": "data",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "segment": 6,
+        "start": 0,
+        "size": 0,
+        "present": 0,
+        "flags": 3185,
+        "allocation": 2,
+        "kind": "data",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "segment": 7,
+        "start": 0,
+        "size": 0,
+        "present": 0,
+        "flags": 3185,
+        "allocation": 100,
+        "kind": "data",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "segment": 8,
+        "start": 93280,
+        "size": 30356,
+        "present": 30356,
+        "flags": 3441,
+        "allocation": 30356,
+        "kind": "data",
+        "sha256": "fa97328e617e29977eb5dcb408b716bb6f0d53d8a444ef100898a59d2bca2f6a"
+      }
+    ],
+    "imports": [
+      "KERNEL",
+      "GDI",
+      "USER",
+      "COMMDLG",
+      "MMSYSTEM",
+      "SHELL",
+      "TOOLHELP"
+    ],
+    "flags": 33537,
+    "type": 2,
+    "code_bytes": 88758
+  },
+  {
+    "id": "26574ace41dfe6d0",
+    "path": "work/editions/archive.org/learning-land-44/LEARNING_LAND_44.mdf.files/LL_ICON.icl",
+    "sha256": "26574ace41dfe6d08579c1c2b5a9a1c7d4e5514da54726f18a9cd7bcc4a50065",
+    "entry": [
+      0,
+      0
+    ],
+    "sections": [],
+    "imports": [],
+    "flags": 0,
+    "type": 2,
+    "code_bytes": 0
+  },
+  {
+    "id": "0b2aba6d615d5965",
+    "path": "work/editions/archive.org/learning-land-russian/Learning_Land_02.iso.files/DIRECTOR/FILEIO.DLL",
+    "sha256": "0b2aba6d615d596573bc243b181596355ef0f77df5bb24c0bec3bde97992316b",
+    "entry": [
+      1,
+      5034
+    ],
+    "sections": [
+      {
+        "segment": 1,
+        "start": 1888,
+        "size": 8482,
+        "present": 8482,
+        "flags": 7504,
+        "allocation": 8482,
+        "kind": "code",
+        "sha256": "428258cce8e35c99c2c1a749f3747d605d71abfec8c538e15b7592173f610aa0"
+      },
+      {
+        "segment": 2,
+        "start": 10624,
+        "size": 690,
+        "present": 690,
+        "flags": 3185,
+        "allocation": 690,
+        "kind": "data",
+        "sha256": "bc3ae80a778ac5344b0d862c1f4bafcce0bb630b33448876a4807c312c07ca9d"
+      }
+    ],
+    "imports": [
+      "KERNEL",
+      "USER"
+    ],
+    "flags": 33537,
+    "type": 2,
+    "code_bytes": 8482
+  },
+  {
+    "id": "aa0dcf011df12d02",
+    "path": "Original/language-editions/pt-collection/Aprendil\u00e2ndia/41 - O anivers\u00e1rio da Sofia/LL_ICON.icl",
+    "sha256": "aa0dcf011df12d02d251327b4325ddafbd0a74d7be1d5cdc8e528e4ba3cf7d99",
+    "entry": [
+      0,
+      0
+    ],
+    "sections": [],
+    "imports": [],
+    "flags": 0,
+    "type": 2,
+    "code_bytes": 0
+  },
+  {
+    "id": "4267a612fec8b3d9",
+    "path": "work/nl/files/2/24/winapi.ucd",
+    "sha256": "4267a612fec8b3d994abd4b123a9e489b4033a9fe3ce49b5fe39f42a9d4234e3",
+    "entry": [
+      1,
+      73
+    ],
+    "sections": [
+      {
+        "segment": 1,
+        "start": 10240,
+        "size": 1562,
+        "present": 1562,
+        "flags": 7504,
+        "allocation": 1562,
+        "kind": "code",
+        "sha256": "fe951c6a9c0130c4aa62df54047beac83bb0dbd779d3a4cdf8762b0067b6f801"
+      },
+      {
+        "segment": 2,
+        "start": 12288,
+        "size": 354,
+        "present": 354,
+        "flags": 3169,
+        "allocation": 354,
+        "kind": "data",
+        "sha256": "e77d86f08329dfc197dc07e508ea3651977c9bc5b3a5fd7e0dce06cd74d95a84"
+      }
+    ],
+    "imports": [
+      "KERNEL"
+    ],
+    "flags": 33537,
+    "type": 2,
+    "code_bytes": 1562
+  }
+]

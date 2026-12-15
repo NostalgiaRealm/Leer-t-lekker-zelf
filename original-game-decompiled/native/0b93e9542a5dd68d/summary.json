@@ -1,0 +1,23 @@
+{
+ "program": "A7DIR32.XMO",
+ "language": "x86:LE:32:default",
+ "compiler_spec": "windows",
+ "image_base": "10000000",
+ "ghidra_version": "12.1.4",
+ "functions": 134,
+ "decompiled": 134,
+ "assembly_only": 0,
+ "retried": 0,
+ "decompiled_with_fallback_style": 0,
+ "strings": 127,
+ "instructions": 7499,
+ "executable_bytes": 23040,
+ "executable_bytes_without_instructions": 1906,
+ "gap_padding_bytes": 1333,
+ "gap_defined_data_bytes": 16,
+ "gap_ambiguous_bytes": 38,
+ "instruction_bytes_outside_functions": 4,
+ "unreachable_after_noreturn_regions": 1,
+ "unreachable_after_noreturn_bytes": 4,
+ "error_bookmarks": 0
+}

@@ -1,0 +1,23 @@
+{
+ "program": "M5DRVR32.EXE",
+ "language": "x86:LE:32:default",
+ "compiler_spec": "windows",
+ "image_base": "00400000",
+ "ghidra_version": "12.1.4",
+ "functions": 8864,
+ "decompiled": 8864,
+ "assembly_only": 0,
+ "retried": 0,
+ "decompiled_with_fallback_style": 0,
+ "strings": 1269,
+ "instructions": 387615,
+ "executable_bytes": 1193984,
+ "executable_bytes_without_instructions": 20702,
+ "gap_padding_bytes": 5094,
+ "gap_defined_data_bytes": 7199,
+ "gap_ambiguous_bytes": 6395,
+ "instruction_bytes_outside_functions": 53,
+ "unreachable_after_noreturn_regions": 9,
+ "unreachable_after_noreturn_bytes": 53,
+ "error_bookmarks": 0
+}

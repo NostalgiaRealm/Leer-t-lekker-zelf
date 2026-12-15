@@ -1,0 +1,23 @@
+{
+ "program": "PNGIMP.X32",
+ "language": "x86:LE:32:default",
+ "compiler_spec": "windows",
+ "image_base": "10000000",
+ "ghidra_version": "12.1.4",
+ "functions": 608,
+ "decompiled": 608,
+ "assembly_only": 0,
+ "retried": 0,
+ "decompiled_with_fallback_style": 0,
+ "strings": 452,
+ "instructions": 52194,
+ "executable_bytes": 179200,
+ "executable_bytes_without_instructions": 11292,
+ "gap_padding_bytes": 2664,
+ "gap_defined_data_bytes": 663,
+ "gap_ambiguous_bytes": 6879,
+ "instruction_bytes_outside_functions": 39,
+ "unreachable_after_noreturn_regions": 6,
+ "unreachable_after_noreturn_bytes": 39,
+ "error_bookmarks": 0
+}

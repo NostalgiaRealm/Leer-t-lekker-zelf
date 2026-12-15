@@ -1,0 +1,23 @@
+{
+ "program": "js32.dll",
+ "language": "x86:LE:32:default",
+ "compiler_spec": "windows",
+ "image_base": "10000000",
+ "ghidra_version": "12.1.4",
+ "functions": 1126,
+ "decompiled": 1125,
+ "assembly_only": 1,
+ "retried": 1,
+ "decompiled_with_fallback_style": 0,
+ "strings": 975,
+ "instructions": 84529,
+ "executable_bytes": 258048,
+ "executable_bytes_without_instructions": 28435,
+ "gap_padding_bytes": 7912,
+ "gap_defined_data_bytes": 80,
+ "gap_ambiguous_bytes": 16127,
+ "instruction_bytes_outside_functions": 3,
+ "unreachable_after_noreturn_regions": 1,
+ "unreachable_after_noreturn_bytes": 3,
+ "error_bookmarks": 0
+}

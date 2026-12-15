@@ -1,0 +1,5 @@
+address,end_address,body_bytes,instruction_count,name,namespace,signature,calling_convention,is_thunk,thunk_target,source,caller_count,callee_count,status,attempts,c_file,c_line_start,c_line_end,per_function_file,body_ranges,error
+00415000,00415013,20,9,FUN_00415000,Global,undefined FUN_00415000(void),unknown,false,,DEFAULT,0,0,decompiled,1,decompiled.c,4,36,,00415000-00415013,
+0041e000,0041e000,1,1,FUN_0041e000,Global,undefined FUN_0041e000(void),unknown,false,,DEFAULT,0,0,decompiled,1,decompiled.c,37,69,,0041e000-0041e000,
+0041e001,0041e4cc,148,39,entry,Global,int __register entry(int param_1),__register,false,,IMPORTED,0,1,decompiled,1,decompiled.c,70,102,,0041e001-0041e008;0041e051-0041e0b5;0041e4a6-0041e4cc,
+0041e542,0041e54b,10,3,FUN_0041e542,Global,undefined __register FUN_0041e542(void),__register,false,,DEFAULT,1,0,decompiled,1,decompiled.c,103,115,,0041e542-0041e54b,

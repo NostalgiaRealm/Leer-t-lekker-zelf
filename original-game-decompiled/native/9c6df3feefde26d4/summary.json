@@ -1,0 +1,23 @@
+{
+ "program": "comic32.exe",
+ "language": "x86:LE:32:default",
+ "compiler_spec": "windows",
+ "image_base": "01000000",
+ "ghidra_version": "12.1.4",
+ "functions": 158,
+ "decompiled": 158,
+ "assembly_only": 0,
+ "retried": 0,
+ "decompiled_with_fallback_style": 0,
+ "strings": 338,
+ "instructions": 10793,
+ "executable_bytes": 36864,
+ "executable_bytes_without_instructions": 5306,
+ "gap_padding_bytes": 331,
+ "gap_defined_data_bytes": 40,
+ "gap_ambiguous_bytes": 1167,
+ "instruction_bytes_outside_functions": 5,
+ "unreachable_after_noreturn_regions": 1,
+ "unreachable_after_noreturn_bytes": 5,
+ "error_bookmarks": 0
+}

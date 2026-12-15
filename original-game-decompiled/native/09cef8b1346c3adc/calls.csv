@@ -1,0 +1,426 @@
+caller,call_site,target,target_name,flow_type
+6e0a1000,6e0a100b,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1018,6e0a1032,6e0a1190,FUN_6e0a1190,UNCONDITIONAL_CALL
+6e0a1018,6e0a103b,6e0a4185,FUN_6e0a4185,UNCONDITIONAL_CALL
+6e0a1018,6e0a1049,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1018,6e0a104f,,<indirect or unresolved>,COMPUTED_CALL
+6e0a105a,6e0a1067,6e0a10a6,FUN_6e0a10a6,UNCONDITIONAL_CALL
+6e0a105a,6e0a1076,6e0a117e,FUN_6e0a117e,UNCONDITIONAL_CALL
+6e0a105a,6e0a108c,,<indirect or unresolved>,COMPUTED_CALL
+6e0a10a6,6e0a10b3,6e0a413f,FUN_6e0a413f,UNCONDITIONAL_CALL
+6e0a10a6,6e0a10cb,,<indirect or unresolved>,COMPUTED_CALL
+6e0a10a6,6e0a10d1,,<indirect or unresolved>,COMPUTED_CALL
+6e0a10e1,6e0a1113,,<indirect or unresolved>,COMPUTED_CALL
+6e0a111a,6e0a1136,6e0a3a75,thunk_FUN_6e0a3b7e,UNCONDITIONAL_CALL
+6e0a111a,6e0a113c,6e0a44ff,FUN_6e0a44ff,UNCONDITIONAL_CALL
+6e0a111a,6e0a1150,,<indirect or unresolved>,COMPUTED_CALL
+6e0a111a,6e0a1161,,<indirect or unresolved>,COMPUTED_CALL
+6e0a111a,6e0a1172,,<indirect or unresolved>,COMPUTED_CALL
+6e0a119f,6e0a11c1,6e0a3bf0,FUN_6e0a3bf0,UNCONDITIONAL_CALL
+6e0a119f,6e0a11ed,6e0a3bf4,FUN_6e0a3bf4,UNCONDITIONAL_CALL
+6e0a11ff,6e0a1216,,<indirect or unresolved>,COMPUTED_CALL
+6e0a121e,6e0a1223,6e0a4520,MSVCRT.DLL::_EH_prolog,UNCONDITIONAL_CALL
+6e0a121e,6e0a124d,,<indirect or unresolved>,COMPUTED_CALL
+6e0a121e,6e0a125a,6e0a3bdf,FUN_6e0a3bdf,UNCONDITIONAL_CALL
+6e0a121e,6e0a1269,6e0a3b7e,FUN_6e0a3b7e,UNCONDITIONAL_CALL
+6e0a121e,6e0a1280,,<indirect or unresolved>,COMPUTED_CALL
+6e0a121e,6e0a1295,,<indirect or unresolved>,COMPUTED_CALL
+6e0a121e,6e0a12a8,6e0a44e3,FUN_6e0a44e3,UNCONDITIONAL_CALL
+6e0a121e,6e0a12c1,6e0a3a56,FUN_6e0a3a56,UNCONDITIONAL_CALL
+6e0a133d,6e0a1348,,<indirect or unresolved>,COMPUTED_CALL
+6e0a135f,6e0a138d,,<indirect or unresolved>,COMPUTED_CALL
+6e0a135f,6e0a13bb,,<indirect or unresolved>,COMPUTED_CALL
+6e0a135f,6e0a13c5,,<indirect or unresolved>,COMPUTED_CALL
+6e0a135f,6e0a13d2,6e0a3bdf,FUN_6e0a3bdf,UNCONDITIONAL_CALL
+6e0a135f,6e0a13fd,6e0a3a7a,FUN_6e0a3a7a,UNCONDITIONAL_CALL
+6e0a135f,6e0a1428,6e0a3bfe,FUN_6e0a3bfe,UNCONDITIONAL_CALL
+6e0a135f,6e0a1444,6e0a1581,WINMM.DLL::timeGetTime,UNCONDITIONAL_CALL
+6e0a135f,6e0a144d,,<indirect or unresolved>,COMPUTED_CALL
+6e0a135f,6e0a149d,6e0a3d8f,FUN_6e0a3d8f,UNCONDITIONAL_CALL
+6e0a135f,6e0a14e8,6e0a1581,WINMM.DLL::timeGetTime,UNCONDITIONAL_CALL
+6e0a135f,6e0a14fa,6e0a3c6a,FUN_6e0a3c6a,UNCONDITIONAL_CALL
+6e0a135f,6e0a1503,,<indirect or unresolved>,COMPUTED_CALL
+6e0a135f,6e0a1573,6e0a3d8f,FUN_6e0a3d8f,UNCONDITIONAL_CALL
+6e0a1587,6e0a15e9,6e0a3c6a,FUN_6e0a3c6a,UNCONDITIONAL_CALL
+6e0a1587,6e0a15ee,6e0a1581,WINMM.DLL::timeGetTime,UNCONDITIONAL_CALL
+6e0a1587,6e0a15f7,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1587,6e0a15ff,6e0a1581,WINMM.DLL::timeGetTime,UNCONDITIONAL_CALL
+6e0a1587,6e0a1649,6e0a3c6a,FUN_6e0a3c6a,UNCONDITIONAL_CALL
+6e0a1587,6e0a1652,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1587,6e0a1672,6e0a3d8f,FUN_6e0a3d8f,UNCONDITIONAL_CALL
+6e0a1587,6e0a169d,6e0a3c6a,FUN_6e0a3c6a,UNCONDITIONAL_CALL
+6e0a1587,6e0a16c3,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1587,6e0a16ce,6e0a3bfe,FUN_6e0a3bfe,UNCONDITIONAL_CALL
+6e0a1587,6e0a16f2,6e0a3c62,FUN_6e0a3c62,UNCONDITIONAL_CALL
+6e0a1711,6e0a172b,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1711,6e0a1749,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1711,6e0a1769,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1711,6e0a1779,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1711,6e0a178a,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1711,6e0a179b,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1711,6e0a17af,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1711,6e0a17b8,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1711,6e0a17c1,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1711,6e0a17ca,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1829,6e0a1837,6e0a3c62,FUN_6e0a3c62,UNCONDITIONAL_CALL
+6e0a1841,6e0a184f,6e0a3bfe,FUN_6e0a3bfe,UNCONDITIONAL_CALL
+6e0a1859,6e0a1868,6e0a3b7e,FUN_6e0a3b7e,UNCONDITIONAL_CALL
+6e0a1859,6e0a1873,6e0a3be8,FUN_6e0a3be8,UNCONDITIONAL_CALL
+6e0a187e,6e0a1898,6e0a1c01,FUN_6e0a1c01,UNCONDITIONAL_CALL
+6e0a187e,6e0a18a1,6e0a4185,FUN_6e0a4185,UNCONDITIONAL_CALL
+6e0a187e,6e0a18af,,<indirect or unresolved>,COMPUTED_CALL
+6e0a187e,6e0a18b5,,<indirect or unresolved>,COMPUTED_CALL
+6e0a18c0,6e0a18cd,6e0a10a6,FUN_6e0a10a6,UNCONDITIONAL_CALL
+6e0a18c0,6e0a18dc,6e0a1bf6,FUN_6e0a1bf6,UNCONDITIONAL_CALL
+6e0a18c0,6e0a18f2,,<indirect or unresolved>,COMPUTED_CALL
+6e0a190c,6e0a196e,6e0a4526,MSVCRT.DLL::strcpy,UNCONDITIONAL_CALL
+6e0a190c,6e0a19fb,,<indirect or unresolved>,COMPUTED_CALL
+6e0a190c,6e0a1a10,,<indirect or unresolved>,COMPUTED_CALL
+6e0a190c,6e0a1a20,6e0a46d6,AWIML32.DLL::Ordinal_1600,UNCONDITIONAL_CALL
+6e0a190c,6e0a1a3c,,<indirect or unresolved>,COMPUTED_CALL
+6e0a190c,6e0a1a4d,,<indirect or unresolved>,COMPUTED_CALL
+6e0a190c,6e0a1ae1,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1b06,6e0a1b1c,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1b06,6e0a1b3a,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1b06,6e0a1b49,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1b06,6e0a1b59,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1b06,6e0a1b69,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1b06,6e0a1b79,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1b06,6e0a1b92,6e0a46ee,AWIML32.DLL::Ordinal_1604,UNCONDITIONAL_CALL
+6e0a1b06,6e0a1b9e,6e0a46e8,AWIML32.DLL::Ordinal_1609,UNCONDITIONAL_CALL
+6e0a1b06,6e0a1baa,6e0a46e2,AWIML32.DLL::Ordinal_1611,UNCONDITIONAL_CALL
+6e0a1b06,6e0a1bb4,6e0a46dc,AWIML32.DLL::Ordinal_1601,UNCONDITIONAL_CALL
+6e0a1b06,6e0a1bc8,6e0a3320,FUN_6e0a3320,UNCONDITIONAL_CALL
+6e0a1b06,6e0a1bdf,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1c08,6e0a1c54,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1c08,6e0a1c7e,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1c08,6e0a1ca3,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1c08,6e0a1cc8,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1c08,6e0a1cea,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1c08,6e0a1d06,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1c08,6e0a1d1f,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1c08,6e0a1d30,6e0a4526,MSVCRT.DLL::strcpy,UNCONDITIONAL_CALL
+6e0a1d4d,6e0a1d88,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1d4d,6e0a1db6,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1d4d,6e0a1dcd,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1d4d,6e0a1dfa,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1d4d,6e0a1e12,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1d4d,6e0a1e37,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1d4d,6e0a1e9a,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1d4d,6e0a1ebd,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1d4d,6e0a1eed,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1d4d,6e0a1f44,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1d4d,6e0a1f6f,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1d4d,6e0a1f89,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1d4d,6e0a1fa5,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1d4d,6e0a1fc1,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1d4d,6e0a1ff3,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1d4d,6e0a200a,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1d4d,6e0a2027,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1d4d,6e0a2045,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1d4d,6e0a2054,,<indirect or unresolved>,COMPUTED_CALL
+6e0a1d4d,6e0a206b,,<indirect or unresolved>,COMPUTED_CALL
+6e0a2078,6e0a20a9,,<indirect or unresolved>,COMPUTED_CALL
+6e0a20b9,6e0a20d1,,<indirect or unresolved>,COMPUTED_CALL
+6e0a20b9,6e0a20e6,,<indirect or unresolved>,COMPUTED_CALL
+6e0a20b9,6e0a20f5,,<indirect or unresolved>,COMPUTED_CALL
+6e0a21d1,6e0a21eb,,<indirect or unresolved>,COMPUTED_CALL
+6e0a21d1,6e0a21f9,,<indirect or unresolved>,COMPUTED_CALL
+6e0a21d1,6e0a220c,,<indirect or unresolved>,COMPUTED_CALL
+6e0a221a,6e0a2242,,<indirect or unresolved>,COMPUTED_CALL
+6e0a221a,6e0a225b,,<indirect or unresolved>,COMPUTED_CALL
+6e0a221a,6e0a2273,,<indirect or unresolved>,COMPUTED_CALL
+6e0a221a,6e0a227d,,<indirect or unresolved>,COMPUTED_CALL
+6e0a221a,6e0a2292,,<indirect or unresolved>,COMPUTED_CALL
+6e0a221a,6e0a2298,,<indirect or unresolved>,COMPUTED_CALL
+6e0a22a5,6e0a22bd,,<indirect or unresolved>,COMPUTED_CALL
+6e0a22a5,6e0a22d3,,<indirect or unresolved>,COMPUTED_CALL
+6e0a22a5,6e0a230e,,<indirect or unresolved>,COMPUTED_CALL
+6e0a22a5,6e0a2322,,<indirect or unresolved>,COMPUTED_CALL
+6e0a22a5,6e0a2339,,<indirect or unresolved>,COMPUTED_CALL
+6e0a22a5,6e0a2345,,<indirect or unresolved>,COMPUTED_CALL
+6e0a22a5,6e0a2354,,<indirect or unresolved>,COMPUTED_CALL
+6e0a22a5,6e0a2374,,<indirect or unresolved>,COMPUTED_CALL
+6e0a22a5,6e0a237f,,<indirect or unresolved>,COMPUTED_CALL
+6e0a22a5,6e0a2394,,<indirect or unresolved>,COMPUTED_CALL
+6e0a22a5,6e0a23ab,,<indirect or unresolved>,COMPUTED_CALL
+6e0a22a5,6e0a23db,,<indirect or unresolved>,COMPUTED_CALL
+6e0a22a5,6e0a23ea,,<indirect or unresolved>,COMPUTED_CALL
+6e0a23f7,6e0a2414,,<indirect or unresolved>,COMPUTED_CALL
+6e0a23f7,6e0a2424,6e0a3320,FUN_6e0a3320,UNCONDITIONAL_CALL
+6e0a242f,6e0a244b,,<indirect or unresolved>,COMPUTED_CALL
+6e0a2462,6e0a2474,,<indirect or unresolved>,COMPUTED_CALL
+6e0a2462,6e0a24a7,,<indirect or unresolved>,COMPUTED_CALL
+6e0a24bf,6e0a24db,,<indirect or unresolved>,COMPUTED_CALL
+6e0a24bf,6e0a2514,,<indirect or unresolved>,COMPUTED_CALL
+6e0a24bf,6e0a2524,6e0a3425,FUN_6e0a3425,UNCONDITIONAL_CALL
+6e0a24bf,6e0a2536,,<indirect or unresolved>,COMPUTED_CALL
+6e0a24bf,6e0a2542,6e0a3425,FUN_6e0a3425,UNCONDITIONAL_CALL
+6e0a24bf,6e0a2554,,<indirect or unresolved>,COMPUTED_CALL
+6e0a24bf,6e0a2560,6e0a3425,FUN_6e0a3425,UNCONDITIONAL_CALL
+6e0a24bf,6e0a2572,,<indirect or unresolved>,COMPUTED_CALL
+6e0a24bf,6e0a257e,6e0a3425,FUN_6e0a3425,UNCONDITIONAL_CALL
+6e0a24bf,6e0a2590,,<indirect or unresolved>,COMPUTED_CALL
+6e0a24bf,6e0a259c,6e0a3425,FUN_6e0a3425,UNCONDITIONAL_CALL
+6e0a24bf,6e0a25ae,,<indirect or unresolved>,COMPUTED_CALL
+6e0a24bf,6e0a25ba,6e0a3425,FUN_6e0a3425,UNCONDITIONAL_CALL
+6e0a24bf,6e0a25cc,,<indirect or unresolved>,COMPUTED_CALL
+6e0a24bf,6e0a25fa,6e0a3425,FUN_6e0a3425,UNCONDITIONAL_CALL
+6e0a24bf,6e0a260c,,<indirect or unresolved>,COMPUTED_CALL
+6e0a24bf,6e0a2618,6e0a3425,FUN_6e0a3425,UNCONDITIONAL_CALL
+6e0a24bf,6e0a262a,,<indirect or unresolved>,COMPUTED_CALL
+6e0a24bf,6e0a2636,6e0a3425,FUN_6e0a3425,UNCONDITIONAL_CALL
+6e0a24bf,6e0a2648,,<indirect or unresolved>,COMPUTED_CALL
+6e0a24bf,6e0a2654,6e0a3425,FUN_6e0a3425,UNCONDITIONAL_CALL
+6e0a24bf,6e0a2666,,<indirect or unresolved>,COMPUTED_CALL
+6e0a24bf,6e0a2672,6e0a3425,FUN_6e0a3425,UNCONDITIONAL_CALL
+6e0a24bf,6e0a2684,,<indirect or unresolved>,COMPUTED_CALL
+6e0a24bf,6e0a2690,6e0a3425,FUN_6e0a3425,UNCONDITIONAL_CALL
+6e0a24bf,6e0a26a2,,<indirect or unresolved>,COMPUTED_CALL
+6e0a24bf,6e0a26ae,6e0a3425,FUN_6e0a3425,UNCONDITIONAL_CALL
+6e0a24bf,6e0a26c0,,<indirect or unresolved>,COMPUTED_CALL
+6e0a24bf,6e0a26c9,,<indirect or unresolved>,COMPUTED_CALL
+6e0a26d6,6e0a26ea,,<indirect or unresolved>,COMPUTED_CALL
+6e0a26d6,6e0a26ff,,<indirect or unresolved>,COMPUTED_CALL
+6e0a26d6,6e0a270c,,<indirect or unresolved>,COMPUTED_CALL
+6e0a26d6,6e0a2715,6e0a3425,FUN_6e0a3425,UNCONDITIONAL_CALL
+6e0a26d6,6e0a272e,,<indirect or unresolved>,COMPUTED_CALL
+6e0a26d6,6e0a2737,6e0a3425,FUN_6e0a3425,UNCONDITIONAL_CALL
+6e0a26d6,6e0a274f,,<indirect or unresolved>,COMPUTED_CALL
+6e0a26d6,6e0a2755,6e0a3425,FUN_6e0a3425,UNCONDITIONAL_CALL
+6e0a26d6,6e0a276d,,<indirect or unresolved>,COMPUTED_CALL
+6e0a26d6,6e0a2773,6e0a3425,FUN_6e0a3425,UNCONDITIONAL_CALL
+6e0a26d6,6e0a278b,,<indirect or unresolved>,COMPUTED_CALL
+6e0a26d6,6e0a2791,6e0a3425,FUN_6e0a3425,UNCONDITIONAL_CALL
+6e0a26d6,6e0a27a9,,<indirect or unresolved>,COMPUTED_CALL
+6e0a26d6,6e0a27af,6e0a3425,FUN_6e0a3425,UNCONDITIONAL_CALL
+6e0a26d6,6e0a27c7,,<indirect or unresolved>,COMPUTED_CALL
+6e0a26d6,6e0a27cd,6e0a3425,FUN_6e0a3425,UNCONDITIONAL_CALL
+6e0a26d6,6e0a280f,,<indirect or unresolved>,COMPUTED_CALL
+6e0a26d6,6e0a2815,6e0a3425,FUN_6e0a3425,UNCONDITIONAL_CALL
+6e0a26d6,6e0a284b,,<indirect or unresolved>,COMPUTED_CALL
+6e0a26d6,6e0a2851,6e0a3425,FUN_6e0a3425,UNCONDITIONAL_CALL
+6e0a26d6,6e0a2869,,<indirect or unresolved>,COMPUTED_CALL
+6e0a26d6,6e0a286f,6e0a3425,FUN_6e0a3425,UNCONDITIONAL_CALL
+6e0a26d6,6e0a2887,,<indirect or unresolved>,COMPUTED_CALL
+6e0a26d6,6e0a288d,6e0a3425,FUN_6e0a3425,UNCONDITIONAL_CALL
+6e0a26d6,6e0a28a5,,<indirect or unresolved>,COMPUTED_CALL
+6e0a26d6,6e0a28ab,6e0a3425,FUN_6e0a3425,UNCONDITIONAL_CALL
+6e0a26d6,6e0a28c3,,<indirect or unresolved>,COMPUTED_CALL
+6e0a26d6,6e0a28cc,6e0a3425,FUN_6e0a3425,UNCONDITIONAL_CALL
+6e0a26d6,6e0a28de,,<indirect or unresolved>,COMPUTED_CALL
+6e0a28f9,6e0a291d,,<indirect or unresolved>,COMPUTED_CALL
+6e0a28f9,6e0a2931,,<indirect or unresolved>,COMPUTED_CALL
+6e0a28f9,6e0a2959,,<indirect or unresolved>,COMPUTED_CALL
+6e0a2975,6e0a2993,,<indirect or unresolved>,COMPUTED_CALL
+6e0a2975,6e0a29b9,,<indirect or unresolved>,COMPUTED_CALL
+6e0a2975,6e0a29d6,,<indirect or unresolved>,COMPUTED_CALL
+6e0a2975,6e0a29f8,,<indirect or unresolved>,COMPUTED_CALL
+6e0a2975,6e0a2a07,,<indirect or unresolved>,COMPUTED_CALL
+6e0a2975,6e0a2a27,,<indirect or unresolved>,COMPUTED_CALL
+6e0a2975,6e0a2a3b,,<indirect or unresolved>,COMPUTED_CALL
+6e0a2975,6e0a2a41,6e0a452c,MSVCRT.DLL::memcpy,UNCONDITIONAL_CALL
+6e0a2975,6e0a2a58,,<indirect or unresolved>,COMPUTED_CALL
+6e0a2975,6e0a2a6a,,<indirect or unresolved>,COMPUTED_CALL
+6e0a2975,6e0a2a87,,<indirect or unresolved>,COMPUTED_CALL
+6e0a2aa2,6e0a2ac2,,<indirect or unresolved>,COMPUTED_CALL
+6e0a2aa2,6e0a2ad9,,<indirect or unresolved>,COMPUTED_CALL
+6e0a2aa2,6e0a2afe,,<indirect or unresolved>,COMPUTED_CALL
+6e0a2aa2,6e0a2b22,,<indirect or unresolved>,COMPUTED_CALL
+6e0a2b35,6e0a2b66,6e0a46ee,AWIML32.DLL::Ordinal_1604,UNCONDITIONAL_CALL
+6e0a2b35,6e0a2b82,6e0a46e8,AWIML32.DLL::Ordinal_1609,UNCONDITIONAL_CALL
+6e0a2b35,6e0a2ba1,6e0a46e8,AWIML32.DLL::Ordinal_1609,UNCONDITIONAL_CALL
+6e0a2b35,6e0a2bb5,6e0a46e2,AWIML32.DLL::Ordinal_1611,UNCONDITIONAL_CALL
+6e0a2b35,6e0a2bdd,,<indirect or unresolved>,COMPUTED_CALL
+6e0a2b35,6e0a2bf5,,<indirect or unresolved>,COMPUTED_CALL
+6e0a2b35,6e0a2c11,,<indirect or unresolved>,COMPUTED_CALL
+6e0a2b35,6e0a2c28,,<indirect or unresolved>,COMPUTED_CALL
+6e0a2b35,6e0a2c31,,<indirect or unresolved>,COMPUTED_CALL
+6e0a2c82,6e0a2cb1,,<indirect or unresolved>,COMPUTED_CALL
+6e0a2c82,6e0a2cb9,6e0a4724,AWIML32.DLL::Ordinal_1111,UNCONDITIONAL_CALL
+6e0a2c82,6e0a2cc6,6e0a471e,AWIML32.DLL::Ordinal_1114,UNCONDITIONAL_CALL
+6e0a2c82,6e0a2cd7,,<indirect or unresolved>,COMPUTED_CALL
+6e0a2c82,6e0a2ce7,6e0a452c,MSVCRT.DLL::memcpy,UNCONDITIONAL_CALL
+6e0a2c82,6e0a2cf9,,<indirect or unresolved>,COMPUTED_CALL
+6e0a2c82,6e0a2cff,6e0a4718,AWIML32.DLL::Ordinal_1115,UNCONDITIONAL_CALL
+6e0a2c82,6e0a2d0d,6e0a4712,AWIML32.DLL::Ordinal_1404,UNCONDITIONAL_CALL
+6e0a2c82,6e0a2d48,6e0a470c,AWIML32.DLL::Ordinal_1506,UNCONDITIONAL_CALL
+6e0a2c82,6e0a2d5a,6e0a44e3,FUN_6e0a44e3,UNCONDITIONAL_CALL
+6e0a2c82,6e0a2d6d,6e0a4532,MSVCRT.DLL::memset,UNCONDITIONAL_CALL
+6e0a2c82,6e0a2da0,6e0a4706,AWIML32.DLL::Ordinal_1507,UNCONDITIONAL_CALL
+6e0a2c82,6e0a2dac,6e0a44ff,FUN_6e0a44ff,UNCONDITIONAL_CALL
+6e0a2c82,6e0a2dbc,6e0a44e3,FUN_6e0a44e3,UNCONDITIONAL_CALL
+6e0a2c82,6e0a2dcd,6e0a4532,MSVCRT.DLL::memset,UNCONDITIONAL_CALL
+6e0a2c82,6e0a2de4,6e0a4700,AWIML32.DLL::Ordinal_1407,UNCONDITIONAL_CALL
+6e0a2c82,6e0a2e02,6e0a3320,FUN_6e0a3320,UNCONDITIONAL_CALL
+6e0a2c82,6e0a2e77,6e0a46fa,AWIML32.DLL::Ordinal_1740,UNCONDITIONAL_CALL
+6e0a2c82,6e0a2e92,6e0a44e3,FUN_6e0a44e3,UNCONDITIONAL_CALL
+6e0a2c82,6e0a2ebe,6e0a4532,MSVCRT.DLL::memset,UNCONDITIONAL_CALL
+6e0a2c82,6e0a2ff0,6e0a46fa,AWIML32.DLL::Ordinal_1740,UNCONDITIONAL_CALL
+6e0a2c82,6e0a3017,6e0a44ff,FUN_6e0a44ff,UNCONDITIONAL_CALL
+6e0a2c82,6e0a303e,6e0a46f4,AWIML32.DLL::Ordinal_1113,UNCONDITIONAL_CALL
+6e0a304d,6e0a305c,,<indirect or unresolved>,COMPUTED_CALL
+6e0a304d,6e0a307b,,<indirect or unresolved>,COMPUTED_CALL
+6e0a304d,6e0a308c,6e0a4538,MSVCRT.DLL::strcmp,UNCONDITIONAL_CALL
+6e0a304d,6e0a30a1,,<indirect or unresolved>,COMPUTED_CALL
+6e0a31b5,6e0a31e8,,<indirect or unresolved>,COMPUTED_CALL
+6e0a31b5,6e0a3201,,<indirect or unresolved>,COMPUTED_CALL
+6e0a31b5,6e0a321b,,<indirect or unresolved>,COMPUTED_CALL
+6e0a31b5,6e0a3234,,<indirect or unresolved>,COMPUTED_CALL
+6e0a31b5,6e0a324c,,<indirect or unresolved>,COMPUTED_CALL
+6e0a31b5,6e0a326b,,<indirect or unresolved>,COMPUTED_CALL
+6e0a31b5,6e0a327f,,<indirect or unresolved>,COMPUTED_CALL
+6e0a31b5,6e0a328f,,<indirect or unresolved>,COMPUTED_CALL
+6e0a31b5,6e0a329c,,<indirect or unresolved>,COMPUTED_CALL
+6e0a31b5,6e0a32a9,,<indirect or unresolved>,COMPUTED_CALL
+6e0a32b5,6e0a32df,,<indirect or unresolved>,COMPUTED_CALL
+6e0a32b5,6e0a32f3,,<indirect or unresolved>,COMPUTED_CALL
+6e0a32b5,6e0a3302,,<indirect or unresolved>,COMPUTED_CALL
+6e0a32b5,6e0a3315,,<indirect or unresolved>,COMPUTED_CALL
+6e0a3320,6e0a3331,6e0a46ee,AWIML32.DLL::Ordinal_1604,UNCONDITIONAL_CALL
+6e0a3320,6e0a333d,6e0a46e8,AWIML32.DLL::Ordinal_1609,UNCONDITIONAL_CALL
+6e0a3320,6e0a3349,6e0a46e2,AWIML32.DLL::Ordinal_1611,UNCONDITIONAL_CALL
+6e0a3320,6e0a337b,6e0a4736,AWIML32.DLL::Ordinal_1653,UNCONDITIONAL_CALL
+6e0a3320,6e0a339f,6e0a4730,AWIML32.DLL::Ordinal_1733,UNCONDITIONAL_CALL
+6e0a3320,6e0a33c3,6e0a472a,AWIML32.DLL::Ordinal_1742,UNCONDITIONAL_CALL
+6e0a3320,6e0a33ed,6e0a4730,AWIML32.DLL::Ordinal_1733,UNCONDITIONAL_CALL
+6e0a3320,6e0a3401,6e0a472a,AWIML32.DLL::Ordinal_1742,UNCONDITIONAL_CALL
+6e0a3320,6e0a340c,6e0a44ff,FUN_6e0a44ff,UNCONDITIONAL_CALL
+6e0a3464,6e0a3476,,<indirect or unresolved>,COMPUTED_CALL
+6e0a347b,6e0a3495,6e0a345d,FUN_6e0a345d,UNCONDITIONAL_CALL
+6e0a347b,6e0a349e,6e0a4185,FUN_6e0a4185,UNCONDITIONAL_CALL
+6e0a347b,6e0a34ac,,<indirect or unresolved>,COMPUTED_CALL
+6e0a347b,6e0a34b2,,<indirect or unresolved>,COMPUTED_CALL
+6e0a34bd,6e0a34ca,6e0a10a6,FUN_6e0a10a6,UNCONDITIONAL_CALL
+6e0a34bd,6e0a34d9,6e0a344b,FUN_6e0a344b,UNCONDITIONAL_CALL
+6e0a34bd,6e0a34ef,,<indirect or unresolved>,COMPUTED_CALL
+6e0a3509,6e0a3522,,<indirect or unresolved>,COMPUTED_CALL
+6e0a3509,6e0a3531,,<indirect or unresolved>,COMPUTED_CALL
+6e0a3509,6e0a3544,,<indirect or unresolved>,COMPUTED_CALL
+6e0a354e,6e0a357d,,<indirect or unresolved>,COMPUTED_CALL
+6e0a354e,6e0a3597,,<indirect or unresolved>,COMPUTED_CALL
+6e0a354e,6e0a35a7,,<indirect or unresolved>,COMPUTED_CALL
+6e0a354e,6e0a35ba,,<indirect or unresolved>,COMPUTED_CALL
+6e0a354e,6e0a35cd,,<indirect or unresolved>,COMPUTED_CALL
+6e0a354e,6e0a35e1,,<indirect or unresolved>,COMPUTED_CALL
+6e0a354e,6e0a35ee,,<indirect or unresolved>,COMPUTED_CALL
+6e0a35fa,6e0a3614,6e0a36a2,FUN_6e0a36a2,UNCONDITIONAL_CALL
+6e0a35fa,6e0a361d,6e0a4185,FUN_6e0a4185,UNCONDITIONAL_CALL
+6e0a35fa,6e0a362b,,<indirect or unresolved>,COMPUTED_CALL
+6e0a35fa,6e0a3631,,<indirect or unresolved>,COMPUTED_CALL
+6e0a363c,6e0a3649,6e0a10a6,FUN_6e0a10a6,UNCONDITIONAL_CALL
+6e0a363c,6e0a3658,6e0a3690,FUN_6e0a3690,UNCONDITIONAL_CALL
+6e0a363c,6e0a366e,,<indirect or unresolved>,COMPUTED_CALL
+6e0a36a9,6e0a36e7,,<indirect or unresolved>,COMPUTED_CALL
+6e0a36a9,6e0a36ff,,<indirect or unresolved>,COMPUTED_CALL
+6e0a36a9,6e0a3706,6e0a453e,MSVCRT.DLL::strlen,UNCONDITIONAL_CALL
+6e0a36a9,6e0a3719,6e0a4538,MSVCRT.DLL::strcmp,UNCONDITIONAL_CALL
+6e0a36a9,6e0a372d,6e0a4538,MSVCRT.DLL::strcmp,UNCONDITIONAL_CALL
+6e0a36a9,6e0a3745,6e0a4538,MSVCRT.DLL::strcmp,UNCONDITIONAL_CALL
+6e0a36a9,6e0a375d,6e0a4538,MSVCRT.DLL::strcmp,UNCONDITIONAL_CALL
+6e0a36a9,6e0a376d,6e0a395e,FUN_6e0a395e,UNCONDITIONAL_CALL
+6e0a36a9,6e0a377a,,<indirect or unresolved>,COMPUTED_CALL
+6e0a36a9,6e0a37cd,,<indirect or unresolved>,COMPUTED_CALL
+6e0a36a9,6e0a37ef,,<indirect or unresolved>,COMPUTED_CALL
+6e0a36a9,6e0a380b,,<indirect or unresolved>,COMPUTED_CALL
+6e0a36a9,6e0a3827,,<indirect or unresolved>,COMPUTED_CALL
+6e0a36a9,6e0a3843,,<indirect or unresolved>,COMPUTED_CALL
+6e0a36a9,6e0a3861,,<indirect or unresolved>,COMPUTED_CALL
+6e0a36a9,6e0a3880,,<indirect or unresolved>,COMPUTED_CALL
+6e0a36a9,6e0a389a,,<indirect or unresolved>,COMPUTED_CALL
+6e0a36a9,6e0a38ab,,<indirect or unresolved>,COMPUTED_CALL
+6e0a36a9,6e0a38c0,,<indirect or unresolved>,COMPUTED_CALL
+6e0a36a9,6e0a38dd,,<indirect or unresolved>,COMPUTED_CALL
+6e0a36a9,6e0a38f6,,<indirect or unresolved>,COMPUTED_CALL
+6e0a36a9,6e0a390f,,<indirect or unresolved>,COMPUTED_CALL
+6e0a36a9,6e0a3928,,<indirect or unresolved>,COMPUTED_CALL
+6e0a36a9,6e0a3941,,<indirect or unresolved>,COMPUTED_CALL
+6e0a395e,6e0a395e,EXTERNAL:00000002,KERNEL32.DLL::GetSystemDefaultLangID,COMPUTED_CALL
+6e0a39a8,6e0a39ca,,<indirect or unresolved>,COMPUTED_CALL
+6e0a39a8,6e0a39d5,EXTERNAL:00000004,KERNEL32.DLL::FindResourceA,COMPUTED_CALL
+6e0a39a8,6e0a39e3,EXTERNAL:00000005,KERNEL32.DLL::LoadResource,COMPUTED_CALL
+6e0a39a8,6e0a39f0,EXTERNAL:00000003,KERNEL32.DLL::LockResource,COMPUTED_CALL
+6e0a39a8,6e0a39fb,EXTERNAL:00000001,KERNEL32.DLL::SizeofResource,COMPUTED_CALL
+6e0a39a8,6e0a3a1e,,<indirect or unresolved>,COMPUTED_CALL
+6e0a39a8,6e0a3a25,EXTERNAL:00000006,KERNEL32.DLL::FreeResource,COMPUTED_CALL
+6e0a39a8,6e0a3a49,,<indirect or unresolved>,COMPUTED_CALL
+6e0a3a7a,6e0a3ab6,6e0a3b7e,FUN_6e0a3b7e,UNCONDITIONAL_CALL
+6e0a3a7a,6e0a3adc,6e0a46d6,AWIML32.DLL::Ordinal_1600,UNCONDITIONAL_CALL
+6e0a3a7a,6e0a3af0,6e0a4742,AWIML32.DLL::Ordinal_1650,UNCONDITIONAL_CALL
+6e0a3a7a,6e0a3afa,6e0a46ee,AWIML32.DLL::Ordinal_1604,UNCONDITIONAL_CALL
+6e0a3a7a,6e0a3b09,6e0a46e8,AWIML32.DLL::Ordinal_1609,UNCONDITIONAL_CALL
+6e0a3a7a,6e0a3b18,6e0a46e2,AWIML32.DLL::Ordinal_1611,UNCONDITIONAL_CALL
+6e0a3a7a,6e0a3b56,6e0a473c,AWIML32.DLL::Ordinal_1619,UNCONDITIONAL_CALL
+6e0a3a7a,6e0a3b6c,,<indirect or unresolved>,COMPUTED_CALL
+6e0a3b7e,6e0a3b98,,<indirect or unresolved>,COMPUTED_CALL
+6e0a3b7e,6e0a3ba4,6e0a46ee,AWIML32.DLL::Ordinal_1604,UNCONDITIONAL_CALL
+6e0a3b7e,6e0a3bad,6e0a46e8,AWIML32.DLL::Ordinal_1609,UNCONDITIONAL_CALL
+6e0a3b7e,6e0a3bb6,6e0a46e2,AWIML32.DLL::Ordinal_1611,UNCONDITIONAL_CALL
+6e0a3b7e,6e0a3bbf,6e0a4736,AWIML32.DLL::Ordinal_1653,UNCONDITIONAL_CALL
+6e0a3b7e,6e0a3bc8,6e0a46dc,AWIML32.DLL::Ordinal_1601,UNCONDITIONAL_CALL
+6e0a3b7e,6e0a3bd3,,<indirect or unresolved>,COMPUTED_CALL
+6e0a3bfe,6e0a3c45,,<indirect or unresolved>,COMPUTED_CALL
+6e0a3bfe,6e0a3c52,6e0a3c89,FUN_6e0a3c89,UNCONDITIONAL_CALL
+6e0a3bfe,6e0a3c59,6e0a3bf0,FUN_6e0a3bf0,UNCONDITIONAL_CALL
+6e0a3c89,6e0a3d15,6e0a473c,AWIML32.DLL::Ordinal_1619,UNCONDITIONAL_CALL
+6e0a3d21,6e0a3d6e,6e0a4748,AWIML32.DLL::Ordinal_1736,UNCONDITIONAL_CALL
+6e0a3d8f,6e0a3e53,,<indirect or unresolved>,COMPUTED_CALL
+6e0a3d8f,6e0a3e86,,<indirect or unresolved>,COMPUTED_CALL
+6e0a3d8f,6e0a3e93,,<indirect or unresolved>,COMPUTED_CALL
+6e0a3d8f,6e0a3eae,6e0a46ee,AWIML32.DLL::Ordinal_1604,UNCONDITIONAL_CALL
+6e0a3d8f,6e0a3ed3,6e0a46e8,AWIML32.DLL::Ordinal_1609,UNCONDITIONAL_CALL
+6e0a3d8f,6e0a3ef0,6e0a46e2,AWIML32.DLL::Ordinal_1611,UNCONDITIONAL_CALL
+6e0a3d8f,6e0a3f0a,6e0a46e8,AWIML32.DLL::Ordinal_1609,UNCONDITIONAL_CALL
+6e0a3d8f,6e0a3f2f,6e0a46e8,AWIML32.DLL::Ordinal_1609,UNCONDITIONAL_CALL
+6e0a3d8f,6e0a3f43,6e0a46e2,AWIML32.DLL::Ordinal_1611,UNCONDITIONAL_CALL
+6e0a3d8f,6e0a3f54,6e0a46e8,AWIML32.DLL::Ordinal_1609,UNCONDITIONAL_CALL
+6e0a3d8f,6e0a3f65,6e0a46e2,AWIML32.DLL::Ordinal_1611,UNCONDITIONAL_CALL
+6e0a3d8f,6e0a3f96,,<indirect or unresolved>,COMPUTED_CALL
+6e0a3d8f,6e0a3fe0,6e0a3c89,FUN_6e0a3c89,UNCONDITIONAL_CALL
+6e0a3d8f,6e0a3fef,,<indirect or unresolved>,COMPUTED_CALL
+6e0a3d8f,6e0a3ffc,,<indirect or unresolved>,COMPUTED_CALL
+6e0a3d8f,6e0a4065,,<indirect or unresolved>,COMPUTED_CALL
+6e0a3d8f,6e0a4082,6e0a3d21,FUN_6e0a3d21,UNCONDITIONAL_CALL
+6e0a3d8f,6e0a4093,,<indirect or unresolved>,COMPUTED_CALL
+6e0a3d8f,6e0a40b5,,<indirect or unresolved>,COMPUTED_CALL
+6e0a3d8f,6e0a40c1,,<indirect or unresolved>,COMPUTED_CALL
+6e0a3d8f,6e0a40db,,<indirect or unresolved>,COMPUTED_CALL
+6e0a3d8f,6e0a40e7,,<indirect or unresolved>,COMPUTED_CALL
+6e0a413f,6e0a414f,,<indirect or unresolved>,COMPUTED_CALL
+6e0a413f,6e0a415e,EXTERNAL:0000000b,MSVCRT.DLL::_set_new_handler,COMPUTED_CALL
+6e0a413f,6e0a4164,EXTERNAL:0000000b,MSVCRT.DLL::_set_new_handler,COMPUTED_CALL
+6e0a413f,6e0a416c,,<indirect or unresolved>,COMPUTED_CALL
+6e0a413f,6e0a4173,,<indirect or unresolved>,COMPUTED_CALL
+6e0a4185,6e0a4190,,<indirect or unresolved>,COMPUTED_CALL
+6e0a41d5,6e0a41ff,6e0a4219,FUN_6e0a4219,UNCONDITIONAL_CALL
+6e0a4219,6e0a4238,6e0a410f,FUN_6e0a410f,UNCONDITIONAL_CALL
+6e0a4219,6e0a4261,,<indirect or unresolved>,COMPUTED_CALL
+6e0a4219,6e0a4284,,<indirect or unresolved>,COMPUTED_CALL
+6e0a4219,6e0a42a3,6e0a410f,FUN_6e0a410f,UNCONDITIONAL_CALL
+6e0a4219,6e0a42cf,,<indirect or unresolved>,COMPUTED_CALL
+6e0a4219,6e0a42f2,,<indirect or unresolved>,COMPUTED_CALL
+6e0a4219,6e0a430b,,<indirect or unresolved>,COMPUTED_CALL
+6e0a4219,6e0a4326,6e0a410f,FUN_6e0a410f,UNCONDITIONAL_CALL
+6e0a4219,6e0a434f,,<indirect or unresolved>,COMPUTED_CALL
+6e0a4219,6e0a436e,,<indirect or unresolved>,COMPUTED_CALL
+6e0a437d,6e0a4388,6e0a410f,FUN_6e0a410f,UNCONDITIONAL_CALL
+6e0a43a3,6e0a43c0,6e0a4219,FUN_6e0a4219,UNCONDITIONAL_CALL
+6e0a43a3,6e0a43d1,,<indirect or unresolved>,COMPUTED_CALL
+6e0a4467,6e0a4488,6e0a4219,FUN_6e0a4219,UNCONDITIONAL_CALL
+6e0a4467,6e0a449e,,<indirect or unresolved>,COMPUTED_CALL
+6e0a4467,6e0a44bc,6e0a4219,FUN_6e0a4219,UNCONDITIONAL_CALL
+6e0a44e3,6e0a44e6,6e0a341f,FUN_6e0a341f,UNCONDITIONAL_CALL
+6e0a44e3,6e0a44f6,,<indirect or unresolved>,COMPUTED_CALL
+6e0a44ff,6e0a4506,6e0a341f,FUN_6e0a341f,UNCONDITIONAL_CALL
+6e0a44ff,6e0a4516,,<indirect or unresolved>,COMPUTED_CALL
+6e0a4550,6e0a4582,EXTERNAL:00000012,MSVCRT.DLL::malloc,COMPUTED_CALL
+6e0a4550,6e0a45b4,6e0a46d0,MSVCRT.DLL::initterm,UNCONDITIONAL_CALL
+6e0a4550,6e0a45f1,,<indirect or unresolved>,COMPUTED_CALL
+6e0a4550,6e0a4601,EXTERNAL:0000000a,MSVCRT.DLL::free,COMPUTED_CALL
+6e0a4620,6e0a4663,,<indirect or unresolved>,COMPUTED_CALL
+6e0a4620,6e0a466c,6e0a4550,FUN_6e0a4550,UNCONDITIONAL_CALL
+6e0a4620,6e0a4681,6e0a4100,FUN_6e0a4100,UNCONDITIONAL_CALL
+6e0a4620,6e0a4694,6e0a4550,FUN_6e0a4550,UNCONDITIONAL_CALL
+6e0a4620,6e0a46a5,6e0a4550,FUN_6e0a4550,UNCONDITIONAL_CALL
+6e0a4620,6e0a46c0,,<indirect or unresolved>,COMPUTED_CALL
+6e0a4750,6e0a4753,6e0a44ff,FUN_6e0a44ff,UNCONDITIONAL_CALL

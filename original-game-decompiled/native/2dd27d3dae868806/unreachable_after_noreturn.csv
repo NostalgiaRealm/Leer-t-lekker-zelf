@@ -1,0 +1,3 @@
+region_start,region_end,bytes,parent_function,call_site,noreturn_target
+004c33e6,004c33f0,11,004c3370,004c33e1,"_longjmp"
+004f13ee,004f13f0,3,004f1340,004f13e9,"_exit"

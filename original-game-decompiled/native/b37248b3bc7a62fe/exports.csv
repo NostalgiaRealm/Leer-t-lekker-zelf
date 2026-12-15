@@ -1,0 +1,9 @@
+address,name
+10001245,CoverWndProc
+1000107c,find_cover
+100010d9,find_front_wnd
+100010ba,find_rear_wnd
+10001107,Cover
+10001000,_DllMain@12
+100011ea,Uncover
+100013ab,entry

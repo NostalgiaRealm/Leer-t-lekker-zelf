@@ -1,0 +1,23 @@
+{
+ "program": "MIXVIEW.X32",
+ "language": "x86:LE:32:default",
+ "compiler_spec": "windows",
+ "image_base": "10000000",
+ "ghidra_version": "12.1.4",
+ "functions": 327,
+ "decompiled": 327,
+ "assembly_only": 0,
+ "retried": 0,
+ "decompiled_with_fallback_style": 0,
+ "strings": 109,
+ "instructions": 10961,
+ "executable_bytes": 33792,
+ "executable_bytes_without_instructions": 3062,
+ "gap_padding_bytes": 2315,
+ "gap_defined_data_bytes": 16,
+ "gap_ambiguous_bytes": 563,
+ "instruction_bytes_outside_functions": 31,
+ "unreachable_after_noreturn_regions": 5,
+ "unreachable_after_noreturn_bytes": 31,
+ "error_bookmarks": 0
+}

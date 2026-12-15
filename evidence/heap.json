@@ -1,0 +1,508 @@
+[
+  {
+    "checkpoint": "base",
+    "pngSha256": "0050993c74c68f145b1000c24ccdc9fdfd9ed5ba7d4888115f3de373302d3025",
+    "memory": {
+      "heapInUse": 6929168,
+      "heapTop": 10227792,
+      "heapHighWater": 10263632,
+      "headroom": 78442416,
+      "wasmMemory": 268435456,
+      "files": {
+        "bytesFetched": 10936790,
+        "requests": 51,
+        "filesRead": 12,
+        "cachedBytes": 10936790,
+        "cachedBlocks": 89,
+        "maxBytes": 12582912,
+        "elapsedMs": 260442
+      },
+      "page": {
+        "submits": 71,
+        "resets": 29,
+        "seconds": 62.301678004535184,
+        "videoOpens": 1,
+        "videoDraws": 12,
+        "waveBytes": 0,
+        "videoBytes": 0,
+        "playing": 0,
+        "videos": [],
+        "dsound": {
+          "buffers": 0,
+          "rawKB": 0,
+          "decodedKB": 0
+        },
+        "context": "running"
+      }
+    },
+    "view": {
+      "w": 800,
+      "h": 540,
+      "x": 52,
+      "y": 9,
+      "sw": 696,
+      "sh": 522,
+      "side": true
+    }
+  },
+  {
+    "checkpoint": "cards1",
+    "pngSha256": "db7d15d130154b016681a5e01db118fbd5c1caba1017e79743a16d4ee4de1308",
+    "memory": {
+      "heapInUse": 7352656,
+      "heapTop": 10247936,
+      "heapHighWater": 10263632,
+      "headroom": 78422272,
+      "wasmMemory": 268435456,
+      "files": {
+        "bytesFetched": 15734298,
+        "requests": 86,
+        "filesRead": 31,
+        "cachedBytes": 11226980,
+        "cachedBlocks": 96,
+        "maxBytes": 12582912,
+        "elapsedMs": 278847
+      },
+      "page": {
+        "submits": 129,
+        "resets": 69,
+        "seconds": 124.07256235827657,
+        "videoOpens": 1,
+        "videoDraws": 12,
+        "waveBytes": 0,
+        "videoBytes": 0,
+        "playing": 0,
+        "videos": [],
+        "dsound": {
+          "buffers": 0,
+          "rawKB": 0,
+          "decodedKB": 0
+        },
+        "context": "running"
+      }
+    },
+    "view": {
+      "w": 800,
+      "h": 540,
+      "x": 52,
+      "y": 9,
+      "sw": 696,
+      "sh": 522,
+      "side": true
+    }
+  },
+  {
+    "checkpoint": "idle1",
+    "pngSha256": "946d1f3bd48d77cf3fe92b0072db8d02c14e4364b7b13b1458833b83e2c19752",
+    "memory": {
+      "heapInUse": 7002928,
+      "heapTop": 10249216,
+      "heapHighWater": 10263632,
+      "headroom": 78420992,
+      "wasmMemory": 268435456,
+      "files": {
+        "bytesFetched": 16389658,
+        "requests": 88,
+        "filesRead": 31,
+        "cachedBytes": 11264460,
+        "cachedBlocks": 96,
+        "maxBytes": 12582912,
+        "elapsedMs": 286812
+      },
+      "page": {
+        "submits": 142,
+        "resets": 76,
+        "seconds": 132.06022675736958,
+        "videoOpens": 1,
+        "videoDraws": 12,
+        "waveBytes": 0,
+        "videoBytes": 0,
+        "playing": 0,
+        "videos": [],
+        "dsound": {
+          "buffers": 0,
+          "rawKB": 0,
+          "decodedKB": 0
+        },
+        "context": "running"
+      }
+    },
+    "view": {
+      "w": 800,
+      "h": 540,
+      "x": 52,
+      "y": 9,
+      "sw": 696,
+      "sh": 522,
+      "side": true
+    }
+  },
+  {
+    "checkpoint": "cards2",
+    "pngSha256": "c0a41ef9b790a597c5de0263c80b70e2d3e3dc21efcaab512446aaecba5de306",
+    "memory": {
+      "heapInUse": 7209024,
+      "heapTop": 10252096,
+      "heapHighWater": 10263632,
+      "headroom": 78418112,
+      "wasmMemory": 268435456,
+      "files": {
+        "bytesFetched": 17006790,
+        "requests": 94,
+        "filesRead": 34,
+        "cachedBytes": 11123616,
+        "cachedBlocks": 96,
+        "maxBytes": 12582912,
+        "elapsedMs": 322719
+      },
+      "page": {
+        "submits": 174,
+        "resets": 94,
+        "seconds": 162.43283446712036,
+        "videoOpens": 1,
+        "videoDraws": 12,
+        "waveBytes": 0,
+        "videoBytes": 0,
+        "playing": 0,
+        "videos": [],
+        "dsound": {
+          "buffers": 0,
+          "rawKB": 0,
+          "decodedKB": 0
+        },
+        "context": "running"
+      }
+    },
+    "view": {
+      "w": 800,
+      "h": 540,
+      "x": 52,
+      "y": 9,
+      "sw": 696,
+      "sh": 522,
+      "side": true
+    }
+  },
+  {
+    "checkpoint": "idle2",
+    "pngSha256": "f3e4b00eef457d90078cc95edb02a19687460732c91f537d210644a68b488058",
+    "memory": {
+      "heapInUse": 7020080,
+      "heapTop": 10252224,
+      "heapHighWater": 10263632,
+      "headroom": 78417984,
+      "wasmMemory": 268435456,
+      "files": {
+        "bytesFetched": 18649372,
+        "requests": 104,
+        "filesRead": 36,
+        "cachedBytes": 11062262,
+        "cachedBlocks": 96,
+        "maxBytes": 12582912,
+        "elapsedMs": 331589
+      },
+      "page": {
+        "submits": 178,
+        "resets": 99,
+        "seconds": 166.98390022675758,
+        "videoOpens": 1,
+        "videoDraws": 12,
+        "waveBytes": 0,
+        "videoBytes": 0,
+        "playing": 0,
+        "videos": [],
+        "dsound": {
+          "buffers": 0,
+          "rawKB": 0,
+          "decodedKB": 0
+        },
+        "context": "running"
+      }
+    },
+    "view": {
+      "w": 800,
+      "h": 540,
+      "x": 52,
+      "y": 9,
+      "sw": 696,
+      "sh": 522,
+      "side": true
+    }
+  },
+  {
+    "checkpoint": "cards3",
+    "pngSha256": "ae92e19c6b09f0e7229b03ad24500a3d33080a753ae09478d884acf656254d97",
+    "memory": {
+      "heapInUse": 7256048,
+      "heapTop": 10254672,
+      "heapHighWater": 10263632,
+      "headroom": 78415536,
+      "wasmMemory": 268435456,
+      "files": {
+        "bytesFetched": 18963408,
+        "requests": 106,
+        "filesRead": 37,
+        "cachedBytes": 10999422,
+        "cachedBlocks": 96,
+        "maxBytes": 12582912,
+        "elapsedMs": 349834
+      },
+      "page": {
+        "submits": 212,
+        "resets": 117,
+        "seconds": 201.09800453514782,
+        "videoOpens": 1,
+        "videoDraws": 12,
+        "waveBytes": 0,
+        "videoBytes": 0,
+        "playing": 0,
+        "videos": [],
+        "dsound": {
+          "buffers": 0,
+          "rawKB": 0,
+          "decodedKB": 0
+        },
+        "context": "running"
+      }
+    },
+    "view": {
+      "w": 800,
+      "h": 540,
+      "x": 52,
+      "y": 9,
+      "sw": 696,
+      "sh": 522,
+      "side": true
+    }
+  },
+  {
+    "checkpoint": "idle3",
+    "pngSha256": "0050993c74c68f145b1000c24ccdc9fdfd9ed5ba7d4888115f3de373302d3025",
+    "memory": {
+      "heapInUse": 6997216,
+      "heapTop": 10255664,
+      "heapHighWater": 10263632,
+      "headroom": 78414544,
+      "wasmMemory": 268435456,
+      "files": {
+        "bytesFetched": 18963408,
+        "requests": 106,
+        "filesRead": 37,
+        "cachedBytes": 10999422,
+        "cachedBlocks": 96,
+        "maxBytes": 12582912,
+        "elapsedMs": 358228
+      },
+      "page": {
+        "submits": 229,
+        "resets": 124,
+        "seconds": 212.29836734693927,
+        "videoOpens": 1,
+        "videoDraws": 12,
+        "waveBytes": 0,
+        "videoBytes": 0,
+        "playing": 0,
+        "videos": [],
+        "dsound": {
+          "buffers": 0,
+          "rawKB": 0,
+          "decodedKB": 0
+        },
+        "context": "running"
+      }
+    },
+    "view": {
+      "w": 800,
+      "h": 540,
+      "x": 52,
+      "y": 9,
+      "sw": 696,
+      "sh": 522,
+      "side": true
+    }
+  },
+  {
+    "checkpoint": "cards4",
+    "pngSha256": "15d44f13d4e49aa6ad10a30b4ec154df79672a5d86737f88cb5999825a4a60d9",
+    "memory": {
+      "heapInUse": 7119376,
+      "heapTop": 10256768,
+      "heapHighWater": 10263632,
+      "headroom": 78413440,
+      "wasmMemory": 268435456,
+      "files": {
+        "bytesFetched": 19047420,
+        "requests": 107,
+        "filesRead": 38,
+        "cachedBytes": 10992766,
+        "cachedBlocks": 96,
+        "maxBytes": 12582912,
+        "elapsedMs": 376830
+      },
+      "page": {
+        "submits": 260,
+        "resets": 142,
+        "seconds": 241.19650793650862,
+        "videoOpens": 1,
+        "videoDraws": 12,
+        "waveBytes": 0,
+        "videoBytes": 0,
+        "playing": 0,
+        "videos": [],
+        "dsound": {
+          "buffers": 0,
+          "rawKB": 0,
+          "decodedKB": 0
+        },
+        "context": "running"
+      }
+    },
+    "view": {
+      "w": 800,
+      "h": 540,
+      "x": 52,
+      "y": 9,
+      "sw": 696,
+      "sh": 522,
+      "side": true
+    }
+  },
+  {
+    "checkpoint": "idle4",
+    "pngSha256": "b7efaf2ad36224de978f7ee7e19e2f835fe1101576f84f7b202ca612bc595661",
+    "memory": {
+      "heapInUse": 6560864,
+      "heapTop": 10257488,
+      "heapHighWater": 10263632,
+      "headroom": 78412720,
+      "wasmMemory": 268435456,
+      "files": {
+        "bytesFetched": 19309564,
+        "requests": 108,
+        "filesRead": 38,
+        "cachedBytes": 11012178,
+        "cachedBlocks": 96,
+        "maxBytes": 12582912,
+        "elapsedMs": 385531
+      },
+      "page": {
+        "submits": 276,
+        "resets": 149,
+        "seconds": 251.1810884353749,
+        "videoOpens": 1,
+        "videoDraws": 12,
+        "waveBytes": 0,
+        "videoBytes": 0,
+        "playing": 0,
+        "videos": [],
+        "dsound": {
+          "buffers": 0,
+          "rawKB": 0,
+          "decodedKB": 0
+        },
+        "context": "running"
+      }
+    },
+    "view": {
+      "w": 800,
+      "h": 540,
+      "x": 52,
+      "y": 9,
+      "sw": 696,
+      "sh": 522,
+      "side": true
+    }
+  },
+  {
+    "checkpoint": "cards5",
+    "pngSha256": "b6c427ffb320bb192fb7edb6818c0a839510c751c5ea8c6de028422780f5afce",
+    "memory": {
+      "heapInUse": 6818608,
+      "heapTop": 10258784,
+      "heapHighWater": 10263632,
+      "headroom": 78411424,
+      "wasmMemory": 268435456,
+      "files": {
+        "bytesFetched": 19309564,
+        "requests": 108,
+        "filesRead": 38,
+        "cachedBytes": 11012178,
+        "cachedBlocks": 96,
+        "maxBytes": 12582912,
+        "elapsedMs": 404253
+      },
+      "page": {
+        "submits": 308,
+        "resets": 167,
+        "seconds": 281.5536961451255,
+        "videoOpens": 1,
+        "videoDraws": 12,
+        "waveBytes": 0,
+        "videoBytes": 0,
+        "playing": 0,
+        "videos": [],
+        "dsound": {
+          "buffers": 0,
+          "rawKB": 0,
+          "decodedKB": 0
+        },
+        "context": "running"
+      }
+    },
+    "view": {
+      "w": 800,
+      "h": 540,
+      "x": 52,
+      "y": 9,
+      "sw": 696,
+      "sh": 522,
+      "side": true
+    }
+  },
+  {
+    "checkpoint": "idle5",
+    "pngSha256": "f3e4b00eef457d90078cc95edb02a19687460732c91f537d210644a68b488058",
+    "memory": {
+      "heapInUse": 7070928,
+      "heapTop": 10258912,
+      "heapHighWater": 10263632,
+      "headroom": 78411296,
+      "wasmMemory": 268435456,
+      "files": {
+        "bytesFetched": 19309564,
+        "requests": 108,
+        "filesRead": 38,
+        "cachedBytes": 11012178,
+        "cachedBlocks": 96,
+        "maxBytes": 12582912,
+        "elapsedMs": 412204
+      },
+      "page": {
+        "submits": 319,
+        "resets": 172,
+        "seconds": 287.2077551020414,
+        "videoOpens": 1,
+        "videoDraws": 12,
+        "waveBytes": 0,
+        "videoBytes": 0,
+        "playing": 0,
+        "videos": [],
+        "dsound": {
+          "buffers": 0,
+          "rawKB": 0,
+          "decodedKB": 0
+        },
+        "context": "running"
+      }
+    },
+    "view": {
+      "w": 800,
+      "h": 540,
+      "x": 52,
+      "y": 9,
+      "sw": 696,
+      "sh": 522,
+      "side": true
+    }
+  }
+]

@@ -1,0 +1,3 @@
+candidate	from	to	type	symbol
+6a410678	6a41067d	6a408efc	UNCONDITIONAL_JUMP	MSVCRT.DLL::__CxxFrameHandler
+6a410a40	6a410a45	6a408efc	UNCONDITIONAL_JUMP	MSVCRT.DLL::__CxxFrameHandler

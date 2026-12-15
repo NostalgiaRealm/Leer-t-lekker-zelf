@@ -1,0 +1,132 @@
+{
+  "sample_rate": 22050,
+  "bytes": 17301504,
+  "matches": [
+    {
+      "file": "M01_0440.WAV",
+      "sha256": "c31c4ecac4d9662482aa213631d8e890243135494635fac73814f065434d7881",
+      "sample_time": 117.963,
+      "window_score": 0.9993
+    },
+    {
+      "file": "M01_0430.WAV",
+      "sha256": "593603300ab33bf04d902cebb7828fa3e6543c699ef7669ed1573b24492c95fe",
+      "sample_time": 128.027,
+      "window_score": 0.9572
+    },
+    {
+      "file": "M01_0435.WAV",
+      "sha256": "036d5ece33c721581fb91f707b516107fc5d9e7d054fdce05d47beda49f52d71",
+      "sample_time": 139.291,
+      "window_score": 0.8917
+    },
+    {
+      "file": "M01_0434.WAV",
+      "sha256": "680c045c0c9c36df100864fb020689e0b44a87db22a02b580cb56d5b521bf986",
+      "sample_time": 144.741,
+      "window_score": 0.9385
+    },
+    {
+      "file": "M01_0436.WAV",
+      "sha256": "ac933a7623debc673203b522bbe7abad923297c4aff6ea2f0be7d58c7f1f0d4a",
+      "sample_time": 150.613,
+      "window_score": 0.9627
+    },
+    {
+      "file": "M01_0433.WAV",
+      "sha256": "d797abd837d99aa0e95cfdb851a1572c7d56abaf9aec6dedd4f54e94af8d5031",
+      "sample_time": 156.357,
+      "window_score": 0.8435
+    },
+    {
+      "file": "M01_0280.WAV",
+      "sha256": "fba2f8a2788a9abd1f571c5de0fdcd15562a5a6caf1478087bc112a158f9c04c",
+      "sample_time": 158.252,
+      "window_score": 0.8013
+    },
+    {
+      "file": "M01_0430.WAV",
+      "sha256": "593603300ab33bf04d902cebb7828fa3e6543c699ef7669ed1573b24492c95fe",
+      "sample_time": 191.856,
+      "window_score": 0.9986
+    },
+    {
+      "file": "M01_0433.WAV",
+      "sha256": "d797abd837d99aa0e95cfdb851a1572c7d56abaf9aec6dedd4f54e94af8d5031",
+      "sample_time": 197.637,
+      "window_score": 0.8435
+    },
+    {
+      "file": "M01_0435.WAV",
+      "sha256": "036d5ece33c721581fb91f707b516107fc5d9e7d054fdce05d47beda49f52d71",
+      "sample_time": 203.557,
+      "window_score": 0.8917
+    },
+    {
+      "file": "M01_0430.WAV",
+      "sha256": "593603300ab33bf04d902cebb7828fa3e6543c699ef7669ed1573b24492c95fe",
+      "sample_time": 209.269,
+      "window_score": 0.9986
+    },
+    {
+      "file": "M01_0434.WAV",
+      "sha256": "680c045c0c9c36df100864fb020689e0b44a87db22a02b580cb56d5b521bf986",
+      "sample_time": 214.517,
+      "window_score": 0.904
+    },
+    {
+      "file": "M01_0290.WAV",
+      "sha256": "74377a0e232a518627fc4d3d75ebf1841d3b1d207710ee85e5fc2ac0d58dc798",
+      "sample_time": 216.469,
+      "window_score": 0.9983
+    },
+    {
+      "file": "M01_0433.WAV",
+      "sha256": "d797abd837d99aa0e95cfdb851a1572c7d56abaf9aec6dedd4f54e94af8d5031",
+      "sample_time": 240.923,
+      "window_score": 0.9984
+    },
+    {
+      "file": "M01_0432.WAV",
+      "sha256": "66e0d41d92e49edd11a4244bddb49591aa6349fa22018955ea15627fe095309a",
+      "sample_time": 247.285,
+      "window_score": 0.9619
+    },
+    {
+      "file": "M01_0432.WAV",
+      "sha256": "66e0d41d92e49edd11a4244bddb49591aa6349fa22018955ea15627fe095309a",
+      "sample_time": 252.149,
+      "window_score": 0.9971
+    },
+    {
+      "file": "M01_0435.WAV",
+      "sha256": "036d5ece33c721581fb91f707b516107fc5d9e7d054fdce05d47beda49f52d71",
+      "sample_time": 258.005,
+      "window_score": 0.9851
+    },
+    {
+      "file": "M01_0434.WAV",
+      "sha256": "680c045c0c9c36df100864fb020689e0b44a87db22a02b580cb56d5b521bf986",
+      "sample_time": 263.547,
+      "window_score": 0.9701
+    },
+    {
+      "file": "M01_0300.WAV",
+      "sha256": "781bae047c045a32e5ecb9ab437aec6b1b20fee557095ab5bd6316b77d308ae9",
+      "sample_time": 265.547,
+      "window_score": 0.9119
+    },
+    {
+      "file": "M01_0305.WAV",
+      "sha256": "8f12ce55e977fe877a0d9e162dbf4b222eb2b8e0bf91719d7b3adb12cd77655b",
+      "sample_time": 273.227,
+      "window_score": 0.9732
+    },
+    {
+      "file": "M01_0310.WAV",
+      "sha256": "99831640314e6d79343e4d3bdf60b6d6ccab3c17fe4de11820e2b4c224285b71",
+      "sample_time": 282.704,
+      "window_score": 0.8881
+    }
+  ]
+}

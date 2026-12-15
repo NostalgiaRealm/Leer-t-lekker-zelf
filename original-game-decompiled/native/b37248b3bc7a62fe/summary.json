@@ -1,0 +1,23 @@
+{
+ "program": "COVER.U32",
+ "language": "x86:LE:32:default",
+ "compiler_spec": "windows",
+ "image_base": "10000000",
+ "ghidra_version": "12.1.4",
+ "functions": 57,
+ "decompiled": 57,
+ "assembly_only": 0,
+ "retried": 0,
+ "decompiled_with_fallback_style": 0,
+ "strings": 67,
+ "instructions": 2133,
+ "executable_bytes": 6144,
+ "executable_bytes_without_instructions": 7,
+ "gap_padding_bytes": 7,
+ "gap_defined_data_bytes": 0,
+ "gap_ambiguous_bytes": 0,
+ "instruction_bytes_outside_functions": 0,
+ "unreachable_after_noreturn_regions": 0,
+ "unreachable_after_noreturn_bytes": 0,
+ "error_bookmarks": 0
+}

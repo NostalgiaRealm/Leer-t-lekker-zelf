@@ -1,0 +1,9 @@
+{
+  "paths": 545870,
+  "objects": 222528,
+  "unique_bytes": 83245545279,
+  "logical_bytes": 150480321080,
+  "releases": 541,
+  "unmatched_sets": [],
+  "verified": "SHA-256 and length of each stored object"
+}

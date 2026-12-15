@@ -1,0 +1,23 @@
+{
+ "program": "TMS_MP.DLL",
+ "language": "x86:LE:32:default",
+ "compiler_spec": "borlanddelphi",
+ "image_base": "00400000",
+ "ghidra_version": "12.1.4",
+ "functions": 5970,
+ "decompiled": 5970,
+ "assembly_only": 0,
+ "retried": 0,
+ "decompiled_with_fallback_style": 0,
+ "strings": 1730,
+ "instructions": 160968,
+ "executable_bytes": 610304,
+ "executable_bytes_without_instructions": 158993,
+ "gap_padding_bytes": 1278,
+ "gap_defined_data_bytes": 1445,
+ "gap_ambiguous_bytes": 112800,
+ "instruction_bytes_outside_functions": 1,
+ "unreachable_after_noreturn_regions": 1,
+ "unreachable_after_noreturn_bytes": 1,
+ "error_bookmarks": 6
+}

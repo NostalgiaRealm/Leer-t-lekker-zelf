@@ -1,0 +1,23 @@
+{
+ "program": "FLASHAST.X32",
+ "language": "x86:LE:32:default",
+ "compiler_spec": "windows",
+ "image_base": "6a200000",
+ "ghidra_version": "12.1.4",
+ "functions": 3683,
+ "decompiled": 3683,
+ "assembly_only": 0,
+ "retried": 0,
+ "decompiled_with_fallback_style": 0,
+ "strings": 1184,
+ "instructions": 242476,
+ "executable_bytes": 868352,
+ "executable_bytes_without_instructions": 107344,
+ "gap_padding_bytes": 2921,
+ "gap_defined_data_bytes": 0,
+ "gap_ambiguous_bytes": 104423,
+ "instruction_bytes_outside_functions": 5,
+ "unreachable_after_noreturn_regions": 1,
+ "unreachable_after_noreturn_bytes": 5,
+ "error_bookmarks": 0
+}

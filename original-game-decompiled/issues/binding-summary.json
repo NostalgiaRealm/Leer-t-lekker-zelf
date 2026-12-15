@@ -1,0 +1,18 @@
+{
+  "releases": 541,
+  "module_groups": 2010,
+  "called_external_slots": 6992,
+  "library_groups": {
+    "internal": 441,
+    "unreferenced": 252,
+    "external": 304,
+    "review": 3
+  },
+  "links": 77423,
+  "uses": 589920,
+  "warnings": {
+    "extension": 16,
+    "link target": 3,
+    "zeroed WMF import/relocation tail": 1
+  }
+}

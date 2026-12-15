@@ -1,0 +1,7 @@
+address,name
+10001207,DllCanUnloadNow
+1000126e,DllGetClassForm
+10001599,DllGetClassInfo
+100011f0,DllGetClassObject
+10001435,DllGetInterface
+100030e0,entry

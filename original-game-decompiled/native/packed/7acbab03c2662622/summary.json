@@ -1,0 +1,23 @@
+{
+ "program": "Install Salvapantallas LL_SS.analysis.bin",
+ "language": "x86:LE:32:default",
+ "compiler_spec": "borlanddelphi",
+ "image_base": "00400000",
+ "ghidra_version": "12.1.4",
+ "functions": 1058,
+ "decompiled": 1058,
+ "assembly_only": 0,
+ "retried": 0,
+ "decompiled_with_fallback_style": 0,
+ "strings": 315,
+ "instructions": 22868,
+ "executable_bytes": 81920,
+ "executable_bytes_without_instructions": 17059,
+ "gap_padding_bytes": 143,
+ "gap_defined_data_bytes": 201,
+ "gap_ambiguous_bytes": 12390,
+ "instruction_bytes_outside_functions": 1,
+ "unreachable_after_noreturn_regions": 1,
+ "unreachable_after_noreturn_bytes": 1,
+ "error_bookmarks": 2
+}

@@ -1,0 +1,23 @@
+{
+ "program": "xcursor.analysis.bin",
+ "language": "x86:LE:32:default",
+ "compiler_spec": "windows",
+ "image_base": "10000000",
+ "ghidra_version": "12.1.4",
+ "functions": 236,
+ "decompiled": 236,
+ "assembly_only": 0,
+ "retried": 0,
+ "decompiled_with_fallback_style": 0,
+ "strings": 204,
+ "instructions": 11789,
+ "executable_bytes": 36864,
+ "executable_bytes_without_instructions": 4826,
+ "gap_padding_bytes": 3979,
+ "gap_defined_data_bytes": 80,
+ "gap_ambiguous_bytes": 499,
+ "instruction_bytes_outside_functions": 5,
+ "unreachable_after_noreturn_regions": 2,
+ "unreachable_after_noreturn_bytes": 5,
+ "error_bookmarks": 0
+}

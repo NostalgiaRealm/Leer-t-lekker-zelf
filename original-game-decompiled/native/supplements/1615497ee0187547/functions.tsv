@@ -1,0 +1,8 @@
+address	status	flow_ranges	instructions	bytes	message
+10006010	decompiled	10006010-10006044	24	53	
+100060c0	decompiled	100060c0-100060ca	4	11	
+100060d0	decompiled	100060d0-1000618a	73	187	
+10008a60	decompiled	10008a60-10008a6c	4	13	
+10008ad0	decompiled	10008ad0-10008ad7	6	8	
+10009210	decompiled	10009210-100092ad	56	158	
+1000b330	decompiled	1000b330-1000b3c2	53	147	

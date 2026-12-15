@@ -1,0 +1,23 @@
+{
+ "program": "a4vfw32.xmo",
+ "language": "x86:LE:32:default",
+ "compiler_spec": "windows",
+ "image_base": "10000000",
+ "ghidra_version": "12.1.4",
+ "functions": 76,
+ "decompiled": 76,
+ "assembly_only": 0,
+ "retried": 0,
+ "decompiled_with_fallback_style": 0,
+ "strings": 36,
+ "instructions": 4411,
+ "executable_bytes": 22528,
+ "executable_bytes_without_instructions": 9521,
+ "gap_padding_bytes": 8146,
+ "gap_defined_data_bytes": 0,
+ "gap_ambiguous_bytes": 943,
+ "instruction_bytes_outside_functions": 4,
+ "unreachable_after_noreturn_regions": 1,
+ "unreachable_after_noreturn_bytes": 4,
+ "error_bookmarks": 11
+}

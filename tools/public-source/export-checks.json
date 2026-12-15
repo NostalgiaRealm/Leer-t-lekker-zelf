@@ -1,0 +1,326 @@
+{
+  "files": {
+    "docs/recompiler.md": [
+      7399,
+      "3ad00dc71af6018f0629f943b889b507b0127095942404b7c28d5ea53be8b2fd"
+    ],
+    "docs/source-restore.md": [
+      11541,
+      "09fca6d59896eb12c00f6fca4807abb0d7841899cff91b0c5e80b74e78f190b0"
+    ],
+    "tools/decompile/authorware/bytecode.py": [
+      14194,
+      "6de843fd5e650d6df15f14fdb349f78ac0e87655822b22c001a4f475530557cb"
+    ],
+    "tools/decompile/authorware/containers.py": [
+      11486,
+      "20e757c5335a9a7bdbd192d95fd63ece9cbbb0d123832c3857f429dcc89726cd"
+    ],
+    "tools/decompile/authorware/correspondence.py": [
+      2781,
+      "fe38b7a56bf15ff859cfc990727fa58729245772bffa31a581ba609ebc356ee1"
+    ],
+    "tools/decompile/authorware/exceptions.py": [
+      4888,
+      "858806a9d5026e3d22034f65c8d859c91f021a62f39a21cf171482f5b5224453"
+    ],
+    "tools/decompile/authorware/media.py": [
+      12584,
+      "906df4b0b1b175e6be98d45d2566d017a22108c1bd4891f428fef77e7200d5d0"
+    ],
+    "tools/decompile/authorware/pairs.py": [
+      4877,
+      "1be2a01bc9b7a684f40a4fc84ca03daa3e0401d4ff46a8aa21cb91390c9dbc70"
+    ],
+    "tools/decompile/authorware/project.py": [
+      4648,
+      "094aa687a5821f579b7183b397c47e6eaa150661db656faaf7bd0872cd6b89c1"
+    ],
+    "tools/decompile/authorware/recover.py": [
+      10883,
+      "592472a57b67c6c63d621236b38d3beb076b3dba6138b1226ff0d15ffa1c2fb6"
+    ],
+    "tools/decompile/authorware/sites.py": [
+      3009,
+      "e5353e9fe2a7aa7f8ec504ebb28315aec8f4bba75458247b51f22ff4fca73ef8"
+    ],
+    "tools/decompile/authorware/test_recovery.py": [
+      6490,
+      "936f881bbef0ac26b1e398ea031cda30c96d07063df9b11f3e39d4ce9fa4daad"
+    ],
+    "tools/decompile/authorware/titles.py": [
+      5442,
+      "4209045dfbaed785d37af8a735d21f96e863a717251a4dd47f5a0b8d003e5d05"
+    ],
+    "tools/decompile/authorware/verify.py": [
+      4391,
+      "a4bccde23ad491696de14ededc90ea55226d941cd8aec67b872c21b2158e594b"
+    ],
+    "tools/decompile/authorware/view.py": [
+      5738,
+      "d0fd4fffb262c512651e1a67ea003e56dbfbb89555c90e4d59ed060e8bee1409"
+    ],
+    "tools/decompile/ghidra/ExportModule.java": [
+      21844,
+      "1bbece083eb4c41652a77cd3ab53a0bab613970aa5291472096cbfeb40fd9897"
+    ],
+    "tools/decompile/ghidra/RecoverGaps.java": [
+      21845,
+      "125cf63e2c54e1966f4060b5aac7b7ae0410de4f9603ed5b538585276b87103f"
+    ],
+    "tools/decompile/ghidra/audit.py": [
+      6635,
+      "87019dcdcd341e2940f67114a7a182786f7075fbacd983b8e6dfa576d4877e4e"
+    ],
+    "tools/decompile/ghidra/batch.py": [
+      13036,
+      "c2af368d0422339cae65d8a4fd39b05ab82883464902591d987cb7db95c3b02c"
+    ],
+    "tools/decompile/ghidra/boundary.py": [
+      2513,
+      "b9a19eb57dc5ad562fbb8bb610c5c1f7ea96ceee29174a4dadf1a488a41fea2a"
+    ],
+    "tools/decompile/ghidra/candidates.py": [
+      10847,
+      "e3217fb58fe75ebcaa43a238680d56f9085e65708395b0ee117101429db1e6a0"
+    ],
+    "tools/decompile/ghidra/gaps.py": [
+      4399,
+      "b3eb2edcf4fd0e6a5ed5642ef4ae9f9a7ccf1336bbfab402a2833edddfccdaae"
+    ],
+    "tools/decompile/ghidra/lookup.py": [
+      10281,
+      "e4ee211ea73d19ccaf460f8ac9690c81931736cf4f9db6f99cd407a300aeea08"
+    ],
+    "tools/decompile/ghidra/math/RecoverPower.java": [
+      2903,
+      "9597ca19834082b40ce7f8c1026c1b0b2ee947f6ffcc8f86a7673fd88dc3b0ec"
+    ],
+    "tools/decompile/ghidra/packed.py": [
+      12455,
+      "aa8c06deed8479c3f1eb04a6654663df18c8cd3e9d09a65029c7ab6e91894fcd"
+    ],
+    "tools/decompile/ghidra/packed_analysis.py": [
+      1976,
+      "a51f2faa187fb22787c373859ffcc9c49fad2ab175be0741007403b633aa9ed9"
+    ],
+    "tools/decompile/ghidra/packed_lookup.py": [
+      5725,
+      "3a430f166096f5c87a78d6a09fe87f03fb6552e0f05757e4ccab02b7ea707304"
+    ],
+    "tools/decompile/ghidra/power.py": [
+      2711,
+      "546fde1c6d705e07973348dba78823b86276f4f7f57ab6d3dc7b1f2908b9c421"
+    ],
+    "tools/decompile/ghidra/review/RecoverMessage.java": [
+      2215,
+      "682d15a3e36c584b105f373b80d949f6206b226da339e8cf8e46483cb556bdb9"
+    ],
+    "tools/decompile/ghidra/saved.py": [
+      6948,
+      "98715f10ad8d31edb986713d404db905db3b345aa3a4fe630e0e807b1f80b8b1"
+    ],
+    "tools/decompile/ghidra/saved/ExportSaved.java": [
+      5480,
+      "a714975a2f456eb1e322001133f2255b4a8f2fe5267e2c0f09095fabc9743944"
+    ],
+    "tools/decompile/ghidra/screensaver.py": [
+      7907,
+      "eacf076941603642fec53da81f74b2abb9bceedb5eddb048548bcbe5f88251ee"
+    ],
+    "tools/decompile/ghidra/supplement.py": [
+      7822,
+      "766a74c79f7b49599232c748cd9559042bbde5d56ea24a6ebdaf39d55eb316c0"
+    ],
+    "tools/decompile/ghidra/supplement/ExportCandidates.java": [
+      7898,
+      "16b8a09cac46c82b1d4b42b74642e10bd6173e35e9c97589a872ad358a7cbee0"
+    ],
+    "tools/decompile/index/activities.py": [
+      6776,
+      "4c431233c25a39b901655ea01665a44421a7db4bb2579b10177d5d755181a1a7"
+    ],
+    "tools/decompile/index/anomalies.py": [
+      3509,
+      "d9132a0c140060429f6608a4907d521ebb27fc638cd1c7fe23a813a7a6b591c3"
+    ],
+    "tools/decompile/index/bindings.py": [
+      6441,
+      "64d763f1d892dc0ce0d10669d2a77b4d25aa8f25a79ef2ea72f330083a15293f"
+    ],
+    "tools/decompile/index/catalog.py": [
+      5300,
+      "e2c2461c53cce85d5d14f783dcd3a3fb143e9cc853b23dc2123bd0d7faf007ec"
+    ],
+    "tools/decompile/index/compare.py": [
+      3228,
+      "78e8ce64f05213e78551172582214949b2769e5a503c3e61bb09d82b85cd95cc"
+    ],
+    "tools/decompile/index/dispatch.py": [
+      4176,
+      "0c08566a4f95ccba84b7311ab129068d14ee570d1b7978842ace9b97e535edc9"
+    ],
+    "tools/decompile/index/evidence.py": [
+      3588,
+      "88993c90bf035250db82eebe0539ae53ee8b5dada715ef567c1e4b7edbe28321"
+    ],
+    "tools/decompile/index/families.py": [
+      3268,
+      "1245c421b5705757986a715dd0f072615a24d4fb2aae1d73db455a87e7b38068"
+    ],
+    "tools/decompile/index/imports.py": [
+      2660,
+      "9305f7d6724bc83e626cc136ff1d343d3cb5940fa47a28e9526b9f432bdc3abd"
+    ],
+    "tools/decompile/index/matching.py": [
+      3081,
+      "fbf48f5f68e810efadd3f4374fb967f222c16eea87ff30c8129c86e5a22f969a"
+    ],
+    "tools/decompile/index/ne.py": [
+      3858,
+      "e45d7bea3a9628479921a2ead615e31e56995e629be8068f1b0db3e362290e0c"
+    ],
+    "tools/decompile/index/objects.py": [
+      3572,
+      "d1563cddec961b4baf3a5d8f47e8d7897b4b597d329af24d82c2027b4667fde8"
+    ],
+    "tools/decompile/index/pe_tables.py": [
+      4956,
+      "28cb388ab772ad885ef6db24f0dc7724667aed34170238cf4c6b0551de606553"
+    ],
+    "tools/decompile/index/strings.py": [
+      3028,
+      "6f845fa8f0886aa092309c21be26a299fd98934031fcd04d9cc35762fb22b13f"
+    ],
+    "tools/decompile/index/verify.py": [
+      8512,
+      "eea1427522b438aaca4e24eb7246408d31b482ff2342b9092da3234c32d09a08"
+    ],
+    "tools/decompile/scripts/README.md": [
+      2763,
+      "7068295484e9c06bce68438234c1cd619031ab1f0f012e3a86eb6ac46b1e37b1"
+    ],
+    "tools/decompile/scripts/ancillary.py": [
+      13803,
+      "93fbb3fb610a9cc5c7b752aa972162bd22c4b14b5517ebad110ecf8d3c02d738"
+    ],
+    "tools/decompile/scripts/data.py": [
+      1325,
+      "3d31f2f9fae8e35fd980a3e86520c7c6bd04f4da3f185d7e53fa9c256e041ca2"
+    ],
+    "tools/decompile/scripts/director.py": [
+      6087,
+      "33633ac31e1432b812639edece55902904251c3c82599e3e72cc7902580de290"
+    ],
+    "tools/decompile/scripts/flash.py": [
+      9964,
+      "f090494950fc07324eef06f81ed4ea1396a3f5d34753c3121c56301d293d6935"
+    ],
+    "tools/decompile/scripts/menu.py": [
+      7429,
+      "333acf329627a109e02bed0752d52a2b9dce6a2525787708b3a63c30132b10fa"
+    ],
+    "tools/decompile/scripts/movie.py": [
+      16807,
+      "e7c9c7dbb44288c88851c58f02b1560a377515b0b8abe8c6ad45110fa29f07ca"
+    ],
+    "tools/decompile/scripts/probe.cpp": [
+      2331,
+      "0f4a6b1e96e6a704370366f858ff5b5f0816683d2e28a186396119480e8e38d6"
+    ],
+    "tools/decompile/scripts/probe.py": [
+      3534,
+      "d797f2085abdce681d3a8666e0dfe2198ddceba33d1ecb890da0aa15aa92c4da"
+    ],
+    "tools/decompile/scripts/reference.py": [
+      3933,
+      "0f911e2815a32a710e42d9b689b7c3756b590c3127c533e2a37a2270ecbe0892"
+    ],
+    "tools/decompile/scripts/ruffle.lock": [
+      9831,
+      "0f6acd949e6c8325254fffca380149cb7af428d7996bd236fdacad5c56e2575d"
+    ],
+    "tools/decompile/scripts/ruffle.rs": [
+      2219,
+      "6a586fa99bcf93b67343181a40c88984f7eb7217c1e8f571ff39d07b37a7a4fd"
+    ],
+    "tools/decompile/scripts/verify.py": [
+      11395,
+      "68c93c400ccf750f86b0547914da1f8cf74664c06f576bff7023c78378ed70d5"
+    ],
+    "tools/decompile/scripts/xtra.py": [
+      4325,
+      "2225bffe2e00e739dfc17bee1c4ea42346f5f8bf67c05cffca84652120956294"
+    ],
+    "tools/public-source/TOOLS.txt": [
+      2640,
+      "af97aeb9e1a9aa3e5a054ef7de31de756de118cc94ff72d8650be86e1276baf0"
+    ],
+    "tools/public-source/check.py": [
+      5216,
+      "f6f0e205dedf4c437754ab1c73917696b47b45885148364e1edf9419dbddb9f6"
+    ],
+    "tools/public-source/export.py": [
+      7493,
+      "0c06c6755349003b56d76003e7fe34176ea94459417c63891b660ce17997cf71"
+    ],
+    "tools/public-source/frozen.py": [
+      6062,
+      "c5179367ad9449535dedf36a03eb3b2bee87326873fa4b841570241407519633"
+    ],
+    "tools/public-source/policy.py": [
+      2667,
+      "ed05058b44dfb66a27264720cd5d6860fc3e0635cbcacc02256e70eba48602f2"
+    ],
+    "tools/public-source/prepare.py": [
+      6377,
+      "64d29d0368b847ee9a4ce94044d65666a9640b0ff754ab9ad64f2b0b72e94c72"
+    ],
+    "tools/public-source/profiles.jsonl.gz": [
+      28923749,
+      "a6efac3cfa7817b1f5bf532fe7bbc830eba4470fe64fb81cb668657408d93aae"
+    ],
+    "tools/public-source/restore.py": [
+      4591,
+      "6a75af913ebd393ab8565c1754ff10fc3f846885bd99f5968ddf647973996927"
+    ],
+    "tools/recomp/audit.py": [
+      4287,
+      "f177dd10fcf27157459f5da9007b2f6f1371270b26ee8e61f518ef574913b815"
+    ],
+    "tools/recomp/build.py": [
+      33361,
+      "252407e40a24dccd10589c0cf9917beca2a1dfd4f84b70f5277a3c4d8f60ad7e"
+    ],
+    "tools/recomp/check.mjs": [
+      4350,
+      "8ab7f1f4167d95e0077fd5c75c5e8cbefc7a8501861c49e0dc250a4e3be3375c"
+    ],
+    "tools/recomp/collection.py": [
+      11508,
+      "794dcc1a8df7ae6a3cd30b7d7927a7d3a79b43b4e1d8698acd441aa6439d7cf5"
+    ],
+    "tools/recomp/lift.py": [
+      81230,
+      "6d66498373042828b34180fa32f228e192f4488fd5c42dd1d69e0f3dc89fc1a5"
+    ],
+    "tools/recomp/link.py": [
+      10595,
+      "0fe70b0050d4bde57ce26aeba40611f0e794b91e9ba95ec6262aab7084230e04"
+    ],
+    "tools/recomp/recompile.py": [
+      54537,
+      "7eda838b86d38636370574bfe25f1a240e41af687e5802c6af9019219c7dd46f"
+    ],
+    "tools/recomp/replacements.py": [
+      11350,
+      "dd04423cfd6051f39a3c4eb7f962305037116771686a53eead33e6f1a4bee583"
+    ],
+    "tools/recomp/wasmgen.py": [
+      10685,
+      "5ccf4bf3d974452a61456e9207ad464aa2e755006dfed28b89463bfb52dcfdd3"
+    ]
+  },
+  "frozen": "bf4ca1b599a2853f9ea8c9ce352a907a7bbdc7e21ccb9e578871b539293fbcc5",
+  "schema": 1
+}

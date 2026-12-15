@@ -1,0 +1,23 @@
+{
+ "program": "MOAFILE2.X32",
+ "language": "x86:LE:32:default",
+ "compiler_spec": "windows",
+ "image_base": "10000000",
+ "ghidra_version": "12.1.4",
+ "functions": 303,
+ "decompiled": 303,
+ "assembly_only": 0,
+ "retried": 0,
+ "decompiled_with_fallback_style": 0,
+ "strings": 159,
+ "instructions": 15208,
+ "executable_bytes": 45568,
+ "executable_bytes_without_instructions": 2993,
+ "gap_padding_bytes": 2450,
+ "gap_defined_data_bytes": 16,
+ "gap_ambiguous_bytes": 200,
+ "instruction_bytes_outside_functions": 14,
+ "unreachable_after_noreturn_regions": 2,
+ "unreachable_after_noreturn_bytes": 14,
+ "error_bookmarks": 0
+}

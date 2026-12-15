@@ -1,0 +1,23 @@
+{
+ "program": "GIFIMP.X32",
+ "language": "x86:LE:32:default",
+ "compiler_spec": "windows",
+ "image_base": "10000000",
+ "ghidra_version": "12.1.4",
+ "functions": 315,
+ "decompiled": 315,
+ "assembly_only": 0,
+ "retried": 0,
+ "decompiled_with_fallback_style": 0,
+ "strings": 146,
+ "instructions": 15987,
+ "executable_bytes": 49152,
+ "executable_bytes_without_instructions": 3234,
+ "gap_padding_bytes": 1646,
+ "gap_defined_data_bytes": 32,
+ "gap_ambiguous_bytes": 694,
+ "instruction_bytes_outside_functions": 34,
+ "unreachable_after_noreturn_regions": 6,
+ "unreachable_after_noreturn_bytes": 34,
+ "error_bookmarks": 0
+}

@@ -1,0 +1,15 @@
+{
+  "name": "learning-land-collection",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node tools/serve.mjs",
+    "headless": "node tools/run-headless.mjs",
+    "stage": "node tools/desktop/stage.mjs",
+    "desktop": "node tools/desktop/build.mjs",
+    "verify:research": "python3 -B tools/public-source/check.py",
+    "verify:compiler": "node --expose-gc tools/recomp/check.mjs",
+    "verify:desktop": "python3 tools/desktop/verify.py --manifest"
+  }
+}

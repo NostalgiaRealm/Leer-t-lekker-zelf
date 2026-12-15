@@ -1,0 +1,23 @@
+{
+ "program": "install.analysis.bin",
+ "language": "x86:LE:32:default",
+ "compiler_spec": "borlanddelphi",
+ "image_base": "00400000",
+ "ghidra_version": "12.1.4",
+ "functions": 4442,
+ "decompiled": 4442,
+ "assembly_only": 0,
+ "retried": 0,
+ "decompiled_with_fallback_style": 0,
+ "strings": 1486,
+ "instructions": 103664,
+ "executable_bytes": 413696,
+ "executable_bytes_without_instructions": 124077,
+ "gap_padding_bytes": 658,
+ "gap_defined_data_bytes": 777,
+ "gap_ambiguous_bytes": 95360,
+ "instruction_bytes_outside_functions": 393,
+ "unreachable_after_noreturn_regions": 2,
+ "unreachable_after_noreturn_bytes": 393,
+ "error_bookmarks": 8
+}

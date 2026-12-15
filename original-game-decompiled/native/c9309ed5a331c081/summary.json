@@ -1,0 +1,23 @@
+{
+ "program": "ACTXPRIV.X32",
+ "language": "x86:LE:32:default",
+ "compiler_spec": "windows",
+ "image_base": "10000000",
+ "ghidra_version": "12.1.4",
+ "functions": 240,
+ "decompiled": 240,
+ "assembly_only": 0,
+ "retried": 0,
+ "decompiled_with_fallback_style": 0,
+ "strings": 343,
+ "instructions": 14285,
+ "executable_bytes": 43008,
+ "executable_bytes_without_instructions": 3168,
+ "gap_padding_bytes": 1818,
+ "gap_defined_data_bytes": 16,
+ "gap_ambiguous_bytes": 1151,
+ "instruction_bytes_outside_functions": 31,
+ "unreachable_after_noreturn_regions": 5,
+ "unreachable_after_noreturn_bytes": 31,
+ "error_bookmarks": 0
+}

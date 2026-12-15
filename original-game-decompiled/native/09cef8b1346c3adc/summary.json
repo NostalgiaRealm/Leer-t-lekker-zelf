@@ -1,0 +1,23 @@
+{
+ "program": "AnimGIF.x32",
+ "language": "x86:LE:32:default",
+ "compiler_spec": "windows",
+ "image_base": "6e0a0000",
+ "ghidra_version": "12.1.4",
+ "functions": 137,
+ "decompiled": 137,
+ "assembly_only": 0,
+ "retried": 0,
+ "decompiled_with_fallback_style": 0,
+ "strings": 114,
+ "instructions": 5094,
+ "executable_bytes": 14336,
+ "executable_bytes_without_instructions": 179,
+ "gap_padding_bytes": 176,
+ "gap_defined_data_bytes": 0,
+ "gap_ambiguous_bytes": 3,
+ "instruction_bytes_outside_functions": 0,
+ "unreachable_after_noreturn_regions": 0,
+ "unreachable_after_noreturn_bytes": 0,
+ "error_bookmarks": 0
+}

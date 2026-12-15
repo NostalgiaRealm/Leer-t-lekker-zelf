@@ -1,0 +1,23 @@
+{
+ "program": "IMA4DCMP.X32",
+ "language": "x86:LE:32:default",
+ "compiler_spec": "windows",
+ "image_base": "10000000",
+ "ghidra_version": "12.1.4",
+ "functions": 103,
+ "decompiled": 103,
+ "assembly_only": 0,
+ "retried": 0,
+ "decompiled_with_fallback_style": 0,
+ "strings": 81,
+ "instructions": 4683,
+ "executable_bytes": 14336,
+ "executable_bytes_without_instructions": 1137,
+ "gap_padding_bytes": 752,
+ "gap_defined_data_bytes": 16,
+ "gap_ambiguous_bytes": 314,
+ "instruction_bytes_outside_functions": 8,
+ "unreachable_after_noreturn_regions": 2,
+ "unreachable_after_noreturn_bytes": 8,
+ "error_bookmarks": 0
+}

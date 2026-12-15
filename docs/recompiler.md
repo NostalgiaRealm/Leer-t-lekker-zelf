@@ -1,0 +1,53 @@
+# Native recompilation
+
+[Build with your own media](source-restore.md) from a release checkout. The compiler runs before the game starts. It translates the original 32-bit Windows players and their native extensions to WebAssembly. The translated player interprets its own Authorware documents. JavaScript implements the operating system interface. The original C sources and the authoring environment were unavailable.
+
+## From PE to Wasm
+
+1. [collection.py](../tools/recomp/collection.py) reads the [release index](../original-game-decompiled/inputs/releases.json), verified CD profiles and [PE families](../original-game-decompiled/index/pe-batch.json). It assigns common imports, reserves exception wrappers and allocates non-overlapping image addresses for every combination in use.
+2. [recompile.py](../tools/recomp/recompile.py) checks the source hash, maps PE headers and sections and applies base relocations. [build.py](../tools/recomp/build.py) reads the [function lookup](../original-game-decompiled/native/lookup.tsv), the separate packed-image table and the per-image verification records. The input to instruction decoding is the verified machine code. Recovered C provides a reference when inspecting a procedure.
+3. Capstone decodes direct flow, additional function pointers and callback targets. The compiler recognizes Delphi cleanup continuations and SEH thunks and checks x87 stack depth and flag use. [lift.py](../tools/recomp/lift.py) lowers instructions. [replacements.py](../tools/recomp/replacements.py) handles compiler helpers with special calling conventions. [wasmgen.py](../tools/recomp/wasmgen.py) writes Wasm modules. Each module passes `wasm-validate` before linking.
+4. [link.py](../tools/recomp/link.py) verifies variants against the family representative. It rejects data patches that overlap instructions, relocations or import slots. Per-release metadata selects the media paths, entry points, module table offsets, variant data and DLL dependencies. The parser requires matching executable-section hashes for any alternative main image. A subset may use a locally supplied member of the proven player family when the representative is absent.
+5. [modules.js](../source/recomp/modules.js) activates a side module on demand. After `Machine.instantiate`, `attachModules(machine, read)` accepts a synchronous reader of translation-relative paths. The returned function looks up each module by path, base or descriptor. It installs the code map, applies local data, activates dependencies and binds native import slots. Win32 loader code owns entry-point notifications. The process shares a Wasm table and one linear memory.
+6. [Runtime staging](../tools/desktop/stage.mjs) removes active PE data and variant bytes, records offset and relocation metadata, and tests reconstruction with local inputs. Keep `work/recomp` private. The staged launcher still requires the matching game media, including the authored content and assets.
+
+The compiler started from the RedCat Kleuter and A2 Racer 4 static translators. The old diagnostic five-module build with no collection plan has a smaller layout and lacks the full CD bindings. Use the collection command below for current checks.
+
+## Rebuild in a complete research workspace
+
+A source checkout uses [the separate local media procedure](source-restore.md). The following commands assume the full frozen tree, acquisition inventory, PE inputs, expanded cursor analysis image and private review files already exist. Run these commands from the project root using an environment with Capstone and WABT.
+
+```sh
+python3 -B tools/content/build.py --check-objects
+python3 -B tools/recomp/collection.py --out work/recomp/stage --jobs 4
+node --expose-gc tools/recomp/check.mjs work/recomp/stage
+```
+
+Use a fresh output directory when changing the plan. `--resume` accepts an existing translation only after checking the compiler key, plan, lookup tables and all five output hashes. `--only` compiles named images and leaves linking for a separate `--step link`. Keep the currently tested build under `work/recomp/all` until the replacement passes the link and process checks. The research runner reads this build by default.
+
+## Calling convention and address space
+
+Each translated function receives `(esp, eax, ecx, edx)` as i32 values. It returns `(esp, eax)`. EDX and x87 return values use shared globals. EBX, EBP, ESI and EDI follow the callee-saved convention. x87 stack values use f64 and may differ from 80-bit hardware results. CPU feature queries advertise an x87-equipped processor and select scalar paths. The issue 1 fill check also forces the low-level MMX path.
+
+| Address or range | Role |
+| --- | --- |
+| `0x00010000` | Host argument cleanup lengths |
+| `0x00100000–0x003e0000` | Guest stack |
+| `0x003e8000` | Thread information block |
+| `0x003f0000` | 4,096 reserved host and exception addresses |
+| `0x00400000` | Player image |
+| `0x00600000–0x010fffff` | Relocated modules, aligned to 64 KiB |
+| `0x01100000` | 16-bit function index at each mapped code address |
+| `0x02c00000` | Start of guest heap area |
+
+Wasm starts and ends at 4,096 pages, 256 MiB. The process table has 65,536 entries. The collection link used at most 41,358 entries. The process address plan alone cannot establish gameplay memory headroom. Heap checks must include host allocations and the browser's audio, graphics and decoding caches.
+
+## Read the evidence
+
+Each `images/<id>/game.addresses.tsv` row gives the preferred and linked virtual addresses, local table slot, Wasm index, source line, status, callers and any translation problem. For an active module, add its `tableBase` to the local slot. Inspect the corresponding `report.json` and use `modules.tsv` to find the binding for a particular release. `coverage.json` and `summary.json` aggregate static results. `checks.json` records instantiation, dispatch, alias, overlay, import and isolated fill tests.
+
+The complete 15 December 2026 run checked 477 raw PE variants across 541 release profiles. It produced 126 translations including two separate utility images. The 25,192 primary module bindings, 7,393 patches, 15,782 native import links, 157,578 code slots, 2,611 interpreter slots at 2,391 distinct target addresses and 16 alignment and boundary cases passed. No unresolved native-to-native import remained. Host API support and interactive testing are separate checks.
+
+Static translation still reports 1,572 unsupported bodies, 311 decode failures, two unresolved candidates and 5,679 undiscovered candidates across the full native inventory. Entries include internal helpers, ambiguous boundaries and unreferenced procedures. Direct paths to unsupported bodies remain in JS32, AWIML32, MSVCRT and DVD. A marked path may never execute. Unsupported instructions or an unrecognized indirect transfer can still trap. Non-local exception recovery, including unusual longjmp paths, needs extra runtime checks. The eight main player groups have no blocked public entry or missing interpreter target in the table audit. The 16-bit companions and installers remain research material.
+
+Damaged inputs retain their original identities. The linker checks the complete surviving prefix or all bytes outside the known zeroed ranges before using a supplied donor. The physical CD data stays unchanged. See [the import guide](source-restore.md) for affected editions.

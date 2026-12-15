@@ -1,0 +1,5 @@
+address	change	status	primary_ranges	saved_ranges	instructions	message
+004baea0	resized	decompiled	004baea0-004baeab;004f0b4c-004f0b52	004baea0-004baeab	3	
+004f0b4c	added	decompiled		004f0b4c-004f0b52	2	
+004f6712	resized	decompiled	004f6712-004f671b;004f672b-004f673b	004f6712-004f671b	5	
+004f672b	added	decompiled		004f672b-004f673b	9	

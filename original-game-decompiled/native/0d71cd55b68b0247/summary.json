@@ -1,0 +1,23 @@
+{
+ "program": "ACTIVEX.X32",
+ "language": "x86:LE:32:default",
+ "compiler_spec": "windows",
+ "image_base": "6d380000",
+ "ghidra_version": "12.1.4",
+ "functions": 669,
+ "decompiled": 669,
+ "assembly_only": 0,
+ "retried": 0,
+ "decompiled_with_fallback_style": 0,
+ "strings": 457,
+ "instructions": 35139,
+ "executable_bytes": 106496,
+ "executable_bytes_without_instructions": 8414,
+ "gap_padding_bytes": 4834,
+ "gap_defined_data_bytes": 52,
+ "gap_ambiguous_bytes": 1835,
+ "instruction_bytes_outside_functions": 33,
+ "unreachable_after_noreturn_regions": 6,
+ "unreachable_after_noreturn_bytes": 33,
+ "error_bookmarks": 0
+}

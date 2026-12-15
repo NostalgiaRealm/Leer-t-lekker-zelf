@@ -1,0 +1,8 @@
+name,start,end,size,read,write,execute,initialized
+Headers,10000000,10000fff,4096,true,false,false,true
+.text,10001000,10009fff,36864,true,false,true,true
+.rdata,1000a000,1000bfff,8192,true,false,false,true
+.data,1000c000,1000f51b,13596,true,true,false,true
+.rsrc,10010000,10010fff,4096,true,false,false,true
+.reloc,10011000,10011fff,4096,true,false,false,true
+tdb,ffdff000,ffdfffff,4096,true,true,false,true

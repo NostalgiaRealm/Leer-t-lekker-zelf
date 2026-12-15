@@ -1,0 +1,23 @@
+{
+ "program": "INETURL.X16",
+ "language": "x86:LE:16:Protected Mode",
+ "compiler_spec": "default",
+ "image_base": "0000:0000",
+ "ghidra_version": "12.1.4",
+ "functions": 316,
+ "decompiled": 316,
+ "assembly_only": 0,
+ "retried": 0,
+ "decompiled_with_fallback_style": 0,
+ "strings": 78,
+ "instructions": 14542,
+ "executable_bytes": 41942,
+ "executable_bytes_without_instructions": 4304,
+ "gap_padding_bytes": 257,
+ "gap_defined_data_bytes": 0,
+ "gap_ambiguous_bytes": 2924,
+ "instruction_bytes_outside_functions": 0,
+ "unreachable_after_noreturn_regions": 0,
+ "unreachable_after_noreturn_bytes": 0,
+ "error_bookmarks": 2
+}

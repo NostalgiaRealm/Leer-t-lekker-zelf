@@ -1,0 +1,9 @@
+address	change	status	primary_ranges	saved_ranges	instructions	message
+6a2e01b7	resized	decompiled	6a2e01b7-6a2e01c7;6a2e01ce-6a2e01e1;6a2e024f-6a2e0a4d;6a2e0a5c-6a2e0efd;6a2e0f0c-6a2e0fb3;6a2e0fbc-6a2e0fcd;6a2e0fdc-6a2e0fe3	6a2e01b7-6a2e01c7	5	
+6a2e01ce	added	decompiled		6a2e01ce-6a2e01e1;6a2e027f-6a2e0a4d;6a2e0a5c-6a2e0efd;6a2e0f0c-6a2e0fb3;6a2e0fbc-6a2e0fcd;6a2e0fdc-6a2e0fe3	935	
+6a2e632c	resized	decompiled	6a2e632c-6a2e633b;6a2e7a8c-6a2e7aa2	6a2e632c-6a2e633b	4	
+6a2e633c	resized	decompiled	6a2e633c-6a2e634b;6a2e7a7c-6a2e7a8b	6a2e633c-6a2e634b	4	
+6a2e634c	resized	decompiled	6a2e634c-6a2e635b;6a2e7a6c-6a2e7a7b	6a2e634c-6a2e635b	4	
+6a2e7a6c	added	decompiled		6a2e7a6c-6a2e7a7b	6	
+6a2e7a7c	added	decompiled		6a2e7a7c-6a2e7a8b	6	
+6a2e7a8c	added	decompiled		6a2e7a8c-6a2e7aa2	8	

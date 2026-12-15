@@ -1,0 +1,3 @@
+address	change	status	primary_ranges	saved_ranges	instructions	message
+100086d0	resized	decompiled	100086d0-10008718;10008722-10008734	100086d0-10008718	21	
+10008722	added	decompiled		10008722-10008734	3	

@@ -1,0 +1,73 @@
+{
+  "director": {
+    "cast": 1516,
+    "missingFinalPad": 2,
+    "movies": 32
+  },
+  "distinctInputs": 222528,
+  "flash": {
+    "actionBlocks": 122,
+    "gameTags": {
+      "DefineBitsJPEG3": 39,
+      "DefineBitsLossless2": 148,
+      "DefineShape": 179,
+      "DefineShape2": 5,
+      "DefineSprite": 1,
+      "End": 28,
+      "PlaceObject2": 185,
+      "RemoveObject2": 10,
+      "SetBackgroundColor": 27,
+      "ShowFrame": 187
+    },
+    "gameTimelines": 27,
+    "instructions": 6657,
+    "physical": {
+      "decodedRecord": 60,
+      "discSectors": 36,
+      "file": 27,
+      "projector": 1
+    },
+    "roles": {
+      "Xtra settings": 2,
+      "issue timeline": 27,
+      "screensaver": 1
+    },
+    "unique": 30
+  },
+  "help": {
+    "blocks": 251,
+    "copies": 20200,
+    "distinctPages": 268,
+    "handlers": 1474,
+    "uniqueScripts": 2
+  },
+  "inventoryBytes": 83245545279,
+  "links": {
+    "copies": {
+      "embedded": 100,
+      "outside nested zip, matching relative path on enclosing media": 2,
+      "relative": 96,
+      "same issue basename": 30
+    },
+    "icons": {
+      "embedded": 60,
+      "external": 77
+    }
+  },
+  "menu": {
+    "events": {
+      "OnClick": 58,
+      "OnDoubleClick": 5
+    },
+    "projects": 5,
+    "unresolved": 4
+  },
+  "occurrences": 545678,
+  "print": {
+    "copies": 118,
+    "scripts": 35,
+    "templateCopies": 1308,
+    "templates": 228,
+    "unresolved": 10
+  }
+}

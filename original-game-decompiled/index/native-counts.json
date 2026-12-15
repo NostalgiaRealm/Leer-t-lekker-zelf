@@ -1,0 +1,12 @@
+{
+  "paths": 545678,
+  "digests": 222528,
+  "unique_bytes": 83245545279,
+  "native_objects": 535,
+  "pe_representatives": 475,
+  "formats": {
+    "PE": 481,
+    "NE": 49,
+    "other": 5
+  }
+}

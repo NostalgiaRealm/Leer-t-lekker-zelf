@@ -1,0 +1,1185 @@
+[
+  {
+    "index": 34,
+    "language": "es",
+    "issue": 21,
+    "review": [
+      "extension"
+    ],
+    "unbound": [],
+    "modules": [
+      {
+        "filenames": [
+          "tmsmp.x32"
+        ],
+        "plugin": "XtMsMPrint",
+        "slots": [
+          [
+            5,
+            "tMsRegisterMPrint"
+          ],
+          [
+            6,
+            "tMsCreateReport"
+          ],
+          [
+            7,
+            "tMsBeginRegion"
+          ],
+          [
+            8,
+            "tMsSetVariable"
+          ],
+          [
+            9,
+            "tMsEndRegion"
+          ],
+          [
+            10,
+            "tMsPrintReport"
+          ],
+          [
+            11,
+            "tMsFreeReport"
+          ],
+          [
+            57,
+            "tMsRegisterMPrint"
+          ],
+          [
+            58,
+            "tMsCreateReport"
+          ],
+          [
+            59,
+            "tMsBeginRegion"
+          ],
+          [
+            60,
+            "tMsSetVariable"
+          ],
+          [
+            61,
+            "tMsEndRegion"
+          ],
+          [
+            62,
+            "tMsPrintReport"
+          ],
+          [
+            63,
+            "tMsFreeReport"
+          ]
+        ],
+        "files": []
+      }
+    ],
+    "libraries": []
+  },
+  {
+    "index": 76,
+    "language": "es",
+    "issue": 17,
+    "review": [
+      "extension"
+    ],
+    "unbound": [],
+    "modules": [
+      {
+        "filenames": [
+          "cover.u32"
+        ],
+        "plugin": null,
+        "slots": [
+          [
+            4,
+            "Cover"
+          ],
+          [
+            3,
+            "Uncover"
+          ]
+        ],
+        "files": []
+      },
+      {
+        "filenames": [
+          "mfont.u32"
+        ],
+        "plugin": null,
+        "slots": [
+          [
+            1,
+            "CreateFonts"
+          ],
+          [
+            2,
+            "RemoveFonts"
+          ]
+        ],
+        "files": []
+      },
+      {
+        "filenames": [],
+        "plugin": "XtMsMPrint",
+        "slots": [
+          [
+            5,
+            "tMsRegisterMPrint"
+          ],
+          [
+            6,
+            "tMsCreateReport"
+          ],
+          [
+            7,
+            "tMsBeginRegion"
+          ],
+          [
+            8,
+            "tMsSetVariable"
+          ],
+          [
+            9,
+            "tMsEndRegion"
+          ],
+          [
+            10,
+            "tMsPrintReport"
+          ],
+          [
+            11,
+            "tMsFreeReport"
+          ]
+        ],
+        "files": []
+      }
+    ],
+    "libraries": []
+  },
+  {
+    "index": 92,
+    "language": "es",
+    "issue": 17,
+    "review": [
+      "extension"
+    ],
+    "unbound": [],
+    "modules": [
+      {
+        "filenames": [
+          "cover.u32"
+        ],
+        "plugin": null,
+        "slots": [
+          [
+            4,
+            "Cover"
+          ],
+          [
+            3,
+            "Uncover"
+          ]
+        ],
+        "files": []
+      },
+      {
+        "filenames": [
+          "mfont.u32"
+        ],
+        "plugin": null,
+        "slots": [
+          [
+            1,
+            "CreateFonts"
+          ],
+          [
+            2,
+            "RemoveFonts"
+          ]
+        ],
+        "files": []
+      },
+      {
+        "filenames": [],
+        "plugin": "XtMsMPrint",
+        "slots": [
+          [
+            5,
+            "tMsRegisterMPrint"
+          ],
+          [
+            6,
+            "tMsCreateReport"
+          ],
+          [
+            7,
+            "tMsBeginRegion"
+          ],
+          [
+            8,
+            "tMsSetVariable"
+          ],
+          [
+            9,
+            "tMsEndRegion"
+          ],
+          [
+            10,
+            "tMsPrintReport"
+          ],
+          [
+            11,
+            "tMsFreeReport"
+          ]
+        ],
+        "files": []
+      }
+    ],
+    "libraries": []
+  },
+  {
+    "index": 122,
+    "language": "es",
+    "issue": 21,
+    "review": [
+      "extension"
+    ],
+    "unbound": [],
+    "modules": [
+      {
+        "filenames": [
+          "tmsmp.x32"
+        ],
+        "plugin": "XtMsMPrint",
+        "slots": [
+          [
+            5,
+            "tMsRegisterMPrint"
+          ],
+          [
+            6,
+            "tMsCreateReport"
+          ],
+          [
+            7,
+            "tMsBeginRegion"
+          ],
+          [
+            8,
+            "tMsSetVariable"
+          ],
+          [
+            9,
+            "tMsEndRegion"
+          ],
+          [
+            10,
+            "tMsPrintReport"
+          ],
+          [
+            11,
+            "tMsFreeReport"
+          ],
+          [
+            57,
+            "tMsRegisterMPrint"
+          ],
+          [
+            58,
+            "tMsCreateReport"
+          ],
+          [
+            59,
+            "tMsBeginRegion"
+          ],
+          [
+            60,
+            "tMsSetVariable"
+          ],
+          [
+            61,
+            "tMsEndRegion"
+          ],
+          [
+            62,
+            "tMsPrintReport"
+          ],
+          [
+            63,
+            "tMsFreeReport"
+          ]
+        ],
+        "files": []
+      }
+    ],
+    "libraries": []
+  },
+  {
+    "index": 146,
+    "language": "it",
+    "issue": 15,
+    "review": [
+      "link target"
+    ],
+    "unbound": [],
+    "modules": [],
+    "libraries": [
+      {
+        "slot": 1,
+        "files": [
+          "LL015MOV.A7E"
+        ],
+        "entries": 37,
+        "uses": 48,
+        "internal_matches": 0,
+        "external_matches": [
+          [
+            "LL015MOV.A7E",
+            36
+          ]
+        ],
+        "status": "review",
+        "exceptions": [
+          [
+            258,
+            0,
+            8,
+            0,
+            6
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "index": 193,
+    "language": "it",
+    "issue": 58,
+    "review": [
+      "link target"
+    ],
+    "unbound": [],
+    "modules": [],
+    "libraries": [
+      {
+        "slot": 3,
+        "files": [
+          "LL058_SND.a5e"
+        ],
+        "entries": 54,
+        "uses": 207,
+        "internal_matches": 0,
+        "external_matches": [
+          [
+            "LL058_SND.a5e",
+            53
+          ]
+        ],
+        "status": "review",
+        "exceptions": [
+          [
+            372,
+            0,
+            10,
+            1,
+            1
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "index": 262,
+    "language": "ru",
+    "issue": 2,
+    "review": [
+      "extension"
+    ],
+    "unbound": [],
+    "modules": [
+      {
+        "filenames": [],
+        "plugin": "XtMsMPrint",
+        "slots": [
+          [
+            8,
+            "tMsRegisterMPrint"
+          ],
+          [
+            9,
+            "tMsCreateReport"
+          ],
+          [
+            10,
+            "tMsBeginRegion"
+          ],
+          [
+            11,
+            "tMsSetVariable"
+          ],
+          [
+            12,
+            "tMsEndRegion"
+          ],
+          [
+            13,
+            "tMsPrintReport"
+          ],
+          [
+            14,
+            "tMsFreeReport"
+          ]
+        ],
+        "files": []
+      }
+    ],
+    "libraries": []
+  },
+  {
+    "index": 263,
+    "language": "ru",
+    "issue": 3,
+    "review": [
+      "extension"
+    ],
+    "unbound": [],
+    "modules": [
+      {
+        "filenames": [],
+        "plugin": "XtMsMPrint",
+        "slots": [
+          [
+            11,
+            "tMsRegisterMPrint"
+          ],
+          [
+            12,
+            "tMsPrintScreenRegion"
+          ],
+          [
+            22,
+            "tMsCreateReport"
+          ],
+          [
+            23,
+            "tMsBeginRegion"
+          ],
+          [
+            24,
+            "tMsSetVariable"
+          ],
+          [
+            25,
+            "tMsEndRegion"
+          ],
+          [
+            26,
+            "tMsPrintReport"
+          ],
+          [
+            27,
+            "tMsFreeReport"
+          ]
+        ],
+        "files": []
+      },
+      {
+        "filenames": [
+          "tmsmp.x32"
+        ],
+        "plugin": "XtMsMPrint",
+        "slots": [
+          [
+            14,
+            "tMsRegisterMPrint"
+          ],
+          [
+            15,
+            "tMsPrintScreenRegion"
+          ],
+          [
+            18,
+            "tMsRegisterMPrint"
+          ],
+          [
+            19,
+            "tMsPrintScreenRegion"
+          ]
+        ],
+        "files": []
+      }
+    ],
+    "libraries": []
+  },
+  {
+    "index": 264,
+    "language": "ru",
+    "issue": 4,
+    "review": [
+      "extension"
+    ],
+    "unbound": [],
+    "modules": [
+      {
+        "filenames": [],
+        "plugin": "XtMsMPrint",
+        "slots": [
+          [
+            8,
+            "tMsRegisterMPrint"
+          ],
+          [
+            9,
+            "tMsCreateReport"
+          ],
+          [
+            10,
+            "tMsBeginRegion"
+          ],
+          [
+            11,
+            "tMsSetVariable"
+          ],
+          [
+            12,
+            "tMsEndRegion"
+          ],
+          [
+            13,
+            "tMsPrintReport"
+          ],
+          [
+            14,
+            "tMsFreeReport"
+          ]
+        ],
+        "files": []
+      },
+      {
+        "filenames": [
+          "tmsmp.x32"
+        ],
+        "plugin": "XtMsMPrint",
+        "slots": [
+          [
+            15,
+            "tMsRegisterMPrint"
+          ],
+          [
+            16,
+            "tMsPrintScreenRegion"
+          ]
+        ],
+        "files": []
+      }
+    ],
+    "libraries": []
+  },
+  {
+    "index": 315,
+    "language": "en",
+    "issue": 3,
+    "review": [
+      "link target"
+    ],
+    "unbound": [],
+    "modules": [],
+    "libraries": [
+      {
+        "slot": 4,
+        "files": [],
+        "entries": 79,
+        "uses": 567,
+        "internal_matches": 74,
+        "external_matches": [],
+        "status": "review",
+        "exceptions": [
+          [
+            62,
+            8540,
+            1,
+            0,
+            2
+          ],
+          [
+            134,
+            8617,
+            10,
+            0,
+            4
+          ],
+          [
+            180,
+            8536,
+            1,
+            0,
+            2
+          ],
+          [
+            181,
+            8544,
+            1,
+            0,
+            2
+          ],
+          [
+            182,
+            8548,
+            1,
+            0,
+            2
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "index": 381,
+    "language": "ru",
+    "issue": 1,
+    "review": [
+      "extension"
+    ],
+    "unbound": [],
+    "modules": [
+      {
+        "filenames": [],
+        "plugin": "XtMsMPrint",
+        "slots": [
+          [
+            11,
+            "tMsRegisterMPrint"
+          ],
+          [
+            9,
+            "tMsPrintScreenRegion"
+          ]
+        ],
+        "files": []
+      }
+    ],
+    "libraries": []
+  },
+  {
+    "index": 391,
+    "language": "es",
+    "issue": 21,
+    "review": [
+      "extension"
+    ],
+    "unbound": [],
+    "modules": [
+      {
+        "filenames": [
+          "tmsmp.x32"
+        ],
+        "plugin": "XtMsMPrint",
+        "slots": [
+          [
+            5,
+            "tMsRegisterMPrint"
+          ],
+          [
+            6,
+            "tMsCreateReport"
+          ],
+          [
+            7,
+            "tMsBeginRegion"
+          ],
+          [
+            8,
+            "tMsSetVariable"
+          ],
+          [
+            9,
+            "tMsEndRegion"
+          ],
+          [
+            10,
+            "tMsPrintReport"
+          ],
+          [
+            11,
+            "tMsFreeReport"
+          ],
+          [
+            57,
+            "tMsRegisterMPrint"
+          ],
+          [
+            58,
+            "tMsCreateReport"
+          ],
+          [
+            59,
+            "tMsBeginRegion"
+          ],
+          [
+            60,
+            "tMsSetVariable"
+          ],
+          [
+            61,
+            "tMsEndRegion"
+          ],
+          [
+            62,
+            "tMsPrintReport"
+          ],
+          [
+            63,
+            "tMsFreeReport"
+          ]
+        ],
+        "files": []
+      }
+    ],
+    "libraries": []
+  },
+  {
+    "index": 392,
+    "language": "es",
+    "issue": 21,
+    "review": [
+      "extension"
+    ],
+    "unbound": [],
+    "modules": [
+      {
+        "filenames": [
+          "tmsmp.x32"
+        ],
+        "plugin": "XtMsMPrint",
+        "slots": [
+          [
+            5,
+            "tMsRegisterMPrint"
+          ],
+          [
+            6,
+            "tMsCreateReport"
+          ],
+          [
+            7,
+            "tMsBeginRegion"
+          ],
+          [
+            8,
+            "tMsSetVariable"
+          ],
+          [
+            9,
+            "tMsEndRegion"
+          ],
+          [
+            10,
+            "tMsPrintReport"
+          ],
+          [
+            11,
+            "tMsFreeReport"
+          ],
+          [
+            57,
+            "tMsRegisterMPrint"
+          ],
+          [
+            58,
+            "tMsCreateReport"
+          ],
+          [
+            59,
+            "tMsBeginRegion"
+          ],
+          [
+            60,
+            "tMsSetVariable"
+          ],
+          [
+            61,
+            "tMsEndRegion"
+          ],
+          [
+            62,
+            "tMsPrintReport"
+          ],
+          [
+            63,
+            "tMsFreeReport"
+          ]
+        ],
+        "files": []
+      }
+    ],
+    "libraries": []
+  },
+  {
+    "index": 395,
+    "language": "es",
+    "issue": 24,
+    "review": [
+      "zeroed WMF import/relocation tail"
+    ],
+    "unbound": [],
+    "modules": [],
+    "libraries": []
+  },
+  {
+    "index": 404,
+    "language": "en",
+    "issue": 55,
+    "review": [
+      "extension"
+    ],
+    "unbound": [],
+    "modules": [
+      {
+        "filenames": [
+          "cover.u32"
+        ],
+        "plugin": null,
+        "slots": [
+          [
+            4,
+            "Cover"
+          ],
+          [
+            3,
+            "Uncover"
+          ]
+        ],
+        "files": []
+      },
+      {
+        "filenames": [
+          "mfont.u32"
+        ],
+        "plugin": null,
+        "slots": [
+          [
+            25,
+            "CreateFonts"
+          ],
+          [
+            1,
+            "CreateFonts"
+          ],
+          [
+            2,
+            "RemoveFonts"
+          ]
+        ],
+        "files": []
+      }
+    ],
+    "libraries": []
+  },
+  {
+    "index": 474,
+    "language": "en",
+    "issue": 11,
+    "review": [
+      "extension"
+    ],
+    "unbound": [],
+    "modules": [
+      {
+        "filenames": [
+          "tmsmp.x32"
+        ],
+        "plugin": "XtMsMPrint",
+        "slots": [
+          [
+            8,
+            "tMsRegisterMPrint"
+          ],
+          [
+            9,
+            "tMsCreateReport"
+          ],
+          [
+            12,
+            "tMsBeginRegion"
+          ],
+          [
+            13,
+            "tMsSetVariable"
+          ],
+          [
+            14,
+            "tMsEndRegion"
+          ],
+          [
+            10,
+            "tMsPrintReport"
+          ],
+          [
+            11,
+            "tMsFreeReport"
+          ]
+        ],
+        "files": []
+      }
+    ],
+    "libraries": []
+  },
+  {
+    "index": 475,
+    "language": "en",
+    "issue": 12,
+    "review": [
+      "extension"
+    ],
+    "unbound": [],
+    "modules": [
+      {
+        "filenames": [
+          "tmsmp.x32"
+        ],
+        "plugin": "XtMsMPrint",
+        "slots": [
+          [
+            8,
+            "tMsRegisterMPrint"
+          ],
+          [
+            9,
+            "tMsCreateReport"
+          ],
+          [
+            12,
+            "tMsBeginRegion"
+          ],
+          [
+            13,
+            "tMsSetVariable"
+          ],
+          [
+            14,
+            "tMsEndRegion"
+          ],
+          [
+            10,
+            "tMsPrintReport"
+          ],
+          [
+            11,
+            "tMsFreeReport"
+          ]
+        ],
+        "files": []
+      }
+    ],
+    "libraries": []
+  },
+  {
+    "index": 476,
+    "language": "en",
+    "issue": 13,
+    "review": [
+      "extension"
+    ],
+    "unbound": [],
+    "modules": [
+      {
+        "filenames": [
+          "tmsmp.x32"
+        ],
+        "plugin": "XtMsMPrint",
+        "slots": [
+          [
+            8,
+            "tMsRegisterMPrint"
+          ],
+          [
+            9,
+            "tMsCreateReport"
+          ],
+          [
+            12,
+            "tMsBeginRegion"
+          ],
+          [
+            13,
+            "tMsSetVariable"
+          ],
+          [
+            14,
+            "tMsEndRegion"
+          ],
+          [
+            10,
+            "tMsPrintReport"
+          ],
+          [
+            11,
+            "tMsFreeReport"
+          ]
+        ],
+        "files": []
+      }
+    ],
+    "libraries": []
+  },
+  {
+    "index": 477,
+    "language": "en",
+    "issue": 14,
+    "review": [
+      "extension"
+    ],
+    "unbound": [],
+    "modules": [
+      {
+        "filenames": [],
+        "plugin": "XtMsMPrint",
+        "slots": [
+          [
+            5,
+            "tMsRegisterMPrint"
+          ],
+          [
+            6,
+            "tMsCreateReport"
+          ],
+          [
+            7,
+            "tMsBeginRegion"
+          ],
+          [
+            8,
+            "tMsSetVariable"
+          ],
+          [
+            9,
+            "tMsEndRegion"
+          ],
+          [
+            10,
+            "tMsPrintReport"
+          ],
+          [
+            11,
+            "tMsFreeReport"
+          ]
+        ],
+        "files": []
+      }
+    ],
+    "libraries": []
+  },
+  {
+    "index": 478,
+    "language": "en",
+    "issue": 15,
+    "review": [
+      "extension"
+    ],
+    "unbound": [],
+    "modules": [
+      {
+        "filenames": [
+          "tmsmp.x32"
+        ],
+        "plugin": "XtMsMPrint",
+        "slots": [
+          [
+            16,
+            "tMsRegisterMPrint"
+          ],
+          [
+            17,
+            "tMsCreateReport"
+          ],
+          [
+            18,
+            "tMsBeginRegion"
+          ],
+          [
+            19,
+            "tMsSetVariable"
+          ],
+          [
+            20,
+            "tMsEndRegion"
+          ],
+          [
+            21,
+            "tMsPrintReport"
+          ],
+          [
+            22,
+            "tMsFreeReport"
+          ],
+          [
+            23,
+            "tMsRegisterMPrint"
+          ],
+          [
+            24,
+            "tMsCreateReport"
+          ],
+          [
+            25,
+            "tMsBeginRegion"
+          ],
+          [
+            26,
+            "tMsSetVariable"
+          ],
+          [
+            27,
+            "tMsEndRegion"
+          ],
+          [
+            28,
+            "tMsPrintReport"
+          ],
+          [
+            29,
+            "tMsFreeReport"
+          ]
+        ],
+        "files": []
+      },
+      {
+        "filenames": [],
+        "plugin": "XtMsMPrint",
+        "slots": [
+          [
+            8,
+            "tMsRegisterMPrint"
+          ],
+          [
+            9,
+            "tMsCreateReport"
+          ],
+          [
+            10,
+            "tMsBeginRegion"
+          ],
+          [
+            11,
+            "tMsSetVariable"
+          ],
+          [
+            12,
+            "tMsEndRegion"
+          ],
+          [
+            13,
+            "tMsPrintReport"
+          ],
+          [
+            14,
+            "tMsFreeReport"
+          ]
+        ],
+        "files": []
+      }
+    ],
+    "libraries": []
+  }
+]

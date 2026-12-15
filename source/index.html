@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#66c4f4">
+  <title>Learning Land</title>
+  <link rel="icon" href="web/icon.svg">
+  <link rel="preload" href="web/Comfortaa-Bold.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="web/style.css">
+  <script type="module" src="web/main.js"></script>
+</head>
+<body>
+  <main id="chooser">
+    <h1><img src="web/title.svg" alt="Learning Land" width="640" height="144"></h1>
+    <div class="board">
+      <aside>
+        <div id="languages"></div>
+        <label id="compact"><span id="flag"></span><select id="language"></select></label>
+      </aside>
+      <section id="browse">
+        <header>
+          <div><h2 id="series">Learning Land</h2><span id="count"></span></div>
+          <label class="find"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="search" type="search" maxlength="80"></label>
+        </header>
+        <div id="issues" aria-live="polite"></div>
+        <p id="notice" role="status">…</p>
+        <nav id="nav" hidden>
+          <button id="back" class="arrow"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <div id="pages"></div>
+          <button id="next" class="arrow"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        </nav>
+      </section>
+    </div>
+    <noscript>Learning Land requires JavaScript.</noscript>
+  </main>
+  <dialog id="picker" aria-labelledby="selected">
+    <button id="dismiss" class="arrow"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6"/></svg></button>
+    <div id="number"></div><h2 id="selected"></h2>
+    <select id="variants"></select>
+    <div id="status"></div>
+    <p id="details"></p>
+    <p id="how"></p>
+    <div id="import">
+      <input id="folder" type="file" webkitdirectory multiple hidden>
+      <input id="disc" type="file" accept=".iso,.bin" multiple hidden>
+      <button id="pickFolder"></button>
+      <button id="pickDisc"></button>
+    </div>
+    <progress id="progress" max="1" hidden></progress>
+    <p id="feedback" aria-live="polite"></p>
+    <label id="guestMode"><input type="checkbox" id="guest"><span id="guestLabel"></span></label>
+    <button class="primary" id="start" disabled><svg viewBox="0 0 24 24"><path d="M6 3l14 9-14 9Z" fill="currentColor"/></svg><span></span></button>
+  </dialog>
+  <div id="game" hidden>
+    <canvas id="screen" width="640" height="480" tabindex="0"></canvas>
+    <div id="virtual" hidden></div>
+    <div id="controls">
+      <button id="home"><svg viewBox="0 0 24 24"><path d="M2 11l10-8 10 8M5 10v11h5v-7h4v7h5V10"/></svg></button>
+      <button id="pause"><svg viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="5"/></svg></button>
+      <button id="sound"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 4q7 8 0 16"/></svg></button>
+      <button id="full"><svg viewBox="0 0 24 24"><path d="M3 10V3h7m4 0h7v7m0 4v7h-7m-4 0H3v-7"/></svg></button>
+      <button id="skip" disabled><svg viewBox="0 0 24 24"><path d="M4 4l12 8-12 8zM20 5v14"/></svg></button>
+    </div>
+    <div id="loading" role="status"></div>
+  </div>
+  <dialog id="message" aria-labelledby="caption">
+    <h2 id="caption"></h2><p id="body"></p><div id="answers"></div>
+  </dialog>
+</body>
+</html>

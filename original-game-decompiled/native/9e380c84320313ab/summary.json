@@ -1,0 +1,23 @@
+{
+ "program": "MUIDIALO.X32",
+ "language": "x86:LE:32:default",
+ "compiler_spec": "windows",
+ "image_base": "6a300000",
+ "ghidra_version": "12.1.4",
+ "functions": 1149,
+ "decompiled": 1149,
+ "assembly_only": 0,
+ "retried": 0,
+ "decompiled_with_fallback_style": 0,
+ "strings": 369,
+ "instructions": 28360,
+ "executable_bytes": 88576,
+ "executable_bytes_without_instructions": 4269,
+ "gap_padding_bytes": 2502,
+ "gap_defined_data_bytes": 164,
+ "gap_ambiguous_bytes": 1571,
+ "instruction_bytes_outside_functions": 608,
+ "unreachable_after_noreturn_regions": 43,
+ "unreachable_after_noreturn_bytes": 608,
+ "error_bookmarks": 0
+}

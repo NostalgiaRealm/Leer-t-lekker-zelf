@@ -1,0 +1,23 @@
+{
+ "program": "Learning_Land_05.exe",
+ "language": "x86:LE:32:default",
+ "compiler_spec": "windows",
+ "image_base": "00400000",
+ "ghidra_version": "12.1.4",
+ "functions": 6327,
+ "decompiled": 6327,
+ "assembly_only": 0,
+ "retried": 0,
+ "decompiled_with_fallback_style": 0,
+ "strings": 2597,
+ "instructions": 297243,
+ "executable_bytes": 937984,
+ "executable_bytes_without_instructions": 75621,
+ "gap_padding_bytes": 45631,
+ "gap_defined_data_bytes": 901,
+ "gap_ambiguous_bytes": 14859,
+ "instruction_bytes_outside_functions": 14,
+ "unreachable_after_noreturn_regions": 2,
+ "unreachable_after_noreturn_bytes": 14,
+ "error_bookmarks": 1
+}

@@ -1,0 +1,4 @@
+address,name,body_bytes,external,has_ret_instruction,caller_count
+10008757,"_abort",5,false,false,1
+10009b40,"__exit",18,false,true,4
+1000b310,"_abort",27,false,false,2

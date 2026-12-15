@@ -1,0 +1,23 @@
+{
+ "program": "SNDIMP.X32",
+ "language": "x86:LE:32:default",
+ "compiler_spec": "windows",
+ "image_base": "10000000",
+ "ghidra_version": "12.1.4",
+ "functions": 622,
+ "decompiled": 622,
+ "assembly_only": 0,
+ "retried": 0,
+ "decompiled_with_fallback_style": 0,
+ "strings": 286,
+ "instructions": 29665,
+ "executable_bytes": 87040,
+ "executable_bytes_without_instructions": 4152,
+ "gap_padding_bytes": 1799,
+ "gap_defined_data_bytes": 32,
+ "gap_ambiguous_bytes": 1638,
+ "instruction_bytes_outside_functions": 31,
+ "unreachable_after_noreturn_regions": 5,
+ "unreachable_after_noreturn_bytes": 31,
+ "error_bookmarks": 0
+}

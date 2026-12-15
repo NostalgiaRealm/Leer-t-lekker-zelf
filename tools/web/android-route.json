@@ -1,0 +1,16 @@
+[
+  ["wait", 900],
+  ["measure", 5000],
+  ["shot", "cast"],
+  ["rotate", "portrait"],
+  ["shot", "rotated"],
+  ["rotate", "landscape"],
+  ["shot", "wide-again"],
+  ["control", "pause"],
+  ["wait", 500],
+  ["shot", "pause"],
+  ["control", "pause"],
+  ["wait", 500],
+  ["speech", 30000],
+  ["shot", "name"]
+]

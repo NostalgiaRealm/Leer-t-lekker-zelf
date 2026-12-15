@@ -1,0 +1,84 @@
+[
+  {
+    "player": "4c4550366a811e53",
+    "entries": 331,
+    "resolved": 329,
+    "missing_primary": [
+      {
+        "token": 31065,
+        "name": "VideoSpeed",
+        "handler": "0x4d1170",
+        "write": "0x43137d"
+      },
+      {
+        "token": 31087,
+        "name": "VideoText",
+        "handler": "0x4d1210",
+        "write": "0x4317cf"
+      }
+    ],
+    "supplement": 2
+  },
+  {
+    "player": "b11ced01e1deccc5",
+    "entries": 332,
+    "resolved": 332,
+    "missing_primary": [],
+    "supplement": 0
+  },
+  {
+    "player": "c247522f704ff56d",
+    "entries": 243,
+    "resolved": 243,
+    "missing_primary": [],
+    "supplement": 0
+  },
+  {
+    "player": "2dd27d3dae868806",
+    "entries": 355,
+    "resolved": 355,
+    "missing_primary": [],
+    "supplement": 0
+  },
+  {
+    "player": "9fe9f8fb976fd6a7",
+    "entries": 387,
+    "resolved": 387,
+    "missing_primary": [],
+    "supplement": 0
+  },
+  {
+    "player": "d5a7a262ee3d6b86",
+    "entries": 332,
+    "resolved": 332,
+    "missing_primary": [],
+    "supplement": 0
+  },
+  {
+    "player": "2fa45e13ea1a9311",
+    "entries": 244,
+    "resolved": 242,
+    "missing_primary": [
+      {
+        "token": 31065,
+        "name": "VideoSpeed",
+        "handler": "0x4c1f50",
+        "write": "0x42cfa0"
+      },
+      {
+        "token": 31087,
+        "name": "VideoText",
+        "handler": "0x4c1ff0",
+        "write": "0x42d346"
+      }
+    ],
+    "supplement": 2
+  },
+  {
+    "player": "644988ebe65a6b46",
+    "entries": 387,
+    "resolved": 387,
+    "missing_primary": [],
+    "supplement": 0
+  }
+]

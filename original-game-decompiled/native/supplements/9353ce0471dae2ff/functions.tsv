@@ -1,0 +1,4 @@
+address	status	flow_ranges	instructions	bytes	message
+10006470	decompiled	10006470-10006536	57	199	
+10006540	decompiled	10006540-10006553	5	20	
+10007060	decompiled	10007060-1000706a	4	11	

@@ -1,0 +1,9 @@
+name,start,end,size,read,write,execute,initialized
+Headers,00400000,004003ff,1024,true,false,false,true
+.text,00401000,0051dbff,1166336,true,false,true,true
+MacroMix,0051e000,00520fff,12288,true,false,true,true
+MacroMix,00521000,00524bff,15360,true,false,true,true
+.rdata,00525000,005289ff,14848,true,false,false,true
+.data,00529000,0053a7df,71648,true,true,false,true
+.idata,0053b000,0053ddff,11776,true,true,false,true
+.rsrc,0053e000,00541dff,15872,true,false,false,true

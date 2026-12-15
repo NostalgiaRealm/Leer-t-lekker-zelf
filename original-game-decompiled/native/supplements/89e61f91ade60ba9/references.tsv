@@ -1,0 +1,2 @@
+candidate	from	to	type	symbol
+6c30c5b0	6c30c5b5	6c3051c2	UNCONDITIONAL_JUMP	MSVCRT.DLL::__CxxFrameHandler

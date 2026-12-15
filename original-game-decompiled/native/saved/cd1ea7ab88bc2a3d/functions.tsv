@@ -1,0 +1,5 @@
+address	change	status	primary_ranges	saved_ranges	instructions	message
+00512d10	resized	decompiled	00512d10-00512e54;00512e7c-00512e95	00512d10-00512e54	100	
+00512e7c	added	decompiled		00512e7c-00512e95	10	
+00515c42	resized	decompiled	00515c42-00515c4b;00515c5b-00515c6b	00515c42-00515c4b	5	
+00515c5b	added	decompiled		00515c5b-00515c6b	9	

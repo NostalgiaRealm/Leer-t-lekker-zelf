@@ -1,0 +1,309 @@
+{
+  "inferred_names": [
+    [
+      "082be2350e7f3e71",
+      268575900,
+      9,
+      "VariantClear"
+    ],
+    [
+      "082be2350e7f3e71",
+      268575904,
+      417,
+      "OleCreatePropertyFrame"
+    ],
+    [
+      "082be2350e7f3e71",
+      268575908,
+      8,
+      "VariantInit"
+    ],
+    [
+      "082be2350e7f3e71",
+      268575912,
+      12,
+      "VariantChangeType"
+    ],
+    [
+      "082be2350e7f3e71",
+      268575916,
+      420,
+      "OleCreateFontIndirect"
+    ],
+    [
+      "082be2350e7f3e71",
+      268575920,
+      416,
+      "OleCreatePropertyFrameIndirect"
+    ],
+    [
+      "082be2350e7f3e71",
+      268575924,
+      2,
+      "SysAllocString"
+    ],
+    [
+      "082be2350e7f3e71",
+      268575928,
+      6,
+      "SysFreeString"
+    ],
+    [
+      "0d71cd55b68b0247",
+      1832531100,
+      12,
+      "VariantChangeType"
+    ],
+    [
+      "0d71cd55b68b0247",
+      1832531104,
+      420,
+      "OleCreateFontIndirect"
+    ],
+    [
+      "0d71cd55b68b0247",
+      1832531108,
+      416,
+      "OleCreatePropertyFrameIndirect"
+    ],
+    [
+      "0d71cd55b68b0247",
+      1832531112,
+      8,
+      "VariantInit"
+    ],
+    [
+      "0d71cd55b68b0247",
+      1832531116,
+      9,
+      "VariantClear"
+    ],
+    [
+      "0d71cd55b68b0247",
+      1832531120,
+      6,
+      "SysFreeString"
+    ],
+    [
+      "0d71cd55b68b0247",
+      1832531124,
+      417,
+      "OleCreatePropertyFrame"
+    ],
+    [
+      "0d71cd55b68b0247",
+      1832531128,
+      2,
+      "SysAllocString"
+    ],
+    [
+      "6e7de8d96b3f37ea",
+      4358804,
+      6,
+      "SysFreeString"
+    ],
+    [
+      "6e7de8d96b3f37ea",
+      4358808,
+      7,
+      "SysStringLen"
+    ],
+    [
+      "6e7de8d96b3f37ea",
+      4358812,
+      150,
+      "SysAllocStringByteLen"
+    ],
+    [
+      "6e7de8d96b3f37ea",
+      4358816,
+      12,
+      "VariantChangeType"
+    ],
+    [
+      "6e7de8d96b3f37ea",
+      4358820,
+      2,
+      "SysAllocString"
+    ],
+    [
+      "6e7de8d96b3f37ea",
+      4358824,
+      10,
+      "VariantCopy"
+    ],
+    [
+      "6e7de8d96b3f37ea",
+      4358828,
+      185,
+      "VariantTimeToSystemTime"
+    ],
+    [
+      "6e7de8d96b3f37ea",
+      4358832,
+      9,
+      "VariantClear"
+    ],
+    [
+      "6e7de8d96b3f37ea",
+      4358836,
+      4,
+      "SysAllocStringLen"
+    ],
+    [
+      "6a80690b12522d5c",
+      1781617228,
+      6,
+      "SysFreeString"
+    ],
+    [
+      "6a80690b12522d5c",
+      1781617456,
+      52,
+      "gethostbyname"
+    ],
+    [
+      "6a80690b12522d5c",
+      1781617460,
+      21,
+      "setsockopt"
+    ],
+    [
+      "6a80690b12522d5c",
+      1781617464,
+      9,
+      "htons"
+    ],
+    [
+      "6a80690b12522d5c",
+      1781617468,
+      8,
+      "htonl"
+    ],
+    [
+      "6a80690b12522d5c",
+      1781617472,
+      10,
+      "inet_addr"
+    ]
+  ],
+  "reconciled": {
+    "bd515ee1c12401ba": {
+      "known_good": "11b4650f290b4e7a",
+      "zero_offset": 34816,
+      "zero_length": 3072,
+      "matches_before": 34816,
+      "complete_es24_releases": [
+        37,
+        68,
+        100,
+        125
+      ],
+      "description": "Spanish issue 24 distribution 395. Import names and relocations lost in the tail. The entire code section agrees."
+    },
+    "681209dbb4934b6a": {
+      "type": "ICO",
+      "images": [
+        {
+          "offset": 22,
+          "bytes": 2216,
+          "sha256": "76f999edc1c7c269aad9b80ca1a8a4204dd45dd75595665b3ef1a19f517a2f99"
+        }
+      ]
+    },
+    "d6e042910c55ba94": {
+      "type": "ICO",
+      "images": [
+        {
+          "offset": 38,
+          "bytes": 2216,
+          "sha256": "8b8cb0f9a95e9efa807c6bc76b776b35ac5f16beb5b23b8e3c735b00732da5ba"
+        },
+        {
+          "offset": 2254,
+          "bytes": 1384,
+          "sha256": "762aa4444a02d117e96b38ba73601b0fa62d138366a9cb820771849dd1920451"
+        }
+      ]
+    },
+    "319179af1c817f8c": {
+      "type": "Damaged NRG member, no DOS or PE header",
+      "leading_zero_bytes": 2048,
+      "size": 37888
+    },
+    "0c610bb00de8cefc": {
+      "type": "Damaged NRG member, no DOS or PE header",
+      "leading_zero_bytes": 2048,
+      "size": 37888
+    },
+    "229407a0cc24b749": {
+      "iso_sha256": "4e510d3556db39c710c5770e67b500194bcb47c4137c0f40574b6377196a05c6",
+      "type": "Duplicate audio sectors in two additional directory members",
+      "extents": [
+        {
+          "file": "setup.exe",
+          "size": 17887744,
+          "sha256": "229407a0cc24b749c33bfa899a7edb2ab1440a2f2842a3391cce2f815e8ded45",
+          "original_offset": 60459008,
+          "identical_audio_offset": 371023872,
+          "sectors": 8735,
+          "matching_audio": [
+            "B54_0010.wav",
+            "YCD_3240.wav",
+            "YCD_3250.wav",
+            "YCD_3301.wav",
+            "YCD_3310.wav",
+            "YCD_3320.wav",
+            "YCD_3330.wav",
+            "YCD_3340.wav",
+            "YCD_3350.wav",
+            "YCD_3360.wav",
+            "YCD_3401.wav",
+            "YCD_3410.wav",
+            "YCD_3420.wav",
+            "YCD_3430.wav",
+            "YCD_3440.wav",
+            "YCD_3450.wav",
+            "YCD_3460.wav",
+            "YCD_3501.wav",
+            "YCD_3510.wav",
+            "YCD_3520.wav",
+            "YCD_3530.wav",
+            "YCD_3540.wav",
+            "YCD_3550.wav",
+            "YCD_3560.wav",
+            "YCD_3601.wav",
+            "YCD_3610.wav",
+            "YCD_3620.wav",
+            "YCD_3630.wav",
+            "YCD_3640.wav",
+            "YCD_3650.wav",
+            "YCD_3660.wav",
+            "YCD_3701.wav",
+            "YCD_3710.wav",
+            "YCD_3720.wav",
+            "YCD_3730.wav",
+            "YCD_3740.wav",
+            "YCD_3750.wav",
+            "YCD_3760.wav",
+            "YCD_3801.wav",
+            "YCD_3810.wav",
+            "YCD_3820.wav",
+            "Ycd_3260.wav"
+          ]
+        },
+        {
+          "file": "Autorun.inf",
+          "size": 25,
+          "sha256": "9f51fe34ff66bf944932f867fc383c1bfb154611d56bcf02dbca2dd25a4959e0",
+          "original_offset": 311296,
+          "identical_audio_offset": 371021824,
+          "sectors": 1,
+          "matching_audio": [
+            "YCD_3240.wav"
+          ]
+        }
+      ]
+    }
+  }
+}

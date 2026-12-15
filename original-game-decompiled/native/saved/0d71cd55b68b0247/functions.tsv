@@ -1,0 +1,3 @@
+address	change	status	primary_ranges	saved_ranges	instructions	message
+6d393600	resized	decompiled	6d393600-6d393649;6d393653-6d393665	6d393600-6d393649	22	
+6d393653	added	decompiled		6d393653-6d393665	3	
