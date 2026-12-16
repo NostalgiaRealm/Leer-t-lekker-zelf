@@ -10,7 +10,10 @@ def phase(name,seconds,*params):
         '--fast','--max-calls','12000000','--skips','500','--stats','5','--trace','files,audio,text,skip','--persist',*params]
     log=root/(name+'.log')
     with log.open('wb') as f:subprocess.run(cmd,stdout=f,stderr=subprocess.STDOUT,check=True,timeout=140)
-    saved=json.loads(next((root/'saved').glob('nl-*.json')).read_text())
+    savefile,=(root/'saved').glob('ll2-nl-*.json')
+    state=json.loads(savefile.read_text())
+    assert len(state['banks'])==1
+    saved=state['banks'][0]
     slot=next(base64.b64decode(b) for k,b in saved if k.endswith('PLAYER1.LLD'))
     report=json.loads((root/'result.json').read_text())
     print(name,len(slot),report['complete'],report.get('exitCode'),flush=True)

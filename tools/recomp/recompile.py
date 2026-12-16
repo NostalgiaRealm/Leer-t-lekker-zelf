@@ -683,11 +683,36 @@ class Recompiler:
                             v = o.imm & 0xFFFFFFFF
                             if v in self.ghidra and i.mn in ('push', 'mov'):
                                 taken.add(v)
+                            elif i.mn == 'and' and i.next - 4 in img.reloc_sites and img.is_text(v):
+                                # Flash Asset selects Adler-32 or NULL by masking
+                                # a relocated callback with 0xffffffff or zero.
+                                if v in self.ghidra:
+                                    taken.add(v)
+                                elif not self.in_ghidra_body(v) and img.mem[v-img.base:v-img.base+3] == b'\x55\x8b\xec':
+                                    self.extra_entries.append((v, i.addr))
+                            elif (i.mn == 'mov' and i.ops[0].type == X86_OP_MEM and
+                                  i.next - 4 in img.reloc_sites and img.is_text(v) and
+                                  img.u8(v) == 0xc2 and v + 3 in self.ghidra and
+                                  not self.in_ghidra_body(v)):
+                                # Flash Asset stores an empty stdcall callback twice in
+                                # its dispatch record. It sits between a RET 12 and
+                                # the next function. Lift the actual RET 8 so the caller
+                                # gets the same stack cleanup as on the original CPU.
+                                off = v - img.base
+                                if img.mem[off-3:off+3] == b'\xc2\x0c\x00\xc2\x08\x00':
+                                    self.extra_entries.append((v, i.addr))
                             elif i.mn == 'mov' and img.is_text(v) and img.u8(v) == 0xc3:
                                 # Older JPEG and TIFF Xtras put an empty RET callback
                                 # followed by alignment padding in a dispatch structure.
                                 off = v - img.base
-                                if img.mem[off+1:off+4] == b'\xcc'*3:
+                                # GIFIMP.X32 also stores a densely packed, one-byte RET
+                                # between a previous RET and the next function. Require
+                                # a relocated pointer written to memory and an exact gap.
+                                packed_ret = (i.ops[0].type == X86_OP_MEM and
+                                              i.next - 4 in img.reloc_sites and
+                                              img.u8(v - 1) == 0xc3 and v + 1 in self.ghidra and
+                                              not self.in_ghidra_body(v))
+                                if img.mem[off+1:off+4] == b'\xcc'*3 or packed_ret:
                                     self.extra_entries.append((v, i.addr))
                             elif i.mn == 'push' and img.is_text(v):
                                 # A callback passed to a helper, at an address Ghidra did not list.
@@ -786,6 +811,64 @@ class Recompiler:
             out.pop()
         return out
 
+    def register_switch(self, jump, insns):
+        # Borland also emits cmp / ja / mov reg,[index*4+disp] / jmp reg.
+        # Adjacent case tables in .data can point into the previous routine.
+        # Bound both ends from the guard rather than scanning for plausible VAs.
+        def previous(i):
+            for size in range(1, 16):
+                p = insns.get(i.addr - size)
+                if p and p.next == i.addr:
+                    return p
+        mov = previous(jump)
+        if not mov or mov.mn != 'mov' or mov.ops[0].type != X86_OP_REG or mov.ops[0].reg != jump.ops[0].reg:
+            return
+        src = mov.ops[1]
+        if (src.type != X86_OP_MEM or src.size != 4 or src.base or not src.index or
+                src.scale != 4 or mov.next - 4 not in self.img.reloc_sites):
+            return
+        guard = previous(mov)
+        reload = None
+        if (guard and guard.mn == 'mov' and guard.ops[0].type == X86_OP_REG and
+                guard.ops[0].reg == src.index and guard.ops[1].type == X86_OP_MEM and
+                guard.ops[1].base and guard.ops[1].base != src.index and not guard.ops[1].index):
+            # Some switches reload the very same argument after the range check.
+            reload = guard
+            guard = previous(guard)
+        if not guard or guard.mn != 'ja':
+            return
+        cmp = previous(guard)
+        if not cmp or cmp.mn != 'cmp' or cmp.ops[0].type != X86_OP_REG or cmp.ops[1].type != X86_OP_IMM:
+            return
+        count = cmp.ops[1].imm + 1
+        bias = 0
+        first = cmp
+        if cmp.ops[0].reg != src.index:
+            adjust = previous(cmp)
+            if (not adjust or adjust.mn != 'lea' or adjust.ops[0].reg != cmp.ops[0].reg or
+                    adjust.ops[0].reg == src.index or adjust.ops[1].base != src.index or adjust.ops[1].index):
+                return
+            bias = -adjust.ops[1].disp
+            first = adjust
+        if reload:
+            load = previous(first)
+            if (not load or load.bytes != reload.bytes or
+                    (first != cmp and first.ops[0].reg == reload.ops[1].base)):
+                return
+        if not (0 <= bias <= 512 and 1 <= count <= 4096):
+            return
+        targets = [None] * bias
+        for k in range(bias, bias + count):
+            site = (src.disp + 4 * k) & 0xFFFFFFFF
+            if site not in self.img.reloc_sites:
+                return
+            v = self.img.u32(site)
+            if (not self.img.same_text(jump.addr, v) or abs(v - jump.addr) > 0x20000
+                    or v in self.real_entries):
+                return
+            targets.append(v)
+        return targets
+
     # --- control-flow graph -------------------------------------------------
     def build(self, addr):
         fn = Func(addr, (self.ghidra.get(addr) or {}).get('name', 'sub_%08x' % addr))
@@ -826,6 +909,12 @@ class Recompiler:
                         tgts = self.jump_table(i, addr)
                         if not tgts:
                             self.problems['empty_jump_table'].append(hex(i.addr))
+                        ends[a] = ('switch', tgts)
+                        for t in tgts:
+                            if t is not None:
+                                leaders.add(t)
+                                work.append(t)
+                    elif o.type == X86_OP_REG and (tgts := self.register_switch(i, insns)):
                         ends[a] = ('switch', tgts)
                         for t in tgts:
                             if t is not None:

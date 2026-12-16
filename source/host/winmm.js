@@ -1,4 +1,4 @@
-import { decodeMs, msFormat } from './adpcm.js';
+import { decodeMsChunk, msFormat } from './adpcm.js';
 // Authorware WinMM PCM queues, multimedia clock, timers and RIFF navigation.
 export function installWinmm(m, host) {
   const { u8, u16, u32, i32 } = m;
@@ -50,6 +50,139 @@ export function installWinmm(m, host) {
     const h = nextDev;
     nextDev += 4;
     const d = { h, fmt, codec, callback, instance, flags, queue: [], queueEnd: 0, submitted: 0, paused: false };
+    // A few dialogues start *before* a noninterruptible sprite. The
+    // authored conditional response listens for a change of MediaPlaying
+    // after that sprite. Ending the device early loses this edge. Silence
+    // the voice immediately, but preserve its original device clock here.
+    const path = host.pendingWavePath || '';
+    host.pendingWavePath = null;
+    // Some editions put the four-digit cue inside a speaker folder.
+    // These waits precede a sprite, the saved-player selector or the
+    // difficulty buttons. A premature WOM_DONE consumes the next click.
+    const cue = path.replace(/\\/g, '/').replace(/([a-z0-9]{3})\/(\d{4}\.wav)$/i, '$1_$2');
+    d.unnamed = !path;
+    // This English recording ends 17 ms before the pizza animation's
+    // SyncWait. Let the following voice wait subscribe before completion.
+    d.shortPizza = host.profile.id === 250 && fmt.rate === 44100 && fmt.channels === 1 && /(?:^|\/)T16_0050\.WAV$/i.test(cue);
+    d.timedAnimation = /(?:^|\/)(?:B[0O]3_(?:0100|0520)|B[0O]7_0100|B12_0860|S[0O]7_(?:0100|0175)|T26_0180|S[0O]9_(?:0130|0910)|B53_0060|F09_(?:0060|0140)|F15_0040|H07_(?:0030|0110|0170|0200)|H09_(?:0065|0140|0150|0210|0240|0250)|T[0O]9_(?:0140|0490|0530)|T1[0O]_(?:0050|0120|0130|0150|0170|0180|0190|1070|1075|1078)|T16_00[3568]0|T23_0020|T24_0235|M10_(?:01[67]0|0200|0570)|M21_1890|T33_0050|H17_01[2345]0|L25_0014|S22_0030|S25_0050|S29_(?:0080|0230)|HX1_(?:0150|0800)|T[O0]1_(?:0115|0200|0250|0260|0320)|L(?:[O0]1|02)_0130)\.WAV$/i.test(cue);
+    // In the classroom, these lines start before a turn or other
+    // animation. The following voice wait is only installed afterwards.
+    // Muting a skipped line must still let the movie finish first.
+    if (host.profile.issue === 8 &&
+        /(?:^|\/)H[0O]8_(?:0040|0050|0060|0070|0075|0080|0100|0130|0210|0220|0240|0280|0340|0360|0400|0420|0440|0460|0490|0630|0650|0840)\.WAV$/i.test(cue))
+      d.timedAnimation = true;
+    // The birthday dialogue on return animates before the program
+    // starts waiting for its completion. Honour a skip by muting it.
+    if (host.profile.issue === 15 && /(?:^|\/)H15_(?:0490|0502)\.WAV$/i.test(cue))
+      d.timedAnimation = true;
+    // The farm hub only starts watching for completion after the
+    // animation and a wait of one to 1.5 seconds. A toolbar click
+    // cannot advance a stalled speech interaction on the stage.
+    if (host.profile.issue === 10 && /(?:^|\/)H10_(?:0040|0190|0220|0280)\.WAV$/i.test(cue))
+      d.timedAnimation = true;
+    // Tim 36 starts a multiplication hint and changes screens
+    // before waiting for that hint. Keep the complete sequence in sync.
+    if (host.profile.issue === 36 && /(?:^|\/)T36_0(?:6[7-9]|[78]\d|90)0\.WAV$/i.test(cue))
+      d.timedAnimation = true;
+    // The opening domino on each board can be dragged during the
+    // spoken prompt. Preserve handoff to the answer check on skip.
+    if (host.profile.issue === 5 && /(?:^|\/)T[0O]5_(?:022[345]|0230|0240)\.WAV$/i.test(cue))
+      d.timedAnimation = true;
+    // Milly's Hard pen demonstration waits eight seconds before it
+    // starts listening for WOM_DONE. Dutch 10 stops at 7.885 seconds.
+    d.shortPenCue = host.profile.issue === 10 && host.profile.language === 'nl' &&
+      /(?:^|\/)M10_0200\.WAV$/i.test(cue) && fmt.rate === 44100 && fmt.bits === 16 && fmt.channels === 1;
+    // These four players wait for Biff's intro audio after the
+    // animation. The English recording ends before that wait begins.
+    const biffIntro = host.profile.issue === 12 && [143, 209, 272, 475].includes(host.profile.id) &&
+      /(?:^|\/)B12_0030\.WAV$/i.test(cue);
+    if (biffIntro) d.timedAnimation = true;
+    d.shortBiff = biffIntro && host.profile.id === 475 &&
+      fmt.rate === 44100 && fmt.bits === 16 && fmt.channels === 1;
+    // These versions of Sue's questions arm the audio completion
+    // listener only after a timed animation. Keep the device running
+    // when the user skips speech. Split recordings have no such wait.
+    if (host.profile.issue === 15 && [146, 212, 249, 275, 328, 478, 497].includes(host.profile.id) &&
+      /(?:^|\/)S15_(?:0180|0190|0260|0270|0300|0310|0340|0350|0380|0390|0420|0430|0460)\.WAV$/i.test(cue))
+      d.timedAnimation = true;
+    // Sue's two jumping animations can finish after a voice skip
+    // and begin waiting for an event already consumed. The Dutch
+    // versions only listen after Karl's jump, the second clip.
+    if (host.profile.issue === 17 && (/(?:^|\/)S17_0015\.WAV$/i.test(cue) ||
+        (host.profile.language !== 'nl' && /(?:^|\/)S17_0010\.WAV$/i.test(cue))))
+      d.timedAnimation = true;
+    // These players wait for the voice event after each pair of
+    // movements during the repeat reward. Spanish and Portuguese
+    // recordings can end before the corresponding listener is active.
+    if (host.profile.issue === 17 && [20, 61, 76, 91, 92, 214, 251, 387, 430].includes(host.profile.id)) {
+      const dance = /(?:^|\/)S17_(04[2345]0)\.WAV$/i.exec(cue);
+      if (dance) {
+        d.timedAnimation = true;
+        if (fmt.rate === 22050 && fmt.channels === 1) {
+          const lastFrames = host.profile.language === 'es'
+            ? { '0420':57684, '0430':57684, '0450':45540 }
+            : host.profile.id === 430 ? { '0420':43008, '0430':60416, '0450':43520 } : {};
+          d.danceFrames = lastFrames[dance[1]];
+          d.danceMinMs = dance[1] === '0450' ? 2900 : 3150;
+        }
+      }
+    }
+    // The rhythm train holds an arrow on screen until the recording
+    // ends. Six issue 30 editions name this cue F31, also used elsewhere.
+    // Two Russian jungle narrations use the playback clock for SyncWait.
+    // Italian 35 waits for speech after a timed animation at each
+    // of the four introductions. Deliver the event after the wait.
+    if (host.profile.id === 170 && /(?:^|\/)M35_(?:0050|0070|0090|0110)\.WAV$/i.test(cue))
+      d.timedAnimation = true;
+    // Some opening sequences arm the voice wait after a timed movement.
+    // The toolbar lies outside the continue region. Keep delivery of the
+    // audio completion event aligned even if the player never clicks there.
+    if (/(?:^|\/)(?:H11_(?:0080|0120|0130|0140|0160|0170|0180|0190|0210|0300|0310|0520|0540|0560|0580)|H12_(?:0090|0200|0300|0360)|H13_0060|H14_(?:0180|0630)|H17_(?:0160|0270|0450|0570|0660)|H18_(?:0060|0070|0090|0150|0300|0330|0380|0440|0515|0530|0540|0595|0610)|H20_(?:0030|0090|0180|0200|0230|0250|0400|0410)|H25_(?:0100|0260|0570|0690)|H35_(?:0190|0620)|H56_0170|H57_0200|H50_(?:0050|0100|0180|0230|0310|0370|0640))\.WAV$/i.test(cue))
+      d.timedAnimation = true;
+    if (host.profile.issue === 26 &&
+        /(?:^|\/)H26_(?:0040|0050|0070|0090|0110|0130|0140|0150|0180|0190|0200|0270|0290|0295|0298)\.WAV$/i.test(cue))
+      d.timedAnimation = true;
+    if (host.profile.id === 285 && /(?:^|\/)H25_(?:0100|0260)\.WAV$/i.test(cue)) d.timedAnimation = true;
+    if (host.profile.issue === 30 && /(?:^|\/)F3[01]_0065\.WAV$/i.test(cue)) d.timedAnimation = true;
+    // These translations split the demonstration of dragging the sun
+    // into two lines. Both finish their motion before waiting for sound.
+    if ([178,234,454].includes(host.profile.id) && /(?:^|\/)F41_(?:0080|0085)\.WAV$/i.test(cue))
+      d.timedAnimation = true;
+    // Biff in 8 and Tim in 11 wait for the movement before the
+    // speech completion event. Preserve its time even after a skip.
+    if ((host.profile.issue === 8 && /(?:^|\/)B[O0]8_00[156]0\.WAV$/i.test(cue)) ||
+        (host.profile.issue === 11 && /(?:^|\/)T11_0105\.WAV$/i.test(cue)))
+      d.timedAnimation = true;
+    // The pool story waits for speech after navigating the sprites.
+    // Keep completion after the lip movements even on a speech skip.
+    if (host.profile.issue === 43 && /(?:^|\/)H43_(?:0495|0530|0655|0695)\.WAV$/i.test(cue))
+      d.timedAnimation = true;
+    // Several animal descriptions end before the animated lip sync has
+    // registered its wait. Preserve the final device callback through that
+    // point for both short recordings and deliberate narration skips.
+    if (host.profile.issue === 8 && /(?:^|\/)B[O0]8_(?:0220|0510)\.WAV$/i.test(cue)) d.timedAnimation = true;
+    if (host.profile.issue === 8 && host.profile.id !== 139) {
+      const match = /(?:^|\/)B[O0]8_(01[3-9]0|0200|021[0246])\.WAV$/i.exec(cue);
+      if (match) {
+        d.timedAnimation = true;
+        const bounds = {
+          '0130': [[291456, 16130], [296000, 16130], [340480, 16130], [534318, 16130]],
+          '0140': [[919492, 21030]],
+          '0150': [[368800, 16830], [683459, 16830]],
+          '0160': [[476606, 13330]],
+          '0170': [[430567, 11830]],
+          '0180': [[333056, 15330], [334400, 15330], [558273, 15330]],
+          '0190': [[566201, 13830]],
+          '0200': [[421512, 11830]],
+          '0210': [[667945, 15830]],
+          '0212': [[441333, 10330]],
+          '0214': [[356864, 17330], [368000, 17330]],
+          '0216': [[383193, 12330]]
+        };
+        d.coatFrames = bounds[match[1]];
+      }
+    }
+    if (host.traceAudio && path) log('waveOut source ' + path + ' synchronized=' + d.timedAnimation);
     devices.set(h, d);
     host.audio.open(h, codec ? { ...fmt, tag:1, align:2*fmt.channels, bits:16 } : fmt);
     if (pH) u32[pH >> 2] = h;
@@ -68,16 +201,31 @@ export function installWinmm(m, host) {
     if (!d) return 5;
     const data = u32[p >> 2];
     const len = u32[(p + 4) >> 2];
+    // The scarecrow ladder is embedded in the presentation. Some players
+    // submit the same sample as 20,480 + 20,480 + 13,568 bytes.
+    if (d.unnamed && d.fmt.rate===11025 && d.fmt.bits===8 && d.fmt.channels===1) {
+      d.queuedBytes=(d.queuedBytes||0)+len;
+      if (d.queuedBytes===54528) d.timedAnimation=true;
+    }
     u32[(p + 16) >> 2] = (u32[(p + 16) >> 2] | 0x10) & ~1;      // WHDR_INQUEUE, not DONE
     const now = host.nowMs();
-    const samples=d.codec ? decodeMs(u8.subarray(data,data+len),d.fmt,d.codec) : null;
+    const samples=d.codec ? decodeMsChunk(d,u8.subarray(data,data+len)) : null;
     const frames=samples ? samples.byteLength/(d.fmt.channels*2) : len/d.fmt.align;
     const ms = frames * 1000 / d.fmt.rate;
     if (!d.token && !d.skipping) d.token=host.startMedia();
     const start = Math.max(now, d.queueEnd);
     d.submitted += ms;
-    d.queueEnd = d.skipping ? now : start + ms;
-    d.queue.push({ p, end: d.queueEnd });
+    d.queueEnd = d.skipping && !d.timedAnimation ? now : start + ms;
+    // Hold only the last header of each short recording. Keep the sample
+    // count, playback position and already queued buffer times intact.
+    const sentFrames = Math.round(d.submitted * d.fmt.rate / 1000);
+    const coat = d.coatFrames?.find(([n]) => n === sentFrames);
+    const extra = coat ? Math.max(0, coat[1] - d.submitted) :
+      d.shortPizza && sentFrames === 288128 ? 230 :
+      d.shortPenCue && sentFrames === 347740 ? 300 :
+      d.shortBiff && sentFrames === 204212 ? 450 :
+      d.danceFrames === sentFrames ? Math.max(0, d.danceMinMs - d.submitted) : 0;
+    d.queue.push({ p, end: d.queueEnd + extra });
     // the samples are copied out now: the title may reuse the buffer once it is returned
     if (!d.skipping) host.audio.submit(h, samples ?? u8.slice(data, data + len), start - now);
     if (host.traceAudio) log(`waveOutWrite ${h.toString(16)} ${len} bytes (${ms.toFixed(1)} ms), queued ${d.queue.length}, ahead ${(d.queueEnd - now).toFixed(0)} ms`);
@@ -98,9 +246,11 @@ export function installWinmm(m, host) {
     if (!d) return 5;
     if (host.traceAudio) log('waveOutReset ' + h.toString(16) + ' queued ' + d.queue.length);
     host.endMedia(d.token);
-    d.token=0; d.skipping=false;
+    d.token=0; d.skipping=false; d.tail=null; d.loopPacket=null;
     host.audio.reset(h);
     d.submitted = d.queueEnd = 0;
+    d.queuedBytes=0;
+    if (d.unnamed) d.timedAnimation=false;
     finish(d, Infinity);
     return 0;
   });
@@ -151,9 +301,12 @@ export function installWinmm(m, host) {
         // including refills, so authored completion runs through its normal path.
         if (d.token && host.consumeSkip(d.token)) {
           host.endMedia(d.token);d.token=0;
-          d.skipping=true;d.queueEnd=now;
+          d.skipping=true;
           host.audio.reset(d.h);
-          for (const b of d.queue)b.end=now;
+          if (!d.timedAnimation) {
+            d.queueEnd=now;
+            for (const b of d.queue) b.end=now;
+          }
         }
         if (d.queue.length && d.queue[0].end<=now) finish(d,now);
       }
@@ -206,6 +359,7 @@ export function installWinmm(m, host) {
     const h = nextMmio;
     nextMmio += 4;
     files.set(h, { st, pos: 0, write: (flags & 3) !== 0 });
+    if (path.endsWith('.WAV')) host.pendingWavePath = path;
     host.lastWav = path;            // the DirectSound Xtra opens a WAV, reads it, then makes its buffer (dsound.js names the buffer after it)
     if (host.traceFiles) log('mmioOpen ' + path + ' -> ' + h.toString(16));
     return h;

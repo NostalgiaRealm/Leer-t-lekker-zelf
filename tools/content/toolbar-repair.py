@@ -1,0 +1,3024 @@
+"""Generate equal-length CD read corrections for controls and authored questions.
+
+Only the identified Authorware fields change in the mounted view.
+Never write back to the original object or its packed file.
+"""
+from pathlib import Path
+import base64, hashlib, json, os, struct, sys, zlib
+ROOT = Path(__file__).resolve().parents[2]
+OBJECTS = Path(os.environ.get('LEARNING_LAND_OBJECTS', ROOT/'original-game-decompiled/inputs/objects')).resolve()
+sys.path.insert(0, str(ROOT/'tools/decompile/authorware'))
+from containers import directory, header, read_record, require
+from project import ROOT_FIELDS, DIRECTORY, PROPERTIES
+
+ISSUE_1 = 'eb80aef5e4c6345c6e3905e93fe88d74f205270f60ff1891be5a95df6eb92ae6'
+# icon, header or properties, relative field offset, original, corrected
+ISSUE_1_EDITS = [
+    (4355, 0, 11, (60, 423, 122, 479), (96, 676, 173, 764)),
+    (7535, 0, 11, (461, 422, 514, 477), (733, 676, 793, 736)),
+    (7537, 1, 24, (457, 421), (733, 676)),
+    # Crop the 1024-pixel Funstation print to the drawing surface.
+    (7802, 1, 110, (94,), (153,)),
+    (7802, 1, 122, (100,), (163,)),
+    (7802, 1, 134, (192,), (347,)),
+    (7802, 1, 146, (179,), (292,)),
+]
+
+ISSUE_3_RU = '30f0a72a5bae73295f3c8d325eada93daed418cabbd50b17b125477fffd7da19'
+# Sue's blue certificate starts above the visible area. Align its top
+# edge and capture the bitmap's full 717 by 459 pixels for both copies.
+ISSUE_3_RU_EDITS = [
+    (7440, 1, 6, (-24,), (0,)),
+    *((icon, 1, 40, (3, 1, 3, 1, 8, 12, 8, 24), (3, 0, 3, 0, 3, 717, 3, 459))
+      for icon in (7449, 7453, 7460, 7464)),
+]
+
+ISSUE_11 = '91595a0a9c35cdc0fdbdee8fa93a3c31f5ebdbdd47c3a1a4db86c4f75dfbaef5'
+# The Russian catch-all consumes every clue click. The white clue panel
+# begins at x=918 on the 1024-pixel stage, x=574 on a 640-pixel stage.
+ISSUE_11_EDITS = [
+    (12903, 0, 11, (-1, -1, 1022, 673), (-1, -1, 918, 673)),
+]
+
+
+# The Dutch read-aloud has fourteen selectable words in sentence 12.
+# Stop its two surplus word lookups and go from the last recording
+# (3260) directly to the existing prompt (2500), bypassing absent 3270.
+ISSUE_19_NL = '1c2e61cfb6a7e0af88647901786a1418cb53adf31745f0e02f88feaacfa7b5d8'
+ISSUE_19_NL_EDITS = [
+    (9197, 0, 12, (16,), (80,)),
+    (7475, 0, 6, (7476,), (7484,)),
+]
+
+ISSUE_19 = '0f24f453ad9dd0e2b282ca28be47a0ee66a858962e877a78e3cb175cc8c706e8'
+# Russian Milly, page two. Icon 6381 tests for he2_S3 on 0670.
+# The two answer controls both assign he_S3. Keep the first intact
+# and use the spare trailing zero of the second, retaining its width.
+ISSUE_19_EDITS = [
+    (6742, 1, 18, struct.unpack('<2h', b'_S3\0'), struct.unpack('<2h', b'2_S3')),
+]
+
+
+ISSUE_19_EL = 'ae479b16fd305b2eea2b669c81c6ee7b2321f4c6ff59f9f6f43ce9b1b9d09554'
+# Greek Milly's final book page goes straight back to the first one.
+# Exit the book after the original last narration so that the existing
+# end-of-story questions following the book can run.
+ISSUE_19_EL_EDITS = [
+    (7474, 0, 13, (16,), (80,)),
+]
+
+
+ISSUE_20_EL = '15aa018a69611984bdea0396692908862763645b0eda77c35c767c1369da7602'
+# Match the Greek word stem used by icons 4620 and 4638. The original
+# misspelling in the condition would request a nonexistent M20_0.wav.
+ISSUE_20_EL_EDITS = [
+    (4637, 1, 937, (25970, 25705, 12336), (29300, 26981, 12388)),
+]
+
+
+ISSUE_22_RU = 'd02e513c5093edab897d9efd5456234469c67bdb2516351452e7481e1981ba5d'
+# Milly, hard. The feedback on the second capital refers to icon 65535.
+# Use the same VoiceOver12 playback object as the adjacent sound branches.
+ISSUE_22_RU_EDITS = [
+    (8481, 1, 68, (-1,), (6521,)),
+]
+
+
+ISSUE_26_NL = 'c3d2ead47bc44bc2f0ce93e89730f08b8feb6830c5ce0ce737ff72b461914cdb'
+# The only way out of the cat and duck screen is the timer marked
+# "30 seconds". Both Dutch pressings store 530 instead of 30.
+ISSUE_26_NL_EDITS = [
+    (4317, 1, 14, (530,), (30,)),
+]
+
+
+ISSUE_50 = '59dd2849334663c77f5804e546cdc1164184e782fcba963f5c02fff54ab589d9'
+# Greek issue 50 icon 11303 picks 1..39 but excludes 38. After 38 unique
+# questions the original rejection loop can never draw a new question.
+# Change the list reset comparison (expression 1103, pc+38). Preserve
+# Random(1,39,1), the exclusion, the question order and all voice data.
+ISSUE_50_EDITS = [
+    (11303, 1, 330, (39,), (38,)),
+]
+
+
+def pack_exact(page, size):
+    # PCRS derives the packed size from the following record's address. Keep the
+    # table and every other record intact, including for partial range reads.
+    for level in (9, 8, 7, 6):
+        for mem in (8, 7, 6, 5, 4, 3, 2, 1):
+            enc = zlib.compressobj(level, zlib.DEFLATED, 15, mem)
+            raw = enc.compress(page) + enc.flush()
+            if len(raw) == size:
+                return raw
+    # A sync flush provides a byte boundary. Empty non-final stored blocks
+    # occupy five bytes and add no output, so the final Adler-32 stays valid.
+    for cut in range(1, min(256, len(page))):
+        enc = zlib.compressobj(9)
+        prefix = enc.compress(page[:cut]) + enc.flush(zlib.Z_SYNC_FLUSH)
+        suffix = enc.compress(page[cut:]) + enc.flush()
+        space = size - len(prefix) - len(suffix)
+        if space >= 0 and space % 5 == 0:
+            return prefix + bytes.fromhex('000000ffff') * (space // 5) + suffix
+    for level in (9, 8, 7, 6):
+        for cut in range(1, len(page), 7):
+            enc = zlib.compressobj(level)
+            raw = (enc.compress(page[:cut]) + enc.flush(zlib.Z_BLOCK) +
+                   enc.compress(page[cut:]) + enc.flush())
+            if len(raw) == size:
+                return raw
+    raise ValueError(('No exact encoding', size, len(zlib.compress(page, 9))))
+
+
+# Early repeat guards sometimes test the preceding activity or the
+# preceding four-issue progress group. For a wrong token use the same
+# player's existing award predicate. For a wrong group redirect only
+# its variable. Issue 2 deliberately swaps the b/d slots and needs no edit.
+AWARD_GUARDS = {
+    'eaf1e7d5be9d04e7990d74adb166b04264b20a6b5d7f8e2c02dc25d916cd0176': [(8376, 4, 8676)],
+    'a5fb92bb684f252a3c2a1e505f6b243619c7adadb9638e50f945f82f96dfdb54': [(4159, 50, 11, 3)],
+    '222fb3f00d69e11ccbeec07d344723dc84ad6fac615c4bd500393d650c07d3c9': [(10333, 50, 11, 3)],
+    'c247522f704ff56d52ddfdc5979969777215601d9f875ae8e14534374c36295b': [(4210, 50, 11, 3)],
+    '5e29d4c585cf1d0abc488f4deff7e8986d2d4178709483bdc9cb86a627036085': [(10785, 44, 10514)],
+    'f5e7d9ace3ef8b76faeb33f52dab7d01e72ba1c7b96e04792fe3bfecb62888cc': [(5047, 70, 4876)],
+    'e4998f89fe4d717500fa618e53089ccd4e914201bb46b3c2bd428629b574e183': [(8245, 70, 8714), (8805, 70, 8714)],
+    'eb0ea4e69575785847b1000d5285c4d486c8729aab001553ec711884379cb51a': [(9005, 4, 9744)],
+    '9c89ec3a20e288f7000fe5a0c6717292e073f375596766ffe621ba1fc218843d': [(9005, 4, 9744)],
+    'a62db06c23a040a92493f7213a134e1e056cd063453e6efee7f709383846b31f': [(8405, 4, 8705)],
+    '183cfb909cbfbfa55994730a99b870b858cda3c04c69b7bddbbb4a0ac1f009a7': [(10785, 44, 10514)],
+    'fecefdaca71980e4ef5fbf928c3839e348885f4d23a79dd6b8b63dacff2b12c8': [(10333, 50, 11, 3)],
+    'ec5af1550387b7f96cf771a6d878a647dc3de912ca7e3d5a02231f63e1e5c36b': [(3027, 44, 11, 3)],
+    '8e71a65f6afa181d68874accde8369b32e965fd6aa1a7e45a1e399ba0580a1f6': [(7317, 4, 7611)],
+    '1897cc57ea002aac70c2391209ffe044390765b87ab7fd1d85b9fa928fd1354f': [(3374, 70, 3185)],
+    '40d3699b5e3cf088c5c94ca2589e8f8e1d71b92ace65c6677e90ed7531fa3d1d': [(3023, 4, 3394)],
+    'fad98d88f3fac81f1103b0a0d7cce76b212aa1a4d6e878232ed9a31f13d3d905': [(3029, 50, 11, 3)],
+    '28b886d2946f0666a8f8ce3501bee44df076c4c4510b51b39a6462ae41d9b13a': [(10355, 50, 11, 3)],
+    '521a2902a1aabcd1eab938de04e2f5082d9272ba63e3d6d2699b6f40fdecef3e': [(10858, 44, 10587)],
+    '4643d88b4583d385797479dc43b9b64327016574cf902a90d80b7d5723bbda20': [(10855, 44, 10584)],
+    'eb976ec0c11a33395d44b98c3a7ee2649b6270490b2da22e089fae7b81fca616': [(5164, 70, 4993)],
+    '295772e0c6a72116154f95fcf98f4269adb722cf6d1850270906eb874ccdd9ee': [(8385, 70, 8854), (8945, 70, 8854)],
+    'bdd119b9922796abd2d2d115064161faf4c0637fca58743836b37591590f83e6': [(9204, 4, 9943)],
+    'd726b3f2b63fc02327d5bbfe22c7e678538bf10a220cd49fea218fb8c3960525': [(7483, 4, 7864)],
+    'dc917267ad02d29e8342a272982fc1074e9e5ae4d7e58c4f56d14ea8328d2c06': [(8455, 4, 8755)],
+    'a21cc4250203343c3f7c916f88497ac210774dd63aca17e1875f9fd3fb7dc9cd': [(5168, 70, 4997)],
+    '64de1f93ae752fd9cb736c60c673488cc3207158e7e386b3ac5f00010dc8897b': [(10860, 66, 10589)],
+    '644988ebe65a6b465fd191f24d3347235cc5b332c9273b222e09b5d724cebf1b': [(3049, 50, 11, 3)],
+    'a99abc28cdab82346a7ad80d558913af1f4a2551c9b13756f34716c26ad17b2a': [(8739, 4, 9055)],
+    '91595a0a9c35cdc0fdbdee8fa93a3c31f5ebdbdd47c3a1a4db86c4f75dfbaef5': [(11065, 44, 10770)],
+    '34035ff3c91871571cbef4916d574c18ec3c1e87c107c60cbcdf27852fc88f1e': [(5140, 70, 4958)],
+    'cb39051822773b72d35e2fedf21478de3c9aae93a498d7558026226bb76d7371': [(8530, 70, 9024), (9129, 70, 9024)],
+    'ca6b63271543263bf403f44963634f2f95aeea66b58b52742be4fe5d3a662ed7': [(9168, 4, 9906)],
+    'b07a51614c7ec0045d1e062e0bf8d7173fb83f6f40174fae1f9d99f7ec07ce3d': [(7677, 4, 8064)],
+    'ab8b4fca6099a04236c7dd642d5ad0f8984e20b8af16f37d4070e0ff3d31a065': [(4138, 50, 11, 3)],
+    'a88635d8f054a253a0f974fb9b7ec1a817042f66527a507fa740d1c6ad022176': [(10356, 50, 11, 3)],
+    '39fd0fd9443e880dbbe8750b4add92183f901a71317aee952d2fd2baf11d4ddb': [(3424, 52, 2792, 2683), (3792, 52, 2792, 2683)],
+    '6b90cf084157346568a199e5bd4b43b490e6b260ff046c2dde3a9b586d776c4e': [(10861, 44, 10590)],
+    '314c9f7d709f5aca4a03bc839c5f8b5d829c5a6dc29e6d556c9a6469117abd55': [(5168, 70, 4997)],
+    '06b7288a997c3060168705e5693c93fc4ad57b6ce10b415c2c6f569ae32d2e66': [(9208, 4, 9947)],
+    'd67a81c5743b916806f87c8f2dffd4f265fd4fb00383243f75fc03b8f15a477a': [(7480, 4, 7861)],
+    '0cbdf5d381de1b9d7861540f2a279782b0f71ab0cfb91ac287aca701af6c1534': [(10336, 50, 11, 3)],
+    'c07ce897c0d7a1dea8dd493e0e06c356c16f1d72cd9fe4f2334a4e666b80bd58': [(2957, 52, 2792, 2683), (3325, 52, 2792, 2683)],
+    'e0d5b88d272af0262da3f94d81ddf94d7358cacb0243b4c6e1d257ee97a74162': [(4157, 50, 11, 3)],
+    '6fac219ae2e253df56ebb286061aaa2b6a0023d903cb6b1a1fbf9dfd76219b91': [(10086, 50, 11, 3)],
+    '6b0e2c65010a636e1799ee0bd2470cbb000f7e521edd02f20daae9a7d8096deb': [(5136, 70, 4950)],
+    '868c66f20c49d839646fe29e1af4e55a9f20ae3c9df0fbd6c07369bfc1645758': [(8332, 70, 8832), (8935, 70, 8832)],
+    'b50e3fb25ce22b7f47c5bf53c21b9889885b2a5fe3d9b987d7b77af2f8228289': [(9030, 4, 9769)],
+    'c043c72d80292ea359de8de274b7f3252ec4b8a065d9c4b9fe85a7c2e1247bc5': [(7158, 4, 7545)],
+    '456949514b5e5c64afc684b860de1221d8f8ea52219c92c64dea65c51d696b65': [(3456, 52, 2792, 2683), (3819, 52, 2792, 2683)],
+    'e0bef66b1d67cb0f2efe94dba37d17aeb952d58303b08d073dc1b3502b803852': [(8521, 4, 8821)],
+}
+
+
+def award_guards(data, index, root, checks):
+    def predicate(icon, offset):
+        n = root[95 + 4*(icon//256)]
+        page = read_record(data, index[n])
+        pos = PROPERTIES.unpack_from(page)[icon%256] + offset
+        length, pc = struct.unpack_from('<HH', page, pos)
+        require(length == 188 and pc == 16, 'Unexpected guard', icon)
+        return struct.unpack_from('<94h', page, pos)
+
+    for icon, offset, target, *other in checks:
+        if other:
+            yield icon, 1, offset, (target,), tuple(other)
+        else:
+            yield icon, 1, offset, predicate(icon, offset), predicate(target, offset)
+
+
+# Portuguese 26 stores the preview size both in the display icon
+# and in the embedded image description. The 419-row destination
+# exposes the previous scene at the bottom of the 420-row canvas.
+SUE_PT_26 = '9094fc2f9df9d788063781622fe7e6906163e499e9ad699b873420874ddaa115'
+
+
+def worksheet_preview(data, index):
+    row = index[4766]
+    require(row[1:6] == (52, 35353827, 182, 414, 1), 'Unexpected image record')
+    image = bytearray(read_record(data, row))
+    require(image[2:6] == b'PIG\0' and struct.unpack_from('<H', image, 46)[0] == 154,
+            'Unexpected worksheet image')
+    for offset in (32, 40, 58):
+        require(struct.unpack_from('<4h', image, offset - 6) == (0, 0, 640, 419),
+                'Unexpected worksheet bounds')
+        struct.pack_into('<h', image, offset, 420)
+    return image
+
+
+# Issue 14 Spanish and Portuguese display w.bmp with no W handler.
+# The same players have free icon 4. Clone V between V and X, replacing
+# the clicked rectangle, title pointer, string literal, and keyboard keys.
+PROFILE_W = {
+    'fe8341c82ee3a7a4509f71c4bec23b6843c4ed620c825d8aad2ea52633953655': (135, 189, (12, 335, 80, 396)),
+    '69eccdfd0011fc56d32fe06677b60f93422aba71215b21f0f32fa63d1a7b3678': (136, 188, (14, 335, 81, 397)),
+}
+
+
+def profile_w(data, index, pages, parent, bitmap, box):
+    info = header(data)
+    require(info['magic'] == 'PCRS' and list(directory(data, info))[1] == index[2], 'Unexpected W directory')
+    a = read_record(data, index[2])
+    b = read_record(data, index[10])
+    d, p = DIRECTORY.unpack_from(a), PROPERTIES.unpack_from(b)
+    require(index[2][1] == 36 and index[10][1] == 37 and
+            a[d[4]:d[5]] == bytes(10) and b[p[4]:p[5]] == bytes(2), 'W slot occupied')
+    key = bytearray(a[d[162]:d[163]])
+    fields = bytearray(b[p[162]:p[163]])
+    require(len(key) == 24 and key[4:8] == struct.pack('<HH', parent, 163) and
+            len(fields) == 98 and fields[28:30] == b'v\0' and fields[92:96] == b'v|V\0',
+            'Unexpected V control')
+    key[:2] = a[d[bitmap]:d[bitmap]+2]
+    struct.pack_into('<4h', key, 11, *box)
+    fields[28] = ord('w')
+    fields[92:96] = b'w|W\0'
+    head = bytearray(a[:d[4]] + key + a[d[5]:])
+    offsets = [x + 14 if i > 4 else x for i, x in enumerate(d)]
+    DIRECTORY.pack_into(head, 0, *offsets)
+    struct.pack_into('<H', head, offsets[162] + 6, 4)
+    require(p[-1] + 96 <= len(b) and b[-96:] == bytes(96), 'Missing W property padding')
+    props = bytearray(b[:p[4]] + fields + b[p[5]:-96])
+    PROPERTIES.pack_into(props, 0, *(x + 96 if i > 4 else x for i, x in enumerate(p)))
+    require(2 not in pages and 10 not in pages, 'Conflicting W page repairs')
+    pages.update({2: head, 10: props})
+    # Two packed spans retain their exact on-disc sizes. Only the directory
+    # page's expanded length grows by 14 bytes in the decoded view.
+    at = info['table'] + info['record_size'] + 4
+    require(struct.unpack_from('<I', data, at)[0] == len(a), 'Unexpected W expanded size')
+    return at, struct.pack('<I', len(head))
+
+
+# The name-entry timer and the red button on a full roster share
+# the same editions. Record their icon numbers together for each player.
+# First pair: reminder predicate and eraser. Last three entries: red
+# GoTo icon, original deletion target and normal roster interaction.
+PROFILE_MENU = {
+    '00a9863a16da89b13cc259ef21f4246d7baf5726446868fa5a98462f87075e89': (206, 219, 2431, 550, 519),
+    '00ff20b4df71fef05ee6e668af214c4f7daddad5d637e27f37e7ad8c79cdd9e9': (195, 208, 5737, 537, 507),
+    '018ac6d1d966d424d51f2b2020f359105dbf98a6c015d7d818bfd4676d806edd': (196, 209, 3433, 537, 507),
+    '034609ace8120324c55f296ad930bc9286d78fb2f1271e5fcecb2066e42ae420': (196, 209, 10008, 521, 491),
+    '04a4bf7e3f92a30604a3291f1e29a580ae4256ac52a22039f7de565e14e02055': (208, 221, 2278, 548, 518),
+    '0503cb6105cf7710ae4cacfb62fb05a85ffb38fba2bdc4a64d1e91ffa1811028': (191, 203, 2984, 516, 487),
+    '05e2925b2d8bbb25d15cb2f53bfe48c22e6367b9e8259f2b524386d2f988863c': (196, 209, 2086, 537, 507),
+    '06b7288a997c3060168705e5693c93fc4ad57b6ce10b415c2c6f569ae32d2e66': (195, 208, 1979, 536, 506),
+    '07863f56820eaec1ef7b75e2a44bb2844a472a7a48ed7a11639d3eecf33014c3': (197, 211, 2278, 541, 511),
+    '078eab065657b4293dd7af8b51d92eb4ff688efc8e6905313c83a41a2c36c84c': (211, 225, 8851, 529, 501),
+    '0916a1590c5e75a04c8d8f9c8a0af8ed85945c43c395d904974e13a34381b7bd': (196, 209, 4729, 537, 507),
+    '0b6f7cb3a145e1f80f8f48992dd628db5e02e8c26ca6e7e6875fdf8325791a88': (196, 209, 20805, 537, 507),
+    '0c63d94bbd5291eef8b866d37985e6f4ac204a4a96af1bc0e094d91150c0e8f8': (205, 217, 18686, 530, 501),
+    '0cbdf5d381de1b9d7861540f2a279782b0f71ab0cfb91ac287aca701af6c1534': (194, 207, 3074, 529, 499),
+    '0d5faa35f84309e031de55708dc13f7749cd6c8a7bea4e9bee6ab497a21b288f': (231, 238, 1743, 536, 505),
+    '0f07efca9416a3cbbc40f87ffe1adcced7297d40ed36bb669214bb3ae1c973d5': (196, 209, 1878, 537, 507),
+    '0f24f453ad9dd0e2b282ca28be47a0ee66a858962e877a78e3cb175cc8c706e8': (223, 235, 2467, 562, 533),
+    '1003f4abe9a6cc7d6071153508781f6bba1212154bd8d188c6309ee69cb043d3': (206, 219, 2044, 546, 516),
+    '11223078dd122edcbd7e22d3b6ea0d900ffcb6dc2b1af3209a50e389241670ac': (197, 210, 13048, 528, 498),
+    '136b0be9a6f3fa90c794fd8a539f962f7b9c5d0711a34c765d0de55986b4da61': (196, 209, 2225, 537, 507),
+    '1439171d9a28d591736f7315113df7bccd24001ebf0d6edd6e8b8f94ef2cef3d': (197, 210, 10401, 538, 508),
+    '15aa018a69611984bdea0396692908862763645b0eda77c35c767c1369da7602': (191, 204, 9475, 537, 507),
+    '15db992da3f865d05d2450c0c02a7b9cb2408d258162f0a54785e481d493feac': (206, 214, 9475, 517, 486),
+    '165a2b0948dfeaed3f0c82471a9465e09d93fe143c8cecd6257881fb8a16c077': (198, 212, 8140, 540, 510),
+    '17116bf9e2518da5ff6541e23ad2cd7e1ad9d5fdab4d99e4e8ae8f75271fd029': (196, 209, 2121, 661, 631),
+    '175e403df45c8e96ad14892489026c008f318103d085113c62930a68ae088b96': (195, 208, 6999, 536, 506),
+    '17cd1421493b1d5a518a33c471cd9c218fb32d82900e65042886ca5a5789020d': (195, 208, 2483, 536, 506),
+    '183cfb909cbfbfa55994730a99b870b858cda3c04c69b7bddbbb4a0ac1f009a7': (194, 207, 2338, 535, 504),
+    '186dab75614abd9e28c22ff68e0fa2f8ea525fd77f776d71f47f27b755cb95bf': (196, 209, 10701, 537, 507),
+    '1897cc57ea002aac70c2391209ffe044390765b87ab7fd1d85b9fa928fd1354f': (191, 203, 2433, 516, 487),
+    '18c7533bad36833e68cacb39fd9257284d79d32776a77422fd37fe93f4c382db': (196, 209, 2141, 537, 507),
+    '1979d7a563db6b464e8de1b396b96ee76398639724f5f40199a175beed36a74b': (194, 207, 10496, 556, 526),
+    '199d044b10ca7cb3e49f3d5df8fa378eb3663466714fbec388f200e95edd0c08': (190, 203, 2151, 531, 501),
+    '1a10c7a85a13caf42acdd8c0a316a6b6fe6de3f3c1bd9d8405dc2c298072d7dd': (191, 203, 2638, 516, 487),
+    '1b27cb1ad4c74dd739375414b3da8468492e551b9ad966ddb1d42227ea895000': (195, 209, 7874, 537, 507),
+    '1c15fe061c79c1fb70b5548daaa4c957668fe2a52b158691b1a347c1e9322044': (191, 203, 2136, 516, 487),
+    '1c2e61cfb6a7e0af88647901786a1418cb53adf31745f0e02f88feaacfa7b5d8': (195, 208, 2430, 536, 506),
+    '1c63dc05a6ea64ad2b5cd2fcde9994f1cb2ab9141850e2911e6f7828e2ad61ee': (196, 209, 1942, 533, 503),
+    '1d6e83b81cb2bd1f2a802212ae556b8f59dcdf3cf852d984d259bdef6f1e6fce': (195, 208, 7461, 540, 510),
+    '1e54cbbdf6ceb697bd1c89618a39709adb2b4bef5046a2e44e58e773a71c1415': (191, 204, 2636, 532, 502),
+    '1e7730a24e42f382a060b13247a2a002a56572654e8701defde99ebb09fa1986': (207, 219, 8781, 508, 481),
+    '1ed398a99a4e1f5c4ffdc2523c486395e5c0b787f5cb689f1eae15ba5a0806ac': (197, 210, 2309, 539, 509),
+    '2005c5e503007e232c397526c7b830d7c96d1c9e806feb007d40c4b186b90cd4': (196, 209, 2282, 538, 508),
+    '20510981bc65d8dbaacc500aaace6c06d787f0534bbead70c67e3ebce66dd53f': (222, 234, 11642, 553, 524),
+    '21b6c63c5af6a0f783de5d536cfafc0aecdc080e841a9c7042a50e2b4e02b479': (191, 203, 2113, 516, 487),
+    '222fb3f00d69e11ccbeec07d344723dc84ad6fac615c4bd500393d650c07d3c9': (196, 209, 3096, 531, 501),
+    '22339ba7e5e73ae6a2d89d40f395c7a7a367cb0f79af9157900f87e2b23e3065': (195, 208, 1621, 536, 506),
+    '2238cc7563d17cf4c869cdc303574f58d31207be14086ef0a0cfbeb2dd0118b8': (199, 211, 9308, 489, 460),
+    '228f113f252670cbe78713bfd2b2a9d3f4bc490a7c1c518ae78513c39ebcb179': (191, 204, 2133, 532, 502),
+    '249d0f3442c24dd5a0face7fda071d6027ac2f186b69dd5411caa9650c7da988': (191, 203, 9127, 515, 485),
+    '24fb3f259083c0f86ecd0a092e1d7c1ed60f2887471e77f1074f12e97668738b': (196, 209, 6394, 537, 507),
+    '25e2ba089315de8235635e90f4a39984183885957d375092dec5e10ed28759be': (195, 208, 5197, 537, 507),
+    '2764804464cfdd6c3e75b7c55be84ec59c9214440cdfea7a0cd69fc1e2a9ffcd': (191, 203, 3219, 516, 487),
+    '28b886d2946f0666a8f8ce3501bee44df076c4c4510b51b39a6462ae41d9b13a': (190, 203, 3072, 525, 495),
+    '295772e0c6a72116154f95fcf98f4269adb722cf6d1850270906eb874ccdd9ee': (191, 204, 3284, 536, 506),
+    '2a7c0e41458a1b77405d71e64ca6731d0323b743162118bfd072ffca3cc31d05': (195, 208, 2112, 536, 506),
+    '2b83e79687f7d210bbdb2d2b92277f52fc45118e7d197f0e9f2acdb32e2c2170': (197, 210, 2658, 542, 512),
+    '2c0465bdf7dd75f1839d9faaf633d9254f5ce825d01598503ac6b747d16aa764': (195, 208, 2370, 537, 507),
+    '2ce436a38bdb41f128ab63ca2f0fb9522efe85251b498dda4d6dd69086ceccb0': (194, 207, 1960, 535, 504),
+    '2d732d4edbbae703b12ea1774445d718f5c04b576a573804f21b20f73111b687': (190, 203, 10005, 525, 495),
+    '2dd27d3dae8688066aa0ba1c0ada0d7da0df5cc86b8bc2fd973a95688742c26b': (195, 208, 1971, 536, 505),
+    '2fa45e13ea1a93118c18d5206c7fa08164f706464e2156a57ce6148ea6a427f5': (215, 229, 7929, 520, 490),
+    '301c9a726a3e8de19d3c26a4243f0f945e381cb010dccfed4701aad4133e651c': (215, 229, 7890, 520, 490),
+    '30f0a72a5bae73295f3c8d325eada93daed418cabbd50b17b125477fffd7da19': (239, 251, 8812, 561, 534),
+    '314c9f7d709f5aca4a03bc839c5f8b5d829c5a6dc29e6d556c9a6469117abd55': (195, 208, 2462, 536, 506),
+    '317e5b70d637c9e7fa36d7e50b81adb58189d4703e282c4c3868fe49a3d6b6d9': (218, 232, 8114, 523, 493),
+    '3298eee17f3069f51510b3009c48acb24a7462210feeda4c57440d2ff047de9a': (192, 205, 6783, 533, 503),
+    '32cae132589e9695eb0751555823dad08247562f3a7571f042eb82d1740bfd35': (206, 219, 3237, 548, 518),
+    '3384f6d4668e9cb2503cb2659e678aaa8ae4c87600f5e4a650e1ada85a18f66d': (217, 231, 7962, 522, 492),
+    '34035ff3c91871571cbef4916d574c18ec3c1e87c107c60cbcdf27852fc88f1e': (223, 235, 2355, 562, 533),
+    '3425e9ec389bf6e56365165449d8d7799dab64f10b0400c44b3a853591682e34': (191, 204, 1865, 532, 502),
+    '349433b6137cfef00ca8a0bb4c1be7abb0b3ce682379682221d46ac68308af17': (194, 207, 10016, 529, 499),
+    '358bf16e9253e0bc88d93c78fe5ab27a461370b191c6b2670ec95813200aca69': (205, 217, 2623, 534, 505),
+    '365897cc13bb0d6228384d7e5d17104746ae34d645fc94eb1af0420f2714eb72': (192, 204, 12944, 516, 487),
+    '39fd0fd9443e880dbbe8750b4add92183f901a71317aee952d2fd2baf11d4ddb': (195, 208, 6724, 536, 506),
+    '3ab893875d7c9f3dd1748c57ec33e1b59768927326e8103eff49bc8d5b37f2da': (209, 223, 7947, 516, 486),
+    '3bbd72bb4a9996d72b6c50204e7f952e1e0fdbd5b0939c20a1c547f8bd1b8945': (195, 209, 2592, 536, 505),
+    '3cfb6a062013747ff4f5f44b5a85339f39077b5a9da743ebcdcac8a073608201': (191, 203, 2218, 516, 487),
+    '3d607af6449633589574fb4c3640747dcede86588d1d9755ec6a93c5b441a18e': (196, 209, 7075, 537, 507),
+    '3d9467a89d01aa41d83976f982e9f41569f1aeaea30352bc1e686ec80dbc1c60': (192, 205, 2091, 533, 503),
+    '3f0bcfe9af9c4c5fd043d158e5742e5056b8db5cd29c6b8474267a2c1f44d667': (196, 209, 10132, 521, 491),
+    '3f76476428072341a09a59b6781d50f5daf464b9f566f6f2cd9f43c1ea32e852': (195, 208, 9434, 541, 511),
+    '403b4f3c2d340a9ec52dbcac27b23c801d5bd3c49fcf8e9d60c7f5619f88960f': (194, 207, 1986, 535, 504),
+    '40d3699b5e3cf088c5c94ca2589e8f8e1d71b92ace65c6677e90ed7531fa3d1d': (191, 203, 1947, 516, 487),
+    '4129c5a2a379fb988e5ed37cb839c00efac89eb9579b99494bf8fcdaa6a3ec02': (195, 208, 5497, 536, 506),
+    '41934640bff78e5b4908ebe827c7e0d9f28ac08de76b87e00521fa701869e8c5': (191, 203, 1786, 516, 487),
+    '4288a2e0f27c2deb64cbe09602164328d24a59c3c28ab0dc5170690470ccfbf9': (191, 203, 2372, 516, 487),
+    '42b1dc8ef4967700e2d75b1ff2f5dc932ac3be786c6a8542436f55a257176407': (209, 222, 2150, 549, 519),
+    '42f25cd6d1575a22013e7cfdd7a995941aa0b8d744a5d45b76b0d908e94fb69d': (191, 203, 2461, 516, 487),
+    '44a3649af3d61f5052151fe86efa23d72753461e8ee1da2664e050c036295756': (188, 201, 6787, 529, 499),
+    '455995bd6aadb4b3b851afe59282a3599ed26fa7a31a3bd9d1faa7c5e641ddbc': (192, 204, 9857, 516, 487),
+    '456949514b5e5c64afc684b860de1221d8f8ea52219c92c64dea65c51d696b65': (196, 209, 6760, 537, 507),
+    '456f0b78a19c7b2b67a5dd4fa19c11c44c87479c538f2ed5e2d6c30ab3381a41': (191, 203, 1473, 516, 487),
+    '459e01e0456ae459ee4ad6c7832267875629e7bcf5f015ae9c9d37b1b0e1ff11': (193, 206, 3164, 525, 495),
+    '4643d88b4583d385797479dc43b9b64327016574cf902a90d80b7d5723bbda20': (189, 202, 2343, 530, 499),
+    '477a9d70b1de005376082c311d49a04d451ee7c1b3545dfea2f423d23686d598': (191, 204, 2479, 532, 502),
+    '48bdc338682963b357d5808dfc09c0ed56609ad766f4cf12a8ebc3d20541a4fb': (196, 209, 2499, 537, 507),
+    '4982f287f318b56a3b74125a72329a8c40254ff3d23453fec1b0cc1b15ee8d27': (193, 206, 3163, 525, 495),
+    '4b0e5e9de740ad22ec59e7673767eb6cbab69cfd5fd24f09db80f2d993650cb0': (190, 202, 1974, 515, 485),
+    '4b37dede248764a952c61306e33e3f41892db6d1b2bd10555afd1a8d71234393': (196, 209, 2405, 538, 508),
+    '4b4a2191bf4196ad3fa531e8a9973de631ade7c5f9bfe7d39b1da4ec95f79db5': (195, 208, 1621, 536, 506),
+    '4c4550366a811e535e96aaca9abb72bb7b8d47134edb5be7a11917641114eace': (215, 229, 7923, 520, 490),
+    '4ce6eb552720fe7a1524313b855c6ac541ef94307e2fcd03863ff81ec6569cb5': (205, 217, 2675, 530, 501),
+    '4e5ac685fb2af1e5c3985c505ff61bf116ab9331a6c7c9feda49c33dc503ee63': (191, 204, 2375, 532, 502),
+    '4f4c36fbe5fdd65afe328a797410d1e89f50dd13748b7480dc98a8d8d94c4dfd': (191, 203, 12323, 522, 493),
+    '4f8e2e5e26af876235fae021d8df346c25cc03d25e63909ecf7ac3329df76c95': (207, 220, 2467, 552, 522),
+    '4fc002e20d85e4d3c6f6ef5d2ebc201269955df041709e2a027a616f1e67f9f6': (197, 211, 7900, 539, 509),
+    '50e06f0f6ebf1107135b37c8d148dc456e7f345641def112fe98d0df6b0f8e96': (191, 203, 6358, 509, 480),
+    '516ea22f2b46b2846a90c480da7dafe3b97b1764e4a39f969b1db954e2b2e4e4': (194, 207, 10028, 529, 499),
+    '521a2902a1aabcd1eab938de04e2f5082d9272ba63e3d6d2699b6f40fdecef3e': (193, 206, 2380, 534, 503),
+    '52f1cc7554f03ecbee451c594df1d737829622ddee7de7bc9d78260db8436877': (195, 208, 2133, 536, 506),
+    '5317c3e1f73a16bb6d99c402fa2501a371aee4ab416faf8bdcd140f220c4f3f2': (191, 205, 2272, 535, 505),
+    '537560d93d9211ee38d2bfc8d88af922f922dad668380024562d3e7d9bab8a27': (197, 210, 2385, 538, 508),
+    '5492d10450a7f2a205382bd64e467a215eb27aa8213e06018b320530d0b9507c': (202, 209, 9326, 495, 464),
+    '555ffc600e8f1a0c002ad1ce9530a1b5242ad8926461ce4fdc4bac8a3aec040d': (195, 208, 5492, 536, 506),
+    '56b6749a96462d294262d44e130e9f6e3b9435b038fbbd641779822e463cfaee': (209, 222, 2296, 549, 519),
+    '573208af486dd622c4eeca40ea3c0f62fc7f3411d309f1c9af648430ec354b92': (210, 223, 9552, 518, 487),
+    '5806e3ba1c099cce4727781ab3b6be55a349d53d868aec1b3f03d618fe135cf1': (195, 208, 5949, 536, 506),
+    '594ce64e2354ecd8b7b343acf1213982cd7db447144a0b68e47e195f123ce005': (195, 208, 2334, 588, 558),
+    '59dd2849334663c77f5804e546cdc1164184e782fcba963f5c02fff54ab589d9': (191, 204, 1953, 528, 498),
+    '5b524fc6107a829f2cc6269d98316bf9038ab81499de638a4fa938c89a5722eb': (191, 203, 8862, 516, 487),
+    '5bb39c226c16053d31d6f97d806b5a328762509b65c73440f4d2ce0f4d7bb0ef': (202, 209, 9326, 495, 464),
+    '5caaa10f0bb687cf23030453d14bd304ee06fae5f651880a664814c9a67d99da': (195, 209, 2967, 537, 507),
+    '5d10331eca64f71532be56451f87b68786825d899d122fa8815835b18a27615b': (223, 235, 2916, 562, 533),
+    '5e29d4c585cf1d0abc488f4deff7e8986d2d4178709483bdc9cb86a627036085': (195, 208, 2382, 536, 505),
+    '6108946f23d9d7448f797d104063a99120e72a33c0245acb6464e69fcd06acf4': (195, 208, 5197, 537, 507),
+    '6241720894b8d46dbe11686b837d131dc6592a9e2cf1f7750e0aa6c7300a731f': (195, 208, 2456, 536, 506),
+    '62aa83b266d81d0f144ed7ea83233fddd6571a81dae89ddb1962cf68026e614e': (190, 202, 3140, 512, 483),
+    '62bbd1d9f5b62f2efb9d4c372dab5dcca620daa08d73ae032e0023dd2f5fe6e3': (190, 203, 2753, 531, 501),
+    '62ca972027b808948cd84159f14abdd1ec6c13e0c1082779a571399add057a2a': (209, 222, 2671, 548, 518),
+    '633d3068a21e43385f036df063112ea48f316ab752edb4f3ecc780d27f53a39c': (191, 204, 12010, 536, 506),
+    '63affd1800ec1a69e861ce09c339d43687fdb75c39fede45abbb9e063558cd6f': (200, 208, 9452, 513, 482),
+    '644988ebe65a6b465fd191f24d3347235cc5b332c9273b222e09b5d724cebf1b': (220, 232, 18029, 550, 521),
+    '647f0a6a4208279da70280d160f691e85e7bbc09f10eb67f198a2a7f03605583': (194, 207, 2016, 556, 526),
+    '64be5969d783e85680c4628e23893b3271f646a6c17157351834738b1feb4b67': (191, 204, 10389, 532, 502),
+    '64de1f93ae752fd9cb736c60c673488cc3207158e7e386b3ac5f00010dc8897b': (193, 206, 2347, 534, 503),
+    '64e6b2c7c6ca503d756f1f4ccfd7a739da74c4c2e41f649aba0b74e1057d78a2': (206, 219, 1925, 548, 517),
+    '66d1d50bf85a698b5f7b805926022c295ed1a8d11b6b9f2939cecdf2a44800a0': (191, 203, 3368, 520, 491),
+    '66f2f7b0e0ddf987387fc91c8019f634ea0461f98e9b99f81fa3ed000c11a2db': (223, 235, 2293, 564, 535),
+    '66f30536a70003fb8948b8d2b184605adcf28b1221b0cf474cf7c0083cc637d0': (195, 208, 9454, 541, 511),
+    '671a1b4bde1fd14454c393d9328606dbcf0c5c39c1dbf7434fd7c7139eb289df': (191, 203, 9916, 509, 480),
+    '69540d32cdd7f0e19beeedbef37312d8c1d669bee2dc4570d171dc182a022fcb': (195, 208, 13044, 536, 506),
+    '69e3ceaa6b6ca0f1455608d18df917ccd572e4b50f142fb056e7fa26fd994386': (195, 208, 4700, 536, 506),
+    '69eccdfd0011fc56d32fe06677b60f93422aba71215b21f0f32fa63d1a7b3678': (194, 207, 1046, 532, 502),
+    '6a810bf47ec613101c1a2856b1a226f13352b810a31362a4258a15c5ed3117f6': (220, 232, 7923, 509, 480),
+    '6b0e2c65010a636e1799ee0bd2470cbb000f7e521edd02f20daae9a7d8096deb': (196, 209, 2438, 537, 507),
+    '6b1915c174ff27e88fa8f7beaf4f48b65af54c23d9017fcce3cf123c366fa13a': (191, 203, 2357, 568, 539),
+    '6b5bf5952bd7ae56d124af54106703a33c611a4c06f8311c224906b9c704e9c8': (196, 209, 20805, 537, 507),
+    '6b90cf084157346568a199e5bd4b43b490e6b260ff046c2dde3a9b586d776c4e': (193, 206, 2383, 534, 503),
+    '6c8dfc44df1ec0b9c7f913bd524aa8166b2d165b6cd114d881038ed545cbcdb7': (191, 203, 2650, 520, 491),
+    '6dd8dda2eb82a50545e4354963fe2cf8e3f8749fa8f9f835a1eabab417552839': (222, 234, 3213, 558, 529),
+    '6e2054a0e4ef152651b9d049516b7187e0437225689b158b249d5e50f537dc53': (210, 224, 8840, 528, 500),
+    '6eb5165ba8d731e6a5e59c73510382e5745a9f61da1e48f1466950cd8dec2ba8': (192, 205, 3265, 533, 503),
+    '6f744cc2e2a89cedef363cb1d1153a61f2c9a13171f5328cd6715f02ffa1d4fa': (191, 203, 5360, 516, 487),
+    '6fac219ae2e253df56ebb286061aaa2b6a0023d903cb6b1a1fbf9dfd76219b91': (196, 209, 3093, 531, 501),
+    '7156e0caad2e232e44dda79e40611e4c6e28b1e5a3148ad5bb7ba61d149859c1': (191, 203, 4801, 521, 492),
+    '73a1385a91efc7c9338f87e4753988367a3d699cb3c089a876767212bcf32200': (190, 202, 10507, 534, 505),
+    '73a39f86fad7f96d094e15b990b77155a9a111aca72070df598ad3de4dcb06ec': (222, 234, 10238, 552, 523),
+    '73aabf3fa82eecab1092fbaddedc010dd910524a8247fce1fe6d214fa0212f14': (190, 203, 1952, 531, 500),
+    '740f7b186bae9d28258014a49288deb8786f5cb714db6f987af6a6613915a280': (192, 205, 3312, 533, 503),
+    '75927fbfe896c9c0cf0683ffeeef21c8c826a6f0001843608dbaf86c7c4440cf': (191, 203, 6800, 516, 487),
+    '7594bd6f56780897755c734acbe6015d9d8e3030e26d31cea57684b5d8f62571': (195, 208, 2178, 536, 506),
+    '761720558faccc48cd28f6ea17ec2bdca4d884a3b8247c4bd43b30c91037a503': (191, 203, 2395, 516, 487),
+    '7644c81747156be394c344113501173c1d430268ea3f3d73f4e266822a2bbbae': (195, 209, 2276, 539, 509),
+    '77628f12428a9218076308029eb1ee997af32fe176eccf78ef9cbe468bb4f803': (190, 203, 10495, 551, 521),
+    '780cc0351df8dd41ff5f68797032fb91aa2eeff1dc070c1c2b1a9f23616858d7': (191, 204, 2295, 532, 502),
+    '791e53067b78d4d4da0f9ff4ec2b145549b1ea099e9c98dd32149ec1fb3f7cfd': (206, 214, 9466, 517, 486),
+    '79a432ff14c7b78c53343adc6e5520432a6266221b38502a3210e6137e4999f1': (196, 209, 12285, 541, 511),
+    '7ae8a8300c014de07d58d0b3a5bf9d1c5d762d4009152141bd6656327334279a': (195, 208, 1957, 532, 502),
+    '7b74816a59465a45bcaa328e711fbc7f09c17563c94b1d772c873620dc4ef7a2': (194, 207, 1115, 532, 502),
+    '7b950ec5c84bd58998e4fecaef7b87207487ebedde6ee1b9238cad2b0ebe8e4e': (191, 203, 3267, 520, 491),
+    '7c3a15208875c5714da6b10943fdaa0d089d1144110fa7ebdd9192f9933cce02': (197, 210, 2385, 538, 508),
+    '7cd6173b03bbe5b8b4e8ad70a18f119a2c66b5ca5ef837d2c78d253bedeffc3b': (210, 222, 7760, 497, 468),
+    '7d25358fbee736db176899dcec7577d60b3b20aef49461be3755ce5afd89a362': (206, 218, 1660, 528, 499),
+    '7d330467494cecfeb4c6987871b1cbf93d4ed8570210cc15895ffa8a2f62a6a3': (196, 210, 2295, 540, 510),
+    '7dbc936562311ba61771f5714835ac674f8cf2305d3233d76fb6bcb60a5b1b8c': (196, 209, 1988, 537, 506),
+    '7e15be3e3ea4ffda796af1d55278c4fc726bd616da5f4f297cd9136cde245ecd': (196, 209, 2885, 537, 507),
+    '7e49427bbd305fa8128ca201416b25ccb8050f49b0c5634c367aa172d8f8e976': (195, 208, 7649, 536, 506),
+    '7e7c8a08c8ee2ad7dba2b81fb0c860730eee47f2085ee688ce8c0e094e1bf949': (196, 209, 2448, 537, 507),
+    '803222a1e2022f7cab0de691e1e6934d7b3eeb730a829bd985043f0fff164135': (191, 205, 7876, 533, 503),
+    '816e544e13136da37921da0da0b93deef7e34851979d84b3aed27d852fe20242': (195, 208, 10383, 536, 506),
+    '81c6435ccda32be30f3571a9cd23f1c340c6fad67b381d071bd8ecc6fd74f27f': (191, 204, 6354, 532, 502),
+    '8639ced936d962ce787407af8d87de0c4025c5656fefe7422aeb82c77af4ac8c': (189, 202, 13042, 532, 502),
+    '868c66f20c49d839646fe29e1af4e55a9f20ae3c9df0fbd6c07369bfc1645758': (196, 209, 3278, 541, 511),
+    '86caac162ab90af3bee23d5cad644a0ff575b677dd67605af2610e73c5ce091e': (206, 220, 8850, 527, 499),
+    '87bc008c1aeba9a66582af5c702b5ddf37ef0aa238894a0fe91bf8644419a5a4': (196, 210, 2988, 538, 508),
+    '8807fefc5276dca0f821d309b4613d3947ba29cbb79f40df85d276691c98f2b2': (197, 211, 7900, 539, 509),
+    '8819283bb906f70a43c37f3f6f5415cdca13622fe89d46f19b8fbfa29d9d1d68': (197, 210, 2876, 538, 508),
+    '89cfd3299963bc653b0dbc155712295a7eb2696c951177e5bb5d1f5e41bb8270': (191, 203, 20659, 516, 487),
+    '8b28ef5a47af8d225716d37909ead4d11d6d80754656ffca2d3362957973c34c': (209, 222, 2202, 550, 520),
+    '8b3b7a766af5f51244bb8b14c8ed9b1b974428b517d7e2bd8afc4f4e614fecfc': (195, 208, 8632, 537, 507),
+    '8bfd93bad713cdd02eebb494a12efa36db55d69a35fe89f4c77a6eb13037fd53': (195, 208, 13060, 536, 506),
+    '8c37c5d628f8df2df96bc0d076d926e6497607040bf0c90759ea3d3236ac2207': (194, 207, 3162, 526, 496),
+    '8d10a91d05fe208f6fb8ac2efbdd37243305701e9b829f699f1791bd9c1aaae9': (191, 204, 5733, 532, 502),
+    '8e349cc384f6b36e6dcbcdc4579b610ef5e9c7218b8872fe87cc360fda972391': (197, 210, 9944, 537, 507),
+    '8e71a65f6afa181d68874accde8369b32e965fd6aa1a7e45a1e399ba0580a1f6': (190, 202, 2011, 536, 506),
+    '8e9209ca5be64a411a40d1d86797779b1792808c36e9d43ded9cd67dbaedda24': (189, 202, 3165, 527, 497),
+    '8edd8d485119e9898ed73584e1c4d344701597342878ef07c55bbdb3e146a40b': (193, 206, 3299, 534, 504),
+    '9041286dc7787efe3f5a36656b8883d7ac73237ae15bd8aa86cad4e6b14ee360': (191, 203, 6977, 520, 491),
+    '907b12232c56e65f32858885c17508fe7c5ddb93138ec5941103034399b1144b': (196, 209, 1607, 537, 507),
+    '9094fc2f9df9d788063781622fe7e6906163e499e9ad699b873420874ddaa115': (195, 208, 18440, 536, 506),
+    '9120ea0bfedbe0128893a32428b38b2fcce00b2a567e97ecae7dbbef92488980': (224, 236, 2348, 555, 526),
+    '91595a0a9c35cdc0fdbdee8fa93a3c31f5ebdbdd47c3a1a4db86c4f75dfbaef5': (222, 234, 2355, 559, 529),
+    '9173d81d88efd11cc9fe4b3c159a578e1fb03f0b92508359e5d91d827dfa9343': (197, 211, 2594, 538, 507),
+    '91d805d1336532dee2d0087e01361c9693e940a10943fe25f5989d4a40579fa5': (210, 222, 7760, 497, 468),
+    '91db161a1d1c38872376695c3401029b5d2c7fd9ff353b21699ac3e5590ced59': (209, 222, 9457, 517, 486),
+    '92496d298d8f480f144f9131c0630fdf3a8a3bfce9ce4f324f6e0ee3281e6320': (191, 204, 2108, 532, 502),
+    '9414630795a4a2ac05f3e4cbc4be39fad287fb90e5d87344c41670a074a090c6': (195, 208, 2137, 536, 506),
+    '9414839ac698ef9316eeb39f147a796246be91484fb5a251aab78e27ba0ecb19': (191, 203, 2746, 516, 487),
+    '94310ebbedfce3edfe388b951c55cb528c15829982f33029443a50106987fedf': (191, 204, 6750, 532, 502),
+    '944d697413ffed1bd72952eb61c3416277473e7e17233cfc61e964805824b897': (201, 214, 2797, 542, 512),
+    '94bd03fb23f685eba1756278d75028aca46d7b0698276725fa4f33143c040b41': (196, 210, 2602, 537, 506),
+    '94cbf8f5031fc37f6fcefe15b7d3b6bf16cadb99542b936676b2390aa99dfdf1': (213, 227, 8830, 531, 503),
+    '94df14b8eb0e3db25d973d38f43e09d60e5c0afd96a0b952424fbd9570cf8c7a': (206, 219, 2504, 548, 517),
+    '950af3e84d095fccc940e414cb84a96927ba8faef496f06299e976ad26c40020': (195, 208, 9905, 535, 505),
+    '9580957560d5595eefc77dbcfad0723a775f941fea695575346d7647e67a1e98': (191, 203, 5434, 521, 492),
+    '9653f53801892e3c7dc831d3586f75b5a8363ebd2bf0b51786d9f65061f52a80': (206, 214, 9456, 517, 486),
+    '965ceb070d01189fe4ade2b7dca27bcd9ce6e1c0437f9e8f5d6d8852b5708fe1': (207, 220, 2481, 548, 518),
+    '99458a86bccddc18c7ee82899e00e360ec786535a6d928787005c0eff8eb7d70': (195, 208, 1869, 536, 506),
+    '9b1efacb6856fbc0c68b24b4e368c7c86fab5ce53ead783ef58fb2437c64a69e': (201, 214, 2774, 542, 512),
+    '9bb18364c4cffd8c365f19f9180fd50d2066207be8b34930844bb7fc5a37a680': (191, 203, 1944, 512, 483),
+    '9c8799139ae96c92d25b9734d6db78649f865f81909d076c35d6b067aa73d4ac': (205, 217, 2237, 529, 500),
+    '9c89ec3a20e288f7000fe5a0c6717292e073f375596766ffe621ba1fc218843d': (197, 210, 1981, 538, 508),
+    '9e1261f16decd44b6c15bc9f0c513ea6cc65cd74586730ddedc9e6a9bbe6a9b2': (195, 208, 2874, 536, 506),
+    '9ec94c938ae75c2931fd005fd04deb23665daa36d0d5a00e61fd24c2b75fe661': (223, 235, 12997, 559, 530),
+    '9fe9f8fb976fd6a7b979c1122e5208b9a3e572b594af74d38bdeb4b426e5a25a': (214, 228, 8814, 532, 504),
+    'a06732f74efb65196c41724329d508634671e1ae3a026d4519273418e48f9337': (191, 203, 2080, 516, 487),
+    'a192165235c9e37fe584e9c8f051884d39519571064cf35417fb6c44a158b412': (190, 202, 10507, 534, 505),
+    'a1cf71f29bd11079a836da240ebd27598b0c9afa85b3915fc1515c94899ae3a4': (223, 235, 2639, 564, 535),
+    'a21cc4250203343c3f7c916f88497ac210774dd63aca17e1875f9fd3fb7dc9cd': (195, 208, 2462, 536, 506),
+    'a294da0d197914d2ae70e7ecc1b352cdfd5cae8d6335fcd62f86f3668004dbd7': (196, 209, 2666, 538, 508),
+    'a38122f9ee4c67955d200bca0874182c2524b222c101c2480bc324ac23351c3e': (194, 207, 2790, 535, 505),
+    'a4fdf3eee0bf8cc63af2a809c0d01c90c87c926475ef61bb674c9c11ad73fc28': (191, 203, 2399, 516, 487),
+    'a5fb92bb684f252a3c2a1e505f6b243619c7adadb9638e50f945f82f96dfdb54': (196, 209, 2139, 521, 491),
+    'a62db06c23a040a92493f7213a134e1e056cd063453e6efee7f709383846b31f': (195, 209, 2002, 558, 527),
+    'a77bd5000974193e3ee3bb6c8dee4616868740b849a73bcd0289fac5896f99ef': (194, 207, 1047, 532, 502),
+    'a88635d8f054a253a0f974fb9b7ec1a817042f66527a507fa740d1c6ad022176': (194, 207, 3076, 529, 499),
+    'a8f4287c1ceef1e3b1849696451483e3363c7bf42ae3e0bb1e380e5f099f3a86': (191, 203, 13680, 513, 484),
+    'a91a42ccf990c9ccee11faf319cf7f37703a9854d70da25ffdfd6bfa4f5b9d03': (197, 210, 2876, 538, 508),
+    'a972cb77a90121f35d9d205abcccb0356b5b2a05534ee2be60f96caeb60e68a3': (195, 208, 9912, 535, 505),
+    'a98a86663dccb58cfdfb586cefa6396aa3c53c6dd9af5ba3ac171503f564728d': (191, 203, 7688, 516, 487),
+    'a99abc28cdab82346a7ad80d558913af1f4a2551c9b13756f34716c26ad17b2a': (227, 241, 2013, 606, 575),
+    'a9dbce85b1585ea5dc53122f4accc8cbf8627178cfac58e4d6a02372bedfdfe0': (191, 203, 1957, 516, 487),
+    'aa817393248535097c243e2b0a77922ed8faf2e322469172dbffc79661a8bc6f': (194, 207, 17881, 528, 498),
+    'ab8b4fca6099a04236c7dd642d5ad0f8984e20b8af16f37d4070e0ff3d31a065': (194, 207, 2146, 528, 498),
+    'ac5e71ad3b473332135ed2bf225f000c89736580b9f3d975806ccb4c0db6885d': (210, 223, 1892, 551, 521),
+    'acfaed3b0d1bd81c18ef476364840422859dd275c799b3732d107ed4140b6074': (195, 208, 2383, 536, 506),
+    'adaf47a87fb945baf603c4066c270f8eb503add51480668aa5c0bb5ff78183c4': (195, 208, 12008, 540, 510),
+    'ae479b16fd305b2eea2b669c81c6ee7b2321f4c6ff59f9f6f43ce9b1b9d09554': (191, 204, 2467, 532, 502),
+    'ae5e4209baf0810d7abeac6a5691749825458bb14568c064c08c10283a430321': (195, 209, 2276, 539, 509),
+    'af117f6e313e6a0baec6788eab3abcec838680801386437202abdd3a2d98c714': (194, 207, 2350, 587, 557),
+    'af731f47ece9622378e7e10396c1d1ae1773b1c88d04a80917aa67771e3fad38': (197, 210, 13028, 528, 498),
+    'b06d6c99e6e7afbcb17f4765efee8904a2cd32bd143432e0856e5491b95bec37': (205, 217, 2592, 530, 501),
+    'b07a51614c7ec0045d1e062e0bf8d7173fb83f6f40174fae1f9d99f7ec07ce3d': (207, 220, 1958, 551, 520),
+    'b0dd030a9bf073b5eb66c7feecefad822653210537e6d9da19a4c177e3da6f31': (196, 209, 5249, 538, 508),
+    'b11ced01e1deccc5281d5c41e6eab07e99505aca7514c195ed3869afd992a146': (191, 204, 2853, 532, 502),
+    'b11d8a46771cd7d0578074933a2c6c4ee0f7d538f7212c0456eb93bae947d2e0': (191, 203, 2092, 520, 491),
+    'b1d14d27da546b4a8f92c214286547ec55fb5480ddc28aecf9ba13ad5c5d1f20': (223, 235, 2160, 562, 533),
+    'b25e9e699e473086572602ad97cce7a96235dcdea22fd9f7c83f8858fcf82187': (206, 219, 1976, 550, 519),
+    'b323be5e4c7c209336e29a095192c9e440b07a732197a817040004e7636ffd3c': (195, 208, 4699, 536, 506),
+    'b4dfa73b6d7c4bdf74f8993372a3a261875abc8519767a5868b4024f0ce146a6': (196, 209, 2408, 537, 507),
+    'b50e3fb25ce22b7f47c5bf53c21b9889885b2a5fe3d9b987d7b77af2f8228289': (196, 209, 1910, 537, 507),
+    'b55620f5a5083eaf07302637daf94ae7faa8bfb26c4646e68f8420e427be9d1c': (191, 204, 2452, 532, 502),
+    'b5a927ab4e8f7937de922dc9db751fe9b5b20f4f743c39dad205240c53fa328b': (214, 228, 8818, 532, 504),
+    'ba810db516ff2fc181426585652ac288596552125196ca598a945dcfabe7f699': (188, 201, 3261, 529, 499),
+    'ba8b0528f44e756958e0cd8f3f37eb2c6032a3a4c37f4c49c844ae7c7cc6a6fe': (209, 222, 2959, 549, 519),
+    'baadcc3cd71607f68d671399c4f1e33bc7b942305db982416bda80d3db85bab1': (209, 222, 3379, 549, 519),
+    'bba17a715f0aa31445ceef37eb0676c8d367e89b19530f3501bb066ce3e94eae': (196, 209, 2473, 537, 507),
+    'bccc5f974524ad13377ba9ed2eeae287b978ec6513c1b734e0386ec1c16217f7': (191, 203, 10478, 516, 487),
+    'bdd119b9922796abd2d2d115064161faf4c0637fca58743836b37591590f83e6': (191, 204, 1905, 532, 502),
+    'bed1f8fb584fcf5da075a37a972a1898337fa3c924c1648af4a324c00c32b184': (195, 208, 2641, 537, 507),
+    'bed7771a73da4b5729c838fae233b2811147b08c4b42d9a0963ea6a10d0a538d': (196, 209, 10087, 536, 506),
+    'bfad7096c83966a70649268b17065cef54e884eb23381b82f2e53d8e6ee76507': (195, 208, 2656, 540, 510),
+    'c043c72d80292ea359de8de274b7f3252ec4b8a065d9c4b9fe85a7c2e1247bc5': (196, 209, 1935, 538, 508),
+    'c07ce897c0d7a1dea8dd493e0e06c356c16f1d72cd9fe4f2334a4e666b80bd58': (195, 208, 6312, 540, 510),
+    'c0ce7823a97b4be7242d8dc0ea2001cb1553741d2cf56e216ce38715349af428': (190, 202, 11386, 509, 480),
+    'c247522f704ff56d52ddfdc5979969777215601d9f875ae8e14534374c36295b': (194, 207, 2146, 528, 498),
+    'c3d2ead47bc44bc2f0ce93e89730f08b8feb6830c5ce0ce737ff72b461914cdb': (194, 207, 20833, 535, 505),
+    'c3f14a39b1f5380958f805f02670566af17404d14f048fb17b0285f49bd6f029': (223, 235, 2576, 553, 523),
+    'c6193e6ec242775cac07b67746501fcdb299ab762e6a6a622d3282a663298be4': (193, 205, 5842, 518, 489),
+    'c6f12a38af508d669b6ff331d1ba3bd1ba3a4ab139a6fb0b38d2c25c02492464': (191, 203, 3358, 516, 487),
+    'c708f44435d6d42ab67e8e2ad88aa94797d1ed21a2102beb030e5465a8037a88': (197, 210, 11993, 542, 512),
+    'c74878ab74f5d1c42ecd8350842064ea7b4446231b3523019934ae076134563c': (205, 217, 3232, 534, 505),
+    'c8b65b3f055c6a18ba51500ec38b50eeee5496379c9f19af3031339bd85f948c': (195, 208, 3165, 527, 497),
+    'ca6b63271543263bf403f44963634f2f95aeea66b58b52742be4fe5d3a662ed7': (223, 235, 1995, 562, 533),
+    'cb39051822773b72d35e2fedf21478de3c9aae93a498d7558026226bb76d7371': (223, 235, 3301, 566, 537),
+    'cb9e48c74db1748d520606538d979777333c8aa7717a940c1c77e2c446ce8dcf': (191, 204, 2379, 532, 502),
+    'cc64b418b772948c8758c2284e1bd20fd5ff789ad1a6ab50601c48bf99ddeb0e': (195, 208, 2156, 536, 506),
+    'cd82b31438baa793d9e83ee75baa2ac6b96683c6b6881b5457d628d811c3bf28': (193, 206, 3314, 534, 504),
+    'cea603d49287f07365e023f8fc7a64b50295ca3c7c0c315777bab1fee9e42269': (197, 210, 2139, 538, 508),
+    'cf0d2fe9e09a9a3cf7f89036ea0ae634b490c70e6fc7368c17c4630a2895dfe5': (195, 208, 11942, 540, 510),
+    'd02e513c5093edab897d9efd5456234469c67bdb2516351452e7481e1981ba5d': (223, 235, 2814, 562, 533),
+    'd30cc9046a301d03dc552e797d927fd91544625bd1fcb2c968686eae1a848e84': (190, 202, 6003, 512, 483),
+    'd51edd06180c29acb8e9a4e5d1e122dd097ee6fad1489657a562ebf042f4a5a3': (195, 208, 6754, 536, 506),
+    'd5a74859b13f9c5786e1fd1cda0997ebf40bd169c96ba2a321b81e56f7acf4a7': (191, 203, 7215, 516, 487),
+    'd5a7a262ee3d6b868760bd4165136ef4804193c1b6161468a3ae7966d39e33a3': (207, 219, 8781, 508, 481),
+    'd6035bad5d9941337e7a494312882ec8756ef65db7f23b8973e654d622dbc6db': (195, 208, 3290, 540, 510),
+    'd67a81c5743b916806f87c8f2dffd4f265fd4fb00383243f75fc03b8f15a477a': (195, 208, 1917, 537, 507),
+    'd726b3f2b63fc02327d5bbfe22c7e678538bf10a220cd49fea218fb8c3960525': (191, 204, 1919, 532, 502),
+    'd757530af246b2cd2fd016e3a4e6fb2d43639e9474a0748281548fb076b40e2b': (223, 235, 2091, 568, 539),
+    'd763937eecca2691e1a11d8e6abbb85ba92092c4149abbe5f6b8b7824107207f': (197, 210, 7467, 542, 512),
+    'dc917267ad02d29e8342a272982fc1074e9e5ae4d7e58c4f56d14ea8328d2c06': (194, 208, 2021, 557, 526),
+    'dd508bfc263e80ee865a47795ed2816cd5ed9b03ca7635af65809bf4a64d59fc': (192, 204, 2064, 521, 492),
+    'dd6feacbd83e2477944adeea6179b79b36b0a2d43b799861853d88b585a9334f': (196, 209, 3424, 541, 511),
+    'dd985e5a0e50dd430d3dc71323057556c26c10afead9651eb0a036b8dab58a29': (195, 209, 2592, 536, 505),
+    'deeb8267de557bca24bdc05fd93e7f1c4a2b3edac24729a1040641d7ca21320f': (222, 234, 10703, 584, 555),
+    'dfbdaee4df84116179eea97689cf3f69c8dba1b9a923e6d8bb463cf9b72768ed': (188, 201, 3308, 529, 499),
+    'e00670e468f5296065cd24e1e40a2109c93157f76a1f6ce4aa66791e65da43d3': (195, 208, 6358, 536, 506),
+    'e0bef66b1d67cb0f2efe94dba37d17aeb952d58303b08d073dc1b3502b803852': (194, 208, 1990, 557, 526),
+    'e0d5b88d272af0262da3f94d81ddf94d7358cacb0243b4c6e1d257ee97a74162': (196, 209, 2135, 515, 485),
+    'e1d1f5784605ecf628b310e34bf693227342956f578232e9dec22fe5332b230a': (197, 210, 11800, 538, 508),
+    'e4998f89fe4d717500fa618e53089ccd4e914201bb46b3c2bd428629b574e183': (197, 210, 3290, 542, 512),
+    'e521ddb4b80e35d6058b75be308cbc1575b6dd74c93e4eac5a8af602db4ee945': (196, 209, 2157, 537, 507),
+    'e52b3cbb0ff9760e7c22bfebe6ba0d7f06ab050a74094e26e7a525338ebe229e': (191, 204, 9908, 531, 501),
+    'e5cc289cd60291c106512250ec3b023d9bbe1eb58558959d1d924f51a10195bd': (191, 203, 6588, 516, 487),
+    'e69ed8bd1dc903c1ef54969a3ee1ade32e27b23097fb5da2dced02258412c3ce': (196, 209, 1959, 537, 507),
+    'e6c5d458e873acc97daf3fb69f9bb3c15bf32da90182aa1719cdbec0af83c521': (190, 203, 1082, 528, 498),
+    'e7ead31395ef3e66afb49984aa26e29863465d89c727810d5e7dc517d6fe80ab': (194, 207, 17881, 528, 498),
+    'e81579b111c2395922f75c2c60ac34abcf39cc6df0353521a160cacce5676311': (191, 203, 2257, 518, 489),
+    'e863e82d40f3002068517257c1131307737514266f3fd70d34dc1cca51314765': (198, 211, 9340, 544, 514),
+    'e897189f9f598af504ebfc5d1932c88c5738d1076b1589bc92203ed03c0b026e': (191, 203, 2676, 516, 487),
+    'e901aa23be508d6b37a560912371e7f7406e9d8514f35c83325793fb54f33c17': (222, 234, 1989, 559, 529),
+    'e911f50258a925697a1d0ebd62d517902f3aafb558d64a0c603b97af674ce89b': (196, 209, 5522, 537, 507),
+    'e9566159d1a5ab2b10d6d93e55f3eb89653eb69ff869fb807dcd340fcad0a63e': (191, 203, 1601, 516, 487),
+    'eaf1e7d5be9d04e7990d74adb166b04264b20a6b5d7f8e2c02dc25d916cd0176': (196, 210, 2018, 559, 528),
+    'eb0ea4e69575785847b1000d5285c4d486c8729aab001553ec711884379cb51a': (197, 210, 1981, 538, 508),
+    'eb186efadda707bba01238d464dd11907cb60e36a03bf6a5f3f60adae2accd11': (206, 219, 2240, 548, 517),
+    'eb80aef5e4c6345c6e3905e93fe88d74f205270f60ff1891be5a95df6eb92ae6': (248, 262, 8208, 561, 531),
+    'eb976ec0c11a33395d44b98c3a7ee2649b6270490b2da22e089fae7b81fca616': (191, 204, 2458, 532, 502),
+    'ebc530abad8ed0dc7a9240f286846b539cd5cbc9eb414e6f28339ea146e85407': (196, 209, 2112, 538, 508),
+    'ebe5127c168ee0d51de1ad7e26c30e7192fb6394001d2baaac9208ca68e6ef2f': (190, 202, 2251, 515, 485),
+    'ec5af1550387b7f96cf771a6d878a647dc3de912ca7e3d5a02231f63e1e5c36b': (191, 203, 17979, 509, 480),
+    'ed1d8092e1fe7bf50d87b9a4bf11735ecee3bc68a462d21510e3551be53ed9ec': (196, 209, 2661, 541, 511),
+    'f056867889ef5cad1d4c02b9a511fa068cc7403b476f5885f38e9462a0f1e60f': (195, 209, 2556, 536, 505),
+    'f12f7f8b6323d1765a636300abc6161917efb9672b566093f36910b3f80f9995': (191, 205, 2588, 532, 501),
+    'f24db85563c5c210b702fc0690ce94c8dc973d05ea53ecfd1693d93f9c94b649': (206, 219, 2092, 548, 517),
+    'f360e508bda3f58740abad4fde0510af9ccf15dbf2a5517705119f2736684fd4': (223, 235, 2450, 562, 533),
+    'f580acecf61481ae5b0f4be6c51eb38a39572303a9ac35e74d9d9d2f96daa0e1': (196, 209, 10801, 661, 631),
+    'f5e7d9ace3ef8b76faeb33f52dab7d01e72ba1c7b96e04792fe3bfecb62888cc': (197, 210, 2464, 538, 508),
+    'f6d84ecb28471cef476f483c7de86aa2aa6a8241d53e79a023d2dcc8a2c454df': (206, 219, 3340, 547, 516),
+    'f6f19ef0ba62679efbc2eee9b4fd462e8a84f90e3dad5422054f3c22dafb9bc7': (190, 203, 2344, 583, 553),
+    'f7037b2af746d44587c13ccc81bccef0f3855b30d84fa5f1a1389b206f06da54': (191, 204, 3381, 532, 502),
+    'f7da11943b6da4ba84fcd12659c5497fe66e9d9d15abce626db767ec806a40f0': (191, 203, 2060, 515, 486),
+    'f85f150a33d63646561a125d4da8c0bd617b7457c50328ebffa97f9d28f30af5': (194, 207, 5928, 535, 505),
+    'f9d8af202c37b15252b5f53ef151de10153362e6487d2305e69d2ca919d4c897': (195, 208, 6977, 536, 506),
+    'fad98d88f3fac81f1103b0a0d7cce76b212aa1a4d6e878232ed9a31f13d3d905': (188, 201, 17960, 524, 494),
+    'fae72ccedbe584787cf26c062a0457686a3075e41245193816e76d3fec13e4e7': (191, 204, 2266, 532, 502),
+    'fdceb8550ff30bc91b9b977364e516df538672db6c54f6fd03d42513b75db2e0': (197, 210, 2658, 542, 512),
+    'fe8341c82ee3a7a4509f71c4bec23b6843c4ed620c825d8aad2ea52633953655': (195, 208, 1089, 533, 503),
+    'fecefdaca71980e4ef5fbf928c3839e348885f4d23a79dd6b8b63dacff2b12c8': (196, 209, 3096, 531, 501),
+    'fefdb059bc725b02a6e84a5f233d8e69bfc157ca615479d4b497e66abec829a3': (194, 207, 2790, 535, 505),
+}
+PROFILE_TIMERS = {key: fields[:2] for key, fields in PROFILE_MENU.items()}
+
+
+def profile_timer(data, index, root, pages, trigger, eraser):
+    def properties(icon):
+        record = root[95 + 4*(icon//256)]
+        require(index[record][1] == 37 and index[record][5] == 1, 'Expected profile properties')
+        page = pages[record] if record in pages else read_record(data, index[record])
+        offsets = PROPERTIES.unpack_from(page)
+        slot = icon % 256
+        require(offsets[0] == PROPERTIES.size and offsets[-1] <= len(page) and
+                all(x <= y for x, y in zip(offsets, offsets[1:])), 'Invalid profile bounds')
+        return record, page, offsets, page[offsets[slot]:offsets[slot+1]]
+
+    # Recover the exact variable IDs from the original expressions. The
+    # name field is Name in #1 and LL_Name in later editions.
+    _, _, _, erase = properties(eraser)
+    require(erase[:2] == bytes.fromhex('e903') and
+            erase[28:32] == bytes.fromhex('01002d79'), 'Unexpected name counter')
+    counter, name = struct.unpack_from('<H10xH', erase, 10)
+    record, page, offsets, row = properties(trigger)
+    require(row[:10] == bytes.fromhex('f3033e003e0006002c00') and
+            row[22:28] == bytes.fromhex('382000000000') and
+            row[28:48] == bytes.fromhex('08000c00080012000d0009000f00000000000000'),
+            'Unexpected login reminder')
+    timer = struct.unpack_from('<H', row, 16)[0]
+    require(counter and name and timer and len({counter, name, timer}) == 3,
+            'Invalid profile variables')
+
+    # if LL_NameCount <> CharCount(name) then
+    #   LL_NameCount := CharCount(name)
+    #   L01_Logintimer := SystemSeconds + 60
+    # end if
+    # L01_Logintimer < SystemSeconds
+    code = struct.pack('<62H',
+        124, 9, 0, counter, 0, 0, name, 0, 0, 1, 0x792D, timer, 0, 0, 0x2038, 0, 0, 0,
+        8, 6, 8, 12, 14, 18, 13, 12, 15, 0, 18, 17,
+        9, 6, 8, 12, 14, 18, 32, 0, 20, 0,
+        9, 22, 8, 28, 3, 60, 12, 5, 32, 0, 20, 0,
+        8, 22, 8, 28, 13, 9, 15, 0, 0, 0)
+    add = len(code) - 62
+    slot = trigger % 256
+    start = offsets[slot] + 4
+    require(start + 62 <= offsets[slot+1], 'Truncated name reminder')
+    expand = len(page) - offsets[-1] < add
+    require(expand or page[-add:] == bytes(add), 'Nonempty profile tail')
+    target = bytearray(page[:start] + code + page[start+62:(None if expand else -add)])
+    struct.pack_into('<H', target, start-2, len(code))
+    updated = [pos + add if j > slot else pos for j, pos in enumerate(offsets)]
+    require(updated[-1] <= len(target), 'Profile reminder overflow')
+    PROPERTIES.pack_into(target, 0, *updated)
+    pages[record] = target
+    if expand:
+        # Sixteen early English players use the 30-byte full PCRS table
+        # and have at most two spare bytes, so update the expanded length.
+        # No compressed span grows and no subsequent record moves.
+        info = header(data)
+        require(info['flags'] == -7, 'Expected early English table')
+        at = info['table'] + (record - 1)*30
+        require(struct.unpack_from('<I', data, at)[0] == record and
+                struct.unpack_from('<I', data, at+12)[0] == len(page),
+                'Unexpected profile page size')
+        return [(at + 12, struct.pack('<I', len(target)))]
+    return []
+
+
+PRACTICE_HELP = {
+    '7dbc936562311ba61771f5714835ac674f8cf2305d3233d76fb6bcb60a5b1b8c': (6852, 6931),
+    '2dd27d3dae8688066aa0ba1c0ada0d7da0df5cc86b8bc2fd973a95688742c26b': (6874, 6953),
+    '4b0e5e9de740ad22ec59e7673767eb6cbab69cfd5fd24f09db80f2d993650cb0': (5888, 5970),
+    '73aabf3fa82eecab1092fbaddedc010dd910524a8247fce1fe6d214fa0212f14': (6903, 6982),
+    '2ce436a38bdb41f128ab63ca2f0fb9522efe85251b498dda4d6dd69086ceccb0': (6911, 6990),
+    'e901aa23be508d6b37a560912371e7f7406e9d8514f35c83325793fb54f33c17': (6935, 7016),
+    '403b4f3c2d340a9ec52dbcac27b23c801d5bd3c49fcf8e9d60c7f5619f88960f': (6907, 6986),
+}
+
+
+def practice_help(data, index, root, pages, practice, normal):
+    """Enable the existing question-mark handler when the first ball is selectable."""
+    def prop(icon):
+        record = root[94 + 4*(icon//256) + 1]
+        row = index[record]
+        require(row[1] == 37 and row[5] == 1, 'Expected compressed properties')
+        page = pages[record] if record in pages else read_record(data, row)
+        offsets = PROPERTIES.unpack_from(page)
+        pos = icon % 256
+        return record, page, offsets, page[offsets[pos]:offsets[pos+1]]
+
+    # Copy only the expression WithinTheGame := 1 from this release.
+    # The empty Intro_PickAgain_Jump calculation runs just before the
+    # tutorial accepts answers, and after the difficulty has been chosen.
+    record, page, offsets, blank = prop(practice)
+    assign = prop(normal)[3][:36]
+    require(blank == bytes.fromhex('e9030c000c00020000000000000000000000') and
+            assign == bytes.fromhex('e90320002000030000005700000000000900060003000100200000001400000000000000'),
+            'Unexpected Milly tutorial expression')
+    slot = practice % 256
+    delta = len(assign) - 16
+    expand = len(page) - offsets[-1] < delta
+    require(expand or page[-delta:] == bytes(delta), 'Nonempty Milly property tail')
+    target = bytearray(page[:offsets[slot]] + assign + page[offsets[slot]+16:(None if expand else -delta)])
+    PROPERTIES.pack_into(target, 0, *(pos + (delta if j > slot else 0) for j, pos in enumerate(offsets)))
+    pages[record] = target
+    if not expand:
+        return []
+    # Only the uncompressed length field changes. The compressed record
+    # retains its original position, span and following record.
+    info = header(data)
+    full = info['flags'] == -7
+    at = info['table'] + (record - 1) * (30 if full else 10) + (12 if full else 4)
+    require(struct.unpack_from('<I', data, at)[0] == len(page), 'Unexpected tutorial page length')
+    return [(at, struct.pack('<I', len(target)))]
+
+
+
+# Let the tutorial repeat its plate question without counting a wrong answer.
+# (wrong-response, replay-first-icon, normal-board-help)
+TIM_TUTORIAL = {'15db992da3f865d05d2450c0c02a7b9cb2408d258162f0a54785e481d493feac': (1899, 1922, 2222),
+ '2238cc7563d17cf4c869cdc303574f58d31207be14086ef0a0cfbeb2dd0118b8': (1830, 1853, 2147),
+ '5492d10450a7f2a205382bd64e467a215eb27aa8213e06018b320530d0b9507c': (1842, 1865, 2159),
+ '573208af486dd622c4eeca40ea3c0f62fc7f3411d309f1c9af648430ec354b92': (1893, 1916, 2216),
+ '5bb39c226c16053d31d6f97d806b5a328762509b65c73440f4d2ce0f4d7bb0ef': (1842, 1865, 2159),
+ '63affd1800ec1a69e861ce09c339d43687fdb75c39fede45abbb9e063558cd6f': (1875, 1898, 2209),
+ '791e53067b78d4d4da0f9ff4ec2b145549b1ea099e9c98dd32149ec1fb3f7cfd': (1899, 1922, 2222),
+ '91db161a1d1c38872376695c3401029b5d2c7fd9ff353b21699ac3e5590ced59': (1890, 1913, 2213),
+ '9653f53801892e3c7dc831d3586f75b5a8363ebd2bf0b51786d9f65061f52a80': (1879, 1902, 2202)}
+
+def tutorial(data,index,root,pages,wrong,question,help_icon):
+    # The first board is a tutorial. Reuse its existing 0190, 0310, 0500
+    # narration as on the Russian disc and the normal board's Help bounds.
+    # Use the final vacant icon. In Portuguese an early spare allows
+    # the modified directory to fit within the original compressed span.
+    target = 6 if wrong == 1893 else root[0] - 1
+    def icon_row(ident,kind=0):
+        record = root[94 + 4*(ident//256) + kind]
+        row = index[record]
+        require(row[1] == 36+kind and row[5] == 1, 'Expected tutorial page')
+        b = pages.get(record)
+        if b is None: b = bytearray(read_record(data, row))
+        ix = (DIRECTORY, PROPERTIES)[kind].unpack_from(b)
+        s,e = ix[ident%256:ident%256+2]
+        return record,b,s,e
+    src,page,s,e = icon_row(help_icon)
+    control = page[s:e]
+    require(len(control)==22 and control[3]==0x63 and control[10]==0x40 and
+            struct.unpack_from('<4h',control,11)==(60,423,117,477),'Unexpected question mark',help_icon)
+    rid,b,t,u = icon_row(wrong)
+    require(u-t==22 and b[t+3]==0x63 and struct.unpack_from('<3H',b,t+4)==(wrong-2,0,wrong+4),'Unexpected tutorial',wrong)
+    rec,p,i,j = icon_row(question)
+    require(struct.unpack_from('<H',p,i+4)[0]==wrong,'Expected replay',question)
+    require(struct.unpack_from('<4h',b,t+11)==(-1,0,641,420),'Unexpected wrong-answer bounds')
+    struct.pack_into('<H',b,t+6,target)
+    pages[rid] = b
+    struct.pack_into('<3H',control,4,wrong-2,0,question)
+    rec,p,i,j = icon_row(target,1)
+    require(p[i:j]==bytes(2),'Expected vacant property slot')
+    rec,p,i,j = icon_row(target)
+    require(p[i:j]==bytes(10) and j<=len(p),'Expected vacant icon')
+    new_end = i + len(control)
+    original_size = len(p)
+    offsets = DIRECTORY.unpack_from(p)
+    if target==6:
+        require(p[DIRECTORY.size:offsets[7]].endswith(bytes(30)), 'Early icon slot is not vacant')
+        p[i:j] = control
+        DIRECTORY.pack_into(p,0,*(pos + (12 if k > target else 0)for k,pos in enumerate(offsets)))
+    else:
+        require(not any(p[j:]),'Unexpected directory tail')
+        p[i:new_end] = control
+        struct.pack_into('<H',p,DIRECTORY.size-2,new_end)
+    pages[rec] = p
+    if len(p)==original_size: return []
+    info = header(data)
+    at = info['table'] + ((rec-1)*30+12 if info['flags']==-7 else (rec-1)*10+4)
+    require(struct.unpack_from('<I',data,at)[0]==original_size,'Unexpected page size')
+    return [(at,struct.pack('<I',len(p)))]
+
+
+# Reserve a free icon for a no-wait response. All artwork, title bytes,
+# hotspot, voice object and the complete calculation come from this same
+# program's first Help button and the original timed 0180 instruction.
+BANANA_HELP={
+ 'fae72ccedbe584787cf26c062a0457686a3075e41245193816e76d3fec13e4e7':(11567,11521,11555),
+ '7594bd6f56780897755c734acbe6015d9d8e3030e26d31cea57684b5d8f62571':(11577,11531,11565),
+ '136b0be9a6f3fa90c794fd8a539f962f7b9c5d0711a34c765d0de55986b4da61':(11485,11438,11473),
+ '04a4bf7e3f92a30604a3291f1e29a580ae4256ac52a22039f7de565e14e02055':(11800,11753,11788),
+ '3cfb6a062013747ff4f5f44b5a85339f39077b5a9da743ebcdcac8a073608201':(9035,8991,9022),
+}
+BALL_HELP = {
+    'f7da11943b6da4ba84fcd12659c5497fe66e9d9d15abce626db767ec806a40f0': (7137, 7212, 7151),
+    '740f7b186bae9d28258014a49288deb8786f5cb714db6f987af6a6613915a280': (15564, 15639, 15578),
+    'f6d84ecb28471cef476f483c7de86aa2aa6a8241d53e79a023d2dcc8a2c454df': (11313, 11388, 11327),
+    'cd82b31438baa793d9e83ee75baa2ac6b96683c6b6881b5457d628d811c3bf28': (15301, 15376, 15315),
+    'dfbdaee4df84116179eea97689cf3f69c8dba1b9a923e6d8bb463cf9b72768ed': (15559, 15634, 15573),
+}
+
+
+def timed_help(data,index,root,pages,catch,help_icon,voice,ball=False):
+    def icon_row(ident,kind=0):
+        record = root[94 + 4*(ident//256) + kind]
+        row = index[record]
+        require(row[1] == 36+kind and row[5] == 1, 'Expected timed activity page')
+        b = pages.get(record)
+        if b is None: b = bytearray(read_record(data, row))
+        ix = (DIRECTORY, PROPERTIES)[kind].unpack_from(b)
+        s,e = ix[ident%256:ident%256+2]
+        return record,b,s,e
+    def icon(ident,kind=0):
+        _,p,a,b=icon_row(ident,kind)
+        return p[a:b]
+    control=icon(help_icon)
+    src=icon(voice)
+    props=icon(voice,1)
+    require(len(control)==22 and control[3]==0x63 and control[10]==0x40,'Expected Help control')
+    require(src[2:4]==b'\x10\x61' and struct.unpack_from('<H',props)[0]==1001,'Expected instruction calculation')
+    rec,b,s,e=icon_row(catch)
+    parent = catch - (4 if ball else 8)
+    following = 0 if ball else catch+1
+    if ball:
+        # The idle reminder says to click the bottom of the ball. Make
+        # that same line available without freezing a ball in flight.
+        require(e-s==12 and b[s+3]==0x68 and struct.unpack_from('<3H',b,s+4)==(parent,0,voice),'Expected ball timer')
+    else:
+        require(e-s==22 and b[s+3]==0x63 and struct.unpack_from('<3H',b,s+4)==(parent,following,0),'Expected banana catch')
+    # Preserve both the entire background catch and the idle reminder.
+    target=6 if catch in (11485,11800) else root[0]-1
+    struct.pack_into('<H',b,s+6,target)
+    pages[rec]=b
+    if target==6:
+        # Some runtime versions suppress the title on built-in slot 6.
+        # Reuse the now detached 0180 from the former second-visit branch.
+        old=help_icon+1
+        require(icon(help_icon-1)[8:10]==bytes(2),'Expected detached second-visit branch')
+        require(icon(old)[:4]==src[:4] and icon(old)[6:8]==bytes(2),'Expected second 0180')
+        h,head,k,l=icon_row(old)
+        struct.pack_into('<3H',head,k+4,target,0,0)
+        pages[h]=head
+        p,prop,k,l=icon_row(old,1)
+        require(l-k==len(props) and prop[k:k+6]==props[:6],'Wrong audio expression')
+        prop[k:l]=props
+        pages[p]=prop
+        struct.pack_into('<3H',control,4,parent,following,old)
+    else:
+        control[:3]=src[:3]
+        struct.pack_into('<3H',control,4,parent,following,0)
+    updates=[]
+    for kind,body in enumerate((control,) if target==6 else (control,props)):
+        rec,page,i,j=icon_row(target,kind)
+        require(page[i:j]==bytes(2 if kind else 10),'Expected free instruction slot')
+        layout=(DIRECTORY,PROPERTIES)[kind]
+        slots=layout.unpack_from(page)
+        delta=len(body)-(j-i)
+        grow=max(0,slots[-1]+delta-len(page))
+        size=len(page)
+        require(not any(page[slots[-1]:]),'Active instruction tail')
+        page[i:j]=body
+        del page[size+grow:]
+        layout.pack_into(page,0,*(start+(delta if k>target%256 else 0)for k,start in enumerate(slots)))
+        pages[rec]=page
+        if grow:
+            info=header(data)
+            at=info['table']+((rec-1)*30+12 if info['flags']==-7 else (rec-1)*10+4)
+            require(struct.unpack_from('<I',data,at)[0]==size,'Malformed instruction table')
+            updates.append((at,struct.pack('<I',len(page))))
+    return updates
+
+
+# Issue 1 alone lets the door open its own modal again, even while the
+# closing credits are on screen. Append the same "and not Within(Quit LL)"
+# condition used by the rest of the series. Keep the four prior conditions.
+QUIT_GUARDS = {
+    '2fa45e13ea1a93118c18d5206c7fa08164f706464e2156a57ce6148ea6a427f5': 865,
+    '301c9a726a3e8de19d3c26a4243f0f945e381cb010dccfed4701aad4133e651c': 865,
+    '317e5b70d637c9e7fa36d7e50b81adb58189d4703e282c4c3868fe49a3d6b6d9': 876,
+    '3384f6d4668e9cb2503cb2659e678aaa8ae4c87600f5e4a650e1ada85a18f66d': 867,
+    '3ab893875d7c9f3dd1748c57ec33e1b59768927326e8103eff49bc8d5b37f2da': 861,
+    '4c4550366a811e535e96aaca9abb72bb7b8d47134edb5be7a11917641114eace': 863,
+    '6a810bf47ec613101c1a2856b1a226f13352b810a31362a4258a15c5ed3117f6': 827,
+    '7cd6173b03bbe5b8b4e8ad70a18f119a2c66b5ca5ef837d2c78d253bedeffc3b': 817,
+    '91d805d1336532dee2d0087e01361c9693e940a10943fe25f5989d4a40579fa5': 817,
+    'eb80aef5e4c6345c6e3905e93fe88d74f205270f60ff1891be5a95df6eb92ae6': 914,
+}
+
+
+def guard_exit(data, index, root, pages, button):
+    record = root[95 + 4*(button//256)]
+    row = index[record]
+    require(row[1] == 37 and row[5] == 1, 'Expected exit property page')
+    page = pages.get(record)
+    if page is None:
+        page = bytearray(read_record(data, row))
+    slots = PROPERTIES.unpack_from(page)
+    pos, end = slots[button%256:button%256 + 2]
+    fields = struct.unpack_from('<42H', page, pos)
+    require(end - pos >= 84 and fields[:16] ==
+            (1008, 80, 80, 8, 0, 8304, 0, button-1, 8304, 0, button-2, 8360, 0, 0, 8304, 0)
+            and fields[17:] == (0, 8, 6, 11, 15, 16, 5, 8, 12, 11, 15, 16, 8,
+                                8, 18, 11, 15, 16, 11, 8, 24, 11, 15, 0, 0),
+            'Unexpected exit predicate')
+    predicate = struct.pack('<50H', 1008, 96, 96, 9, 0, *fields[5:17],
+                            8304, 0, button, *fields[18:40], 16, 14, 8, 30, 11, 15, 0, 0)
+    size = len(page)
+    require(not any(page[max(size-16, slots[-1]):]), 'Active exit page tail')
+    page[pos:pos+84] = predicate
+    del page[max(size, slots[-1]+16):]
+    PROPERTIES.pack_into(page, 0, *(n + (16 if k > button%256 else 0)
+                                    for k, n in enumerate(slots)))
+    pages[record] = page
+    if len(page) == size:
+        return []
+    info = header(data)
+    at = info['table'] + ((record-1)*30+12 if info['flags']==-7 else (record-1)*10+4)
+    require(struct.unpack_from('<I',data,at)[0] == size, 'Unexpected exit page size')
+    return [(at, struct.pack('<I',len(page)))]
+
+
+# The Italian game resets F35_Time after the spoken 0180 instructions.
+# Use its timing in the other four players. Copy this release's own
+# assignment onto the old two-second pause detached by banana_return.
+def banana_reset(data,index,root,pages,catch,help_icon,voice):
+    if catch==9035:
+        return
+    arrows=catch-8
+    assign=arrows+12
+    target=help_icon+2
+    def icon_row(ident,kind=0):
+        record=root[94+4*(ident//256)+kind]
+        p=pages.get(record,bytearray(read_record(data,index[record])))
+        slots=(DIRECTORY,PROPERTIES)[kind].unpack_from(p)
+        i,j=slots[ident%256:ident%256+2]
+        return record,p,i,j
+    _,b,i,j=icon_row(help_icon-1)
+    require(b[i+8:i+10]==bytes(2),'Expected detached second-visit branch')
+    h,b,i,j=icon_row(voice)
+    require(b[i+2:i+4]==b'\x10\x61' and struct.unpack_from('<H',b,i+6)[0]==arrows,'Expected 0180 predecessor')
+    struct.pack_into('<H',b,i+6,target)
+    parent=struct.unpack_from('<H',b,i+4)[0]
+    pages[h]=b
+    h,b,i,j=icon_row(target)
+    require(j-i==12 and b[i+2:i+4]==b'\x00\x70' and struct.unpack_from('<H',b,i+4)[0]==target-1,'Expected two-second pause')
+    b[i+2:i+4]=b'\x10\x61'
+    struct.pack_into('<3H',b,i+4,parent,arrows,0)
+    pages[h]=b
+    _,p,s,e=icon_row(assign,1)
+    expr=p[s:e]
+    require(expr==bytes.fromhex('e9032c002c0006000000ea060000000038200000000038200000000009000600080012002000000014000000000000000000'),'Expected F35 clock')
+    n,p,i,j=icon_row(target,1)
+    require(p[i:j]==bytes.fromhex('ef031c001c0005000000bd2000000000bd2000000000000008000c00000000000000'),'Expected abandoned pause')
+    delta=len(expr)-(j-i)
+    slots=PROPERTIES.unpack_from(p)
+    require(slots[-1]+delta<=len(p) and not any(p[-delta:]),'Expected F35 property space')
+    p[i:j]=expr
+    del p[-delta:]
+    PROPERTIES.pack_into(p,0,*(start+(delta if t>target%256 else 0)for t,start in enumerate(slots)))
+    pages[n]=p
+
+
+def overlay(digest, edits):
+    data = (OBJECTS/digest[:2]/digest).read_bytes()
+    require(hashlib.sha256(data).hexdigest() == digest, 'Unexpected player')
+    index = {r[0]:r for r in directory(data, header(data))}
+    root = ROOT_FIELDS.unpack(read_record(data, index[1]))
+    pages = {}
+    if digest == SUE_PT_26:
+        pages[4766] = worksheet_preview(data, index)
+    edits = list(edits) + list(award_guards(data, index, root, AWARD_GUARDS.get(digest, [])))
+    for ident, kind, offset, before, after in edits:
+        record = root[94 + 4*(ident//256) + kind]
+        row = index[record]
+        require(row[1] == 36+kind and row[5] == 1, 'Unexpected page type')
+        page = pages.setdefault(record, bytearray(read_record(data, row)))
+        idx = (DIRECTORY, PROPERTIES)[kind].unpack_from(page)
+        pos = idx[ident%256] + offset
+        fmt = struct.Struct('<' + 'h'*len(before))
+        require(pos + fmt.size <= idx[ident%256 + 1] and fmt.unpack_from(page,pos) == before,
+                'Unexpected original field', ident)
+        fmt.pack_into(page, pos, *after)
+    lines = ['  ' + json.dumps(digest) + ': [']
+    if digest in PROFILE_W:
+        at, patch = profile_w(data, index, pages, *PROFILE_W[digest])
+        lines.append('    [%d, "%s"],' % (at, base64.b64encode(patch).decode()))
+    if digest in PRACTICE_HELP:
+        for at, patch in practice_help(data, index, root, pages, *PRACTICE_HELP[digest]):
+            lines.append('    [%d, "%s"],' % (at, base64.b64encode(patch).decode()))
+    if digest in TIM_TUTORIAL:
+        for at, patch in tutorial(data, index, root, pages, *TIM_TUTORIAL[digest]):
+            lines.append('    [%d, "%s"],' % (at, base64.b64encode(patch).decode()))
+    if digest in PROFILE_TIMERS:
+        for at, patch in profile_timer(data, index, root, pages, *PROFILE_TIMERS[digest]):
+            lines.append('    [%d, "%s"],' % (at, base64.b64encode(patch).decode()))
+    if digest in BANANA_HELP:
+        for at, patch in timed_help(data, index, root, pages, *BANANA_HELP[digest]):
+            lines.append('    [%d, "%s"],' % (at, base64.b64encode(patch).decode()))
+        banana_reset(data, index, root, pages, *BANANA_HELP[digest])
+    if digest in BALL_HELP:
+        for at, patch in timed_help(data, index, root, pages, *BALL_HELP[digest], ball=True):
+            lines.append('    [%d, "%s"],' % (at, base64.b64encode(patch).decode()))
+    if digest in QUIT_GUARDS:
+        for at, patch in guard_exit(data, index, root, pages, QUIT_GUARDS[digest]):
+            lines.append('    [%d, "%s"],' % (at, base64.b64encode(patch).decode()))
+    for record, page in sorted(pages.items()):
+        row = index[record]
+        packed = pack_exact(page, row[3])
+        require(zlib.decompress(packed) == page, 'Page mismatch')
+        print(record, row[2], len(packed), hashlib.sha256(packed).hexdigest())
+        lines.append('    [%d, "%s"],' % (row[2], base64.b64encode(packed).decode()))
+    lines.append('  ],')
+    return lines
+
+
+# Sue's issue 52 hint looks up the letter to highlight after a second
+# mistake. Keys absent from the table leave the player waiting indefinitely.
+# Replace predicates for letters that never occur in the local clue set.
+# Each replacement includes both its comparison and the keyboard location.
+# g to f
+# At 1024 x 768 the old print origin drops the top and left of the
+# cipher, adds toolbar pixels and leaves a black band. Capture from the
+# stage origin and center on paper as in the other editions.
+ISSUE_52_RU = '00a9863a16da89b13cc259ef21f4246d7baf5726446868fa5a98462f87075e89'
+ISSUE_52_RU_EDITS = [
+    (10072, 1, 234, (25,), (156,)),
+    (10072, 1, 266, (60,), (188,)),
+    (10072, 1, 302, (1,), (0,)),
+]
+
+
+ISSUE_52_PT = '4b37dede248764a952c61306e33e3f41892db6d1b2bd10555afd1a8d71234393'
+ISSUE_52_PT_EDITS = [
+    (12077, 1, 22, (103,), (102,)),
+    (12077, 1, 66, (26386,), (26130,)),
+    (12077, 1, 126, (319,), (285,)),
+    (12077, 1, 142, (55,), (60,)),
+    # Start at y=0, keeping the complete cipher and excluding the toolbar.
+    (9626, 1, 142, (210,), (240,)),
+]
+
+# y to t and v to b, shared by both Dutch releases
+ISSUE_52_NL = '8b3b7a766af5f51244bb8b14c8ed9b1b974428b517d7e2bd8afc4f4e614fecfc'
+ISSUE_52_NL_EDITS = [
+    (7651, 1, 22, (121,), (116,)),
+    (7651, 1, 66, (30994,), (29714,)),
+    (7651, 1, 126, (521,), (323,)),
+    (7651, 1, 142, (125,), (124,)),
+    (7654, 1, 22, (118,), (98,)),
+    (7654, 1, 66, (30226,), (25106,)),
+    (7654, 1, 126, (402,), (138,)),
+    (7654, 1, 142, (125,), (60,)),
+    # Start at y=0, keeping the complete cipher and excluding the toolbar.
+    (5193, 1, 142, (210,), (240,)),
+]
+
+# θ, σ, τ, y, z to κ, ρ, υ, λ, δ
+ISSUE_52_EL = '4e5ac685fb2af1e5c3985c505ff61bf116ab9331a6c7c9feda49c33dc503ee63'
+ISSUE_52_EL_EDITS = [
+    (12364, 1, 22, (200,), (202,)),
+    (12364, 1, 66, (-14308,), (-13796,)),
+    (12364, 1, 126, (365,), (432,)),
+    (12364, 1, 142, (55,), (60,)),
+    (12369, 1, 10, (180,), (2587,)),
+    (12369, 1, 22, (121,), (203,)),
+    (12369, 1, 36, (2,), (22,)),
+    (12369, 1, 66, (30994,), (-13540,)),
+    (12369, 1, 68, (18,), (28,)),
+    (12369, 1, 126, (521,), (468,)),
+    (12369, 1, 142, (125,), (61,)),
+    (12371, 1, 22, (212,), (213,)),
+    (12371, 1, 66, (-11236,), (-10980,)),
+    (12371, 1, 126, (274,), (323,)),
+    (12371, 1, 142, (125,), (124,)),
+    (12374, 1, 22, (211,), (209,)),
+    (12374, 1, 66, (-11492,), (-12004,)),
+    (12374, 1, 126, (236,), (200,)),
+    (12374, 1, 142, (125,), (124,)),
+    (12377, 1, 10, (180,), (2587,)),
+    (12377, 1, 22, (122,), (196,)),
+    (12377, 1, 36, (2,), (22,)),
+    (12377, 1, 66, (31250,), (-15332,)),
+    (12377, 1, 68, (18,), (28,)),
+    (12377, 1, 126, (556,), (212,)),
+    (12377, 1, 142, (125,), (59,)),
+    # Start at y=0, keeping the complete cipher and excluding the toolbar.
+    (9916, 1, 142, (210,), (240,)),
+]
+
+
+# Milly 47 offers 15 sentences on Easy and 23 on Hard. The Italian
+# edition already honors both counts. In the other editions, after 15
+# Easy questions the rejection loop can never choose a fresh sentence.
+ISSUE_47_KEYS = {
+    '94310ebbedfce3edfe388b951c55cb528c15829982f33029443a50106987fedf': 3079,
+    '64e6b2c7c6ca503d756f1f4ccfd7a739da74c4c2e41f649aba0b74e1057d78a2': 7494,
+    'd51edd06180c29acb8e9a4e5d1e122dd097ee6fad1489657a562ebf042f4a5a3': 3083,
+    'e69ed8bd1dc903c1ef54969a3ee1ade32e27b23097fb5da2dced02258412c3ce': 7275,
+}
+
+
+def sentence_limit(icon):
+    # The next decision assigns Answer1 on all eight paths, before use.
+    # Reuse the four instructions clearing it for the level-specific
+    # limit. All subsequent branch destinations and fields stay in place.
+    reference = (9, 6, 3, 0, 32, 0, 20, 0)
+    assignments = tuple(word for offset in range(12, 48, 6)
+                        for word in (9, offset, 25 if offset in (24, 30, 36) else 3,
+                                     0, 32, 0, 20, 0))
+    list_count = (8, 54, 14, 60)
+    before = reference + assignments + list_count + (3, 23, 13, 7)
+    # ListCount(M47_Sentences) >= M47_Level * 8 + 7
+    # Also handle changing from Hard to Easy with more than 15 used.
+    after = assignments + list_count + (8, 94, 3, 8, 12, 3, 3, 7, 12, 5, 13, 11)
+    return [(icon, 1, 200, before, after)]
+
+
+# These six-slot readers stop at row 15, used for issues 49 through 52.
+# Read the current puzzle row instead. The host retains all other rows
+# when the game writes its own progress back to the same player.
+# Values are the first reader, first short writer (if any), and current
+# puzzle variable in the original Authorware dictionary.
+LATE_READERS = {
+    '39fd0fd9443e880dbbe8750b4add92183f901a71317aee952d2fd2baf11d4ddb': (615, 11624, 2683),
+    '456949514b5e5c64afc684b860de1221d8f8ea52219c92c64dea65c51d696b65': (616, 11283, 2683),
+    'f85f150a33d63646561a125d4da8c0bd617b7457c50328ebffa97f9d28f30af5': (614, None, 3089),
+    '5806e3ba1c099cce4727781ab3b6be55a349d53d868aec1b3f03d618fe135cf1': (615, None, 3089),
+}
+
+
+def late_puzzle(reader, writer, variable):
+    line = 16 if writer else 17
+    for i in range(6):
+        yield reader+i, 1, 346, (42,), (variable,)
+        yield reader+i, 1, 828, (3, 15, 3, 15), (3, line, 3, line)
+        if writer:
+            # The Dutch and Portuguese issue 54 writers only have 15
+            # rows. saves.js promotes this puzzle row to slot 16.
+            yield writer+i, 1, 386, (42,), (variable,)
+
+
+
+# Issue 37. Clear the fixed "1" accelerator. Each answer consumes the
+# current key by posting the neutral "0", which no generated answer uses.
+# This lets a repeated key work even when two boards have the same answer.
+# Issue 56. Subtract the prior digit's length before a drop and count the
+# filled slot once after updating its icon. Replacing a digit cannot submit
+# a board while another slot is still empty. All bytecode headers survive.
+TIM_FIELDS = {
+    'a06732f74efb65196c41724329d508634671e1ae3a026d4519273418e48f9337': [(2896, 0), (2904, 1), (2906, 2), (2908, 3)],
+    '2a7c0e41458a1b77405d71e64ca6731d0323b743162118bfd072ffca3cc31d05': [(6283, 0), (6291, 1), (6293, 2), (6295, 3)],
+    '92496d298d8f480f144f9131c0630fdf3a8a3bfce9ce4f324f6e0ee3281e6320': [(6279, 0), (6287, 1), (6289, 2), (6291, 3)],
+    '42b1dc8ef4967700e2d75b1ff2f5dc932ac3be786c6a8542436f55a257176407': [(6339, 0), (6347, 1), (6349, 2), (6351, 3)],
+    'cc64b418b772948c8758c2284e1bd20fd5ff789ad1a6ab50601c48bf99ddeb0e': [(6283, 0), (6291, 1), (6293, 2), (6295, 3)],
+    '18c7533bad36833e68cacb39fd9257284d79d32776a77422fd37fe93f4c382db': [(6003, 0), (6011, 1), (6013, 2), (6015, 3)],
+    '7156e0caad2e232e44dda79e40611e4c6e28b1e5a3148ad5bb7ba61d149859c1': [(1846, 4), (1844, 5), (1852, 6), (1850, 7), (1858, 8), (1856, 9)],
+    'b323be5e4c7c209336e29a095192c9e440b07a732197a817040004e7636ffd3c': [(1822, 4), (1820, 5), (1828, 6), (1826, 7), (1833, 8), (1831, 9)],
+    '69e3ceaa6b6ca0f1455608d18df917ccd572e4b50f142fb056e7fa26fd994386': [(1822, 4), (1820, 5), (1828, 6), (1826, 7), (1833, 8), (1831, 9)],
+    '0916a1590c5e75a04c8d8f9c8a0af8ed85945c43c395d904974e13a34381b7bd': [(1832, 4), (1830, 5), (1838, 6), (1836, 7), (1843, 8), (1841, 9)],
+}
+TIM_WORDS = [
+    (62,
+        (49,),
+        (0,),
+    ),
+    (6,
+        (14, 0, 1844, 0, 0, 65, 0, 0, 1840, 0, 0, 1843, 0, 0, 1844, 0, 0, 1845, 0, 0, 70, 0, 0,
+         1845, 0, 0, 0, 9, 6, 3, 0, 32, 0, 20, 0, 8, 18, 8, 24, 13, 7, 15, 0, 18, 13, 9, 30, 3,
+         1, 32, 0, 19, 18, 9, 36, 8, 48, 3, 1, 12, 5, 32, 0, 20, 0, 0, 0),
+        (10, 0, 1844, 0, 0, 1, 31055, 0, 1840, 0, 0, 1843, 0, 0, 1845, 0, 0, 48, 0, 9, 6, 3, 0,
+         32, 0, 20, 0, 8, 18, 8, 24, 13, 7, 15, 0, 18, 13, 9, 6, 3, 1, 32, 0, 19, 18, 9, 30, 8,
+         30, 3, 1, 12, 5, 32, 0, 20, 0, 2, 36, 14, 12, 20, 0, 0, 0, 0, 0),
+    ),
+    (6,
+        (14, 0, 1844, 0, 0, 66, 0, 0, 1841, 0, 0, 1843, 0, 0, 1844, 0, 0, 1845, 0, 0, 70, 0, 0,
+         1845, 0, 0, 0, 9, 6, 3, 0, 32, 0, 20, 0, 8, 18, 8, 24, 13, 7, 15, 0, 18, 13, 9, 30, 3,
+         1, 32, 0, 19, 18, 9, 36, 8, 48, 3, 1, 12, 5, 32, 0, 20, 0, 0, 0),
+        (10, 0, 1844, 0, 0, 1, 31055, 0, 1841, 0, 0, 1843, 0, 0, 1845, 0, 0, 48, 0, 9, 6, 3, 0,
+         32, 0, 20, 0, 8, 18, 8, 24, 13, 7, 15, 0, 18, 13, 9, 6, 3, 1, 32, 0, 19, 18, 9, 30, 8,
+         30, 3, 1, 12, 5, 32, 0, 20, 0, 2, 36, 14, 12, 20, 0, 0, 0, 0, 0),
+    ),
+    (6,
+        (14, 0, 1844, 0, 0, 67, 0, 0, 1842, 0, 0, 1843, 0, 0, 1844, 0, 0, 1845, 0, 0, 70, 0, 0,
+         1845, 0, 0, 0, 9, 6, 3, 0, 32, 0, 20, 0, 8, 18, 8, 24, 13, 7, 15, 0, 18, 13, 9, 30, 3,
+         1, 32, 0, 19, 18, 9, 36, 8, 48, 3, 1, 12, 5, 32, 0, 20, 0, 0, 0),
+        (10, 0, 1844, 0, 0, 1, 31055, 0, 1842, 0, 0, 1843, 0, 0, 1845, 0, 0, 48, 0, 9, 6, 3, 0,
+         32, 0, 20, 0, 8, 18, 8, 24, 13, 7, 15, 0, 18, 13, 9, 6, 3, 1, 32, 0, 19, 18, 9, 30, 8,
+         30, 3, 1, 12, 5, 32, 0, 20, 0, 2, 36, 14, 12, 20, 0, 0, 0, 0, 0),
+    ),
+    (6,
+        (23, 0, 3095, 0, 0, 13652, 24374, 29252, 26465, 24935, 27746, 17765, 26471, 4864, 12,
+         0, 5888, 12, 0, -17408, 288, 0, 5888, 12, 0, -17408, 288, 0, 256, -29696, 6009, 12, 0,
+         -17408, 288, 0, 5888, 12, 0, -17408, 288, 0, 256, -26880, 121, 9, 6, 2, 12, 8, 29, 12,
+         35, 32, 0, 20, 0, 8, 47, 21, 53, 14, 59, 20, 0, 8, 75, 21, 81, 14, 87, 20, 0, 0, 0),
+        (17, 0, 3095, 0, 0, 13652, 24374, 29252, 26465, 24935, 27746, 17765, 26471, 4864, 12,
+         0, -17408, 288, 0, 256, -29696, 377, -26880, 3449, 12, 0, 0, 0, 0, 0, 0, 0, 0, 9, 6,
+         2, 12, 8, 29, 12, 35, 32, 0, 20, 0, 8, 6, 21, 35, 14, 41, 20, 0, 8, 6, 21, 35, 14, 45,
+         20, 0, 9, 49, 8, 49, 3, 1, 12, 5, 32, 0, 20, 0, 0, 0),
+    ),
+    (16,
+        (3085, 0, 0, 3085, 0, 0, 9, 6, 8, 18, 3, 1, 12, 5, 32, 0, 20, 0, 0, 0),
+        (3091, 0, 0, 1, 31021, 0, 9, 6, 8, 6, 8, 12, 14, 18, 12, 6, 32, 0, 0, 0),
+    ),
+    (6,
+        (23, 0, 3095, 0, 0, 13652, 24374, 29252, 26465, 24935, 27746, 17765, 26471, 5120, 12,
+         0, 5888, 12, 0, -17408, 288, 0, 5888, 12, 0, -17408, 288, 0, 256, -29696, 6009, 12, 0,
+         -17408, 288, 0, 5888, 12, 0, -17408, 288, 0, 256, -26880, 121, 9, 6, 2, 12, 8, 29, 12,
+         35, 32, 0, 20, 0, 8, 47, 21, 53, 14, 59, 20, 0, 8, 75, 21, 81, 14, 87, 20, 0, 0, 0),
+        (17, 0, 3095, 0, 0, 13652, 24374, 29252, 26465, 24935, 27746, 17765, 26471, 5120, 12,
+         0, -17408, 288, 0, 256, -29696, 377, -26880, 3449, 12, 0, 0, 0, 0, 0, 0, 0, 0, 9, 6,
+         2, 12, 8, 29, 12, 35, 32, 0, 20, 0, 8, 6, 21, 35, 14, 41, 20, 0, 8, 6, 21, 35, 14, 45,
+         20, 0, 9, 49, 8, 49, 3, 1, 12, 5, 32, 0, 20, 0, 0, 0),
+    ),
+    (16,
+        (3085, 0, 0, 3085, 0, 0, 9, 6, 8, 18, 3, 1, 12, 5, 32, 0, 20, 0, 0, 0),
+        (3092, 0, 0, 1, 31021, 0, 9, 6, 8, 6, 8, 12, 14, 18, 12, 6, 32, 0, 0, 0),
+    ),
+    (6,
+        (23, 0, 3095, 0, 0, 13652, 24374, 29252, 26465, 24935, 27746, 17765, 26471, 5376, 12,
+         0, 31744, 0, 0, -17408, 288, 0, 5888, 12, 0, -17408, 288, 0, 256, -29696, 31865, 0, 0,
+         -17408, 288, 0, 5888, 12, 0, -17408, 288, 0, 256, -26880, 121, 9, 6, 2, 12, 8, 29, 12,
+         35, 32, 0, 20, 0, 8, 47, 21, 53, 14, 59, 20, 0, 8, 75, 21, 81, 14, 87, 20, 0, 0, 0),
+        (17, 0, 3095, 0, 0, 13652, 24374, 29252, 26465, 24935, 27746, 17765, 26471, 5376, 12,
+         0, -17408, 288, 0, 256, -29696, 377, -26880, 3449, 12, 0, 0, 0, 0, 0, 0, 0, 0, 9, 6,
+         2, 12, 8, 29, 12, 35, 32, 0, 20, 0, 8, 6, 21, 35, 14, 41, 20, 0, 8, 6, 21, 35, 14, 45,
+         20, 0, 9, 49, 8, 49, 3, 1, 12, 5, 32, 0, 20, 0, 0, 0),
+    ),
+    (16,
+        (113, 0, 0, 3085, 0, 0, 9, 6, 8, 18, 3, 1, 12, 5, 32, 0, 20, 0, 0, 0),
+        (3093, 0, 0, 1, 31021, 0, 9, 6, 8, 6, 8, 12, 14, 18, 12, 6, 32, 0, 0, 0),
+    ),
+]
+
+
+def tim_fields(ids):
+    for ident, key in ids:
+        offset, before, after = TIM_WORDS[key]
+        yield ident, 1, offset, before, after
+
+
+# The Russian issue 24 certificate extends below the normal 684-pixel
+# artwork. Keep Print above layer 266, retain all 725 rows of the page
+# and hide the button before capturing the certificate.
+ISSUE_24_RU = '4ce6eb552720fe7a1524313b855c6ac541ef94307e2fcd03863ff81ec6569cb5'
+ISSUE_24_RU_EDITS = [
+    (11637, 1, 22, (200,), (268,)),
+    (11655, 1, 26, (684,), (725,)),
+    (11654, 1, 4, (11652,), (11637,)),
+    (11662, 1, 4, (11637,), (11652,)),
+]
+
+# Milly, issue 31. The three-letter words asa and oca leave a
+# one-letter prefix after the last two letters are spoken. The length
+# tests for two and three run first. Send all other positive lengths to
+# the general reading prompt, and match the Portuguese recording of raça.
+ISSUE_31 = {
+    'e521ddb4b80e35d6058b75be308cbc1575b6dd74c93e4eac5a8af602db4ee945': [
+        (6429, 1, 38, (3,), (0,)),
+        (6359, 1, 87, (24954,), (25063,)),
+    ],
+    'cea603d49287f07365e023f8fc7a64b50295ca3c7c0c315777bab1fee9e42269': [
+        (6371, 1, 38, (3,), (0,)),
+    ],
+}
+
+# In Dutch Milly 34 Hard, the first prompt plays the complete sentence
+# including the missing word. Use the same incomplete prompt as on
+# retry. The full sentence stays available as positive feedback.
+ISSUE_34_NL = 'bed1f8fb584fcf5da075a37a972a1898337fa3c924c1648af4a324c00c32b184'
+ISSUE_34_NL_EDITS = [(9681, 0, 0, (3473,), (3140,))]
+
+# Tim, issue 58. Easy retries until a divisor leaves a remainder.
+# For 12 the entire set (2, 3, 4) divides evenly. Raise the upper index
+# by one only in that case, admitting the existing fourth divisor (5).
+# The else branch already implies Hard, so reuse its redundant level
+# test's space to keep both the record length and Hard's choices intact.
+REMAINDER_QUESTIONS = {
+    'd5a74859b13f9c5786e1fd1cda0997ebf40bd169c96ba2a321b81e56f7acf4a7': 1757,
+    '175e403df45c8e96ad14892489026c008f318103d085113c62930a68ae088b96': 1757,
+    'f9d8af202c37b15252b5f53ef151de10153362e6487d2305e69d2ca919d4c897': 1757,
+    '3d607af6449633589574fb4c3640747dcede86588d1d9755ec6a93c5b441a18e': 1776,
+}
+
+
+def remainder_question(icon):
+    before = (18, 13, 9, 18, 3, 1, 3, 3, 3, 1, 14, 24, 32, 0, 20, 0, 19, 38, 8, 34, 3, 2, 13, 7, 15, 0, 18, 38)
+    after = (18, 18, 9, 18, 3, 1, 3, 3, 8, 46, 3, 12, 13, 7, 15, 0, 12, 5, 3, 1, 14, 24, 32, 0, 20, 0, 19, 38)
+    return [(icon, 1, 136, before, after)]
+
+
+def beach_sound():
+    # The Italian issue references a missing external effect. The
+    # Dutch, Spanish, Greek and Portuguese players embed identical gulls.
+    digest = '816e544e13136da37921da0da0b93deef7e34851979d84b3aed27d852fe20242'
+    data = (OBJECTS / digest[:2] / digest).read_bytes()
+    require(hashlib.sha256(data).hexdigest() == digest, 'Unexpected issue 24 player')
+    index = {row[0]: row for row in directory(data, header(data))}
+    clip = b''.join(read_record(data, index[k]) for k in range(1659, 1670))
+    require(len(clip) == 41856 and clip[:4] == b'RIFF' and
+            hashlib.sha256(clip).hexdigest() == 'be1a98cf34b85a38871a2bf3b9557f7d821479c5deb4c4f50deac319115cc74c',
+            'Unexpected seaside recording')
+    return base64.b64encode(clip).decode('ascii')
+
+
+# Tim 53, second victory. Both the timer and the question mark point
+# at a missing voice icon and try to replay a price error. Use the same
+# two shop sign prompts and voice as the initial print invitation.
+SHOP_SIGNS = {
+    # player -> print icon, voice, offset into the local title table
+    '4b4a2191bf4196ad3fa531e8a9973de631ade7c5f9bfe7d39b1da4ec95f79db5': (7118, 6445, 0),
+    '22339ba7e5e73ae6a2d89d40f395c7a7a367cb0f79af9157900f87e2b23e3065': (7118, 6445, 0),
+    '907b12232c56e65f32858885c17508fe7c5ddb93138ec5941103034399b1144b': (6772, 6097, 12),
+}
+
+
+def shop_signs(button, voice, delta):
+    for pos, old, new in ((9, 3505, 3607), (13, 3505, 3607),
+                          (18, 3525, 3617), (27, 3525, 3617)):
+        yield button + pos, 0, 0, (old + delta,), (new + delta,)
+        yield button + pos, 1, 68, (-1,), (voice,)
+    for pos in (15, 20, 24, 29):
+        for offset in (20, 49):
+            yield button + pos, 1, offset, (-1,), (voice,)
+        # Also bind the wait event itself. A bare condition with no
+        # subscribed media never wakes at the end of the utterance.
+        yield button + pos, 1, 76, (0, 1), (voice, 25)
+
+
+# Empty-name correction, Help and timeout all need the local login
+# voice. Without the matching completion event the Greek player can
+# stay on the name screen even after the player types a valid name.
+# digest -> (voice, pairs of playback and wait icons)
+LOGIN_VOICES = {
+    '91db161a1d1c38872376695c3401029b5d2c7fd9ff353b21699ac3e5590ced59': (14, [(220, 235)]),
+    '94cbf8f5031fc37f6fcefe15b7d3b6bf16cadb99542b936676b2390aa99dfdf1': (14, [(225, 240)]),
+    '11223078dd122edcbd7e22d3b6ea0d900ffcb6dc2b1af3209a50e389241670ac': (15, [(208, 223)]),
+    'a5fb92bb684f252a3c2a1e505f6b243619c7adadb9638e50f945f82f96dfdb54': (15, [(207, 222)]),
+    '034609ace8120324c55f296ad930bc9286d78fb2f1271e5fcecb2066e42ae420': (15, [(207, 222)]),
+    '9fe9f8fb976fd6a7b979c1122e5208b9a3e572b594af74d38bdeb4b426e5a25a': (15, [(226, 241)]),
+    'af731f47ece9622378e7e10396c1d1ae1773b1c88d04a80917aa67771e3fad38': (16, [(208, 223)]),
+    'fad98d88f3fac81f1103b0a0d7cce76b212aa1a4d6e878232ed9a31f13d3d905': (15, [(199, 214), (220, 223), (206, 229), (210, 235)]),
+    '2238cc7563d17cf4c869cdc303574f58d31207be14086ef0a0cfbeb2dd0118b8': (13, [(219, 233)]),
+    '573208af486dd622c4eeca40ea3c0f62fc7f3411d309f1c9af648430ec354b92': (15, [(221, 236)]),
+    'b5a927ab4e8f7937de922dc9db751fe9b5b20f4f743c39dad205240c53fa328b': (15, [(226, 241)]),
+    'e0d5b88d272af0262da3f94d81ddf94d7358cacb0243b4c6e1d257ee97a74162': (16, [(207, 222)]),
+    '3f0bcfe9af9c4c5fd043d158e5742e5056b8db5cd29c6b8474267a2c1f44d667': (16, [(207, 222)]),
+}
+
+
+# Detached wait events on the catalogue, puzzle Help and Sue's folding
+# instructions. The subscription field moves with each event layout.
+# digest -> (voice, plays, waits, subscription offset)
+EXTRA_VOICES = {
+    '4ce6eb552720fe7a1524313b855c6ac541ef94307e2fcd03863ff81ec6569cb5': (2963, [], [5047, 5051, 5055, 5059], 80),
+    '358bf16e9253e0bc88d93c78fe5ab27a461370b191c6b2670ec95813200aca69': (2967, [], [5051, 5055, 5059, 5063], 80),
+    '0c63d94bbd5291eef8b866d37985e6f4ac204a4a96af1bc0e094d91150c0e8f8': (19180, [], [21264, 21268, 21272, 21276], 80),
+    '9120ea0bfedbe0128893a32428b38b2fcce00b2a567e97ecae7dbbef92488980': (2532, [], [4616, 4620, 4624, 4628], 80),
+    'b06d6c99e6e7afbcb17f4765efee8904a2cd32bd143432e0856e5491b95bec37': (2891, [], [4975, 4979, 4983, 4987], 80),
+    '5d10331eca64f71532be56451f87b68786825d899d122fa8815835b18a27615b': (3375, [], [5459, 5463, 5467, 5471], 80),
+    'ca6b63271543263bf403f44963634f2f95aeea66b58b52742be4fe5d3a662ed7': (2179, [], [4263, 4267, 4271, 4275], 80),
+    'b1d14d27da546b4a8f92c214286547ec55fb5480ddc28aecf9ba13ad5c5d1f20': (2346, [], [4430, 4434, 4438, 4442], 80),
+    'f360e508bda3f58740abad4fde0510af9ccf15dbf2a5517705119f2736684fd4': (2768, [], [4852, 4856, 4860, 4864], 80),
+    '2005c5e503007e232c397526c7b830d7c96d1c9e806feb007d40c4b186b90cd4': (2605, [], [2674], 80),
+    '9414630795a4a2ac05f3e4cbc4be39fad287fb90e5d87344c41670a074a090c6': (7915, [8707], [8710], 78),
+    '228f113f252670cbe78713bfd2b2a9d3f4bc490a7c1c518ae78513c39ebcb179': (7920, [8712], [8715], 78),
+    '21b6c63c5af6a0f783de5d536cfafc0aecdc080e841a9c7042a50e2b4e02b479': (5106, [5906], [5909], 78),
+    '0b6f7cb3a145e1f80f8f48992dd628db5e02e8c26ca6e7e6875fdf8325791a88': (16, [], [20523], 74),
+    '6b5bf5952bd7ae56d124af54106703a33c611a4c06f8311c224906b9c704e9c8': (16, [], [20523], 74),
+    '9094fc2f9df9d788063781622fe7e6906163e499e9ad699b873420874ddaa115': (17, [], [18149], 74),
+}
+
+
+def bind_voice(voice, starts, waits, subscription, play_offset=68):
+    for start in starts:
+        yield start, 1, play_offset, (-1,), (voice,)
+    for wait in waits:
+        yield wait, 1, 20, (-1,), (voice,)
+        yield wait, 1, 49, (-1,), (voice,)
+        yield wait, 1, subscription, (0, 1), (voice, 25)
+
+
+def login_voices(voice, pairs):
+    for start, wait in pairs:
+        yield from bind_voice(voice, [start], [wait], 80, 75)
+
+
+# On the second win, the print explanation is valid on entry but
+# detached from Help and the idle response. Use each local prompt's
+# original voice and matching completion subscription. Issue 42 uses
+# the unmodified 0580 single-shot response with no authored wait.
+PRINT_VOICES = {
+    # 42, profiles 235
+    '199d044b10ca7cb3e49f3d5df8fa378eb3663466714fbec388f200e95edd0c08': [(7014, [7555, 7556], [])],
+    # 47, profiles 240
+    '94310ebbedfce3edfe388b951c55cb528c15829982f33029443a50106987fedf': [(2888, [3632, 3633], [3635, 3639])],
+    # 42, profiles 354, 524
+    '52f1cc7554f03ecbee451c594df1d737829622ddee7de7bc9d78260db8436877': [(6996, [7530, 7531], [])],
+    # 47, profiles 359, 529
+    'd51edd06180c29acb8e9a4e5d1e122dd097ee6fad1489657a562ebf042f4a5a3': [(2892, [3636, 3637], [3639, 3643])],
+    # 57, profiles 370, 539
+    'f85f150a33d63646561a125d4da8c0bd617b7457c50328ebffa97f9d28f30af5': [(2451, [2989, 2990], [2998, 3002]), (4216, [4928], [4938])],
+    # 42, profiles 455
+    '05e2925b2d8bbb25d15cb2f53bfe48c22e6367b9e8259f2b524386d2f988863c': [(6728, [7262, 7263], [])],
+    # 47, profiles 460
+    'e69ed8bd1dc903c1ef54969a3ee1ade32e27b23097fb5da2dced02258412c3ce': [(7030, [7774, 7775], [7777, 7781])],
+    # 57, profiles 470
+    '5806e3ba1c099cce4727781ab3b6be55a349d53d868aec1b3f03d618fe135cf1': [(2476, [3005, 3006], [3014, 3018]), (4230, [4942], [4952])],
+}
+
+
+def print_voices(groups):
+    for voice, starts, waits in groups:
+        yield from bind_voice(voice, starts, waits, 76)
+
+
+# Align full-width Russian artwork with the output surface. Offsetting
+# even one pixel exposes a narrow stripe of the screen behind it.
+PRINT_ORIGINS = {
+    'c74878ab74f5d1c42ecd8350842064ea7b4446231b3523019934ae076134563c': [
+        (9310, 1, 24, (1, 0), (0, 0)),
+    ],
+    '0c63d94bbd5291eef8b866d37985e6f4ac204a4a96af1bc0e094d91150c0e8f8': [
+        (13467, 1, 24, (-1, -2), (0, 0)),
+    ],
+}
+
+
+# Biff 34's welcome reminder and issue 57 print/replay buttons use
+# IconID without a destination. Waits either have no event source or
+# subscribe to themselves. Copy the corresponding initial voice binding.
+# digest -> (play, voice, wait, previously self-referential)
+UNBOUND_VOICES = {
+    'd30cc9046a301d03dc552e797d927fd91544625bd1fcb2c968686eae1a848e84': [
+        (3026, 2410, 3030, False),
+    ],
+    '1e54cbbdf6ceb697bd1c89618a39709adb2b4bef5046a2e44e58e773a71c1415': [
+        (10938, 10870, None, False),
+        (10946, 10870, None, False),
+    ],
+    '62ca972027b808948cd84159f14abdd1ec6c13e0c1082779a571399add057a2a': [
+        (11415, 11346, None, False),
+        (11423, 11346, None, False),
+    ],
+    'f85f150a33d63646561a125d4da8c0bd617b7457c50328ebffa97f9d28f30af5': [
+        (2318, 1530, 2325, True),
+        (3019, 2451, 3026, False),
+        (4105, 3238, 4111, True),
+        (4109, 3238, 4113, True),
+        (4927, 4216, 4934, False),
+    ],
+    'a294da0d197914d2ae70e7ecc1b352cdfd5cae8d6335fcd62f86f3668004dbd7': [
+        (11175, 11106, None, False),
+        (11183, 11106, None, False),
+    ],
+    '5806e3ba1c099cce4727781ab3b6be55a349d53d868aec1b3f03d618fe135cf1': [
+        (2342, 1554, 2349, True),
+        (3035, 2476, 3042, False),
+        (4118, 3251, 4124, True),
+        (4122, 3251, 4126, True),
+        (4941, 4230, 4948, False),
+    ],
+    'bed1f8fb584fcf5da075a37a972a1898337fa3c924c1648af4a324c00c32b184': [
+        (10925, 10857, None, False),
+        (10933, 10857, None, False),
+    ],
+}
+
+
+def unbound_voices(groups):
+    for start, voice, wait, self_ref in groups:
+        yield start, 1, 68, (0,), (voice,)
+        if wait is not None:
+            yield wait, 1, 20, (0,), (voice,)
+            yield wait, 1, 49, (0,), (voice,)
+            before = (wait, 25) if self_ref else (0, 1)
+            yield wait, 1, 76, before, (voice, 25)
+
+
+# Use the actual enclosing print/replay interaction for Help. A
+# reference to the button itself or to no icon keeps the visible
+# question mark inactive, even after its voice has been restored.
+HELP_PANELS = {
+    # Tim 32 and Sue 52.
+    '1ed398a99a4e1f5c4ffdc2523c486395e5c0b787f5cb689f1eae15ba5a0806ac': [(6483, 6479, True)],
+    '456f0b78a19c7b2b67a5dd4fa19c11c44c87479c538f2ed5e2d6c30ab3381a41': [(3825, 3821, True)],
+    '780cc0351df8dd41ff5f68797032fb91aa2eeff1dc070c1c2b1a9f23616858d7': [(6783, 6779, True)],
+    '4e5ac685fb2af1e5c3985c505ff61bf116ab9331a6c7c9feda49c33dc503ee63': [(9835, 9832, False)],
+    '2c0465bdf7dd75f1839d9faaf633d9254f5ce825d01598503ac6b747d16aa764': [(6788, 6784, True)],
+    '8b3b7a766af5f51244bb8b14c8ed9b1b974428b517d7e2bd8afc4f4e614fecfc': [(5118, 5115, False)],
+    '2005c5e503007e232c397526c7b830d7c96d1c9e806feb007d40c4b186b90cd4': [(6589, 6585, True)],
+    '4b37dede248764a952c61306e33e3f41892db6d1b2bd10555afd1a8d71234393': [(9551, 9548, False)],
+    # Milly 58, then the issue 57 actors.
+    'd5a74859b13f9c5786e1fd1cda0997ebf40bd169c96ba2a321b81e56f7acf4a7': [(2859, 2857, True)],
+    '175e403df45c8e96ad14892489026c008f318103d085113c62930a68ae088b96': [(2798, 2796, True)],
+    'f9d8af202c37b15252b5f53ef151de10153362e6487d2305e69d2ca919d4c897': [(2801, 2799, True)],
+    '3d607af6449633589574fb4c3640747dcede86588d1d9755ec6a93c5b441a18e': [(2820, 2818, True)],
+    'd30cc9046a301d03dc552e797d927fd91544625bd1fcb2c968686eae1a848e84': [(2298, 2294, False), (3017, 3015, True)],
+    'f85f150a33d63646561a125d4da8c0bd617b7457c50328ebffa97f9d28f30af5': [(2312, 2309, False), (2341, 2339, False), (3013, 3011, True), (4098, 4095, False)],
+    '5806e3ba1c099cce4727781ab3b6be55a349d53d868aec1b3f03d618fe135cf1': [(2336, 2333, False), (2365, 2363, False), (3029, 3027, True), (4111, 4108, False)],
+}
+
+
+def help_panels(buttons):
+    for button, parent, missing in buttons:
+        yield button, 1, 20, (-1 if missing else 0,), (parent,)
+        before = (0, 1) if missing else (button, 25)
+        yield button, 1, 50, before, (parent, 25)
+
+
+# Funstation 35. The selector reads F34_intro, but four localized
+# programs wrote F35_intro. The return screen shows a chimpanzee and
+# a bag: use the bag's actual coordinates. The Italian sequence already
+# resumes with 0170/0180. Remove the duplicate with a dead wait in the
+# other programs, and initialize the stale timer on every visit.
+# digest -> (intro, voice, bag button, destination rectangle, timer)
+BANANA_RETURN = {
+    'fae72ccedbe584787cf26c062a0457686a3075e41245193816e76d3fec13e4e7': (
+        11502, 11489, 11520, ((25, 330, 91, 396), (298, 339, 364, 405)), 11543),
+    '7594bd6f56780897755c734acbe6015d9d8e3030e26d31cea57684b5d8f62571': (
+        11512, 11499, 11530, ((25, 330, 91, 396), (298, 339, 364, 405)), 11553),
+    '136b0be9a6f3fa90c794fd8a539f962f7b9c5d0711a34c765d0de55986b4da61': (
+        11419, 11406, 11437, ((25, 330, 91, 396), (298, 339, 364, 405)), 11461),
+    '04a4bf7e3f92a30604a3291f1e29a580ae4256ac52a22039f7de565e14e02055': (
+        11734, None, 11752, ((31, 535, 157, 654), (477, 542, 582, 648)), 11776),
+    '3cfb6a062013747ff4f5f44b5a85339f39077b5a9da743ebcdcac8a073608201': (
+        None, None, None, None, 9010),
+}
+
+
+def banana_return(intro, voice, button, box, timer):
+    if intro is not None:
+        yield intro, 1, 10, (1760,), (1522,)
+        if voice is not None:
+            for start in (intro + 2, intro + 7, intro + 12):
+                yield from bind_voice(voice, [start], [start + 2], 80)
+        yield button, 0, 8, (button + 2,), (0,)
+        yield button, 0, 11, box[0], box[1]
+    yield timer, 1, 30, (1767,), (1772,)
+
+
+# Milly 11 uses separate Help responses for the story introduction
+# and the quiz. Bind only the introductory question mark to its level.
+STORY_HELP = {
+    '5e29d4c585cf1d0abc488f4deff7e8986d2d4178709483bdc9cb86a627036085': 7067,
+    '183cfb909cbfbfa55994730a99b870b858cda3c04c69b7bddbbb4a0ac1f009a7': 7066,
+    'ebe5127c168ee0d51de1ad7e26c30e7192fb6394001d2baaac9208ca68e6ef2f': 5808,
+    '521a2902a1aabcd1eab938de04e2f5082d9272ba63e3d6d2699b6f40fdecef3e': 7142,
+    '4643d88b4583d385797479dc43b9b64327016574cf902a90d80b7d5723bbda20': 7137,
+    '64de1f93ae752fd9cb736c60c673488cc3207158e7e386b3ac5f00010dc8897b': 7142,
+    '91595a0a9c35cdc0fdbdee8fa93a3c31f5ebdbdd47c3a1a4db86c4f75dfbaef5': 7153,
+    '6b90cf084157346568a199e5bd4b43b490e6b260ff046c2dde3a9b586d776c4e': 7143,
+}
+
+
+# While Jiggle counts one or two pieces, a leftover response in the
+# Help area can announce completion early or wait for an unbound
+# voice. Retain the MediaPlaying completion used by longer counts.
+# Only the incomplete-count interactions change in each player.
+PUZZLE_COUNT = {
+    '00a9863a16da89b13cc259ef21f4246d7baf5726446868fa5a98462f87075e89': (14038, 14045),
+    '00ff20b4df71fef05ee6e668af214c4f7daddad5d637e27f37e7ad8c79cdd9e9': (5658, 5665),
+    '018ac6d1d966d424d51f2b2020f359105dbf98a6c015d7d818bfd4676d806edd': (11318, 11325),
+    '034609ace8120324c55f296ad930bc9286d78fb2f1271e5fcecb2066e42ae420': (9922, 9929),
+    '04a4bf7e3f92a30604a3291f1e29a580ae4256ac52a22039f7de565e14e02055': (13035, 13042),
+    '0503cb6105cf7710ae4cacfb62fb05a85ffb38fba2bdc4a64d1e91ffa1811028': (10998, 11005),
+    '05e2925b2d8bbb25d15cb2f53bfe48c22e6367b9e8259f2b524386d2f988863c': (9181, 9188),
+    '06b7288a997c3060168705e5693c93fc4ad57b6ce10b415c2c6f569ae32d2e66': (12470, 12477),
+    '07863f56820eaec1ef7b75e2a44bb2844a472a7a48ed7a11639d3eecf33014c3': (12498, 12505),
+    '078eab065657b4293dd7af8b51d92eb4ff688efc8e6905313c83a41a2c36c84c': (8765, 8772),
+    '0916a1590c5e75a04c8d8f9c8a0af8ed85945c43c395d904974e13a34381b7bd': (4650, 4657),
+    '0b6f7cb3a145e1f80f8f48992dd628db5e02e8c26ca6e7e6875fdf8325791a88': (20715, 20722),
+    '0c63d94bbd5291eef8b866d37985e6f4ac204a4a96af1bc0e094d91150c0e8f8': (18597, 18604),
+    '0cbdf5d381de1b9d7861540f2a279782b0f71ab0cfb91ac287aca701af6c1534': (12627, 12634),
+    '0d5faa35f84309e031de55708dc13f7749cd6c8a7bea4e9bee6ab497a21b288f': (10404, 10411),
+    '0f07efca9416a3cbbc40f87ffe1adcced7297d40ed36bb669214bb3ae1c973d5': (10608, 10615),
+    '0f24f453ad9dd0e2b282ca28be47a0ee66a858962e877a78e3cb175cc8c706e8': (13918, 13925),
+    '1003f4abe9a6cc7d6071153508781f6bba1212154bd8d188c6309ee69cb043d3': (10774, 10781),
+    '11223078dd122edcbd7e22d3b6ea0d900ffcb6dc2b1af3209a50e389241670ac': (12963, 12970),
+    '136b0be9a6f3fa90c794fd8a539f962f7b9c5d0711a34c765d0de55986b4da61': (12716, 12723),
+    '1439171d9a28d591736f7315113df7bccd24001ebf0d6edd6e8b8f94ef2cef3d': (10305, 10312),
+    '15aa018a69611984bdea0396692908862763645b0eda77c35c767c1369da7602': (9383, 9390),
+    '15db992da3f865d05d2450c0c02a7b9cb2408d258162f0a54785e481d493feac': (9383, 9390),
+    '165a2b0948dfeaed3f0c82471a9465e09d93fe143c8cecd6257881fb8a16c077': (8050, 8057),
+    '17116bf9e2518da5ff6541e23ad2cd7e1ad9d5fdab4d99e4e8ae8f75271fd029': (11562, 11569),
+    '175e403df45c8e96ad14892489026c008f318103d085113c62930a68ae088b96': (6920, 6927),
+    '17cd1421493b1d5a518a33c471cd9c218fb32d82900e65042886ca5a5789020d': (10485, 10492),
+    '183cfb909cbfbfa55994730a99b870b858cda3c04c69b7bddbbb4a0ac1f009a7': (13444, 13451),
+    '186dab75614abd9e28c22ff68e0fa2f8ea525fd77f776d71f47f27b755cb95bf': (10605, 10612),
+    '1979d7a563db6b464e8de1b396b96ee76398639724f5f40199a175beed36a74b': (10410, 10417),
+    '199d044b10ca7cb3e49f3d5df8fa378eb3663466714fbec388f200e95edd0c08': (9466, 9473),
+    '1a10c7a85a13caf42acdd8c0a316a6b6fe6de3f3c1bd9d8405dc2c298072d7dd': (10813, 10820),
+    '1b27cb1ad4c74dd739375414b3da8468492e551b9ad966ddb1d42227ea895000': (7784, 7791),
+    '1c15fe061c79c1fb70b5548daaa4c957668fe2a52b158691b1a347c1e9322044': (5654, 5661),
+    '1c2e61cfb6a7e0af88647901786a1418cb53adf31745f0e02f88feaacfa7b5d8': (14038, 14045),
+    '1d6e83b81cb2bd1f2a802212ae556b8f59dcdf3cf852d984d259bdef6f1e6fce': (7361, 7368),
+    '1e54cbbdf6ceb697bd1c89618a39709adb2b4bef5046a2e44e58e773a71c1415': (14699, 14706),
+    '1e7730a24e42f382a060b13247a2a002a56572654e8701defde99ebb09fa1986': (8695, 8702),
+    '1ed398a99a4e1f5c4ffdc2523c486395e5c0b787f5cb689f1eae15ba5a0806ac': (11144, 11151),
+    '2005c5e503007e232c397526c7b830d7c96d1c9e806feb007d40c4b186b90cd4': (11246, 11253),
+    '20510981bc65d8dbaacc500aaace6c06d787f0534bbead70c67e3ebce66dd53f': (11528, 11537),
+    '21b6c63c5af6a0f783de5d536cfafc0aecdc080e841a9c7042a50e2b4e02b479': (6589, 6596),
+    '222fb3f00d69e11ccbeec07d344723dc84ad6fac615c4bd500393d650c07d3c9': (12619, 12626),
+    '22339ba7e5e73ae6a2d89d40f395c7a7a367cb0f79af9157900f87e2b23e3065': (9832, 9839),
+    '2238cc7563d17cf4c869cdc303574f58d31207be14086ef0a0cfbeb2dd0118b8': (9216, 9223),
+    '228f113f252670cbe78713bfd2b2a9d3f4bc490a7c1c518ae78513c39ebcb179': (9360, 9367),
+    '249d0f3442c24dd5a0face7fda071d6027ac2f186b69dd5411caa9650c7da988': (9041, 9048),
+    '24fb3f259083c0f86ecd0a092e1d7c1ed60f2887471e77f1074f12e97668738b': (6299, 6306),
+    '2764804464cfdd6c3e75b7c55be84ec59c9214440cdfea7a0cd69fc1e2a9ffcd': (7879, 7886),
+    '28b886d2946f0666a8f8ce3501bee44df076c4c4510b51b39a6462ae41d9b13a': (12641, 12648),
+    '295772e0c6a72116154f95fcf98f4269adb722cf6d1850270906eb874ccdd9ee': (11021, 11028),
+    '2b83e79687f7d210bbdb2d2b92277f52fc45118e7d197f0e9f2acdb32e2c2170': (9966, 9973),
+    '2c0465bdf7dd75f1839d9faaf633d9254f5ce825d01598503ac6b747d16aa764': (11426, 11433),
+    '2ce436a38bdb41f128ab63ca2f0fb9522efe85251b498dda4d6dd69086ceccb0': (12724, 12731),
+    '2d732d4edbbae703b12ea1774445d718f5c04b576a573804f21b20f73111b687': (9919, 9926),
+    '2dd27d3dae8688066aa0ba1c0ada0d7da0df5cc86b8bc2fd973a95688742c26b': (12681, 12688),
+    '2fa45e13ea1a93118c18d5206c7fa08164f706464e2156a57ce6148ea6a427f5': (7850, 7857),
+    '301c9a726a3e8de19d3c26a4243f0f945e381cb010dccfed4701aad4133e651c': (7811, 7818),
+    '30f0a72a5bae73295f3c8d325eada93daed418cabbd50b17b125477fffd7da19': (8726, 8733),
+    '314c9f7d709f5aca4a03bc839c5f8b5d829c5a6dc29e6d556c9a6469117abd55': (10543, 10550),
+    '317e5b70d637c9e7fa36d7e50b81adb58189d4703e282c4c3868fe49a3d6b6d9': (8035, 8042),
+    '3298eee17f3069f51510b3009c48acb24a7462210feeda4c57440d2ff047de9a': (6689, 6696),
+    '32cae132589e9695eb0751555823dad08247562f3a7571f042eb82d1740bfd35': (11525, 11532),
+    '3384f6d4668e9cb2503cb2659e678aaa8ae4c87600f5e4a650e1ada85a18f66d': (7883, 7890),
+    '34035ff3c91871571cbef4916d574c18ec3c1e87c107c60cbcdf27852fc88f1e': (10705, 10712),
+    '3425e9ec389bf6e56365165449d8d7799dab64f10b0400c44b3a853591682e34': (10602, 10609),
+    '349433b6137cfef00ca8a0bb4c1be7abb0b3ce682379682221d46ac68308af17': (9930, 9937),
+    '358bf16e9253e0bc88d93c78fe5ab27a461370b191c6b2670ec95813200aca69': (10117, 10124),
+    '365897cc13bb0d6228384d7e5d17104746ae34d645fc94eb1af0420f2714eb72': (12859, 12866),
+    '39fd0fd9443e880dbbe8750b4add92183f901a71317aee952d2fd2baf11d4ddb': (6645, 6652),
+    '3ab893875d7c9f3dd1748c57ec33e1b59768927326e8103eff49bc8d5b37f2da': (7868, 7875),
+    '3bbd72bb4a9996d72b6c50204e7f952e1e0fdbd5b0939c20a1c547f8bd1b8945': (10975, 10982),
+    '3cfb6a062013747ff4f5f44b5a85339f39077b5a9da743ebcdcac8a073608201': (10245, 10252),
+    '3d607af6449633589574fb4c3640747dcede86588d1d9755ec6a93c5b441a18e': (6996, 7003),
+    '3d9467a89d01aa41d83976f982e9f41569f1aeaea30352bc1e686ec80dbc1c60': (10531, 10538),
+    '3f0bcfe9af9c4c5fd043d158e5742e5056b8db5cd29c6b8474267a2c1f44d667': (10046, 10053),
+    '3f76476428072341a09a59b6781d50f5daf464b9f566f6f2cd9f43c1ea32e852': (9342, 9349),
+    '403b4f3c2d340a9ec52dbcac27b23c801d5bd3c49fcf8e9d60c7f5619f88960f': (12537, 12544),
+    '40d3699b5e3cf088c5c94ca2589e8f8e1d71b92ace65c6677e90ed7531fa3d1d': (5161, 5168),
+    '4129c5a2a379fb988e5ed37cb839c00efac89eb9579b99494bf8fcdaa6a3ec02': (5418, 5425),
+    '41934640bff78e5b4908ebe827c7e0d9f28ac08de76b87e00521fa701869e8c5': (7541, 7548),
+    '4288a2e0f27c2deb64cbe09602164328d24a59c3c28ab0dc5170690470ccfbf9': (8929, 8936),
+    '42f25cd6d1575a22013e7cfdd7a995941aa0b8d744a5d45b76b0d908e94fb69d': (6458, 6465),
+    '44a3649af3d61f5052151fe86efa23d72753461e8ee1da2664e050c036295756': (6693, 6700),
+    '455995bd6aadb4b3b851afe59282a3599ed26fa7a31a3bd9d1faa7c5e641ddbc': (9771, 9778),
+    '456949514b5e5c64afc684b860de1221d8f8ea52219c92c64dea65c51d696b65': (6681, 6688),
+    '456f0b78a19c7b2b67a5dd4fa19c11c44c87479c538f2ed5e2d6c30ab3381a41': (8485, 8492),
+    '459e01e0456ae459ee4ad6c7832267875629e7bcf5f015ae9c9d37b1b0e1ff11': (12921, 12928),
+    '4643d88b4583d385797479dc43b9b64327016574cf902a90d80b7d5723bbda20': (13502, 13509),
+    '477a9d70b1de005376082c311d49a04d451ee7c1b3545dfea2f423d23686d598': (10484, 10491),
+    '48bdc338682963b357d5808dfc09c0ed56609ad766f4cf12a8ebc3d20541a4fb': (14256, 14263),
+    '4982f287f318b56a3b74125a72329a8c40254ff3d23453fec1b0cc1b15ee8d27': (12931, 12938),
+    '4b0e5e9de740ad22ec59e7673767eb6cbab69cfd5fd24f09db80f2d993650cb0': (11661, 11668),
+    '4b37dede248764a952c61306e33e3f41892db6d1b2bd10555afd1a8d71234393': (12990, 12997),
+    '4b4a2191bf4196ad3fa531e8a9973de631ade7c5f9bfe7d39b1da4ec95f79db5': (9833, 9840),
+    '4c4550366a811e535e96aaca9abb72bb7b8d47134edb5be7a11917641114eace': (7844, 7851),
+    '4ce6eb552720fe7a1524313b855c6ac541ef94307e2fcd03863ff81ec6569cb5': (13099, 13106),
+    '4e5ac685fb2af1e5c3985c505ff61bf116ab9331a6c7c9feda49c33dc503ee63': (13271, 13278),
+    '4f4c36fbe5fdd65afe328a797410d1e89f50dd13748b7480dc98a8d8d94c4dfd': (12229, 12236),
+    '4f8e2e5e26af876235fae021d8df346c25cc03d25e63909ecf7ac3329df76c95': (10502, 10509),
+    '4fc002e20d85e4d3c6f6ef5d2ebc201269955df041709e2a027a616f1e67f9f6': (7810, 7817),
+    '50e06f0f6ebf1107135b37c8d148dc456e7f345641def112fe98d0df6b0f8e96': (6264, 6271),
+    '516ea22f2b46b2846a90c480da7dafe3b97b1764e4a39f969b1db954e2b2e4e4': (9942, 9949),
+    '521a2902a1aabcd1eab938de04e2f5082d9272ba63e3d6d2699b6f40fdecef3e': (13496, 13503),
+    '52f1cc7554f03ecbee451c594df1d737829622ddee7de7bc9d78260db8436877': (9440, 9447),
+    '5317c3e1f73a16bb6d99c402fa2501a371aee4ab416faf8bdcd140f220c4f3f2': (12549, 12556),
+    '537560d93d9211ee38d2bfc8d88af922f922dad668380024562d3e7d9bab8a27': (11273, 11280),
+    '5492d10450a7f2a205382bd64e467a215eb27aa8213e06018b320530d0b9507c': (9234, 9241),
+    '555ffc600e8f1a0c002ad1ce9530a1b5242ad8926461ce4fdc4bac8a3aec040d': (5413, 5420),
+    '56b6749a96462d294262d44e130e9f6e3b9435b038fbbd641779822e463cfaee': (10180, 10187),
+    '573208af486dd622c4eeca40ea3c0f62fc7f3411d309f1c9af648430ec354b92': (9460, 9467),
+    '5806e3ba1c099cce4727781ab3b6be55a349d53d868aec1b3f03d618fe135cf1': (5870, 5877),
+    '594ce64e2354ecd8b7b343acf1213982cd7db447144a0b68e47e195f123ce005': (9933, 9940),
+    '5b524fc6107a829f2cc6269d98316bf9038ab81499de638a4fa938c89a5722eb': (8784, 8791),
+    '5bb39c226c16053d31d6f97d806b5a328762509b65c73440f4d2ce0f4d7bb0ef': (9234, 9241),
+    '5caaa10f0bb687cf23030453d14bd304ee06fae5f651880a664814c9a67d99da': (14247, 14254),
+    '5d10331eca64f71532be56451f87b68786825d899d122fa8815835b18a27615b': (16856, 16863),
+    '5e29d4c585cf1d0abc488f4deff7e8986d2d4178709483bdc9cb86a627036085': (13432, 13439),
+    '62aa83b266d81d0f144ed7ea83233fddd6571a81dae89ddb1962cf68026e614e': (11724, 11731),
+    '62bbd1d9f5b62f2efb9d4c372dab5dcca620daa08d73ae032e0023dd2f5fe6e3': (13681, 13688),
+    '62ca972027b808948cd84159f14abdd1ec6c13e0c1082779a571399add057a2a': (15191, 15198),
+    '633d3068a21e43385f036df063112ea48f316ab752edb4f3ecc780d27f53a39c': (11915, 11922),
+    '63affd1800ec1a69e861ce09c339d43687fdb75c39fede45abbb9e063558cd6f': (9360, 9367),
+    '644988ebe65a6b465fd191f24d3347235cc5b332c9273b222e09b5d724cebf1b': (17916, 17925),
+    '647f0a6a4208279da70280d160f691e85e7bbc09f10eb67f198a2a7f03605583': (11509, 11516),
+    '64be5969d783e85680c4628e23893b3271f646a6c17157351834738b1feb4b67': (10293, 10300),
+    '64de1f93ae752fd9cb736c60c673488cc3207158e7e386b3ac5f00010dc8897b': (13507, 13514),
+    '66d1d50bf85a698b5f7b805926022c295ed1a8d11b6b9f2939cecdf2a44800a0': (8095, 8102),
+    '66f2f7b0e0ddf987387fc91c8019f634ea0461f98e9b99f81fa3ed000c11a2db': (11872, 11879),
+    '66f30536a70003fb8948b8d2b184605adcf28b1221b0cf474cf7c0083cc637d0': (9362, 9369),
+    '671a1b4bde1fd14454c393d9328606dbcf0c5c39c1dbf7434fd7c7139eb289df': (9830, 9837),
+    '69540d32cdd7f0e19beeedbef37312d8c1d669bee2dc4570d171dc182a022fcb': (12959, 12966),
+    '69e3ceaa6b6ca0f1455608d18df917ccd572e4b50f142fb056e7fa26fd994386': (4621, 4628),
+    '69eccdfd0011fc56d32fe06677b60f93422aba71215b21f0f32fa63d1a7b3678': (15333, 15340),
+    '6a810bf47ec613101c1a2856b1a226f13352b810a31362a4258a15c5ed3117f6': (7844, 7851),
+    '6b0e2c65010a636e1799ee0bd2470cbb000f7e521edd02f20daae9a7d8096deb': (10819, 10826),
+    '6b1915c174ff27e88fa8f7beaf4f48b65af54c23d9017fcce3cf123c366fa13a': (6747, 6754),
+    '6b5bf5952bd7ae56d124af54106703a33c611a4c06f8311c224906b9c704e9c8': (20715, 20722),
+    '6b90cf084157346568a199e5bd4b43b490e6b260ff046c2dde3a9b586d776c4e': (13507, 13514),
+    '6c8dfc44df1ec0b9c7f913bd524aa8166b2d165b6cd114d881038ed545cbcdb7': (7784, 7791),
+    '6dd8dda2eb82a50545e4354963fe2cf8e3f8749fa8f9f835a1eabab417552839': (13199, 13206),
+    '6e2054a0e4ef152651b9d049516b7187e0437225689b158b249d5e50f537dc53': (8754, 8761),
+    '6eb5165ba8d731e6a5e59c73510382e5745a9f61da1e48f1466950cd8dec2ba8': (11458, 11465),
+    '6fac219ae2e253df56ebb286061aaa2b6a0023d903cb6b1a1fbf9dfd76219b91': (12392, 12399),
+    '7156e0caad2e232e44dda79e40611e4c6e28b1e5a3148ad5bb7ba61d149859c1': (4723, 4730),
+    '73a1385a91efc7c9338f87e4753988367a3d699cb3c089a876767212bcf32200': (10421, 10428),
+    '73a39f86fad7f96d094e15b990b77155a9a111aca72070df598ad3de4dcb06ec': (10124, 10133),
+    '73aabf3fa82eecab1092fbaddedc010dd910524a8247fce1fe6d214fa0212f14': (12716, 12723),
+    '740f7b186bae9d28258014a49288deb8786f5cb714db6f987af6a6613915a280': (15978, 15985),
+    '7594bd6f56780897755c734acbe6015d9d8e3030e26d31cea57684b5d8f62571': (12799, 12806),
+    '7644c81747156be394c344113501173c1d430268ea3f3d73f4e266822a2bbbae': (12693, 12700),
+    '77628f12428a9218076308029eb1ee997af32fe176eccf78ef9cbe468bb4f803': (10409, 10416),
+    '780cc0351df8dd41ff5f68797032fb91aa2eeff1dc070c1c2b1a9f23616858d7': (11426, 11433),
+    '791e53067b78d4d4da0f9ff4ec2b145549b1ea099e9c98dd32149ec1fb3f7cfd': (9374, 9381),
+    '79a432ff14c7b78c53343adc6e5520432a6266221b38502a3210e6137e4999f1': (12190, 12197),
+    '7b74816a59465a45bcaa328e711fbc7f09c17563c94b1d772c873620dc4ef7a2': (15249, 15256),
+    '7b950ec5c84bd58998e4fecaef7b87207487ebedde6ee1b9238cad2b0ebe8e4e': (9075, 9082),
+    '7c3a15208875c5714da6b10943fdaa0d089d1144110fa7ebdd9192f9933cce02': (11273, 11280),
+    '7cd6173b03bbe5b8b4e8ad70a18f119a2c66b5ca5ef837d2c78d253bedeffc3b': (7688,),
+    '7d25358fbee736db176899dcec7577d60b3b20aef49461be3755ce5afd89a362': (16382, 16389),
+    '7d330467494cecfeb4c6987871b1cbf93d4ed8570210cc15895ffa8a2f62a6a3': (12673, 12680),
+    '7dbc936562311ba61771f5714835ac674f8cf2305d3233d76fb6bcb60a5b1b8c': (12665, 12672),
+    '7e15be3e3ea4ffda796af1d55278c4fc726bd616da5f4f297cd9136cde245ecd': (16743, 16750),
+    '7e49427bbd305fa8128ca201416b25ccb8050f49b0c5634c367aa172d8f8e976': (7552, 7559),
+    '7e7c8a08c8ee2ad7dba2b81fb0c860730eee47f2085ee688ce8c0e094e1bf949': (10204, 10211),
+    '803222a1e2022f7cab0de691e1e6934d7b3eeb730a829bd985043f0fff164135': (7786, 7793),
+    '816e544e13136da37921da0da0b93deef7e34851979d84b3aed27d852fe20242': (10287, 10294),
+    '81c6435ccda32be30f3571a9cd23f1c340c6fad67b381d071bd8ecc6fd74f27f': (6259, 6266),
+    '8639ced936d962ce787407af8d87de0c4025c5656fefe7422aeb82c77af4ac8c': (12957, 12964),
+    '868c66f20c49d839646fe29e1af4e55a9f20ae3c9df0fbd6c07369bfc1645758': (11038, 11045),
+    '86caac162ab90af3bee23d5cad644a0ff575b677dd67605af2610e73c5ce091e': (8764, 8771),
+    '87bc008c1aeba9a66582af5c702b5ddf37ef0aa238894a0fe91bf8644419a5a4': (14270, 14277),
+    '8807fefc5276dca0f821d309b4613d3947ba29cbb79f40df85d276691c98f2b2': (7810, 7817),
+    '8819283bb906f70a43c37f3f6f5415cdca13622fe89d46f19b8fbfa29d9d1d68': (16607, 16614),
+    '89cfd3299963bc653b0dbc155712295a7eb2696c951177e5bb5d1f5e41bb8270': (20570, 20577),
+    '8b28ef5a47af8d225716d37909ead4d11d6d80754656ffca2d3362957973c34c': (9565, 9572),
+    '8b3b7a766af5f51244bb8b14c8ed9b1b974428b517d7e2bd8afc4f4e614fecfc': (8553, 8560),
+    '8bfd93bad713cdd02eebb494a12efa36db55d69a35fe89f4c77a6eb13037fd53': (12975, 12982),
+    '8c37c5d628f8df2df96bc0d076d926e6497607040bf0c90759ea3d3236ac2207': (12873, 12880),
+    '8d10a91d05fe208f6fb8ac2efbdd37243305701e9b829f699f1791bd9c1aaae9': (5654, 5661),
+    '8e349cc384f6b36e6dcbcdc4579b610ef5e9c7218b8872fe87cc360fda972391': (9858, 9865),
+    '8e71a65f6afa181d68874accde8369b32e965fd6aa1a7e45a1e399ba0580a1f6': (9833, 9840),
+    '8e9209ca5be64a411a40d1d86797779b1792808c36e9d43ded9cd67dbaedda24': (12924, 12931),
+    '8edd8d485119e9898ed73584e1c4d344701597342878ef07c55bbdb3e146a40b': (11231, 11238),
+    '9041286dc7787efe3f5a36656b8883d7ac73237ae15bd8aa86cad4e6b14ee360': (6899, 6906),
+    '907b12232c56e65f32858885c17508fe7c5ddb93138ec5941103034399b1144b': (9499, 9506),
+    '9094fc2f9df9d788063781622fe7e6906163e499e9ad699b873420874ddaa115': (18350, 18357),
+    '9120ea0bfedbe0128893a32428b38b2fcce00b2a567e97ecae7dbbef92488980': (11711, 11718),
+    '91595a0a9c35cdc0fdbdee8fa93a3c31f5ebdbdd47c3a1a4db86c4f75dfbaef5': (13731, 13740),
+    '9173d81d88efd11cc9fe4b3c159a578e1fb03f0b92508359e5d91d827dfa9343': (10891, 10898),
+    '91d805d1336532dee2d0087e01361c9693e940a10943fe25f5989d4a40579fa5': (7688,),
+    '91db161a1d1c38872376695c3401029b5d2c7fd9ff353b21699ac3e5590ced59': (9365, 9372),
+    '9414630795a4a2ac05f3e4cbc4be39fad287fb90e5d87344c41670a074a090c6': (9355, 9362),
+    '9414839ac698ef9316eeb39f147a796246be91484fb5a251aab78e27ba0ecb19': (11695, 11702),
+    '944d697413ffed1bd72952eb61c3416277473e7e17233cfc61e964805824b897': (13540, 13547),
+    '94bd03fb23f685eba1756278d75028aca46d7b0698276725fa4f33143c040b41': (10254, 10261),
+    '94cbf8f5031fc37f6fcefe15b7d3b6bf16cadb99542b936676b2390aa99dfdf1': (8744, 8751),
+    '94df14b8eb0e3db25d973d38f43e09d60e5c0afd96a0b952424fbd9570cf8c7a': (10573, 10580),
+    '950af3e84d095fccc940e414cb84a96927ba8faef496f06299e976ad26c40020': (9819, 9826),
+    '9580957560d5595eefc77dbcfad0723a775f941fea695575346d7647e67a1e98': (5356, 5363),
+    '9653f53801892e3c7dc831d3586f75b5a8363ebd2bf0b51786d9f65061f52a80': (9364, 9371),
+    '99458a86bccddc18c7ee82899e00e360ec786535a6d928787005c0eff8eb7d70': (10594, 10601),
+    '9b1efacb6856fbc0c68b24b4e368c7c86fab5ce53ead783ef58fb2437c64a69e': (13996, 14003),
+    '9c8799139ae96c92d25b9734d6db78649f865f81909d076c35d6b067aa73d4ac': (11788, 11795),
+    '9c89ec3a20e288f7000fe5a0c6717292e073f375596766ffe621ba1fc218843d': (12277, 12284),
+    '9e1261f16decd44b6c15bc9f0c513ea6cc65cd74586730ddedc9e6a9bbe6a9b2': (16800, 16807),
+    '9ec94c938ae75c2931fd005fd04deb23665daa36d0d5a00e61fd24c2b75fe661': (12911, 12918),
+    '9fe9f8fb976fd6a7b979c1122e5208b9a3e572b594af74d38bdeb4b426e5a25a': (8728, 8735),
+    'a192165235c9e37fe584e9c8f051884d39519571064cf35417fb6c44a158b412': (10421, 10428),
+    'a1cf71f29bd11079a836da240ebd27598b0c9afa85b3915fc1515c94899ae3a4': (14199, 14206),
+    'a21cc4250203343c3f7c916f88497ac210774dd63aca17e1875f9fd3fb7dc9cd': (10545, 10552),
+    'a294da0d197914d2ae70e7ecc1b352cdfd5cae8d6335fcd62f86f3668004dbd7': (15049, 15056),
+    'a38122f9ee4c67955d200bca0874182c2524b222c101c2480bc324ac23351c3e': (13684, 13691),
+    'a4fdf3eee0bf8cc63af2a809c0d01c90c87c926475ef61bb674c9c11ad73fc28': (11808, 11815),
+    'a5fb92bb684f252a3c2a1e505f6b243619c7adadb9638e50f945f82f96dfdb54': (19002, 19009),
+    'a62db06c23a040a92493f7213a134e1e056cd063453e6efee7f709383846b31f': (10859, 10866),
+    'a77bd5000974193e3ee3bb6c8dee4616868740b849a73bcd0289fac5896f99ef': (15265, 15272),
+    'a88635d8f054a253a0f974fb9b7ec1a817042f66527a507fa740d1c6ad022176': (12642, 12649),
+    'a8f4287c1ceef1e3b1849696451483e3363c7bf42ae3e0bb1e380e5f099f3a86': (13594, 13601),
+    'a91a42ccf990c9ccee11faf319cf7f37703a9854d70da25ffdfd6bfa4f5b9d03': (16607, 16614),
+    'a972cb77a90121f35d9d205abcccb0356b5b2a05534ee2be60f96caeb60e68a3': (9826, 9833),
+    'a98a86663dccb58cfdfb586cefa6396aa3c53c6dd9af5ba3ac171503f564728d': (7599, 7606),
+    'a99abc28cdab82346a7ad80d558913af1f4a2551c9b13756f34716c26ad17b2a': (11268, 11277),
+    'a9dbce85b1585ea5dc53122f4accc8cbf8627178cfac58e4d6a02372bedfdfe0': (9717, 9724),
+    'aa817393248535097c243e2b0a77922ed8faf2e322469172dbffc79661a8bc6f': (17796, 17803),
+    'ab8b4fca6099a04236c7dd642d5ad0f8984e20b8af16f37d4070e0ff3d31a065': (18981, 18988),
+    'ac5e71ad3b473332135ed2bf225f000c89736580b9f3d975806ccb4c0db6885d': (10864, 10871),
+    'acfaed3b0d1bd81c18ef476364840422859dd275c799b3732d107ed4140b6074': (11457, 11464),
+    'adaf47a87fb945baf603c4066c270f8eb503add51480668aa5c0bb5ff78183c4': (11913, 11920),
+    'ae479b16fd305b2eea2b669c81c6ee7b2321f4c6ff59f9f6f43ce9b1b9d09554': (14022, 14029),
+    'ae5e4209baf0810d7abeac6a5691749825458bb14568c064c08c10283a430321': (13099, 13106),
+    'af117f6e313e6a0baec6788eab3abcec838680801386437202abdd3a2d98c714': (10160, 10167),
+    'af731f47ece9622378e7e10396c1d1ae1773b1c88d04a80917aa67771e3fad38': (12943, 12950),
+    'b06d6c99e6e7afbcb17f4765efee8904a2cd32bd143432e0856e5491b95bec37': (11322, 11329),
+    'b07a51614c7ec0045d1e062e0bf8d7173fb83f6f40174fae1f9d99f7ec07ce3d': (9868, 9875),
+    'b11ced01e1deccc5281d5c41e6eab07e99505aca7514c195ed3869afd992a146': (16800, 16807),
+    'b11d8a46771cd7d0578074933a2c6c4ee0f7d538f7212c0456eb93bae947d2e0': (10898, 10905),
+    'b1d14d27da546b4a8f92c214286547ec55fb5480ddc28aecf9ba13ad5c5d1f20': (9405, 9412),
+    'b323be5e4c7c209336e29a095192c9e440b07a732197a817040004e7636ffd3c': (4620, 4627),
+    'b4dfa73b6d7c4bdf74f8993372a3a261875abc8519767a5868b4024f0ce146a6': (11598, 11605),
+    'b50e3fb25ce22b7f47c5bf53c21b9889885b2a5fe3d9b987d7b77af2f8228289': (12439, 12446),
+    'b5a927ab4e8f7937de922dc9db751fe9b5b20f4f743c39dad205240c53fa328b': (8732, 8739),
+    'ba810db516ff2fc181426585652ac288596552125196ca598a945dcfabe7f699': (11459, 11466),
+    'ba8b0528f44e756958e0cd8f3f37eb2c6032a3a4c37f4c49c844ae7c7cc6a6fe': (14537, 14544),
+    'baadcc3cd71607f68d671399c4f1e33bc7b942305db982416bda80d3db85bab1': (11618, 11625),
+    'bccc5f974524ad13377ba9ed2eeae287b978ec6513c1b734e0386ec1c16217f7': (10382, 10389),
+    'bdd119b9922796abd2d2d115064161faf4c0637fca58743836b37591590f83e6': (12475, 12482),
+    'bed1f8fb584fcf5da075a37a972a1898337fa3c924c1648af4a324c00c32b184': (14684, 14691),
+    'bed7771a73da4b5729c838fae233b2811147b08c4b42d9a0963ea6a10d0a538d': (10001, 10008),
+    'bfad7096c83966a70649268b17065cef54e884eb23381b82f2e53d8e6ee76507': (10097, 10104),
+    'c043c72d80292ea359de8de274b7f3252ec4b8a065d9c4b9fe85a7c2e1247bc5': (9337, 9344),
+    'c07ce897c0d7a1dea8dd493e0e06c356c16f1d72cd9fe4f2334a4e666b80bd58': (6233, 6240),
+    'c0ce7823a97b4be7242d8dc0ea2001cb1553741d2cf56e216ce38715349af428': (11300, 11307),
+    'c247522f704ff56d52ddfdc5979969777215601d9f875ae8e14534374c36295b': (19053, 19060),
+    'c3d2ead47bc44bc2f0ce93e89730f08b8feb6830c5ce0ce737ff72b461914cdb': (20743, 20750),
+    'c3f14a39b1f5380958f805f02670566af17404d14f048fb17b0285f49bd6f029': (11222, 11231),
+    'c6193e6ec242775cac07b67746501fcdb299ab762e6a6a622d3282a663298be4': (5764, 5771),
+    'c6f12a38af508d669b6ff331d1ba3bd1ba3a4ab139a6fb0b38d2c25c02492464': (7803, 7810),
+    'c708f44435d6d42ab67e8e2ad88aa94797d1ed21a2102beb030e5465a8037a88': (11898, 11905),
+    'c74878ab74f5d1c42ecd8350842064ea7b4446231b3523019934ae076134563c': (10184, 10191),
+    'c8b65b3f055c6a18ba51500ec38b50eeee5496379c9f19af3031339bd85f948c': (12848, 12855),
+    'ca6b63271543263bf403f44963634f2f95aeea66b58b52742be4fe5d3a662ed7': (12567, 12574),
+    'cb39051822773b72d35e2fedf21478de3c9aae93a498d7558026226bb76d7371': (11202, 11209),
+    'cb9e48c74db1748d520606538d979777333c8aa7717a940c1c77e2c446ce8dcf': (11453, 11460),
+    'cd82b31438baa793d9e83ee75baa2ac6b96683c6b6881b5457d628d811c3bf28': (15721, 15728),
+    'cea603d49287f07365e023f8fc7a64b50295ca3c7c0c315777bab1fee9e42269': (9163, 9170),
+    'cf0d2fe9e09a9a3cf7f89036ea0ae634b490c70e6fc7368c17c4630a2895dfe5': (11847, 11854),
+    'd02e513c5093edab897d9efd5456234469c67bdb2516351452e7481e1981ba5d': (13727, 13734),
+    'd30cc9046a301d03dc552e797d927fd91544625bd1fcb2c968686eae1a848e84': (5909, 5920),
+    'd5a74859b13f9c5786e1fd1cda0997ebf40bd169c96ba2a321b81e56f7acf4a7': (7117, 7128),
+    'd5a7a262ee3d6b868760bd4165136ef4804193c1b6161468a3ae7966d39e33a3': (8695, 8702),
+    'd6035bad5d9941337e7a494312882ec8756ef65db7f23b8973e654d622dbc6db': (11035, 11042),
+    'd67a81c5743b916806f87c8f2dffd4f265fd4fb00383243f75fc03b8f15a477a': (9650, 9657),
+    'd726b3f2b63fc02327d5bbfe22c7e678538bf10a220cd49fea218fb8c3960525': (9622, 9629),
+    'd757530af246b2cd2fd016e3a4e6fb2d43639e9474a0748281548fb076b40e2b': (12057, 12064),
+    'd763937eecca2691e1a11d8e6abbb85ba92092c4149abbe5f6b8b7824107207f': (7367, 7374),
+    'dc917267ad02d29e8342a272982fc1074e9e5ae4d7e58c4f56d14ea8328d2c06': (10943, 10950),
+    'dd508bfc263e80ee865a47795ed2816cd5ed9b03ca7635af65809bf4a64d59fc': (11773, 11780),
+    'dd6feacbd83e2477944adeea6179b79b36b0a2d43b799861853d88b585a9334f': (10175, 10182),
+    'dd985e5a0e50dd430d3dc71323057556c26c10afead9651eb0a036b8dab58a29': (10993, 11000),
+    'deeb8267de557bca24bdc05fd93e7f1c4a2b3edac24729a1040641d7ca21320f': (10593, 10602),
+    'dfbdaee4df84116179eea97689cf3f69c8dba1b9a923e6d8bb463cf9b72768ed': (15973, 15980),
+    'e00670e468f5296065cd24e1e40a2109c93157f76a1f6ce4aa66791e65da43d3': (6263, 6270),
+    'e0bef66b1d67cb0f2efe94dba37d17aeb952d58303b08d073dc1b3502b803852': (11007, 11014),
+    'e0d5b88d272af0262da3f94d81ddf94d7358cacb0243b4c6e1d257ee97a74162': (19049, 19056),
+    'e1d1f5784605ecf628b310e34bf693227342956f578232e9dec22fe5332b230a': (11706, 11713),
+    'e4998f89fe4d717500fa618e53089ccd4e914201bb46b3c2bd428629b574e183': (10881, 10888),
+    'e521ddb4b80e35d6058b75be308cbc1575b6dd74c93e4eac5a8af602db4ee945': (9286, 9293),
+    'e52b3cbb0ff9760e7c22bfebe6ba0d7f06ab050a74094e26e7a525338ebe229e': (9822, 9829),
+    'e5cc289cd60291c106512250ec3b023d9bbe1eb58558959d1d924f51a10195bd': (6495, 6502),
+    'e6c5d458e873acc97daf3fb69f9bb3c15bf32da90182aa1719cdbec0af83c521': (15240, 15247),
+    'e7ead31395ef3e66afb49984aa26e29863465d89c727810d5e7dc517d6fe80ab': (17796, 17803),
+    'e81579b111c2395922f75c2c60ac34abcf39cc6df0353521a160cacce5676311': (10818, 10825),
+    'e863e82d40f3002068517257c1131307737514266f3fd70d34dc1cca51314765': (9248, 9255),
+    'e897189f9f598af504ebfc5d1932c88c5738d1076b1589bc92203ed03c0b026e': (13855, 13862),
+    'e901aa23be508d6b37a560912371e7f7406e9d8514f35c83325793fb54f33c17': (12761, 12770),
+    'e911f50258a925697a1d0ebd62d517902f3aafb558d64a0c603b97af674ce89b': (5443, 5450),
+    'e9566159d1a5ab2b10d6d93e55f3eb89653eb69ff869fb807dcd340fcad0a63e': (5222, 5229),
+    'eaf1e7d5be9d04e7990d74adb166b04264b20a6b5d7f8e2c02dc25d916cd0176': (10864, 10871),
+    'eb0ea4e69575785847b1000d5285c4d486c8729aab001553ec711884379cb51a': (12277, 12284),
+    'eb80aef5e4c6345c6e3905e93fe88d74f205270f60ff1891be5a95df6eb92ae6': (8129, 8136),
+    'eb976ec0c11a33395d44b98c3a7ee2649b6270490b2da22e089fae7b81fca616': (10541, 10548),
+    'ebc530abad8ed0dc7a9240f286846b539cd5cbc9eb414e6f28339ea146e85407': (9960, 9967),
+    'ebe5127c168ee0d51de1ad7e26c30e7192fb6394001d2baaac9208ca68e6ef2f': (12333, 12340),
+    'ec5af1550387b7f96cf771a6d878a647dc3de912ca7e3d5a02231f63e1e5c36b': (17894, 17901),
+    'ed1d8092e1fe7bf50d87b9a4bf11735ecee3bc68a462d21510e3551be53ed9ec': (10120, 10127),
+    'f056867889ef5cad1d4c02b9a511fa068cc7403b476f5885f38e9462a0f1e60f': (10978, 10985),
+    'f12f7f8b6323d1765a636300abc6161917efb9672b566093f36910b3f80f9995': (11030, 11037),
+    'f360e508bda3f58740abad4fde0510af9ccf15dbf2a5517705119f2736684fd4': (11317, 11324),
+    'f580acecf61481ae5b0f4be6c51eb38a39572303a9ac35e74d9d9d2f96daa0e1': (10715, 10722),
+    'f5e7d9ace3ef8b76faeb33f52dab7d01e72ba1c7b96e04792fe3bfecb62888cc': (10430, 10437),
+    'f6d84ecb28471cef476f483c7de86aa2aa6a8241d53e79a023d2dcc8a2c454df': (11733, 11740),
+    'f6f19ef0ba62679efbc2eee9b4fd462e8a84f90e3dad5422054f3c22dafb9bc7': (10153, 10160),
+    'f7037b2af746d44587c13ccc81bccef0f3855b30d84fa5f1a1389b206f06da54': (11386, 11393),
+    'f7da11943b6da4ba84fcd12659c5497fe66e9d9d15abce626db767ec806a40f0': (7536, 7543),
+    'f85f150a33d63646561a125d4da8c0bd617b7457c50328ebffa97f9d28f30af5': (5849, 5856),
+    'f9d8af202c37b15252b5f53ef151de10153362e6487d2305e69d2ca919d4c897': (6898, 6905),
+    'fad98d88f3fac81f1103b0a0d7cce76b212aa1a4d6e878232ed9a31f13d3d905': (17875, 17882),
+    'fae72ccedbe584787cf26c062a0457686a3075e41245193816e76d3fec13e4e7': (12789, 12796),
+    'fdceb8550ff30bc91b9b977364e516df538672db6c54f6fd03d42513b75db2e0': (9966, 9973),
+    'fe8341c82ee3a7a4509f71c4bec23b6843c4ed620c825d8aad2ea52633953655': (15313, 15320),
+    'fecefdaca71980e4ef5fbf928c3839e348885f4d23a79dd6b8b63dacff2b12c8': (12619, 12626),
+    'fefdb059bc725b02a6e84a5f233d8e69bfc157ca615479d4b497e66abec829a3': (13676, 13683),
+}
+
+
+# Tim 13. Replace("2|", "", Times) also removes the suffix of 12.
+# Select the matching row in the ordered list instead. Each player has
+# a local reference for DeleteLine. Keep the second assignment the
+# same size by appending an empty string after deleting the row.
+# Each entry contains the Easy icon ID, then the offset, symbol and
+# DeleteLine reference for each of the two difficulty levels.
+CLOCK_CHOICES = {
+    '9173d81d88efd11cc9fe4b3c159a578e1fb03f0b92508359e5d91d827dfa9343': (4411, (728, 310, 138), (1024, 425, 145)),
+    '94bd03fb23f685eba1756278d75028aca46d7b0698276725fa4f33143c040b41': (4425, (728, 310, 138), (1024, 425, 145)),
+    '249d0f3442c24dd5a0face7fda071d6027ac2f186b69dd5411caa9650c7da988': (2834, (728, 310, 138), (1024, 425, 145)),
+    'f12f7f8b6323d1765a636300abc6161917efb9672b566093f36910b3f80f9995': (4492, (728, 310, 138), (1024, 425, 145)),
+    '3bbd72bb4a9996d72b6c50204e7f952e1e0fdbd5b0939c20a1c547f8bd1b8945': (4496, (728, 310, 138), (1024, 425, 145)),
+    'c3f14a39b1f5380958f805f02670566af17404d14f048fb17b0285f49bd6f029': (4532, (1052, 421, 138), (1420, 560, 151)),
+    'f056867889ef5cad1d4c02b9a511fa068cc7403b476f5885f38e9462a0f1e60f': (4496, (728, 310, 138), (1024, 425, 145)),
+    'dd985e5a0e50dd430d3dc71323057556c26c10afead9651eb0a036b8dab58a29': (4499, (728, 310, 138), (1024, 425, 145)),
+}
+
+
+def clock_choice(icon, offset, base, delete_line):
+    before = (9, base, 8, base+12, 2, base+18, 8, base+25, 14, base+31, 32, 0, 20, 0,
+              9, base+35, 2, base+41, 2, base+44, 8, base+52, 14, base+58, 32, 0, 20, 0)
+    after = (9, base, 8, base+25, 8, base-8, 8, base-8, 2, base-2, 14, delete_line, 32, 0, 20, 0,
+             9, base, 8, base+25, 2, base+18, 12, 35, 32, 0, 20, 0)
+    return icon, 1, offset, before, after
+
+
+# On the second and later requests to place a piece, the Help
+# response must still watch the local voice and its completion event.
+PLACEMENT_HELP = {
+    'c6193e6ec242775cac07b67746501fcdb299ab762e6a6a622d3282a663298be4': (5592, 17),
+    '8d10a91d05fe208f6fb8ac2efbdd37243305701e9b829f699f1791bd9c1aaae9': (5478, 16),
+    'c3d2ead47bc44bc2f0ce93e89730f08b8feb6830c5ce0ce737ff72b461914cdb': (20551, 16),
+    '00ff20b4df71fef05ee6e668af214c4f7daddad5d637e27f37e7ad8c79cdd9e9': (5482, 16),
+    'ebc530abad8ed0dc7a9240f286846b539cd5cbc9eb414e6f28339ea146e85407': (9778, 17),
+}
+
+
+# Both Iberian builds of issue 7 put a second copy of the entire
+# name-entry screen immediately after the first. Keep the localized
+# first screen, then advance straight to the badge when accepted.
+FIRST_NAME = {
+    '17116bf9e2518da5ff6541e23ad2cd7e1ad9d5fdab4d99e4e8ae8f75271fd029': 135,
+    'f580acecf61481ae5b0f4be6c51eb38a39572303a9ac35e74d9d9d2f96daa0e1': 136,
+}
+
+
+# Sue 22, 23 and 26 draw the completed worksheet one pixel off the
+# 640 x 420 canvas. Restore the authored image at the origin in the
+# preview only. The printer already receives the complete sheet.
+WORKSHEET_ORIGINS = {
+    '944d697413ffed1bd72952eb61c3416277473e7e17233cfc61e964805824b897': (9791, 4, (1, 0)),
+    '9414839ac698ef9316eeb39f147a796246be91484fb5a251aab78e27ba0ecb19': (7764, 4, (1, 0)),
+    '62bbd1d9f5b62f2efb9d4c372dab5dcca620daa08d73ae032e0023dd2f5fe6e3': (9930, 4, (1, 0)),
+    'a38122f9ee4c67955d200bca0874182c2524b222c101c2480bc324ac23351c3e': (9933, 4, (1, 0)),
+    'fefdb059bc725b02a6e84a5f233d8e69bfc157ca615479d4b497e66abec829a3': (9932, 4, (1, 0)),
+    '9b1efacb6856fbc0c68b24b4e368c7c86fab5ce53ead783ef58fb2437c64a69e': (10183, 4, (1, 0)),
+    'd763937eecca2691e1a11d8e6abbb85ba92092c4149abbe5f6b8b7824107207f': (6491, 24, (0, 1)),
+    'dd6feacbd83e2477944adeea6179b79b36b0a2d43b799861853d88b585a9334f': (9300, 24, (0, 1)),
+    'c3d2ead47bc44bc2f0ce93e89730f08b8feb6830c5ce0ce737ff72b461914cdb': (15563, 24, (0, -1)),
+}
+
+
+# In these players a three-piece hint still uses the earlier sound
+# numbering, asking for an absent Tim line or playing directions home
+# instead of naming Milly and Biff. Use three local title references
+# with no Jiggle files of their own. Stage the actual character hints
+# under those names without disturbing any shared navigation cues.
+# Each value gives the first icon and the original and new title indices.
+LAST_PIECE = {
+    '222fb3f00d69e11ccbeec07d344723dc84ad6fac615c4bd500393d650c07d3c9': (12644, ((2086, 4649), (2032, 4654), (3586, 4659))),
+    'f580acecf61481ae5b0f4be6c51eb38a39572303a9ac35e74d9d9d2f96daa0e1': (10740, ((2145, 4612), (2091, 4617), (3664, 4376))),
+    'fecefdaca71980e4ef5fbf928c3839e348885f4d23a79dd6b8b63dacff2b12c8': (12644, ((2086, 4649), (2032, 4654), (3586, 4659))),
+    '73a1385a91efc7c9338f87e4753988367a3d699cb3c089a876767212bcf32200': (10446, ((2065, 4532), (2011, 4537), (3584, 4296))),
+    'c0ce7823a97b4be7242d8dc0ea2001cb1553741d2cf56e216ce38715349af428': (11325, ((2078, 4641), (2024, 4646), (3578, 4651))),
+    'a192165235c9e37fe584e9c8f051884d39519571064cf35417fb6c44a158b412': (10446, ((2065, 4532), (2011, 4537), (3584, 4296))),
+    '77628f12428a9218076308029eb1ee997af32fe176eccf78ef9cbe468bb4f803': (10434, ((2049, 4516), (1995, 4521), (3568, 4280))),
+    '28b886d2946f0666a8f8ce3501bee44df076c4c4510b51b39a6462ae41d9b13a': (12666, ((2048, 4617), (1994, 4622), (3554, 4627))),
+    '647f0a6a4208279da70280d160f691e85e7bbc09f10eb67f198a2a7f03605583': (11534, ((2074, 4541), (2020, 4546), (3593, 4305))),
+    'a88635d8f054a253a0f974fb9b7ec1a817042f66527a507fa740d1c6ad022176': (12667, ((2073, 4636), (2019, 4641), (3573, 4646))),
+    '0cbdf5d381de1b9d7861540f2a279782b0f71ab0cfb91ac287aca701af6c1534': (12652, ((2073, 4636), (2019, 4641), (3573, 4646))),
+    'e0d5b88d272af0262da3f94d81ddf94d7358cacb0243b4c6e1d257ee97a74162': (19074, ((2088, 4718), (2034, 4723), (1309, 4728), (-27674, 4733))),
+    '3f0bcfe9af9c4c5fd043d158e5742e5056b8db5cd29c6b8474267a2c1f44d667': (10071, ((2088, 9945), (2034, 9937), (3916, 9929))),
+    '6fac219ae2e253df56ebb286061aaa2b6a0023d903cb6b1a1fbf9dfd76219b91': (12417, ((2092, 4650), (2038, 4655), (3592, 4660))),
+}
+
+
+# Eight copies of issue 4 hard-code all four prizes at every
+# puzzle entry. Start with the existing earned-pieces branch instead.
+PUZZLE_FOUR = {
+    '11223078dd122edcbd7e22d3b6ea0d900ffcb6dc2b1af3209a50e389241670ac': 12691,
+    'af731f47ece9622378e7e10396c1d1ae1773b1c88d04a80917aa67771e3fad38': 12671,
+    '8639ced936d962ce787407af8d87de0c4025c5656fefe7422aeb82c77af4ac8c': 12685,
+}
+
+
+# Authorware keeps distinct click handlers and keyboard equivalents. The
+# latter contain English placeholders, duplicate assignments or old Alt
+# sequences. Use the exact glyph inserted by the corresponding click.
+# Order follows the event records, which differs from alphabet order.
+# Values are codepage, original equivalents, corrected equivalents,
+# normal key offset, and original player digest to first affected icon.
+PROFILE_KEYS = [
+    ('cp1253', 'abcdfghijklmnopqrtuvwxyz', 'αβγδεζηθικλμνξοπρστυφχψω', 92, {
+        'b11ced01e1deccc5281d5c41e6eab07e99505aca7514c195ed3869afd992a146': 141,
+        '8639ced936d962ce787407af8d87de0c4025c5656fefe7422aeb82c77af4ac8c': 139,
+        'fad98d88f3fac81f1103b0a0d7cce76b212aa1a4d6e878232ed9a31f13d3d905': 138,
+        '2d732d4edbbae703b12ea1774445d718f5c04b576a573804f21b20f73111b687': 140,
+        '77628f12428a9218076308029eb1ee997af32fe176eccf78ef9cbe468bb4f803': 140,
+        '28b886d2946f0666a8f8ce3501bee44df076c4c4510b51b39a6462ae41d9b13a': 140,
+        '73aabf3fa82eecab1092fbaddedc010dd910524a8247fce1fe6d214fa0212f14': 140,
+        '4643d88b4583d385797479dc43b9b64327016574cf902a90d80b7d5723bbda20': 139,
+        '8e9209ca5be64a411a40d1d86797779b1792808c36e9d43ded9cd67dbaedda24': 139,
+        'f12f7f8b6323d1765a636300abc6161917efb9672b566093f36910b3f80f9995': 141,
+        'e6c5d458e873acc97daf3fb69f9bb3c15bf32da90182aa1719cdbec0af83c521': 140,
+        'e52b3cbb0ff9760e7c22bfebe6ba0d7f06ab050a74094e26e7a525338ebe229e': 141,
+        '633d3068a21e43385f036df063112ea48f316ab752edb4f3ecc780d27f53a39c': 141,
+        '5317c3e1f73a16bb6d99c402fa2501a371aee4ab416faf8bdcd140f220c4f3f2': 141,
+        'eb976ec0c11a33395d44b98c3a7ee2649b6270490b2da22e089fae7b81fca616': 141,
+        'ae479b16fd305b2eea2b669c81c6ee7b2321f4c6ff59f9f6f43ce9b1b9d09554': 141,
+        '15aa018a69611984bdea0396692908862763645b0eda77c35c767c1369da7602': 141,
+        '295772e0c6a72116154f95fcf98f4269adb722cf6d1850270906eb874ccdd9ee': 141,
+        '62bbd1d9f5b62f2efb9d4c372dab5dcca620daa08d73ae032e0023dd2f5fe6e3': 140,
+        '64be5969d783e85680c4628e23893b3271f646a6c17157351834738b1feb4b67': 141,
+        'cb9e48c74db1748d520606538d979777333c8aa7717a940c1c77e2c446ce8dcf': 141,
+        '803222a1e2022f7cab0de691e1e6934d7b3eeb730a829bd985043f0fff164135': 141,
+        'bdd119b9922796abd2d2d115064161faf4c0637fca58743836b37591590f83e6': 141,
+        '228f113f252670cbe78713bfd2b2a9d3f4bc490a7c1c518ae78513c39ebcb179': 141,
+        '780cc0351df8dd41ff5f68797032fb91aa2eeff1dc070c1c2b1a9f23616858d7': 141,
+        '3425e9ec389bf6e56365165449d8d7799dab64f10b0400c44b3a853591682e34': 141,
+        '1e54cbbdf6ceb697bd1c89618a39709adb2b4bef5046a2e44e58e773a71c1415': 141,
+        'fae72ccedbe584787cf26c062a0457686a3075e41245193816e76d3fec13e4e7': 141,
+        '92496d298d8f480f144f9131c0630fdf3a8a3bfce9ce4f324f6e0ee3281e6320': 141,
+        'f6f19ef0ba62679efbc2eee9b4fd462e8a84f90e3dad5422054f3c22dafb9bc7': 140,
+        'f7037b2af746d44587c13ccc81bccef0f3855b30d84fa5f1a1389b206f06da54': 141,
+        '44a3649af3d61f5052151fe86efa23d72753461e8ee1da2664e050c036295756': 138,
+        'ba810db516ff2fc181426585652ac288596552125196ca598a945dcfabe7f699': 138,
+        '199d044b10ca7cb3e49f3d5df8fa378eb3663466714fbec388f200e95edd0c08': 140,
+        'dfbdaee4df84116179eea97689cf3f69c8dba1b9a923e6d8bb463cf9b72768ed': 138,
+        '81c6435ccda32be30f3571a9cd23f1c340c6fad67b381d071bd8ecc6fd74f27f': 141,
+        '477a9d70b1de005376082c311d49a04d451ee7c1b3545dfea2f423d23686d598': 141,
+        'b55620f5a5083eaf07302637daf94ae7faa8bfb26c4646e68f8420e427be9d1c': 141,
+        '94310ebbedfce3edfe388b951c55cb528c15829982f33029443a50106987fedf': 141,
+        '8d10a91d05fe208f6fb8ac2efbdd37243305701e9b829f699f1791bd9c1aaae9': 141,
+        '59dd2849334663c77f5804e546cdc1164184e782fcba963f5c02fff54ab589d9': 141,
+        'd726b3f2b63fc02327d5bbfe22c7e678538bf10a220cd49fea218fb8c3960525': 141,
+        '4e5ac685fb2af1e5c3985c505ff61bf116ab9331a6c7c9feda49c33dc503ee63': 141,
+    }),
+    ('cp1250', 'acelnosxz', 'ąćęłńóśźż', 92, {
+        '6a810bf47ec613101c1a2856b1a226f13352b810a31362a4258a15c5ed3117f6': 155,
+    }),
+    ('cp1253', 'abcdeghijklmnopqrstvwxyz', 'αβγδεζηθικλμνξοπρστυφχψω', 92, {
+        '3ab893875d7c9f3dd1748c57ec33e1b59768927326e8103eff49bc8d5b37f2da': 159,
+    }),
+    ('cp1253', 'abcdeghijklmnoprstuvwxyz', 'αβγδεζηθικλμνοπρστυξφχψω', 100, {
+        '63affd1800ec1a69e861ce09c339d43687fdb75c39fede45abbb9e063558cd6f': 150,
+    }),
+    ('cp1253', 'abcefghijklmnopqrsuvwxyz', 'αβγδεζηθικλμνξοπρστυφχψω', 92, {
+        '86caac162ab90af3bee23d5cad644a0ff575b677dd67605af2610e73c5ce091e': 156,
+    }),
+    ('cp1251', 'abcdefghijklmnopqrstuvwxyzzzzzzzz', 'абвгдеёжзийклмнопрстуфхцчшщъыьэюя', 100, {
+        '0d5faa35f84309e031de55708dc13f7749cd6c8a7bea4e9bee6ab497a21b288f': 163,
+    }),
+    ('cp1251', 'abcdefghijklmnopqrstuvwxyzzzzzzzz', 'абвгдеёжзмнопрстуфхцчшьэюяйилщъык', 92, {
+        '30f0a72a5bae73295f3c8d325eada93daed418cabbd50b17b125477fffd7da19': 171,
+    }),
+    ('cp1251', 'abcdefghijklmnopqrstuvwxyzzzzzzzz', 'абвгдеёжзийклмнопрстуфхцчшщъыьэюя', 92, {
+        '9ec94c938ae75c2931fd005fd04deb23665daa36d0d5a00e61fd24c2b75fe661': 155,
+        '644988ebe65a6b465fd191f24d3347235cc5b332c9273b222e09b5d724cebf1b': 152,
+        '73a39f86fad7f96d094e15b990b77155a9a111aca72070df598ad3de4dcb06ec': 154,
+        'deeb8267de557bca24bdc05fd93e7f1c4a2b3edac24729a1040641d7ca21320f': 154,
+        '20510981bc65d8dbaacc500aaace6c06d787f0534bbead70c67e3ebce66dd53f': 154,
+        'a99abc28cdab82346a7ad80d558913af1f4a2551c9b13756f34716c26ad17b2a': 159,
+        '91595a0a9c35cdc0fdbdee8fa93a3c31f5ebdbdd47c3a1a4db86c4f75dfbaef5': 154,
+        'c3f14a39b1f5380958f805f02670566af17404d14f048fb17b0285f49bd6f029': 155,
+        '7d25358fbee736db176899dcec7577d60b3b20aef49461be3755ce5afd89a362': 138,
+        '9c8799139ae96c92d25b9734d6db78649f865f81909d076c35d6b067aa73d4ac': 137,
+        'a1cf71f29bd11079a836da240ebd27598b0c9afa85b3915fc1515c94899ae3a4': 155,
+        '66f2f7b0e0ddf987387fc91c8019f634ea0461f98e9b99f81fa3ed000c11a2db': 155,
+        '34035ff3c91871571cbef4916d574c18ec3c1e87c107c60cbcdf27852fc88f1e': 155,
+        '0f24f453ad9dd0e2b282ca28be47a0ee66a858962e877a78e3cb175cc8c706e8': 155,
+        'd757530af246b2cd2fd016e3a4e6fb2d43639e9474a0748281548fb076b40e2b': 155,
+        'cb39051822773b72d35e2fedf21478de3c9aae93a498d7558026226bb76d7371': 155,
+        'd02e513c5093edab897d9efd5456234469c67bdb2516351452e7481e1981ba5d': 155,
+        'c74878ab74f5d1c42ecd8350842064ea7b4446231b3523019934ae076134563c': 137,
+        '4ce6eb552720fe7a1524313b855c6ac541ef94307e2fcd03863ff81ec6569cb5': 137,
+        '358bf16e9253e0bc88d93c78fe5ab27a461370b191c6b2670ec95813200aca69': 137,
+        '0c63d94bbd5291eef8b866d37985e6f4ac204a4a96af1bc0e094d91150c0e8f8': 137,
+        '9120ea0bfedbe0128893a32428b38b2fcce00b2a567e97ecae7dbbef92488980': 156,
+        'b06d6c99e6e7afbcb17f4765efee8904a2cd32bd143432e0856e5491b95bec37': 137,
+        '5d10331eca64f71532be56451f87b68786825d899d122fa8815835b18a27615b': 155,
+        'ca6b63271543263bf403f44963634f2f95aeea66b58b52742be4fe5d3a662ed7': 155,
+        'b1d14d27da546b4a8f92c214286547ec55fb5480ddc28aecf9ba13ad5c5d1f20': 155,
+        'f360e508bda3f58740abad4fde0510af9ccf15dbf2a5517705119f2736684fd4': 155,
+    }),
+    ('cp1251', 'abcdefghijklmnopqrstuvwxzyzzzzzzz', 'абвгдеёжзийклмнопрстуфхцшчщъыьэюя', 92, {
+        'e901aa23be508d6b37a560912371e7f7406e9d8514f35c83325793fb54f33c17': 154,
+    }),
+    ('cp1251', 'abcdefghijklmnopqrstuvwxxyzzzzzzz', 'абвгдеёжзийклмнопрстуфхцчшщъыьэюя', 92, {
+        '6dd8dda2eb82a50545e4354963fe2cf8e3f8749fa8f9f835a1eabab417552839': 154,
+    }),
+    ('cp1251', 'ы', 'ъ', 92, {
+        'ac5e71ad3b473332135ed2bf225f000c89736580b9f3d975806ccb4c0db6885d': 169,
+        '62ca972027b808948cd84159f14abdd1ec6c13e0c1082779a571399add057a2a': 168,
+        '04a4bf7e3f92a30604a3291f1e29a580ae4256ac52a22039f7de565e14e02055': 167,
+        'ba8b0528f44e756958e0cd8f3f37eb2c6032a3a4c37f4c49c844ae7c7cc6a6fe': 168,
+        '42b1dc8ef4967700e2d75b1ff2f5dc932ac3be786c6a8542436f55a257176407': 168,
+        '56b6749a96462d294262d44e130e9f6e3b9435b038fbbd641779822e463cfaee': 168,
+        'baadcc3cd71607f68d671399c4f1e33bc7b942305db982416bda80d3db85bab1': 168,
+        '1003f4abe9a6cc7d6071153508781f6bba1212154bd8d188c6309ee69cb043d3': 165,
+        '32cae132589e9695eb0751555823dad08247562f3a7571f042eb82d1740bfd35': 165,
+        '8b28ef5a47af8d225716d37909ead4d11d6d80754656ffca2d3362957973c34c': 168,
+        'f6d84ecb28471cef476f483c7de86aa2aa6a8241d53e79a023d2dcc8a2c454df': 165,
+        '4f8e2e5e26af876235fae021d8df346c25cc03d25e63909ecf7ac3329df76c95': 166,
+        '94df14b8eb0e3db25d973d38f43e09d60e5c0afd96a0b952424fbd9570cf8c7a': 165,
+        '965ceb070d01189fe4ade2b7dca27bcd9ce6e1c0437f9e8f5d6d8852b5708fe1': 166,
+        '64e6b2c7c6ca503d756f1f4ccfd7a739da74c4c2e41f649aba0b74e1057d78a2': 165,
+        'eb186efadda707bba01238d464dd11907cb60e36a03bf6a5f3f60adae2accd11': 165,
+        'f24db85563c5c210b702fc0690ce94c8dc973d05ea53ecfd1693d93f9c94b649': 165,
+        'b25e9e699e473086572602ad97cce7a96235dcdea22fd9f7c83f8858fcf82187': 165,
+        'b07a51614c7ec0045d1e062e0bf8d7173fb83f6f40174fae1f9d99f7ec07ce3d': 166,
+        '00a9863a16da89b13cc259ef21f4246d7baf5726446868fa5a98462f87075e89': 165,
+    }),
+    ('cp1250', 'acelnosxz', 'ąćęłńóśźż', 100, {
+        '2238cc7563d17cf4c869cdc303574f58d31207be14086ef0a0cfbeb2dd0118b8': 134,
+    }),
+    ('cp1251', 'abbbbcdefghijklmmmmnopqrstuvwxyzz', 'абвгдеёжзийклмнопрстуфхцчшщъыьэюя', 92, {
+        'eb80aef5e4c6345c6e3905e93fe88d74f205270f60ff1891be5a95df6eb92ae6': 180,
+    }),
+]
+
+
+def profile_keys():
+    for cp, old, new, offset, icons in PROFILE_KEYS:
+        for digest, base in icons.items():
+            edits = []
+            for j, (source, target) in enumerate(zip(old, new, strict=True)):
+                original = source + '|' + source.upper()
+                n = base + j
+                if cp == 'cp1250':
+                    n = base + (0, 3, 6, 14, 17, 19, 23, 29, 30)[j]
+                    original = 'Alt' + source + '|Alt' + source.upper()
+                    if j == 1 and base == 155:
+                        original = 'AltacAltC'
+                pos = 4 if j == 0 and len(old) > 1 else offset
+                # Greek 14 uses the physical Latin equivalents for its
+                # spelling activity. ToAscii also supplies those keys to
+                # the name screen. Keep the name and WM_CHAR in Greek.
+                if digest == 'e6c5d458e873acc97daf3fb69f9bb3c15bf32da90182aa1719cdbec0af83c521':
+                    target = 'abgdezhuiklmnjoprstyfxcv'['αβγδεζηθικλμνξοπρστυφχψω'.index(target)]
+                restored = target + '|' + target.upper()
+                a = original.encode(cp) + bytes(1)
+                b = restored.encode(cp).ljust(len(a), b'\0')
+                fmt = struct.Struct('<' + 'h' * (len(a) // 2))
+                edits.append((n, 1, pos, fmt.unpack(a), fmt.unpack(b)))
+            # The Russian issue 28 щ click also appended ш.
+            if digest == 'b06d6c99e6e7afbcb17f4765efee8904a2cd32bd143432e0856e5491b95bec37':
+                edits.append((163, 1, 28, (248,), (249,)))
+            yield digest, edits
+
+
+# In these issue 22, 24 and 25 programs Help checks the fourth
+# piece twice and ignores the first. Count a, b, c and d once each.
+HELP_RECOUNT = {
+    'd02e513c5093edab897d9efd5456234469c67bdb2516351452e7481e1981ba5d': 13582,
+    '944d697413ffed1bd72952eb61c3416277473e7e17233cfc61e964805824b897': 13397,
+    '62bbd1d9f5b62f2efb9d4c372dab5dcca620daa08d73ae032e0023dd2f5fe6e3': 13538,
+    'a38122f9ee4c67955d200bca0874182c2524b222c101c2480bc324ac23351c3e': 13541,
+    'fefdb059bc725b02a6e84a5f233d8e69bfc157ca615479d4b497e66abec829a3': 13533,
+    '9b1efacb6856fbc0c68b24b4e368c7c86fab5ce53ead783ef58fb2437c64a69e': 13847,
+    '2b83e79687f7d210bbdb2d2b92277f52fc45118e7d197f0e9f2acdb32e2c2170': 9826,
+    '64be5969d783e85680c4628e23893b3271f646a6c17157351834738b1feb4b67': 9991,
+    '816e544e13136da37921da0da0b93deef7e34851979d84b3aed27d852fe20242': 9984,
+    'bfad7096c83966a70649268b17065cef54e884eb23381b82f2e53d8e6ee76507': 9957,
+    'ed1d8092e1fe7bf50d87b9a4bf11735ecee3bc68a462d21510e3551be53ed9ec': 9974,
+    'fdceb8550ff30bc91b9b977364e516df538672db6c54f6fd03d42513b75db2e0': 9826,
+}
+
+
+# These records reuse a clue naming the wrong character. Point only
+# the affected three-piece branch at the local recording alias.
+PUZZLE_CLUES = {
+    'b07a51614c7ec0045d1e062e0bf8d7173fb83f6f40174fae1f9d99f7ec07ce3d': (9894, 21557, 1853),
+    'c043c72d80292ea359de8de274b7f3252ec4b8a065d9c4b9fe85a7c2e1247bc5': (9363, 21712, 1859),
+    'd67a81c5743b916806f87c8f2dffd4f265fd4fb00383243f75fc03b8f15a477a': (9676, 21890, 1848),
+    'd726b3f2b63fc02327d5bbfe22c7e678538bf10a220cd49fea218fb8c3960525': (9648, 21860, 1823),
+    'e897189f9f598af504ebfc5d1932c88c5738d1076b1589bc92203ed03c0b026e': (13880, 20141, 1800),
+}
+
+
+# Some issues reuse a direction to a character in
+# another scene. Give the relevant piece its own title, leaving other
+# audio requests alone. In issues 17 and 33 only Tim and Ollie swap.
+LOCATION_CLUES = {
+    '91595a0a9c35cdc0fdbdee8fa93a3c31f5ebdbdd47c3a1a4db86c4f75dfbaef5': [  # 11
+        (13762, 20218, 1910),
+        (13765, 20223, 1915),
+        (13768, 20228, 1920),
+        (13771, 20233, 1925),
+    ],
+    '42b1dc8ef4967700e2d75b1ff2f5dc932ac3be786c6a8542436f55a257176407': [  # 37
+        (12267, 30395, 1934),
+        (12270, 30400, 1733),
+        (12273, 30405, 1939),
+        (12276, 30410, 1944),
+    ],
+    '04a4bf7e3f92a30604a3291f1e29a580ae4256ac52a22039f7de565e14e02055': [  # 35
+        (13060, 28838, 1928),
+        (13063, 28843, 1727),
+        (13066, 28848, 1933),
+        (13069, 28853, 1938),
+    ],
+    '4982f287f318b56a3b74125a72329a8c40254ff3d23453fec1b0cc1b15ee8d27': [  # 12
+        (12956, 21326, 1804),
+        (12959, 21331, 1809),
+        (12962, 21336, 1814),
+        (12965, 21341, 1819),
+    ],
+    '56b6749a96462d294262d44e130e9f6e3b9435b038fbbd641779822e463cfaee': [  # 38
+        (10205, 18275, 1924),
+        (10208, 18270, 1723),
+        (10211, 21624, 1929),
+        (10214, 18265, 1934),
+    ],
+    'a99abc28cdab82346a7ad80d558913af1f4a2551c9b13756f34716c26ad17b2a': [  # 10
+        (11299, 23979, 1919),
+        (11302, 23984, 1924),
+        (11305, 23989, 1929),
+        (11308, 23994, 1934),
+    ],
+    'adaf47a87fb945baf603c4066c270f8eb503add51480668aa5c0bb5ff78183c4': [  # 16
+        (11938, 28756, 1798),
+        (11941, 28761, 1597),
+        (11944, 28766, 1803),
+        (11947, 28771, 1808),
+    ],
+    'ba8b0528f44e756958e0cd8f3f37eb2c6032a3a4c37f4c49c844ae7c7cc6a6fe': [  # 36
+        (14562, 24231, 1934),
+        (14565, 24236, 1733),
+        (14568, 24241, 1939),
+        (14571, 24246, 1944),
+    ],
+    '69eccdfd0011fc56d32fe06677b60f93422aba71215b21f0f32fa63d1a7b3678': [  # 14
+        (15358, 22541, 1802),
+        (15361, 22546, 1807),
+        (15364, 22551, 1812),
+        (15367, 22556, 1817),
+    ],
+    '6b90cf084157346568a199e5bd4b43b490e6b260ff046c2dde3a9b586d776c4e': [  # 11
+        (13532, 20064, 1800),
+        (13535, 20069, 1805),
+        (13538, 20074, 1810),
+        (13541, 20079, 1815),
+    ],
+    '459e01e0456ae459ee4ad6c7832267875629e7bcf5f015ae9c9d37b1b0e1ff11': [  # 12
+        (12946, 21325, 1804),
+        (12949, 21330, 1809),
+        (12952, 21335, 1814),
+        (12955, 21340, 1819),
+    ],
+    '7b74816a59465a45bcaa328e711fbc7f09c17563c94b1d772c873620dc4ef7a2': [  # 14
+        (15274, 22390, 1798),
+        (15277, 22395, 1803),
+        (15280, 22400, 1808),
+        (15283, 22405, 1813),
+    ],
+    '950af3e84d095fccc940e414cb84a96927ba8faef496f06299e976ad26c40020': [  # 15
+        (9844, 22570, 1793),
+        (9847, 18886, 1798),
+        (9850, 22575, 1803),
+        (9853, 22580, 1832),
+    ],
+    'ae5e4209baf0810d7abeac6a5691749825458bb14568c064c08c10283a430321': [  # 17
+        (13124, 3008, 3013),
+        (13130, 3013, 3008),
+    ],
+    '3f76476428072341a09a59b6781d50f5daf464b9f566f6f2cd9f43c1ea32e852': [  # 20
+        (9366, 23332, 1799),
+    ],
+    '99458a86bccddc18c7ee82899e00e360ec786535a6d928787005c0eff8eb7d70': [  # 33
+        (10619, 22470, 22480),
+        (10625, 22480, 22470),
+    ],
+    '7e49427bbd305fa8128ca201416b25ccb8050f49b0c5634c367aa172d8f8e976': [  # 39
+        (7577, 22973, 1804),
+        (7580, 22978, 1603),
+        (7583, 22983, 1809),
+        (7586, 22988, 1814),
+    ],
+    '740f7b186bae9d28258014a49288deb8786f5cb714db6f987af6a6613915a280': [  # 43
+        (16002, 21318, 1776),
+        (16004, 24075, 1575),
+        (16006, 24080, 1781),
+        (16008, 24085, 1786),
+    ],
+}
+
+
+# These editions of 13, 17, 18 and 33 play Ollie's clue for Tim
+# and vice versa. Switch only the two local title references.
+REVERSED_CLUES = {
+    'f12f7f8b6323d1765a636300abc6161917efb9672b566093f36910b3f80f9995': (11055, 11061, 21116, 21126),
+    '34035ff3c91871571cbef4916d574c18ec3c1e87c107c60cbcdf27852fc88f1e': (10730, 10736, 31085, 31095),
+    '9173d81d88efd11cc9fe4b3c159a578e1fb03f0b92508359e5d91d827dfa9343': (10916, 10922, 20988, 20998),
+    '94bd03fb23f685eba1756278d75028aca46d7b0698276725fa4f33143c040b41': (10279, 10285, 20989, 20999),
+    '5317c3e1f73a16bb6d99c402fa2501a371aee4ab416faf8bdcd140f220c4f3f2': (12574, 12580, 2983, 2988),
+    '3425e9ec389bf6e56365165449d8d7799dab64f10b0400c44b3a853591682e34': (10627, 10633, 22630, 22640),
+    '7644c81747156be394c344113501173c1d430268ea3f3d73f4e266822a2bbbae': (12718, 12724, 3008, 3013),
+    'ac5e71ad3b473332135ed2bf225f000c89736580b9f3d975806ccb4c0db6885d': (10889, 10895, 22850, 22860),
+    '07863f56820eaec1ef7b75e2a44bb2844a472a7a48ed7a11639d3eecf33014c3': (12523, 12529, 3021, 3026),
+    '7d330467494cecfeb4c6987871b1cbf93d4ed8570210cc15895ffa8a2f62a6a3': (12698, 12704, 3019, 3024),
+    '0f07efca9416a3cbbc40f87ffe1adcced7297d40ed36bb669214bb3ae1c973d5': (10633, 10639, 22559, 22569),
+}
+
+
+# The baking animation in issue 47 is on layer 1111 in five editions.
+# Keep Sue with the hub artwork, below the quit panel (300), using
+# the same layer as the working Russian release.
+KITCHEN_LAYERS = {
+    'd51edd06180c29acb8e9a4e5d1e122dd097ee6fad1489657a562ebf042f4a5a3': (1858, 1859, 1877),
+    '94310ebbedfce3edfe388b951c55cb528c15829982f33029443a50106987fedf': (1854, 1855, 1873),
+    '75927fbfe896c9c0cf0683ffeeef21c8c826a6f0001843608dbaf86c7c4440cf': (1836, 1837, 1855),
+    'e69ed8bd1dc903c1ef54969a3ee1ade32e27b23097fb5da2dced02258412c3ce': (1860, 1862, 1886),
+}
+
+
+def generate():
+    lines = ['// Generated by tools/content/toolbar-repair.py. Changes apply to matching players on read.',
+             'export const beachSound = ' + json.dumps(beach_sound()) + ';',
+             'export const toolbarPages = {']
+    # Merge every change for a player before recompressing. An icon page
+    # can include multiple unrelated corrections.
+    pending = {}
+
+    def add(digest, edits):
+        pending.setdefault(digest, []).extend(edits)
+
+    add(ISSUE_1, ISSUE_1_EDITS)
+    add(ISSUE_3_RU, ISSUE_3_RU_EDITS)
+    # Russian issue 10 leaves one column of the scene and toolbar
+    # visible at the left of the exit screen. Align the 1024-wide mask.
+    add('a99abc28cdab82346a7ad80d558913af1f4a2551c9b13756f34716c26ad17b2a',
+        [(3300, 1, 24, (1, 523), (0, 523))])
+    # In the English contractions, use the same word index for the timed reminder as for Help.
+    add('c07ce897c0d7a1dea8dd493e0e06c356c16f1d72cd9fe4f2334a4e666b80bd58',
+        [(3057, 0, 6, (3092,), (3073,))])
+    # Italian 57 has no dictionary joke recordings. Continue directly to the progress lights after the definition.
+    add('d30cc9046a301d03dc552e797d927fd91544625bd1fcb2c968686eae1a848e84',
+        [(2820, 0, 6, (2910,), (2937,))])
+    # Dutch 55 lacks the indexed letter recordings. Keep the animated click and spoken word as in Italian.
+    add('555ffc600e8f1a0c002ad1ce9530a1b5242ad8926461ce4fdc4bac8a3aec040d',
+        [(3531, 0, 6, (3536,), (3541,))])
+    # Portuguese 40 already finishes the thought in 0580. Do not wait for an absent second half.
+    add('3d9467a89d01aa41d83976f982e9f41569f1aeaea30352bc1e686ec80dbc1c60',
+        [(1398, 0, 6, (1403,), (1409,))])
+    # Keep parent guidance flowers one layer above the toolbar in issues 27 and 30.
+    add('eb0ea4e69575785847b1000d5285c4d486c8729aab001553ec711884379cb51a',
+        [(8934, 1, 14, (101,), (121,))])
+    add('9c89ec3a20e288f7000fe5a0c6717292e073f375596766ffe621ba1fc218843d',
+        [(8934, 1, 14, (101,), (121,))])
+    add('9120ea0bfedbe0128893a32428b38b2fcce00b2a567e97ecae7dbbef92488980',
+        [(7698, 1, 14, (101,), (103,)), (8875, 1, 14, (101,), (103,))])
+    add('b50e3fb25ce22b7f47c5bf53c21b9889885b2a5fe3d9b987d7b77af2f8228289',
+        [(8959, 1, 14, (101,), (121,))])
+    # After three wrong drops Biff should use position 2, not position 12.
+    add('41934640bff78e5b4908ebe827c7e0d9f28ac08de76b87e00521fa701869e8c5',
+        [(5121, 1, 22, (12,), (2,))])
+    add('3425e9ec389bf6e56365165449d8d7799dab64f10b0400c44b3a853591682e34',
+        [(8218, 1, 22, (12,), (2,))])
+    add('ac5e71ad3b473332135ed2bf225f000c89736580b9f3d975806ccb4c0db6885d',
+        [(8337, 1, 22, (12,), (2,))])
+    add('99458a86bccddc18c7ee82899e00e360ec786535a6d928787005c0eff8eb7d70',
+        [(8213, 1, 22, (12,), (2,))])
+    add('0f07efca9416a3cbbc40f87ffe1adcced7297d40ed36bb669214bb3ae1c973d5',
+        [(8087, 1, 22, (12,), (2,))])
+    # Keep the native Home arrow and placement Help. On unsolved boards in
+    # 1–3 let Help replay the appropriate count, and move two later
+    # editions’ existing question-mark responses back to their buttons.
+    add('078eab065657b4293dd7af8b51d92eb4ff688efc8e6905313c83a41a2c36c84c', [
+        (8685, 0, 8, (0,), (8770,)),
+        (8770, 0, 4, (8769, 0, 8771), (8685, 0, 8773)),
+        (8773, 0, 4, (8772, 8774), (8770, 0)),
+        (8775, 0, 0, (1686, -32496, 8773, 8776, 0, 0, 0), (32400, -12288, 8773, 0, 0, 8725, 8)),
+    ])
+    add('0d5faa35f84309e031de55708dc13f7749cd6c8a7bea4e9bee6ab497a21b288f', [
+        (10360, 0, 6, (0,), (10409,)),
+        (10409, 0, 4, (10408, 0, 10410), (10357, 0, 10412)),
+        (10412, 0, 4, (10411, 10413), (10409, 0)),
+        (10417, 0, 0, (1831, -32496, 10412, 10418, 0, 0, 0), (-27912, -12288, 10412, 0, 0, 10364, 8)),
+    ])
+    add('15db992da3f865d05d2450c0c02a7b9cb2408d258162f0a54785e481d493feac', [
+        (9339, 0, 6, (0,), (9388,)),
+        (9388, 0, 4, (9387, 0, 9389), (9336, 0, 9391)),
+        (9391, 0, 4, (9390, 9392), (9388, 0)),
+        (9396, 0, 0, (1707, -32496, 9391, 9397, 0, 0, 0), (-28152, -12288, 9391, 0, 0, 9343, 8)),
+        (9193, 0, 6, (9219,), (9221,)),
+    ])
+    add('1e7730a24e42f382a060b13247a2a002a56572654e8701defde99ebb09fa1986', [
+        (8615, 0, 8, (0,), (8700,)),
+        (8700, 0, 4, (8699, 0, 8701), (8615, 0, 8703)),
+        (8703, 0, 4, (8702, 8704), (8700, 0)),
+        (8705, 0, 0, (1690, -32496, 8703, 8706, 0, 0, 0), (32450, -12288, 8703, 0, 0, 8655, 8)),
+    ])
+    add('2238cc7563d17cf4c869cdc303574f58d31207be14086ef0a0cfbeb2dd0118b8', [
+        (9172, 0, 6, (0,), (9221,)),
+        (9221, 0, 4, (9220, 0, 9222), (9169, 0, 9224)),
+        (9224, 0, 4, (9223, 9225), (9221, 0)),
+        (9229, 0, 0, (1688, -32496, 9224, 9230, 0, 0, 0), (-28134, -12288, 9224, 0, 0, 9176, 8)),
+    ])
+    add('2fa45e13ea1a93118c18d5206c7fa08164f706464e2156a57ce6148ea6a427f5', [
+        (7802, 0, 6, (0,), (7855,)),
+        (7855, 0, 4, (7854, 0, 7856), (7783, 0, 7858)),
+        (7858, 0, 4, (7857, 7859), (7855, 0)),
+        (7860, 0, 0, (1710, -32496, 7858, 7861, 0, 0, 0), (19679, -12288, 7858, 0, 0, 7806, 8)),
+    ])
+    add('301c9a726a3e8de19d3c26a4243f0f945e381cb010dccfed4701aad4133e651c', [
+        (7763, 0, 6, (0,), (7816,)),
+        (7816, 0, 4, (7815, 0, 7817), (7744, 0, 7819)),
+        (7819, 0, 4, (7818, 7820), (7816, 0)),
+        (7821, 0, 0, (1710, -32496, 7819, 7822, 0, 0, 0), (19667, -12288, 7819, 0, 0, 7767, 8)),
+    ])
+    add('30f0a72a5bae73295f3c8d325eada93daed418cabbd50b17b125477fffd7da19', [
+        (8646, 0, 8, (0,), (8731,)),
+        (8731, 0, 4, (8730, 0, 8732), (8646, 0, 8734)),
+        (8734, 0, 4, (8733, 8735), (8731, 0)),
+        (8736, 0, 0, (1801, -32496, 8734, 8737, 0, 0, 0), (32541, -12288, 8734, 0, 0, 8686, 8)),
+    ])
+    add('317e5b70d637c9e7fa36d7e50b81adb58189d4703e282c4c3868fe49a3d6b6d9', [
+        (7987, 0, 6, (0,), (8040,)),
+        (8040, 0, 4, (8039, 0, 8041), (7968, 0, 8043)),
+        (8043, 0, 4, (8042, 8044), (8040, 0)),
+        (8045, 0, 0, (1734, -32496, 8043, 8046, 0, 0, 0), (20119, -12288, 8043, 0, 0, 7991, 8)),
+    ])
+    add('3384f6d4668e9cb2503cb2659e678aaa8ae4c87600f5e4a650e1ada85a18f66d', [
+        (7835, 0, 6, (0,), (7888,)),
+        (7888, 0, 4, (7887, 0, 7889), (7816, 0, 7891)),
+        (7891, 0, 4, (7890, 7892), (7888, 0)),
+        (7893, 0, 0, (1723, -32496, 7891, 7894, 0, 0, 0), (19933, -12288, 7891, 0, 0, 7839, 8)),
+    ])
+    add('365897cc13bb0d6228384d7e5d17104746ae34d645fc94eb1af0420f2714eb72', [
+        (12810, 0, 11, (64, 481, 116, 535), (64, 424, 116, 477)),
+    ])
+    add('3ab893875d7c9f3dd1748c57ec33e1b59768927326e8103eff49bc8d5b37f2da', [
+        (7820, 0, 6, (0,), (7873,)),
+        (7873, 0, 4, (7872, 0, 7874), (7801, 0, 7876)),
+        (7876, 0, 4, (7875, 7877), (7873, 0)),
+        (7878, 0, 0, (1684, -32496, 7876, 7879, 0, 0, 0), (19719, -12288, 7876, 0, 0, 7824, 8)),
+    ])
+    add('4c4550366a811e535e96aaca9abb72bb7b8d47134edb5be7a11917641114eace', [
+        (7796, 0, 6, (0,), (7849,)),
+        (7849, 0, 4, (7848, 0, 7850), (7777, 0, 7852)),
+        (7852, 0, 4, (7851, 7853), (7849, 0)),
+        (7854, 0, 0, (1710, -32496, 7852, 7855, 0, 0, 0), (19784, -12288, 7852, 0, 0, 7800, 8)),
+    ])
+    add('5492d10450a7f2a205382bd64e467a215eb27aa8213e06018b320530d0b9507c', [
+        (9190, 0, 6, (0,), (9239,)),
+        (9239, 0, 4, (9238, 0, 9240), (9187, 0, 9242)),
+        (9242, 0, 4, (9241, 9243), (9239, 0)),
+        (9247, 0, 0, (1718, -32496, 9242, 9248, 0, 0, 0), (-28093, -12288, 9242, 0, 0, 9194, 8)),
+    ])
+    add('573208af486dd622c4eeca40ea3c0f62fc7f3411d309f1c9af648430ec354b92', [
+        (9416, 0, 6, (0,), (9465,)),
+        (9465, 0, 4, (9464, 0, 9466), (9397, 0, 9468)),
+        (9468, 0, 4, (9467, 9469), (9465, 0)),
+        (9473, 0, 0, (1724, -32496, 9468, 9474, 0, 0, 0), (-28084, -12288, 9468, 0, 0, 9420, 8)),
+    ])
+    add('5bb39c226c16053d31d6f97d806b5a328762509b65c73440f4d2ce0f4d7bb0ef', [
+        (9190, 0, 6, (0,), (9239,)),
+        (9239, 0, 4, (9238, 0, 9240), (9187, 0, 9242)),
+        (9242, 0, 4, (9241, 9243), (9239, 0)),
+        (9247, 0, 0, (1718, -32496, 9242, 9248, 0, 0, 0), (-28093, -12288, 9242, 0, 0, 9194, 8)),
+    ])
+    add('63affd1800ec1a69e861ce09c339d43687fdb75c39fede45abbb9e063558cd6f', [
+        (9316, 0, 6, (0,), (9365,)),
+        (9365, 0, 4, (9364, 0, 9366), (9313, 0, 9368)),
+        (9368, 0, 4, (9367, 9369), (9365, 0)),
+        (9373, 0, 0, (1687, -32496, 9368, 9374, 0, 0, 0), (-28226, -12288, 9368, 0, 0, 9320, 8)),
+    ])
+    add('6a810bf47ec613101c1a2856b1a226f13352b810a31362a4258a15c5ed3117f6', [
+        (7796, 0, 6, (0,), (7849,)),
+        (7849, 0, 4, (7848, 0, 7850), (7777, 0, 7852)),
+        (7852, 0, 4, (7851, 7853), (7849, 0)),
+        (7854, 0, 0, (1832, -32496, 7852, 7855, 0, 0, 0), (19667, -12288, 7852, 0, 0, 7800, 8)),
+    ])
+    add('6e2054a0e4ef152651b9d049516b7187e0437225689b158b249d5e50f537dc53', [
+        (8674, 0, 8, (0,), (8759,)),
+        (8759, 0, 4, (8758, 0, 8760), (8674, 0, 8762)),
+        (8762, 0, 4, (8761, 8763), (8759, 0)),
+        (8764, 0, 0, (1682, -32496, 8762, 8765, 0, 0, 0), (32366, -12288, 8762, 0, 0, 8714, 8)),
+    ])
+    add('791e53067b78d4d4da0f9ff4ec2b145549b1ea099e9c98dd32149ec1fb3f7cfd', [
+        (9330, 0, 6, (0,), (9379,)),
+        (9379, 0, 4, (9378, 0, 9380), (9327, 0, 9382)),
+        (9382, 0, 4, (9381, 9383), (9379, 0)),
+        (9387, 0, 0, (1707, -32496, 9382, 9388, 0, 0, 0), (-28152, -12288, 9382, 0, 0, 9334, 8)),
+    ])
+    add('7cd6173b03bbe5b8b4e8ad70a18f119a2c66b5ca5ef837d2c78d253bedeffc3b', [
+        (7638, 0, 6, (0,), (7693,)),
+        (7693, 0, 4, (7692, 0, 7694), (7619, 0, 7689)),
+        (7689, 0, 4, (7688, 7690), (7693, 0)),
+        (7691, 0, 0, (1715, -32496, 7689, 7692, 0, 0, 0), (19723, -12288, 7689, 0, 0, 7642, 8)),
+    ])
+    add('86caac162ab90af3bee23d5cad644a0ff575b677dd67605af2610e73c5ce091e', [
+        (8684, 0, 8, (0,), (8769,)),
+        (8769, 0, 4, (8768, 0, 8770), (8684, 0, 8772)),
+        (8772, 0, 4, (8771, 8773), (8769, 0)),
+        (8774, 0, 0, (1662, -32496, 8772, 8775, 0, 0, 0), (32346, -12288, 8772, 0, 0, 8724, 8)),
+    ])
+    add('91d805d1336532dee2d0087e01361c9693e940a10943fe25f5989d4a40579fa5', [
+        (7638, 0, 6, (0,), (7693,)),
+        (7693, 0, 4, (7692, 0, 7694), (7619, 0, 7689)),
+        (7689, 0, 4, (7688, 7690), (7693, 0)),
+        (7691, 0, 0, (1710, -32496, 7689, 7692, 0, 0, 0), (19718, -12288, 7689, 0, 0, 7642, 8)),
+    ])
+    add('91db161a1d1c38872376695c3401029b5d2c7fd9ff353b21699ac3e5590ced59', [
+        (9321, 0, 6, (0,), (9370,)),
+        (9370, 0, 4, (9369, 0, 9371), (9318, 0, 9373)),
+        (9373, 0, 4, (9372, 9374), (9370, 0)),
+        (9378, 0, 0, (1719, -32496, 9373, 9379, 0, 0, 0), (-28177, -12288, 9373, 0, 0, 9325, 8)),
+    ])
+    add('94cbf8f5031fc37f6fcefe15b7d3b6bf16cadb99542b936676b2390aa99dfdf1', [
+        (8664, 0, 8, (0,), (8749,)),
+        (8749, 0, 4, (8748, 0, 8750), (8664, 0, 8752)),
+        (8752, 0, 4, (8751, 8753), (8749, 0)),
+        (8754, 0, 0, (1708, -32496, 8752, 8755, 0, 0, 0), (32402, -12288, 8752, 0, 0, 8704, 8)),
+    ])
+    add('9653f53801892e3c7dc831d3586f75b5a8363ebd2bf0b51786d9f65061f52a80', [
+        (9320, 0, 6, (0,), (9369,)),
+        (9369, 0, 4, (9368, 0, 9370), (9317, 0, 9372)),
+        (9372, 0, 4, (9371, 9373), (9369, 0)),
+        (9377, 0, 0, (1713, -32496, 9372, 9378, 0, 0, 0), (-28168, -12288, 9372, 0, 0, 9324, 8)),
+    ])
+    add('9fe9f8fb976fd6a7b979c1122e5208b9a3e572b594af74d38bdeb4b426e5a25a', [
+        (8648, 0, 8, (0,), (8733,)),
+        (8733, 0, 4, (8732, 0, 8734), (8648, 0, 8736)),
+        (8736, 0, 4, (8735, 8737), (8733, 0)),
+        (8738, 0, 0, (1714, -32496, 8736, 8739, 0, 0, 0), (32514, -12288, 8736, 0, 0, 8688, 8)),
+    ])
+    add('ac5e71ad3b473332135ed2bf225f000c89736580b9f3d975806ccb4c0db6885d', [
+        (10787, 0, 11, (4, 674, 96, 765), (100, 675, 188, 764)),
+    ])
+    add('b5a927ab4e8f7937de922dc9db751fe9b5b20f4f743c39dad205240c53fa328b', [
+        (8652, 0, 8, (0,), (8737,)),
+        (8737, 0, 4, (8736, 0, 8738), (8652, 0, 8740)),
+        (8740, 0, 4, (8739, 8741), (8737, 0)),
+        (8742, 0, 0, (1714, -32496, 8740, 8743, 0, 0, 0), (32514, -12288, 8740, 0, 0, 8692, 8)),
+    ])
+    add('d5a7a262ee3d6b868760bd4165136ef4804193c1b6161468a3ae7966d39e33a3', [
+        (8615, 0, 8, (0,), (8700,)),
+        (8700, 0, 4, (8699, 0, 8701), (8615, 0, 8703)),
+        (8703, 0, 4, (8702, 8704), (8700, 0)),
+        (8705, 0, 0, (1690, -32496, 8703, 8706, 0, 0, 0), (32450, -12288, 8703, 0, 0, 8655, 8)),
+    ])
+    add('eb80aef5e4c6345c6e3905e93fe88d74f205270f60ff1891be5a95df6eb92ae6', [
+        (8081, 0, 6, (0,), (8134,)),
+        (8134, 0, 4, (8133, 0, 8135), (8062, 0, 8137)),
+        (8137, 0, 4, (8136, 8138), (8134, 0)),
+        (8139, 0, 0, (1812, -32496, 8137, 8140, 0, 0, 0), (20453, -12288, 8137, 0, 0, 8085, 8)),
+        (8137, 0, 11, (64, 420, 115, 479), (96, 675, 192, 767)),
+    ])
+    # Make Sue’s directions available while waiting for the first die roll.
+    # The Russian game has its own instructions but a misplaced button.
+    add('078eab065657b4293dd7af8b51d92eb4ff688efc8e6905313c83a41a2c36c84c', [
+        (6884, 1, 20, (7094,), (6775,)),
+        (6884, 1, 66, (7094,), (6775,)),
+    ])
+    add('1e7730a24e42f382a060b13247a2a002a56572654e8701defde99ebb09fa1986', [
+        (6826, 1, 20, (7036,), (6720,)),
+        (6826, 1, 66, (7036,), (6720,)),
+    ])
+    add('30f0a72a5bae73295f3c8d325eada93daed418cabbd50b17b125477fffd7da19', [
+        (6908, 0, 11, (24, 558, 106, 646), (99, 673, 187, 765)),
+    ])
+    add('6e2054a0e4ef152651b9d049516b7187e0437225689b158b249d5e50f537dc53', [
+        (6873, 1, 20, (7083,), (6764,)),
+        (6873, 1, 66, (7083,), (6764,)),
+    ])
+    add('86caac162ab90af3bee23d5cad644a0ff575b677dd67605af2610e73c5ce091e', [
+        (6882, 1, 20, (7093,), (6773,)),
+        (6882, 1, 66, (7093,), (6773,)),
+    ])
+    add('94cbf8f5031fc37f6fcefe15b7d3b6bf16cadb99542b936676b2390aa99dfdf1', [
+        (6863, 1, 20, (7073,), (6754,)),
+        (6863, 1, 66, (7073,), (6754,)),
+    ])
+    add('9fe9f8fb976fd6a7b979c1122e5208b9a3e572b594af74d38bdeb4b426e5a25a', [
+        (6852, 1, 20, (7056,), (6742,)),
+        (6852, 1, 66, (7056,), (6742,)),
+    ])
+    add('b5a927ab4e8f7937de922dc9db751fe9b5b20f4f743c39dad205240c53fa328b', [
+        (6856, 1, 20, (7060,), (6746,)),
+        (6856, 1, 66, (7060,), (6746,)),
+    ])
+    add('d5a7a262ee3d6b868760bd4165136ef4804193c1b6161468a3ae7966d39e33a3', [
+        (6826, 1, 20, (7036,), (6720,)),
+        (6826, 1, 66, (7036,), (6720,)),
+    ])
+    # After solving an early puzzle, allow Help to replay the completion
+    # line. Restore the solved-board button in two Russian issues and
+    # remove a second, invisible Home target in two Dutch editions.
+    add('078eab065657b4293dd7af8b51d92eb4ff688efc8e6905313c83a41a2c36c84c', [
+        (8698, 0, 6, (0,), (8766,)),
+        (8766, 0, 4, (8765, 8767), (8690, 0)),
+        (8768, 0, 6, (8769,), (0,)),
+        (8766, 0, 11, (146, 32, 214, 91), (63, 424, 116, 475)),
+    ])
+    add('0d5faa35f84309e031de55708dc13f7749cd6c8a7bea4e9bee6ab497a21b288f', [
+        (10329, 0, 6, (0,), (10405,)),
+        (10405, 0, 4, (10404, 10406), (10322, 0)),
+        (10407, 0, 6, (10408,), (0,)),
+        (10405, 0, 11, (146, 32, 214, 91), (100, 675, 188, 764)),
+    ])
+    add('11223078dd122edcbd7e22d3b6ea0d900ffcb6dc2b1af3209a50e389241670ac', [
+        (12889, 0, 6, (0,), (12971,)),
+        (12971, 0, 4, (12970, 12972), (12881, 0)),
+        (12973, 0, 6, (12974,), (0,)),
+    ])
+    add('15db992da3f865d05d2450c0c02a7b9cb2408d258162f0a54785e481d493feac', [
+        (9301, 0, 6, (0,), (9384,)),
+        (9384, 0, 4, (9383, 9385), (9294, 0)),
+        (9386, 0, 6, (9387,), (0,)),
+        (9384, 0, 11, (146, 32, 214, 91), (63, 424, 116, 475)),
+    ])
+    add('1e7730a24e42f382a060b13247a2a002a56572654e8701defde99ebb09fa1986', [
+        (8628, 0, 6, (0,), (8696,)),
+        (8696, 0, 4, (8695, 8697), (8620, 0)),
+        (8698, 0, 6, (8699,), (0,)),
+        (8696, 0, 11, (146, 32, 214, 91), (63, 424, 116, 475)),
+    ])
+    add('20510981bc65d8dbaacc500aaace6c06d787f0534bbead70c67e3ebce66dd53f', [
+        (11399, 0, 11, (4, 674, 99, 763), (100, 675, 188, 764)),
+    ])
+    add('2238cc7563d17cf4c869cdc303574f58d31207be14086ef0a0cfbeb2dd0118b8', [
+        (9141, 0, 6, (0,), (9217,)),
+        (9217, 0, 4, (9216, 9218), (9134, 0)),
+        (9219, 0, 6, (9220,), (0,)),
+        (9217, 0, 11, (146, 32, 214, 91), (63, 424, 116, 475)),
+    ])
+    add('2fa45e13ea1a93118c18d5206c7fa08164f706464e2156a57ce6148ea6a427f5', [
+        (7775, 0, 6, (0,), (7851,)),
+        (7851, 0, 4, (7850, 7852), (7772, 0)),
+        (7853, 0, 6, (7854,), (0,)),
+        (7851, 0, 11, (146, 32, 214, 91), (63, 424, 116, 475)),
+    ])
+    add('301c9a726a3e8de19d3c26a4243f0f945e381cb010dccfed4701aad4133e651c', [
+        (7736, 0, 6, (0,), (7812,)),
+        (7812, 0, 4, (7811, 7813), (7733, 0)),
+        (7814, 0, 6, (7815,), (0,)),
+        (7812, 0, 11, (146, 32, 214, 91), (63, 424, 116, 475)),
+    ])
+    add('30f0a72a5bae73295f3c8d325eada93daed418cabbd50b17b125477fffd7da19', [
+        (8659, 0, 6, (0,), (8727,)),
+        (8727, 0, 4, (8726, 8728), (8651, 0)),
+        (8729, 0, 6, (8730,), (0,)),
+    ])
+    add('317e5b70d637c9e7fa36d7e50b81adb58189d4703e282c4c3868fe49a3d6b6d9', [
+        (7960, 0, 6, (0,), (8036,)),
+        (8036, 0, 4, (8035, 8037), (7957, 0)),
+        (8038, 0, 6, (8039,), (0,)),
+        (8036, 0, 11, (146, 32, 214, 91), (63, 424, 116, 475)),
+    ])
+    add('3384f6d4668e9cb2503cb2659e678aaa8ae4c87600f5e4a650e1ada85a18f66d', [
+        (7808, 0, 6, (0,), (7884,)),
+        (7884, 0, 4, (7883, 7885), (7805, 0)),
+        (7886, 0, 6, (7887,), (0,)),
+        (7884, 0, 11, (146, 32, 214, 91), (63, 424, 116, 475)),
+    ])
+    add('365897cc13bb0d6228384d7e5d17104746ae34d645fc94eb1af0420f2714eb72', [
+        (12786, 0, 6, (0,), (12867,)),
+        (12867, 0, 4, (12866, 12868), (12778, 0)),
+        (12869, 0, 6, (12870,), (0,)),
+    ])
+    add('3ab893875d7c9f3dd1748c57ec33e1b59768927326e8103eff49bc8d5b37f2da', [
+        (7793, 0, 6, (0,), (7869,)),
+        (7869, 0, 4, (7868, 7870), (7790, 0)),
+        (7871, 0, 6, (7872,), (0,)),
+        (7869, 0, 11, (146, 32, 214, 91), (63, 424, 116, 475)),
+    ])
+    add('4c4550366a811e535e96aaca9abb72bb7b8d47134edb5be7a11917641114eace', [
+        (7769, 0, 6, (0,), (7845,)),
+        (7845, 0, 4, (7844, 7846), (7766, 0)),
+        (7847, 0, 6, (7848,), (0,)),
+        (7845, 0, 11, (146, 32, 214, 91), (63, 424, 116, 475)),
+    ])
+    add('516ea22f2b46b2846a90c480da7dafe3b97b1764e4a39f969b1db954e2b2e4e4', [
+        (9887, 0, 6, (9888,), (0,)),
+    ])
+    add('5492d10450a7f2a205382bd64e467a215eb27aa8213e06018b320530d0b9507c', [
+        (9163, 0, 6, (0,), (9235,)),
+        (9235, 0, 4, (9234, 9236), (9157, 0)),
+        (9237, 0, 6, (9238,), (0,)),
+        (9235, 0, 11, (146, 32, 214, 91), (63, 424, 116, 475)),
+    ])
+    add('573208af486dd622c4eeca40ea3c0f62fc7f3411d309f1c9af648430ec354b92', [
+        (9369, 0, 6, (0,), (9461,)),
+        (9461, 0, 4, (9460, 9462), (9362, 0)),
+        (9463, 0, 6, (9464,), (0,)),
+        (9461, 0, 11, (146, 32, 214, 91), (63, 424, 116, 475)),
+    ])
+    add('5bb39c226c16053d31d6f97d806b5a328762509b65c73440f4d2ce0f4d7bb0ef', [
+        (9163, 0, 6, (0,), (9235,)),
+        (9235, 0, 4, (9234, 9236), (9157, 0)),
+        (9237, 0, 6, (9238,), (0,)),
+        (9235, 0, 11, (146, 32, 214, 91), (63, 424, 116, 475)),
+    ])
+    add('63affd1800ec1a69e861ce09c339d43687fdb75c39fede45abbb9e063558cd6f', [
+        (9285, 0, 6, (0,), (9361,)),
+        (9361, 0, 4, (9360, 9362), (9278, 0)),
+        (9363, 0, 6, (9364,), (0,)),
+        (9361, 0, 11, (146, 32, 214, 91), (63, 424, 116, 475)),
+    ])
+    add('69540d32cdd7f0e19beeedbef37312d8c1d669bee2dc4570d171dc182a022fcb', [
+        (12885, 0, 6, (0,), (12967,)),
+        (12967, 0, 4, (12966, 12968), (12877, 0)),
+        (12969, 0, 6, (12970,), (0,)),
+    ])
+    add('6a810bf47ec613101c1a2856b1a226f13352b810a31362a4258a15c5ed3117f6', [
+        (7769, 0, 6, (0,), (7845,)),
+        (7845, 0, 4, (7844, 7846), (7766, 0)),
+        (7847, 0, 6, (7848,), (0,)),
+        (7845, 0, 11, (146, 32, 214, 91), (63, 424, 116, 475)),
+    ])
+    add('6e2054a0e4ef152651b9d049516b7187e0437225689b158b249d5e50f537dc53', [
+        (8687, 0, 6, (0,), (8755,)),
+        (8755, 0, 4, (8754, 8756), (8679, 0)),
+        (8757, 0, 6, (8758,), (0,)),
+        (8755, 0, 11, (146, 32, 214, 91), (63, 424, 116, 475)),
+    ])
+    add('791e53067b78d4d4da0f9ff4ec2b145549b1ea099e9c98dd32149ec1fb3f7cfd', [
+        (9299, 0, 6, (0,), (9375,)),
+        (9375, 0, 4, (9374, 9376), (9292, 0)),
+        (9377, 0, 6, (9378,), (0,)),
+        (9375, 0, 11, (146, 32, 214, 91), (63, 424, 116, 475)),
+    ])
+    add('7cd6173b03bbe5b8b4e8ad70a18f119a2c66b5ca5ef837d2c78d253bedeffc3b', [
+        (7697, 0, 8, (7698,), (7699,)),
+        (7611, 0, 6, (0,), (7698,)),
+        (7698, 0, 4, (7697, 7699), (7608, 0)),
+        (7703, 0, 6, (7704,), (0,)),
+    ])
+    add('8639ced936d962ce787407af8d87de0c4025c5656fefe7422aeb82c77af4ac8c', [
+        (12883, 0, 6, (0,), (12965,)),
+        (12965, 0, 4, (12964, 12966), (12875, 0)),
+        (12967, 0, 6, (12968,), (0,)),
+    ])
+    add('86caac162ab90af3bee23d5cad644a0ff575b677dd67605af2610e73c5ce091e', [
+        (8697, 0, 6, (0,), (8765,)),
+        (8765, 0, 4, (8764, 8766), (8689, 0)),
+        (8767, 0, 6, (8768,), (0,)),
+        (8765, 0, 11, (146, 32, 214, 91), (63, 424, 116, 475)),
+    ])
+    add('8bfd93bad713cdd02eebb494a12efa36db55d69a35fe89f4c77a6eb13037fd53', [
+        (12901, 0, 6, (0,), (12983,)),
+        (12983, 0, 4, (12982, 12984), (12893, 0)),
+        (12985, 0, 6, (12986,), (0,)),
+    ])
+    add('91d805d1336532dee2d0087e01361c9693e940a10943fe25f5989d4a40579fa5', [
+        (7697, 0, 8, (7698,), (7699,)),
+        (7611, 0, 6, (0,), (7698,)),
+        (7698, 0, 4, (7697, 7699), (7608, 0)),
+        (7703, 0, 6, (7704,), (0,)),
+    ])
+    add('91db161a1d1c38872376695c3401029b5d2c7fd9ff353b21699ac3e5590ced59', [
+        (9290, 0, 6, (0,), (9366,)),
+        (9366, 0, 4, (9365, 9367), (9283, 0)),
+        (9368, 0, 6, (9369,), (0,)),
+        (9366, 0, 11, (146, 32, 214, 91), (63, 424, 116, 475)),
+    ])
+    add('94cbf8f5031fc37f6fcefe15b7d3b6bf16cadb99542b936676b2390aa99dfdf1', [
+        (8677, 0, 6, (0,), (8745,)),
+        (8745, 0, 4, (8744, 8746), (8669, 0)),
+        (8747, 0, 6, (8748,), (0,)),
+        (8745, 0, 11, (146, 32, 214, 91), (63, 424, 116, 475)),
+    ])
+    add('9653f53801892e3c7dc831d3586f75b5a8363ebd2bf0b51786d9f65061f52a80', [
+        (9289, 0, 6, (0,), (9365,)),
+        (9365, 0, 4, (9364, 9366), (9282, 0)),
+        (9367, 0, 6, (9368,), (0,)),
+        (9365, 0, 11, (146, 32, 214, 91), (63, 424, 116, 475)),
+    ])
+    add('9ec94c938ae75c2931fd005fd04deb23665daa36d0d5a00e61fd24c2b75fe661', [
+        (12838, 0, 6, (0,), (12919,)),
+        (12919, 0, 4, (12918, 12920), (12830, 0)),
+        (12921, 0, 6, (12922,), (0,)),
+        (12919, 0, 11, (58, 420, 126, 479), (100, 675, 188, 764)),
+    ])
+    add('9fe9f8fb976fd6a7b979c1122e5208b9a3e572b594af74d38bdeb4b426e5a25a', [
+        (8661, 0, 6, (0,), (8729,)),
+        (8729, 0, 4, (8728, 8730), (8653, 0)),
+        (8731, 0, 6, (8732,), (0,)),
+        (8729, 0, 11, (146, 32, 214, 91), (63, 424, 116, 475)),
+    ])
+    add('ac5e71ad3b473332135ed2bf225f000c89736580b9f3d975806ccb4c0db6885d', [
+        (10730, 0, 11, (2, 672, 98, 768), (100, 675, 188, 764)),
+    ])
+    add('af731f47ece9622378e7e10396c1d1ae1773b1c88d04a80917aa67771e3fad38', [
+        (12869, 0, 6, (0,), (12951,)),
+        (12951, 0, 4, (12950, 12952), (12861, 0)),
+        (12953, 0, 6, (12954,), (0,)),
+    ])
+    add('b5a927ab4e8f7937de922dc9db751fe9b5b20f4f743c39dad205240c53fa328b', [
+        (8665, 0, 6, (0,), (8733,)),
+        (8733, 0, 4, (8732, 8734), (8657, 0)),
+        (8735, 0, 6, (8736,), (0,)),
+        (8733, 0, 11, (146, 32, 214, 91), (63, 424, 116, 475)),
+    ])
+    add('d5a7a262ee3d6b868760bd4165136ef4804193c1b6161468a3ae7966d39e33a3', [
+        (8628, 0, 6, (0,), (8696,)),
+        (8696, 0, 4, (8695, 8697), (8620, 0)),
+        (8698, 0, 6, (8699,), (0,)),
+        (8696, 0, 11, (146, 32, 214, 91), (63, 424, 116, 475)),
+    ])
+    add('eb80aef5e4c6345c6e3905e93fe88d74f205270f60ff1891be5a95df6eb92ae6', [
+        (8054, 0, 6, (0,), (8130,)),
+        (8130, 0, 4, (8129, 8131), (8051, 0)),
+        (8132, 0, 6, (8133,), (0,)),
+        (8130, 0, 11, (146, 32, 214, 91), (100, 675, 188, 764)),
+    ])
+    for digest in QUIT_GUARDS:
+        add(digest, [])
+    # On the Portuguese issue 2 empty puzzle, the Home arrow jumps
+    # to an orphaned hint for a missing piece. Use the actual return.
+    add('573208af486dd622c4eeca40ea3c0f62fc7f3411d309f1c9af648430ec354b92',
+        [(9399, 0, 6, (9400,), (9416,))])
+    for digest in BALL_HELP:
+        add(digest, [])
+    # In Sue's dice activity the 15 second reminder can speak over
+    # directions. Restart that timer after a response as in the tutorial.
+    add('078eab065657b4293dd7af8b51d92eb4ff688efc8e6905313c83a41a2c36c84c', [
+        (7152, 0, 10, (64,), (8256,)),
+    ])
+    add('1e7730a24e42f382a060b13247a2a002a56572654e8701defde99ebb09fa1986', [
+        (7094, 0, 10, (64,), (8256,)),
+    ])
+    add('30f0a72a5bae73295f3c8d325eada93daed418cabbd50b17b125477fffd7da19', [
+        (7071, 0, 10, (64,), (8256,)),
+    ])
+    add('6e2054a0e4ef152651b9d049516b7187e0437225689b158b249d5e50f537dc53', [
+        (7141, 0, 10, (64,), (8256,)),
+    ])
+    add('86caac162ab90af3bee23d5cad644a0ff575b677dd67605af2610e73c5ce091e', [
+        (7151, 0, 10, (64,), (8256,)),
+    ])
+    add('94cbf8f5031fc37f6fcefe15b7d3b6bf16cadb99542b936676b2390aa99dfdf1', [
+        (7131, 0, 10, (64,), (8256,)),
+    ])
+    add('9fe9f8fb976fd6a7b979c1122e5208b9a3e572b594af74d38bdeb4b426e5a25a', [
+        (7114, 0, 10, (64,), (8256,)),
+    ])
+    add('b5a927ab4e8f7937de922dc9db751fe9b5b20f4f743c39dad205240c53fa328b', [
+        (7118, 0, 10, (64,), (8256,)),
+    ])
+    add('d5a7a262ee3d6b868760bd4165136ef4804193c1b6161468a3ae7966d39e33a3', [
+        (7094, 0, 10, (64,), (8256,)),
+    ])
+    # The pizza activity starts dragging 157 of its 160 ingredients
+    # on hover. Give aubergines 9, 10 and 12 the same response, so a
+    # player's first drag reaches the pizza instead of being consumed.
+    add('4f4c36fbe5fdd65afe328a797410d1e89f50dd13748b7480dc98a8d8d94c4dfd', [
+        (3381, 0, 20, (0,), (8192,)),
+        (3388, 0, 20, (0,), (8192,)),
+        (3402, 0, 20, (0,), (8192,)),
+    ])
+    add('633d3068a21e43385f036df063112ea48f316ab752edb4f3ecc780d27f53a39c', [
+        (3428, 0, 20, (0,), (8192,)),
+        (3435, 0, 20, (0,), (8192,)),
+        (3449, 0, 20, (0,), (8192,)),
+    ])
+    add('79a432ff14c7b78c53343adc6e5520432a6266221b38502a3210e6137e4999f1', [
+        (3439, 0, 20, (0,), (8192,)),
+        (3446, 0, 20, (0,), (8192,)),
+        (3460, 0, 20, (0,), (8192,)),
+    ])
+    add('a1cf71f29bd11079a836da240ebd27598b0c9afa85b3915fc1515c94899ae3a4', [
+        (5350, 0, 20, (0,), (8192,)),
+        (5357, 0, 20, (0,), (8192,)),
+        (5371, 0, 20, (0,), (8192,)),
+    ])
+    add('adaf47a87fb945baf603c4066c270f8eb503add51480668aa5c0bb5ff78183c4', [
+        (3426, 0, 20, (0,), (8192,)),
+        (3433, 0, 20, (0,), (8192,)),
+        (3447, 0, 20, (0,), (8192,)),
+    ])
+    add('c708f44435d6d42ab67e8e2ad88aa94797d1ed21a2102beb030e5465a8037a88', [
+        (3428, 0, 20, (0,), (8192,)),
+        (3435, 0, 20, (0,), (8192,)),
+        (3449, 0, 20, (0,), (8192,)),
+    ])
+    add('cf0d2fe9e09a9a3cf7f89036ea0ae634b490c70e6fc7368c17c4630a2895dfe5', [
+        (3421, 0, 20, (0,), (8192,)),
+        (3428, 0, 20, (0,), (8192,)),
+        (3442, 0, 20, (0,), (8192,)),
+    ])
+    # Tomato 10 alone rechecks MouseDown after accepting the drop,
+    # losing a valid answer. Follow the same path as the other 159
+    # toppings after the target and requested quantity checks.
+    add('4f4c36fbe5fdd65afe328a797410d1e89f50dd13748b7480dc98a8d8d94c4dfd',
+        [(4689, 0, 6, (4690,), (4691,))])
+    add('633d3068a21e43385f036df063112ea48f316ab752edb4f3ecc780d27f53a39c',
+        [(4736, 0, 6, (4737,), (4738,))])
+    add('79a432ff14c7b78c53343adc6e5520432a6266221b38502a3210e6137e4999f1',
+        [(4747, 0, 6, (4748,), (4749,))])
+    add('a1cf71f29bd11079a836da240ebd27598b0c9afa85b3915fc1515c94899ae3a4',
+        [(6658, 0, 6, (6659,), (6660,))])
+    add('adaf47a87fb945baf603c4066c270f8eb503add51480668aa5c0bb5ff78183c4',
+        [(4734, 0, 6, (4735,), (4736,))])
+    add('c708f44435d6d42ab67e8e2ad88aa94797d1ed21a2102beb030e5465a8037a88',
+        [(4736, 0, 6, (4737,), (4738,))])
+    add('cf0d2fe9e09a9a3cf7f89036ea0ae634b490c70e6fc7368c17c4630a2895dfe5',
+        [(4729, 0, 6, (4730,), (4731,))])
+    for digest in PRACTICE_HELP:
+        add(digest, [])
+    for digest in TIM_TUTORIAL:
+        add(digest, [])
+    add(ISSUE_11, ISSUE_11_EDITS)
+    add(ISSUE_19_NL, ISSUE_19_NL_EDITS)
+    add(ISSUE_19, ISSUE_19_EDITS)
+    add(ISSUE_19_EL, ISSUE_19_EL_EDITS)
+    add(ISSUE_20_EL, ISSUE_20_EL_EDITS)
+    add(ISSUE_22_RU, ISSUE_22_RU_EDITS)
+    add(ISSUE_26_NL, ISSUE_26_NL_EDITS)
+    add(ISSUE_50, ISSUE_50_EDITS)
+    add(ISSUE_52_RU, ISSUE_52_RU_EDITS)
+    add(ISSUE_52_PT, ISSUE_52_PT_EDITS)
+    add(ISSUE_52_NL, ISSUE_52_NL_EDITS)
+    add(ISSUE_52_EL, ISSUE_52_EL_EDITS)
+    add(ISSUE_24_RU, ISSUE_24_RU_EDITS)
+    for key, edits in ISSUE_31.items():
+        add(key, edits)
+    add(ISSUE_34_NL, ISSUE_34_NL_EDITS)
+    for key, icon in REMAINDER_QUESTIONS.items():
+        add(key, remainder_question(icon))
+    for key, icons in KITCHEN_LAYERS.items():
+        add(key, [(icon, 1, offset, (1111,), (111,))
+                  for icon, offset in zip(icons, (332, 276, 236))])
+    for key, icon in ISSUE_47_KEYS.items():
+        add(key, sentence_limit(icon))
+    for key, ids in TIM_FIELDS.items():
+        add(key, tim_fields(ids))
+    for key, args in LATE_READERS.items():
+        add(key, late_puzzle(*args))
+    for key, args in SHOP_SIGNS.items():
+        add(key, shop_signs(*args))
+    for key, args in LOGIN_VOICES.items():
+        add(key, login_voices(*args))
+    for key, groups in PRINT_VOICES.items():
+        add(key, print_voices(groups))
+    for key, edits in PRINT_ORIGINS.items():
+        add(key, edits)
+    for key, args in EXTRA_VOICES.items():
+        add(key, bind_voice(*args))
+    for key, groups in UNBOUND_VOICES.items():
+        add(key, unbound_voices(groups))
+    for key, buttons in HELP_PANELS.items():
+        add(key, help_panels(buttons))
+    # Portuguese Tim 57 closes the printer after five seconds instead
+    # of the other pressings' fifty. Leave time to finish the invitation.
+    add('5806e3ba1c099cce4727781ab3b6be55a349d53d868aec1b3f03d618fe135cf1',
+        [(2335, 1, 14, (5,), (50,))])
+    for key, args in BANANA_RETURN.items():
+        add(key, banana_return(*args))
+    for key, (icon, easy, hard) in CLOCK_CHOICES.items():
+        add(key, [clock_choice(icon, *easy), clock_choice(icon + 4, *hard)])
+    for key, (icon, voice) in PLACEMENT_HELP.items():
+        add(key, [(icon, 1, 20, (-1,), (voice,)),
+                  (icon, 1, 49, (-1,), (voice,)),
+                  (icon, 1, 74, (0, 1), (voice, 25))])
+    for key, (icon, field, origin) in WORKSHEET_ORIGINS.items():
+        add(key, [(icon, 1, field, origin, (0, 0))])
+    add(SUE_PT_26, [(13150, 1, 32, (640, 419), (640, 420))])
+    # Portuguese 7 speaks the first two welcome-back lines together
+    # in 0140. Go straight to 0142 instead of waiting for absent 0141.
+    add('f580acecf61481ae5b0f4be6c51eb38a39572303a9ac35e74d9d9d2f96daa0e1',
+        [(745, 0, 6, (754,), (763,))])
+    for key, (first, titles) in LAST_PIECE.items():
+        add(key, [(first + 3*j, 0, 0, (old,), (new,))
+                  for j, (old, new) in enumerate(titles)])
+    # Russian 49 can interrupt the Home response during the return
+    # animation. Its temporary button lock then outlives the response.
+    # Retain the navigation condition and start at the flags reset.
+    add('f24db85563c5c210b702fc0690ce94c8dc973d05ea53ecfd1693d93f9c94b649',
+        [(1551, 0, 8, (2275,), (2276,))])
+    for key, (tim, ollie, x, y) in REVERSED_CLUES.items():
+        add(key, [(tim, 0, 0, (x,), (y,)), (ollie, 0, 0, (y,), (x,))])
+    for key, clues in LOCATION_CLUES.items():
+        add(key, [(icon, 0, 0, (old,), (new,)) for icon, old, new in clues])
+    for key, (icon, old, new) in PUZZLE_CLUES.items():
+        add(key, [(icon, 0, 0, (old,), (new,))])
+    for key, icon in HELP_RECOUNT.items():
+        add(key, [(icon, 1, 18, (ord('d'),), (ord('a'),))])
+    for key, first in PUZZLE_FOUR.items():
+        add(key, [(first, 0, 8, (first + 1,), (first + 2,))])
+    for key, first in FIRST_NAME.items():
+        add(key, [(first, 0, 6, (247,), (350,))])
+    for key, icons in PUZZLE_COUNT.items():
+        add(key, [(n, 0, 8, (n + 1,), (n + 2,)) for n in icons])
+    for key, icon in STORY_HELP.items():
+        add(key, [(icon, 1, 20, (0,), (icon + 1,))])
+    for digest in AWARD_GUARDS:
+        add(digest, [])
+    for digest, edits in profile_keys():
+        add(digest, edits)
+    for digest in PROFILE_W:
+        add(digest, [])
+    # After cancelling deletion the original shows the normal roster
+    # but still treats every click as another deletion. Red now returns
+    # to player selection. Star still starts a fresh deletion request.
+    for digest, (_, _, ident, old, target) in PROFILE_MENU.items():
+        add(digest, [(ident, 1, 20, (old,), (target,))])
+    for digest, edits in pending.items():
+        lines.extend(overlay(digest, edits))
+    lines.append('};')
+    return '\n'.join(lines)+'\n'
+
+if __name__ == '__main__':
+    dest = ROOT/'source/content/toolbar-pages.js'
+    data = generate()
+    if '--check' in sys.argv:
+        require(dest.read_text() == data, 'Outdated toolbar pages')
+    else:
+        dest.write_text(data)

@@ -1,6 +1,6 @@
 # Startup and media coverage
 
-Numbers identify the preferred editions in the launcher. Each has a direct query such as `?release=483` for Dutch issue 1. A dash means no copy was found. An asterisk flags original media differences or repairs. Every listed edition includes its game files. The [startup records](../evidence/startups.json) cover 541 entries. They test initial playback only. See [specific restorations](repairs.md) for recording languages.
+Numbers identify the preferred editions in the launcher. Each has a direct query such as `?release=483` for Dutch issue 1. A dash means no copy was found. An asterisk marks selected original media differences or earlier repairs. The [repair table](repairs.md) lists additional changes by edition. Every listed edition includes its game files. The [earlier startup records](../evidence/startups.json) cover 541 entries. They test initial playback only. See [play tests](validation.md) for the later activity checks. See [specific restorations](repairs.md) for recording languages.
 
 | Issue | Dutch title or special | nl | en | es | ru | pt-PT | pt-BR | it | pl | el |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|

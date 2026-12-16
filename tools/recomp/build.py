@@ -610,6 +610,10 @@ def build(args):
         raise SystemExit('table too large for 16-bit code map')
     mod.elems.append((0, table))
     mod.mem_pages = MEM_PAGES
+    # Player and dynamically attached DLLs must agree on memory limits.
+    # Issue 36 needs more virtual address space for the animal print job.
+    if plan:
+        mod.max_mem_pages = 6144
 
     # Data: every non-code section as non-zero runs.
     for name, va, vsize, rawptr, rawsize in img.sections:
@@ -686,6 +690,7 @@ def build(args):
             'POP_TABLE': POP_TABLE, 'STACK_LOW': STACK_LOW, 'STACK_TOP': STACK_TOP, 'TIB_BASE': TIB_BASE,
             'THUNK_BASE': THUNK_BASE, 'N_THUNKS': N_THUNKS, 'CODE_MAP': CODE_MAP, 'MAP_LO': MAP_LO,
             'HEAP_BASE': HEAP_BASE, 'MEM_PAGES': MEM_PAGES, 'IMAGE_END': img.end,
+            **({'MEM_MAX_PAGES': mod.max_mem_pages} if plan else {}),
         },
         'thunks': {str(k): v for k, v in names.items()},
         'hooks': hooks,

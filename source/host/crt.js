@@ -8,6 +8,10 @@ export function installCrt(m,host) {
     m.bound.add(key);
     m.bindRaw(key,0,esp=>fn(...u32.subarray((esp>>>2)+1,(esp>>>2)+count+1)));
   };
+  // The Flash Xtra restores the CRT startup mode after drawing. The
+  // translator keeps FPU stack depths statically and exposes the control
+  // word as the shared g_cw global. Match the startup value in build.py.
+  bind('_fpreset',0,()=>{m.gCw.value=0x027f;return 0;});
   const alloc=n=>heap.alloc(n);
   const release=p=>{heap.release(p);return 0;};
   for(const name of ['malloc','??2@YAPAXI@Z'])bind(name,1,alloc);

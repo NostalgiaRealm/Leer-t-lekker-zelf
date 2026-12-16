@@ -76,7 +76,11 @@ def login():
             subprocess.run(args,cwd=ROOT,stdout=stream,stderr=subprocess.STDOUT,check=True,timeout=90)
         result = load(out/'result.json')
         require(result['complete'] and not result['messageBoxes'] and result['ms']>=150000,'Stopped at login')
-        records = load(out/'saved'/(profile['saveKey']+'.json'))
+        # A fresh collection save has one shared language bank.
+        saved, = (out/'saved').glob('ll2-*.json')
+        state = load(saved)
+        require(len(state['banks']) == 1, 'Unexpected bank count at first login')
+        records = state['banks'][state['routes'].get(profile['saveKey'], 0)]
         slot = next(base64.b64decode(b) for k,b in records if k.endswith('PLAYER1.LLD'))
         require(slot.startswith(b'Ada\r\nrocket\r\n'), 'Incorrect restored game state')
         events = re.findall(r'FindFirstFile D:\\AUDIO\\([^\\\r\n]+\.WAV) -> ([01])',trace.read_text(),re.I)

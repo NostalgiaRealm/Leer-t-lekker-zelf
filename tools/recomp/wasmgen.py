@@ -216,6 +216,7 @@ class Module:
         self.data = []        # (address, bytes)
         self.table_size = 0
         self.mem_pages = 0
+        self.max_mem_pages = None
         self.shared = None     # optional globals imported from a main image
         self.names = {}       # func index -> debug name
 
@@ -265,7 +266,7 @@ class Module:
             # One table and register file per process. No dispatch through JavaScript.
             ns = _name('game')
             imports += [ns + _name('table') + b'\x01\x70\x00' + uleb(self.table_size),
-                        ns + _name('memory') + b'\x02\x01' + uleb(self.mem_pages) + uleb(self.mem_pages)]
+                        ns + _name('memory') + b'\x02\x01' + uleb(self.mem_pages) + uleb(self.max_mem_pages or self.mem_pages)]
             assert len(self.shared) == len(self.globals)
             imports += [ns + _name(name) + bytes((3, t, m))
                         for name, (t, m, _) in zip(self.shared, self.globals)]
@@ -274,7 +275,7 @@ class Module:
         out += _section(3, _vec([uleb(f['type']) for f in self.funcs]))
         if not self.shared:
             out += _section(4, _vec([b'\x70\x00' + uleb(self.table_size)]))
-            out += _section(5, _vec([b'\x01' + uleb(self.mem_pages) + uleb(self.mem_pages)]))
+            out += _section(5, _vec([b'\x01' + uleb(self.mem_pages) + uleb(self.max_mem_pages or self.mem_pages)]))
             out += _section(6, _vec([bytes((t, m)) + init for t, m, init in self.globals]))
         out += _section(7, _vec([_name(n) + bytes((k,)) + uleb(i) for n, k, i in self.exports]))
         elems = []

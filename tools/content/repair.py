@@ -27,8 +27,25 @@ COMPLETE = {44:422, 76:61, 79:423, 80:424, 86:426, 92:61, 96:433, 104:440,
             111:410, 112:413, 315:253, 401:300, 472:254, 473:246, 474:259,
             477:248, 478:249, 479:314, 480:253, 481:316, 482:11, 521:351}
 AUDIO = {0, 204, 276, 409, 416}
+PUZZLE = {412:411, 419:418}
+DIFFERENCES = {362, 486}
+DUCK = {335, 504}
+SPANISH_MILLY = {56, 83}
+DUTCH_NINE = {492}
+REPLAY_CUE = {
+    'nl': '058172f348e76ad81af87f035a16332631c4992957a8657681c13600b1293896',
+}
+LETTERS_M_O = {377, 408, 415, 484}
+M_ALTERNATE = {
+    'nl': '3885d887f27ef5efcc2a05799a49afdcd09911408c5239d5d16a8e3c8ad994dc',
+    'pt-PT': '6c3fa7fb9f1d5ff201842550faad6f5ea9472a1f34b6fa9fc2b2644d5de80807',
+}
+O_ALTERNATE = {
+    'nl': '750741cc720ba19dc8bdcc4162eca480d3c574bf9bcc9c4dd1c1e0558737f61f',
+    'pt-PT': '790ac04b4c5805d8a6d170714530b4c932d87288ab796605d4d475e7ea7e237d',
+}
 PRINT = {34:65, 122:65, 391:65, 392:65, 262:266, 263:266, 264:266, 381:266}
-ISSUES = sorted(set(COMPLETE) | set(PRINT) | AUDIO | {395, 475, 476})
+ISSUES = sorted(set(COMPLETE) | set(PRINT) | AUDIO | set(PUZZLE) | LETTERS_M_O | DIFFERENCES | DUCK | SPANISH_MILLY | DUTCH_NINE | {395, 475, 476})
 EXCEPTIONS = {76,92,96,104,315,521,*range(472,483)}
 
 
@@ -175,6 +192,104 @@ def compose(i, damaged):
             note = f'Original player completed with the matching {other["release"].lower()} disc files in the same language.'
         else:
             note = f'Truncated files restored from the complete Portuguese issue {src["issue"]}.'
+    elif i in DUTCH_NINE:
+        # Tim's Dutch orange counting sequence skips the recording for
+        # nine, but its ninth selector still waits for the audio to end.
+        cue = r'D:\AUDIO\T10_0640.WAV'
+        require(cue not in target and src['language']=='nl' and src['issue']==10,
+                'Unexpected Tim number bank', i)
+        for n in range(1,21):
+            name = fr'D:\AUDIO\T10_{550+10*n:04d}.WAV'
+            require((name in target)==(n!=9), 'Changed Tim number sequence', i, n)
+        voice = files(508)[r'D:\AUDIO\T26_5009.WAV']
+        require(profile(508)['language']=='nl' and profile(508)['issue']==26 and
+                voice['sha256']=='8f2bfbfd59aaa3d842b2f0719da5c37515c58676caabcd0d10b2b801b4bed93e',
+                'Unexpected Dutch recording of nine', i)
+        put(508, voice, cue)
+        note = 'Tim says nine using the Dutch recording from issue 26.'
+    elif i in SPANISH_MILLY:
+        # The Spanish issue 12 player requests a separate 0557 after
+        # Milly's reward. Two other Spanish pressings have the same alphabet recording.
+        cue = r'D:\AUDIO\M12_0557.WAV'
+        require(cue not in target, 'Unexpected existing alphabet recording', i)
+        for j in (i, 15, 382):
+            require(profile(j)['language']=='es' and profile(j)['issue']==12,
+                    'Unexpected edition for Milly reward', j)
+            bank = files(j)
+            for n in (540, 550, 560, 565, 1090, 1100):
+                check = fr'D:\AUDIO\M12_{n:04d}.WAV'
+                require(bank[check]['sha256']==target[check]['sha256'],
+                        'Different Spanish Milly recordings', j, n)
+            if j != i:
+                require(bank[cue]['sha256']=='09917ac7e3f0e3860839271c35b040d9826939d2b149ae27f23e0e40ff0e0599',
+                        'Unexpected Milly recording', j)
+        put(15, files(15)[cue], cue)
+        note = 'Restored the missing Milly reward recording from another Spanish issue 12 disc.'
+    elif i in DUCK:
+        # Dutch 22 leaves the puppet's duck imitation empty in both
+        # pressings. The following Biff line waits for two quacks.
+        cue = r'D:\AUDIO\H22_0440.WAV'
+        effect = files(255)[cue]
+        require(src['issue']==22 and src['language']=='nl' and profile(255)['issue']==22,
+                'Unexpected puppet scene', i)
+        require(target[cue]['sha256']=='d6e89fcadc13565e1a163b5bb6ece8de4fcd29e443bc0b56b571396fae4d1c16',
+                'Different puppet recording', i)
+        require(effect['sha256']=='52ee2836fd63f03501bea11959375f25801b2bb77c4f6a152cbf364e6d9d4cb5',
+                'Different duck imitation', i)
+        put(255, effect, cue)
+        # The same Dutch number bank survives intact on issue 26.
+        # Check all other shared numbers before replacing the missing 13.
+        numbers = files(508)
+        for n in range(1, 31):
+            a = target[fr'D:\AUDIO\T22_30{n:02d}.WAV']
+            b = numbers[fr'D:\AUDIO\T26_50{n:02d}.WAV']
+            if n == 13:
+                require(a['sha256']=='47ab25fbd78fb424d2746f3ec066436cdbedbc3867e687be61935530cdd0427c'
+                        and b['sha256']=='0e2f4dd803c38f5cf78865709055af86ebd2d3cae115d5be38ab1d98e0a8b21c',
+                        'Unexpected recording of thirteen', i)
+                put(508, b, a['path'])
+            else:
+                require(a['sha256']==b['sha256'], 'Different Dutch number bank', i, n)
+        note = ('The puppet show uses two quacks from the English edition of the same scene. '
+                'Tim says thirteen using the matching Dutch recording from issue 26.')
+    elif i in DIFFERENCES:
+        # Without the replay line, the second win can leave the printer
+        # visible but unresponsive. 0440 gives the same picture-two prompt
+        # as 0450 plus Home, as in the Italian program (icon 12170).
+        cue = r'D:\AUDIO\F04_0450.WAV'
+        alternative = target[r'D:\AUDIO\F04_0440.WAV']
+        require(src['issue']==4 and cue not in target and r'D:\AUDIO\F04_0420.WAV' in target,
+                'Unexpected print prompts', i)
+        require(alternative['sha256']==REPLAY_CUE[src['language']], 'Different replay recording', i)
+        put(i, alternative, cue)
+        note = 'After the print offer, the local replay prompt also explains how to return home.'
+    elif i in LETTERS_M_O:
+        # Each of these letters has three alternate responses. For each
+        # missing middle clip use the first from the very same pressing.
+        for letter, first, hashes in [('M', 790, M_ALTERNATE), ('O', 1010, O_ALTERNATE)]:
+            def line(offset):
+                return fr'D:\AUDIO\M02_{first + offset:04d}.WAV'
+            require(src['issue']==2 and line(10) not in target and line(20) in target,
+                    'Unexpected letter response set', letter, i)
+            alternative = target[line(0)]
+            require(alternative['sha256']==hashes[src['language']], 'Different recording', letter, i)
+            put(i, alternative, line(10))
+        note = 'Two missing M and O responses use alternate recordings of those letters from the same edition.'
+    elif i in PUZZLE:
+        # The Portuguese releases of 5 and 6 share every other J05 cue.
+        # Issue 7 has the same filenames but a different recording set.
+        j = PUZZLE[i]
+        key = r'D:\AUDIO\J05_0010.WAV'
+        group = {k for k in files(j) if k.startswith(r'D:\AUDIO\J05_') and k.endswith('.WAV')}
+        require(src['language'] == profile(j)['language'] == 'pt-PT' and
+                src['issue'] == 6 and profile(j)['issue'] == 5, 'Puzzle source mismatch', i)
+        require(key not in target and len(group) == 29 and key in group and
+                all(k in target and target[k]['sha256'] == files(j)[k]['sha256']
+                    for k in group - {key}), 'Different puzzle narration set', i)
+        require(files(j)[key]['sha256'] == '0353ad2579f914dc272e2ec8098d553380414f0dbf9317040d37b93010781f45',
+                'Different opening cue', i)
+        put(j, files(j)[key])
+        note = 'Restored the missing puzzle introduction from Portuguese issue 5.'
     elif i in PRINT:
         j = PRINT[i]
         donor = profile(j)

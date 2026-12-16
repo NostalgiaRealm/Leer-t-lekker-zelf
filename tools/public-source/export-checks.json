@@ -1,12 +1,16 @@
 {
   "files": {
     "docs/recompiler.md": [
-      7809,
-      "0020238692f53e6611d24678bc7f8006a84294d278d05ee641063c9d202c26b5"
+      8874,
+      "d002394743d03fe8888d66582dcd5648078e90fb513e4d00a0c6fc039a347af2"
     ],
     "docs/source-restore.md": [
       7595,
       "95414722e91cd8a78a3f9d40d8c47b0e0b6d040eaaeae5fb32a1af127ab2e0a7"
+    ],
+    "tools/acquisition/download_limits.py": [
+      16780,
+      "31894e6c93a60219b0646c79bde39291ee020358b3fe16ecdd30f48fbce0c7e0"
     ],
     "tools/decompile/authorware/bytecode.py": [
       14194,
@@ -233,8 +237,8 @@
       "d797f2085abdce681d3a8666e0dfe2198ddceba33d1ecb890da0aa15aa92c4da"
     ],
     "tools/decompile/scripts/reference.py": [
-      3933,
-      "0f911e2815a32a710e42d9b689b7c3756b590c3127c533e2a37a2270ecbe0892"
+      3924,
+      "ae8aa46ae242697191b6a402e0deedec3984f30e588f1165c8e00189a91fa6d5"
     ],
     "tools/decompile/scripts/ruffle.lock": [
       9831,
@@ -261,8 +265,8 @@
       "f6f0e205dedf4c437754ab1c73917696b47b45885148364e1edf9419dbddb9f6"
     ],
     "tools/public-source/export.py": [
-      7493,
-      "0c06c6755349003b56d76003e7fe34176ea94459417c63891b660ce17997cf71"
+      7660,
+      "f8f61867179c049bb22a925447f4f40faa496a54cf86742781de441125d117f2"
     ],
     "tools/public-source/frozen.py": [
       6062,
@@ -289,8 +293,8 @@
       "f177dd10fcf27157459f5da9007b2f6f1371270b26ee8e61f518ef574913b815"
     ],
     "tools/recomp/build.py": [
-      33361,
-      "252407e40a24dccd10589c0cf9917beca2a1dfd4f84b70f5277a3c4d8f60ad7e"
+      33623,
+      "1a9983853a9c00d305db4bdd8a1d24248ee089e289e5a85c566334890bfca30a"
     ],
     "tools/recomp/check.mjs": [
       4350,
@@ -301,24 +305,24 @@
       "794dcc1a8df7ae6a3cd30b7d7927a7d3a79b43b4e1d8698acd441aa6439d7cf5"
     ],
     "tools/recomp/lift.py": [
-      81875,
-      "f48ecb0805ab35ca7b193ceec1406bef533e225c9d1ecde075ad332442b0d0c0"
+      87287,
+      "8748e7183dfb8983260a3eba206011b2acefdd7e27aed3b8419cd9a2e4f0d4e2"
     ],
     "tools/recomp/link.py": [
       10595,
       "0fe70b0050d4bde57ce26aeba40611f0e794b91e9ba95ec6262aab7084230e04"
     ],
     "tools/recomp/recompile.py": [
-      55483,
-      "5cc580b0c4968e1cdaa473a7047c853a523f53416e9a9c511ec33b281b140ee0"
+      60518,
+      "0883eeff96593d765d88095b9987381c7dfbe15cd2c8c50da536b260dcea72e1"
     ],
     "tools/recomp/replacements.py": [
-      11350,
-      "dd04423cfd6051f39a3c4eb7f962305037116771686a53eead33e6f1a4bee583"
+      13991,
+      "1f4578d8ca12d61da329fd4082d3d67134204868011609430747d48c706161a0"
     ],
     "tools/recomp/wasmgen.py": [
-      10685,
-      "5ccf4bf3d974452a61456e9207ad464aa2e755006dfed28b89463bfb52dcfdd3"
+      10763,
+      "5535b7818c0e721393a13e5658de856ee59fcb3f7a1d5c5f2fbb78b4bfe56714"
     ]
   },
   "frozen": "bf4ca1b599a2853f9ea8c9ce352a907a7bbdc7e21ccb9e578871b539293fbcc5",

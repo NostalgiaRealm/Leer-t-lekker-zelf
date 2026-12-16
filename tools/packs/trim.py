@@ -30,7 +30,7 @@ def run(web):
     shared=table.get('shared',{})
     original=set(locations)|set(shared)
     assert needed.keys()<=original
-    assert len(needed)==218524, len(needed)
+    assert len(needed)==218523, len(needed)
     for k in original-needed.keys():
         locations.pop(k,None)
         shared.pop(k,None)

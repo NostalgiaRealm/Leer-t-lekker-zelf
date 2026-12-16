@@ -37,6 +37,8 @@ export function installUser32(m, host) {
   let quitPosted = null;
   let lastMsg = { time: 0, x: 0, y: 0 };
   const keyState = new Uint8Array(256);
+  const inputChar = new Uint8Array(256);
+  const inputScan = new Uint8Array(256);
   let cursorX = SW >> 1, cursorY = SH >> 1;
 
   // --- strings ---------------------------------------------------------------------
@@ -269,6 +271,55 @@ export function installUser32(m, host) {
   const cw = (w) => Math.max(0, w.w - 2 * w.inset);
   const ch = (w) => Math.max(0, w.h - 2 * w.inset);
   const isVisible = (w) => { for (let p = w; p && p !== desktop; p = p.parent) if (!p.visible) return false; return true; };
+  // One text insertion point belongs to the guest input queue. Draw it on
+  // the presentation surface only, so picture copies and printouts stay clean.
+  let caret=null;
+  function showInsertionPoint() {
+    if (!caret || caret.hidden || !isVisible(caret.window)) {
+      host.screen.caret?.(null);
+      return;
+    }
+    const [ox,oy]=origin(caret.window);
+    const x=Math.max(0,ox,ox+caret.x),y=Math.max(0,oy,oy+caret.y);
+    const right=Math.min(SW,ox+cw(caret.window),ox+caret.x+caret.width);
+    const bottom=Math.min(SH,oy+ch(caret.window),oy+caret.y+caret.height);
+    host.screen.caret?.(right>x && bottom>y
+      ? {x,y,width:right-x,height:bottom-y,gray:caret.gray} : null);
+  }
+  function destroyCaret() {
+    if (!caret) return 0;
+    caret=null;
+    showInsertionPoint();
+    return 1;
+  }
+  m.api(U+'CreateCaret',4,(hwnd,bitmap,width,height)=>{
+    const window=W(hwnd);
+    if (!window) return 0;
+    destroyCaret();
+    caret={window,hidden:1,x:0,y:0,width:Math.max(1,width|0),height:Math.max(1,height|0),gray:bitmap===1};
+    return 1;
+  });
+  m.api(U+'DestroyCaret',0,destroyCaret);
+  m.api(U+'SetCaretPos',2,(x,y)=>{
+    if (!caret) return 0;
+    caret.x=x|0;caret.y=y|0;
+    showInsertionPoint();
+    return 1;
+  });
+  m.api(U+'GetCaretPos',1,p=>{
+    if (!p || !caret) return 0;
+    i32[p>>2]=caret.x;i32[(p+4)>>2]=caret.y;
+    return 1;
+  });
+  for (const [name,change] of [['ShowCaret',-1],['HideCaret',1]]) {
+    m.api(U+name,1,hwnd=>{
+      if (!caret || (hwnd && caret.window.hwnd!==hwnd)) return 0;
+      const before=caret.hidden;
+      caret.hidden=Math.max(0,before+change);
+      if ((before===0)!==(caret.hidden===0)) showInsertionPoint();
+      return 1;
+    });
+  }
   const isEnabled = (w) => { for (let p = w; p && p !== desktop; p = p.parent) if (!p.enabled) return false; return true; };
   const topLevelOf = (w) => { let p = w; while (p.parent && p.parent !== desktop) p = p.parent; return p; };
   host.windowOrigin = (hwnd) => { const w = W(hwnd); return w ? origin(w) : [0, 0]; };
@@ -341,6 +392,7 @@ export function installUser32(m, host) {
     for (const c of w.children.slice()) destroy(c, notify);
     for (const o of [...wins.values()]) if (o.owner === w && !o.destroyed) destroy(o, notify);
     if (notify) send(w.hwnd, WM.NCDESTROY);
+    if (caret?.window===w) destroyCaret();
     w.destroyed = true;
     if (w.ownDC) { host.gdi.delete(w.ownDC); w.ownDC = 0; }
     if (host.killWindowTimers) host.killWindowTimers(w.hwnd);
@@ -393,6 +445,7 @@ export function installUser32(m, host) {
     if (show === was) return was;
     send(w.hwnd, WM.SHOWWINDOW, show ? 1 : 0, 0);
     w.visible = show;
+    if (caret) showInsertionPoint();
     if (show) w.style |= WS_VISIBLE; else w.style &= ~WS_VISIBLE;
     refreshOwnDCs(w);
     if (w.isDialog) { if (show) host.showDialog(dialogSpec(w)); else host.hideDialog(w.hwnd); }
@@ -531,6 +584,7 @@ export function installUser32(m, host) {
     const moved = fx !== w.x || fy !== w.y, sized = fw !== w.w || fh !== w.h;
     if ((moved || sized) && w.visible && w.parent && w.parent !== desktop) invalidate(w.parent, [w.x, w.y, w.x + w.w, w.y + w.h]);
     w.x = fx; w.y = fy; w.w = fw; w.h = fh;
+    if (caret && (moved || sized)) showInsertionPoint();
     if (moved || sized) refreshOwnDCs(w);
     if (!(flags & 4) && after !== undefined && w.parent) {         // z-order
       const s = w.parent.children;
@@ -885,6 +939,10 @@ export function installUser32(m, host) {
         const vk = e.vk & 0xFF;
         const down = e.type === 'keydown';
         const was = (keyState[vk] & 0x80) !== 0;
+        if (down) {
+          inputChar[vk]=e.ch || 0;
+          inputScan[vk]=e.scan || 0;
+        }
         if (down) keyState[vk] = 0x80 | (was ? keyState[vk] & 1 : (keyState[vk] ^ 1) & 1); else keyState[vk] &= 1;
         const alt = (keyState[0x12] & 0x80) !== 0 && !(keyState[0x11] & 0x80);
         const hwnd = focusWin || activeWin;
@@ -894,6 +952,7 @@ export function installUser32(m, host) {
         const sys = alt || vk === 0x79;
         queue.push({ hwnd, msg: down ? (sys ? WM.SYSKEYDOWN : WM.KEYDOWN) : (sys ? WM.SYSKEYUP : WM.KEYUP), wp: vk, lp, time, x: cursorX, y: cursorY, ch: down ? e.ch || 0 : 0 });
       } else if (e.type === 'cancel') {
+        inputChar.fill(0);
         // pointer cancelled or focus lost: release buttons and keys so nothing stays stuck
         const target = captureWin && W(captureWin) ? W(captureWin) : hitTest(desktop, cursorX, cursorY);
         for (const [vk, up] of [[1, WM.LBUTTONUP], [2, WM.RBUTTONUP]]) {
@@ -1026,7 +1085,27 @@ export function installUser32(m, host) {
   m.api(U+'DispatchMessageA',1,dispatch);
   m.api(U + 'GetKeyState', 1, (vk) => { const s = keyState[vk & 0xFF]; return ((s & 0x80 ? 0xFF80 : 0) | (s & 1)) << 16 >> 16; });
   m.api(U + 'GetKeyboardState', 1, (p) => { u8.set(keyState, p); return 1; });
+  // The Greek issue 14 spelling responses are labelled with Greek glyphs
+  // but listen for Latin equivalents. Limit this translation to ToAscii.
+  // Leave WM_CHAR intact so names and free text retain the typed alphabet.
+  const keyAliases = host.profile?.language === 'el' && host.profile.issue === 14
+    ? Uint8Array.from({length:256}, (_, byte) => {
+        const letter = m.ansi.char(byte);
+        const base = letter.normalize('NFD')[0].toLowerCase();
+        const index = 'αβγδεζηθικλμνξοπρστυφχψως;'.indexOf(base);
+        if (index < 0) return byte;
+        const key = 'abgdezhuiklmnjoprstyfxcvwq'[index];
+        return (letter === letter.toLowerCase() ? key : key.toUpperCase()).charCodeAt(0);
+      })
+    : null;
   m.api(U + 'ToAscii', 5, (vk, scan, pState, pChar) => {
+    // Authorware reads ToAscii before TranslateMessage. The browser has
+    // already applied the actual keyboard layout and the player's ANSI page.
+    const byte=inputChar[vk & 255];
+    if (byte && (!(scan & 255) || inputScan[vk & 255]===(scan & 255))) {
+      u16[pChar >> 1]=keyAliases ? keyAliases[byte] : byte;
+      return 1;
+    }
     let c = 0;
     const shift = (u8[pState + 0x10] & 0x80) !== 0;
     if (vk >= 0x41 && vk <= 0x5A) c = shift !== ((u8[pState + 0x14] & 1) !== 0) ? vk : vk + 32;

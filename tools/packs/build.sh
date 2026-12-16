@@ -6,7 +6,20 @@ d=work/oneclick/zstd
 mkdir -p "$d"
 file=zstd-1.5.7.tar.gz
 if ! test -s "$d/$file"; then
-  curl -q --proto '=https' --proto-redir '=https' -fsSL "https://github.com/facebook/zstd/releases/download/v1.5.7/$file" -o "$d/$file"
+  python3 -B - "$d/$file" <<'PYTHON'
+from pathlib import Path
+import sys
+sys.path.insert(0, "tools/acquisition")
+from download_limits import Provider
+
+dest = Path(sys.argv[1])
+url = "https://github.com/facebook/zstd/releases/download/v1.5.7/" + dest.name
+response = Provider("github.com").request("GET", url, file=True, timeout=(15, 90))
+response.raise_for_status()
+partial = dest.with_suffix(".download")
+partial.write_bytes(response.content)
+partial.replace(dest)
+PYTHON
 fi
 echo "eb33e51f49a15e023950cd7825ca74a4a2b43db8354825ac24fc1b7ee09e6fa3  $d/$file" |sha256sum -c -
 tar -C "$d" -xzf "$d/$file"

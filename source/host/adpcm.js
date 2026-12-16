@@ -43,3 +43,31 @@ export function decodeMs(bytes,fmt,codec) {
   }
   return new Uint8Array(result.buffer,0,at*2);
 }
+
+// Authorware submits 64,000-byte WAVEHDRs even for 1,024-byte stereo
+// blocks. Keep a private copy of the unfinished block, since the sender
+// reuses its buffer after WOM_DONE. Return each decoded sample only once.
+export function decodeMsChunk(device, input) {
+  const {fmt, codec, tail} = device;
+  let bytes = input, emitted = 0;
+  // VIEWSVC also loops whole samples by queuing the identical clip
+  // repeatedly (RU 51, jungle). Its short final block ends at each
+  // repeat. Do not join the next clip's header to the previous tail.
+  // Cache only a standalone first packet with a partial last block.
+  const prior = device.loopPacket;
+  const restart = tail?.length && prior && prior.length === input.length &&
+    prior.every((byte,i) => input[i] === byte);
+  if (tail?.length && !restart) {
+    bytes = new Uint8Array(tail.length + input.length);
+    bytes.set(tail);
+    bytes.set(input, tail.length);
+    const header = 7 * fmt.channels;
+    if (tail.length >= header) emitted = 4 * (fmt.channels + tail.length - header);
+  }
+  const decoded = decodeMs(bytes, fmt, codec);
+  const remaining = bytes.length % fmt.align;
+  device.loopPacket = restart ? prior :
+    remaining && !tail?.length && input.length >= fmt.align ? new Uint8Array(input) : null;
+  device.tail = remaining ? new Uint8Array(bytes.subarray(bytes.length - remaining)) : null;
+  return decoded.subarray(emitted);
+}

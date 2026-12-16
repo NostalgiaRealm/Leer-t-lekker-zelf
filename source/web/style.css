@@ -68,6 +68,13 @@ h2{font-size:clamp(20px,2.1vw,26px);letter-spacing:-.04em}
 #pages{gap:1px}
 #pages button{width:30px;height:40px;padding:0;font:700 15px "Trebuchet MS",sans-serif;border-radius:14px}
 #pages [aria-current]{background:#dceffc;color:#155d9d}
+#guestKeys{display:flex;position:absolute;gap:8px;top:max(4px,env(safe-area-inset-top));left:50%;transform:translateX(-50%)}
+#controls.side~#guestKeys{top:50%;left:max(4px,env(safe-area-inset-left));flex-direction:column;transform:translateY(-50%)}
+#guestKeys button,#guestKeys input{box-sizing:border-box;width:min(44px,21vw);height:44px;padding:0;border-radius:50%;background:#283955;color:white;text-align:center;box-shadow:none;border:0;touch-action:none;font:bold 25px/1 system-ui,sans-serif}
+#guestKeys input{font-size:17px;touch-action:manipulation;user-select:text;-webkit-user-select:text}
+#guestKeys input::placeholder{opacity:1;color:inherit}
+#guestKeys button:active,#guestKeys input:focus{background:var(--gold);color:var(--ink)}
+#game.starting #guestKeys{display:none}
 .arrow,#controls button{border-radius:50%;min-width:44px;height:44px;background:#267ac4;color:white;box-shadow:0 3px #16579b}
 .arrow:disabled{color:#86a8c1;background:#dfedf2;box-shadow:0 3px #c2dbe9}
 #notice{text-align:center;margin:auto;overflow-wrap:anywhere}

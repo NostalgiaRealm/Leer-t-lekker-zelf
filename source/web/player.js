@@ -1,3 +1,4 @@
+import { attachKeys } from './touch-keys.js';
 import { printer } from './printing.js';
 import { readAhead } from '../content/packed.js';
 import { stageSize } from '../host/stage.js';
@@ -25,6 +26,7 @@ export function play({profile,objectBase,context,t,debug,guest,done}) {
   const on=(el,type,callback)=>el.addEventListener(type,callback,{signal:abort.signal});
   const push=writer(ctrl,ring);
   const log=[],timings=[],raf=[];
+  let caret=null,caretStart=0,caretVisible=false;
   let view,renderId=0,frame=-1,dirty=true,started=false,muted=false,paused=false,closing=false,ended=false;
   let hidden=document.hidden,modal=false,ownsFullscreen=false,timeout,stats={},cursor={},draws=0,prevDpr=0,firstDraw=null;
   const active=()=>started && !paused && !hidden && !modal && !closing;
@@ -36,10 +38,11 @@ export function play({profile,objectBase,context,t,debug,guest,done}) {
     return !!token;
   };
   const input=bindInput({width:W,height:H,canvas,virtual:$('virtual'),getView:()=>view,push,skip,active,resume,on,codepage:profile.codepage});
+  const resetKeys=attachKeys({profile,stage,key:input.key,active,signal:abort.signal});
   function setPause() {
     const frozen=paused || hidden || modal;
     av.pause(frozen);
-    if (frozen) input.reset();
+    if (frozen) {resetKeys?.();input.reset();}
     Atomics.store(ctrl,CTRL.PAUSED,Number(frozen));
     Atomics.notify(ctrl,CTRL.PAUSED);wake(ctrl);
     if (frozen) context.suspend().catch(()=>{});else resume();
@@ -90,6 +93,8 @@ export function play({profile,objectBase,context,t,debug,guest,done}) {
       const disabled=!active() || !Atomics.load(ctrl,CTRL.TALK);
       if ($('skip').disabled!==disabled) $('skip').disabled=disabled;
       const changed=av.changed();
+      const blink=!!caret && active() && Math.floor(Math.max(0,time-caretStart)/530)%2===0;
+      if (blink!==caretVisible) {caretVisible=blink;dirty=true;}
       if (dirty || n!==frame || changed) {
         const begin=performance.now();
         if (n!==frame) {
@@ -105,6 +110,15 @@ export function play({profile,objectBase,context,t,debug,guest,done}) {
         ctx.imageSmoothingEnabled=view.sw<W;
         ctx.drawImage(src,view.x,view.y,view.sw,view.sh);
         av.composite(ctx,view);
+        if (caretVisible) {
+          const sx=view.sw/W,sy=view.sh/H;
+          ctx.save();
+          ctx.globalCompositeOperation='difference';
+          ctx.fillStyle=caret.gray?'#808080':'white';
+          ctx.fillRect(view.x+Math.round(caret.x*sx),view.y+Math.round(caret.y*sy),
+            Math.max(1,Math.round(caret.width*sx)),Math.max(1,Math.round(caret.height*sy)));
+          ctx.restore();
+        }
         dirty=false;draws++;
         if (debug) {
           timings.push([time,n,performance.now()-begin]);
@@ -173,6 +187,7 @@ export function play({profile,objectBase,context,t,debug,guest,done}) {
       case 'stats':stats=msg.stats;break;
       case 'exit':finish();break;
       case 'crash':if (debug) console.error(msg.stack);finish(new Error(msg.message));break;
+      case 'caret':caret=msg.rect;caretStart=performance.now();dirty=true;break;
       case 'cursor':cursor=msg;if (msg.rgba) cursorImages.set(msg.key,msg);applyCursor();break;
       case 'log':
         if (debug) {log.push(msg.s);if (log.length>512) log.shift();}

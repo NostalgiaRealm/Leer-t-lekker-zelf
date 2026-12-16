@@ -3,11 +3,9 @@
 import json
 import shutil
 import subprocess
-import time
+import sys
 import tomllib
-import urllib.request
 import zipfile
-from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha1, sha256
 from pathlib import Path
 
@@ -16,15 +14,15 @@ W = Path("work/scripts")
 R = W / "ruffle"
 
 
-def get(url):
-    for attempt in range(3):
-        try:
-            with urllib.request.urlopen(url, timeout=45) as f:
-                return f.read()
-        except OSError:
-            if attempt == 2:
-                raise
-            time.sleep(2**attempt)
+def get(url, *, file=True):
+    dependency = str(Path(__file__).resolve().parents[2] / "acquisition")
+    if dependency not in sys.path:
+        sys.path.insert(0, dependency)
+    from download_limits import Provider
+
+    response = Provider("github.com").request("GET", url, file=file, timeout=45)
+    response.raise_for_status()
+    return response.content
 
 
 def parser():
@@ -32,7 +30,7 @@ def parser():
     index = R / "git-files.json"
     if not index.exists():
         tree = json.loads(
-            get("https://api.github.com/repos/ruffle-rs/ruffle/git/trees/" + PIN + "?recursive=1")
+            get("https://api.github.com/repos/ruffle-rs/ruffle/git/trees/" + PIN + "?recursive=1", file=False)
         )
         assert not tree["truncated"]
         chosen = {
@@ -60,8 +58,8 @@ def parser():
         if not dest.exists():
             dest.write_bytes(data)
 
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        list(pool.map(item, json.loads(index.read_bytes()).items()))
+    for pair in json.loads(index.read_bytes()).items():
+        item(pair)
     root = tomllib.loads((R / "root.toml").read_text())["workspace"]
     swf = tomllib.loads((R / "swf/Cargo.toml").read_text())
     lines = ["[workspace]", 'members = ["swf"]', 'resolver = "3"', "[workspace.package]"]

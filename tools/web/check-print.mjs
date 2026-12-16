@@ -5,7 +5,7 @@ const funcs=new Map(),storage=new ArrayBuffer(4096);
 const m={api:(name,argc,fn)=>funcs.set(name,fn),u8:new Uint8Array(storage),u16:new Uint16Array(storage),
   u32:new Uint32Array(storage),i32:new Int32Array(storage),view:new DataView(storage)};
 let rgba,original;
-const host={vfs:{},
+const host={vfs:{},profile:{issue:25,language:'pt-PT'},
   screen:{width:640,height:480,pixels:new Uint8Array(640*480),palette:new Uint32Array(256)},
   printPage:s=>{rgba=printRgba(s);original=s.data;}
 };

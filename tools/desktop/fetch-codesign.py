@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 """Fetch the pinned official Linux rcodesign tool into this project's cache."""
 import hashlib
-import json
 import os
-from pathlib import Path
 import platform
+import sys
 import tarfile
-import urllib.request
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 VERSION = '0.29.0'
@@ -29,7 +28,16 @@ def main():
     archive = cache / f'{NAME}.tar.gz'
     if not archive.exists():
         partial = archive.with_suffix('.download')
-        urllib.request.urlretrieve(URL, partial)
+        sys.path.insert(0, str(ROOT / "tools/acquisition"))
+        from download_limits import Provider
+
+        def receive(response):
+            response.raise_for_status()
+            with partial.open("wb") as stream:
+                for chunk in response.iter_content(262144):
+                    stream.write(chunk)
+
+        Provider("github.com").request("GET", URL, file=True, consume=receive, timeout=(15, 90))
         if digest(partial) != ARCHIVE_SHA:
             raise SystemExit('Downloaded rcodesign archive failed SHA-256 verification.')
         partial.replace(archive)

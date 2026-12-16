@@ -1680,6 +1680,139 @@ class FnLifter:
         else:
             raise Unsupported('x87 %s at %08x' % (i.text, i.addr))
 
+    def packed_integer(self, i):
+        """Lift the Flash blitter's MMX operations to scalar Wasm, low lane first."""
+        c, mn = self.c, i.mn
+        d, s = i.ops
+
+        def is_mm(o):
+            return o.type == X86_OP_REG and X86_REG_MM0 <= o.reg <= X86_REG_MM7
+
+        def mm(o):
+            if not is_mm(o):
+                raise Unsupported('unhandled MMX operand at %08x' % i.addr)
+            self.fn.mmx = True
+            return L_IB + 1 + o.reg - X86_REG_MM0
+
+        if mn == 'movd':
+            if is_mm(d):
+                self.rd(s, 4)
+                c.op(I64_EXTEND_I32_U)
+                c.set(mm(d))
+            elif d.type == X86_OP_MEM:
+                off = self.ea(d)
+                c.get(mm(s))
+                c.op(I32_WRAP_I64)
+                c.mem(I32_STORE, off)
+            else:
+                c.get(mm(s))
+                c.op(I32_WRAP_I64)
+                self.wr_reg(d.reg)
+            return
+        dest = mm(d)
+        if mn in ('psrlq', 'psllq'):
+            if s.type != X86_OP_IMM:
+                raise Unsupported('variable MMX shift')
+            if s.imm >= 64:
+                c.i64(0)
+            else:
+                c.get(dest)
+                c.i64(s.imm)
+                c.op(I64_SHR_U if mn == 'psrlq' else I64_SHL)
+            c.set(dest)
+            return
+
+        # Preserve both operands through all lanes, including self-aliases.
+        if s.type == X86_OP_MEM:
+            off = self.ea(s)
+            c.mem(I64_LOAD, off)
+            c.set(L_IB)
+        elif s.type == X86_OP_REG:
+            c.get(mm(s))
+            c.set(L_IB)
+        elif s.type != X86_OP_IMM or mn not in ('psraw', 'psrlw'):
+            raise Unsupported('invalid MMX source')
+        if mn == 'pandn':
+            c.get(dest)
+            c.i64(-1)
+            c.op(I64_XOR)
+            c.get(L_IB)
+            c.op(I64_AND)
+            c.set(dest)
+            return
+
+        def lane(reg, index, width, signed=False):
+            c.get(reg)
+            if index:
+                c.i64(index * width)
+                c.op(I64_SHR_U)
+            c.op(I32_WRAP_I64)
+            if signed:
+                c.op(I32_EXTEND16_S)
+            elif width < 32:
+                c.i32((1 << width) - 1)
+                c.op(I32_AND)
+
+        def clamp(lo, hi):
+            for bound, cmp in ((lo, I32_GE_S), (hi, I32_LE_S)):
+                c.tee(L_T2)
+                c.i32(bound)
+                c.get(L_T2)
+                c.i32(bound)
+                c.op(cmp)
+                c.op(SELECT)
+
+        unpack = mn.startswith('punpck')
+        if unpack:
+            width = {'bw': 8, 'wd': 16, 'dq': 32}[mn[-2:]]
+        elif mn in ('paddusb', 'psubusb', 'packuswb', 'pcmpeqb'):
+            width = 8
+        elif mn in ('paddd', 'pcmpeqd'):
+            width = 32
+        else:
+            width = 16
+        signed = mn in ('paddsw', 'psubsw', 'psraw')
+        for k in range(64 // width):
+            if unpack:
+                first = 32 // width if mn.startswith('punpckh') else 0
+                lane(L_IB if k & 1 else dest, first + k // 2, width)
+            elif mn.startswith('pcmpeq'):
+                # MMX equality sets every bit of a matching lane.
+                c.i32(0)
+                lane(dest, k, width)
+                lane(L_IB, k, width)
+                c.op(I32_EQ, I32_SUB)
+            elif mn == 'packssdw':
+                lane(dest if k < 2 else L_IB, k % 2, 32)
+                clamp(-32768, 32767)
+            elif mn == 'packuswb':
+                lane(dest if k < 4 else L_IB, k % 4, 16, True)
+                clamp(0, 255)
+            elif mn in ('psraw', 'psrlw'):
+                if s.type != X86_OP_IMM:
+                    raise Unsupported('variable MMX shift')
+                lane(dest, k, 16, signed)
+                c.i32(min(15 if signed else 16, s.imm))
+                c.op(I32_SHR_S if signed else I32_SHR_U)
+            else:
+                lane(dest, k, width, signed)
+                lane(L_IB, k, width, signed)
+                c.op(I32_MUL if mn == 'pmullw' else I32_SUB if mn.startswith('psub') else I32_ADD)
+                if signed:
+                    clamp(-32768, 32767)
+                elif mn in ('paddusb', 'psubusb', 'paddusw', 'psubusw'):
+                    clamp(0, (1 << width) - 1)
+            if width < 32:
+                c.i32((1 << width) - 1)
+                c.op(I32_AND)
+            c.op(I64_EXTEND_I32_U)
+            if k:
+                c.i64(k * width)
+                c.op(I64_SHL)
+                c.op(I64_OR)
+        c.set(dest)
+
+
     # --- dispatcher ------------------------------------------------------------
     def insn(self, i, live, block, index):
         c = self.c
@@ -1707,6 +1840,11 @@ class FnLifter:
             if mn != 'movq':
                 c.op({'pxor': I64_XOR, 'pand': I64_AND, 'por': I64_OR}[mn])
             c.set(mm(d))
+        elif mn in ('movd', 'pandn', 'packuswb', 'paddsw', 'paddusb', 'paddusw', 'paddw', 'pmullw',
+                    'psraw', 'psrlq', 'psrlw', 'psubsw', 'psubusw', 'punpckhdq', 'punpckhwd',
+                    'punpcklbw', 'punpckldq', 'punpcklwd', 'punpckhbw', 'psubusb', 'paddd',
+                    'psllq', 'packssdw', 'pcmpeqb', 'pcmpeqw', 'pcmpeqd'):
+            self.packed_integer(i)
         elif mn == 'emms':
             if self.d:
                 raise Unsupported('EMMS with a live x87 stack at %08x' % i.addr)
@@ -2197,6 +2335,10 @@ class FnLifter:
                     c.op(I32_ADD)
                     c.set(L_ESP)
                 continue
+            if b.kind == 'switch' and b.tail_insn.ops[0].type == X86_OP_REG and k == len(b.insns) - 2:
+                # The load can overwrite its own index register. Keep the index on
+                # the Wasm stack, while retaining the real pointer in the guest.
+                c.get(REG[i.ops[1].index][0])
             self.insn(i, lives[k], b, k)
             # Track the flag representation in mode A.
             if i.mn == 'call':
@@ -2263,7 +2405,10 @@ class FnLifter:
                 self.cond(b.cc)
         elif k == 'switch':
             o = b.tail_insn.ops[0]
-            c.get(REG[o.index][0])
+            if o.type == X86_OP_MEM:
+                c.get(REG[o.index][0])
+            elif len(b.insns) < 2:
+                raise Unsupported('split register switch at %08x' % b.start)
             c.set(L_T2)
         b.code = c
         return term

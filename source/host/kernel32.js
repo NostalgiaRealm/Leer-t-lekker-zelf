@@ -19,6 +19,8 @@ export class Heap {
     this.small = new Map();
     this.large = [];            // free blocks [addr, size] sorted by addr (addr = header start)
     this.pageBump = limit;
+    // Smallest simultaneous gap between the two allocation fronts.
+    this.minHeadroom = limit - base;
     this.bytesInUse = 0;
   }
 
@@ -56,6 +58,7 @@ export class Heap {
     if (!p) {
       p = this.bump + 16;
       this.bump = p + n;
+      this.minHeadroom = Math.min(this.minHeadroom, this.pageBump - this.bump);
       if (this.bump >= this.pageBump) throw new Error('out of game memory (heap ' + (this.bytesInUse >> 20) + ' MB in use)');
       m.u32[(p - 16) >> 2] = n;
       // memory above the high-water mark has never been handed out and is still zero
@@ -137,6 +140,7 @@ export class Heap {
   pages(size) {
     const n = (size + 0xFFFF) & ~0xFFFF;
     this.pageBump -= n;
+    this.minHeadroom = Math.min(this.minHeadroom, this.pageBump - this.bump);
     if (this.pageBump <= this.bump) throw new Error('out of game memory (pages)');
     return this.pageBump;
   }
@@ -405,9 +409,13 @@ export function installKernel32(m, host) {
   let htNext = HT_BASE;
   const htFree = [];
   const isHandle = (h) => h >= HT_BASE && h < HT_END;
+  // The legacy Flash Xtra checks its palette-ready field before writing it.
+  // A reused fixed block can contain another object's stale palette pointer.
+  // Make fixed allocations on these discs start like fresh Windows pages.
+  const flash = m.meta.modules.some(mod => /^FLASHAS[T1]$/i.test(mod.name));
   const gAlloc = (flags, size) => {
     const zero = (flags & 0x40) !== 0;
-    if (!(flags & 2)) return heap.alloc(size, zero);
+    if (!(flags & 2)) return heap.alloc(size, zero || flash);
     let h = htFree.pop();
     if (!h) {
       h = htNext;
@@ -821,6 +829,7 @@ export function installKernel32(m, host) {
     const f = { type: 'file', path, pos: 0, write, st: null };
     if ((disp === 2 || disp === 5 || !st) && !vfs.create(path)) { setErr(5); return INVALID_HANDLE; }
     f.st = vfs.stat(path);
+    if (!write && path.endsWith('.WAV')) host.pendingWavePath = path;
     setErr(0);
     return host.newHandle(f);
   };

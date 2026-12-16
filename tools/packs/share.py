@@ -19,7 +19,8 @@ split.argtypes=[c.c_char_p,c.c_size_t,c.c_uint,c.POINTER(c.c_uint32)]
 split.restype=c.c_size_t
 inputs={}
 for p in profiles():
-    for item in p['files']:
+    # Repair maps can have a different order. Keep the original grouping stable.
+    for item in sorted(p['files'],key=lambda f:f['path']):
         if eligible(item) and item['size']>=262144 and re.search(r'(?i)\.(?:exe|a[4-7][pel])$',item['path']):
             inputs[item['sha256']]=item['size']
 def get(k):

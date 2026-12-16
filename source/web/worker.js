@@ -35,6 +35,13 @@ const cssFont = (f) => {
 const text = {
   metrics: (f) => { const c = cssFont(f); return { height: c.ascent + c.descent, ascent: c.ascent, descent: c.descent, internalLeading: Math.max(0, c.ascent + c.descent - c.em), aveWidth: c.ave, maxWidth: c.max }; },
   width: (f, s) => { const c = cssFont(f); textCtx.font = c.css; return Math.round(textCtx.measureText(s).width); },
+  abc: (f, s) => {
+    textCtx.font = cssFont(f).css;
+    const glyph = textCtx.measureText(s);
+    const left = -Math.ceil(glyph.actualBoundingBoxLeft);
+    const ink = Math.max(0, Math.ceil(glyph.actualBoundingBoxRight) - left);
+    return [left, ink, Math.round(glyph.width) - left - ink];
+  },
   raster: (f, s) => {
     const c = cssFont(f);
     textCtx.font = c.css;
@@ -142,7 +149,7 @@ async function start(init) {
       statsAt=nowMs();
       const h=game.host.heap, L=game.m.layout, files=media.stats();
       const memory=h && L ? { heapInUse:h.bytesInUse, heapTop:h.bump-L.HEAP_BASE,
-        pages:h.limit-h.pageBump, headroom:h.pageBump-h.bump, heapHighWater:h.highWater-L.HEAP_BASE,
+        pages:h.limit-h.pageBump, headroom:h.pageBump-h.bump, minHeadroom:h.minHeadroom, heapHighWater:h.highWater-L.HEAP_BASE,
         wasmMemory:L.MEM_PAGES*65536 } : {};
       post({t:'stats',stats:{...memory,files,idleMs,elapsedMs:statsAt}});
     }
@@ -173,6 +180,7 @@ async function start(init) {
     },
     consumeSkip:n=>consumeSkip(ctrl,n),
     screen:{width:W,height:H,pixels,palette,markDirty:()=>{},
+      caret:rect=>post({t:'caret',rect}),
       present:()=>Atomics.add(ctrl,CTRL.FRAME,1),
       paletteChanged:()=>{Atomics.add(ctrl,CTRL.PALETTE,1);Atomics.add(ctrl,CTRL.FRAME,1);}},
     input:{ poll:()=>{guard();return poll();} },

@@ -4,12 +4,11 @@ import argparse
 from collections import defaultdict
 import gzip
 import json
-import os
 from pathlib import Path
 import re
 from tempfile import TemporaryDirectory
 
-from frozen import (MANIFEST, OBJECTS, PIN, TREE, check, clean, copy, digest, files,
+from frozen import (OBJECTS, PIN, TREE, clean, copy, digest, files,
                     frozen, parallel, require, verify)
 from policy import projection
 
@@ -17,7 +16,9 @@ ROOT = Path(__file__).resolve().parents[2]
 LEDGER = "tools/public-source/export-checks.json"
 PROFILES = "tools/public-source/profiles.jsonl.gz"
 TOOLS = ("tools/decompile", "tools/recomp", "tools/public-source")
-DOCS = ("docs/source-restore.md", "docs/recompiler.md")
+# Individually reviewed files outside the complete tool trees. Include only
+# the network limiter used by the pinned tool fetchers, never private intake.
+DOCS = ("docs/source-restore.md", "docs/recompiler.md", "tools/acquisition/download_limits.py")
 EXT = {".py", ".cpp", ".rs", ".java", ".md", ".mjs", ".lock", ".txt"}
 
 

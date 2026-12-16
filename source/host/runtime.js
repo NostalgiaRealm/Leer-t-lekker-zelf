@@ -30,7 +30,6 @@ export { GameExit, GAME_DIR };
  */
 export async function createGame({ wasm, meta, codeMap, platform, mount, options = {} }) {
   const m = new Machine(meta);
-  await m.instantiate(wasm, codeMap);
   const vfs = new Vfs();
   vfs.mkdir('C:\\WINDOWS');
   vfs.mkdir('C:\\WINDOWS\\SYSTEM');
@@ -39,6 +38,8 @@ export async function createGame({ wasm, meta, codeMap, platform, mount, options
 
   const drives = await mount(vfs);
   if (!drives?.profile?.player) throw new Error('The CD profile must name the original player.');
+  // The issue 36 replay prints a large bitmap while the scene is live.
+  await m.instantiate(wasm, codeMap, drives.profile.issue === 36);
   m.ansi = createAnsi(drives.profile.codepage);
   let token = 0, current = 0;
   // Windows boots long before the game. A zero uptime underflows the player's

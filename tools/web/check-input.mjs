@@ -62,4 +62,42 @@ await new Promise(r=>setTimeout(r,150));
 assert.deepEqual(poll(),[{type:'move',x:320,y:240},{type:'down',x:320,y:240,button:0},{type:'move',x:639,y:0},{type:'up',x:639,y:0,button:0}]);
 dispatch(window,'keydown',{code:'KeyF',key:'а'});dispatch(window,'keyup',{code:'KeyF',key:'а'});
 assert.deepEqual(poll(),[{type:'keydown',vk:70,ch:224,scan:33},{type:'keyup',vk:70,scan:33}]);
-console.log('Projection, rollover, drag, Cyrillic key input, E, Square and touch skip edges passed.');
+input.key(true,'Charг','г');
+input.key(false,'Charг','г');
+assert.deepEqual(poll(),[{type:'keydown',vk:195,ch:227,scan:0},{type:'keyup',vk:195,scan:0}]);
+for (const [codepage,letter,vk,ch] of [[1253,'π',208,240],[1252,'ñ',209,241],[1252,'ç',199,231]]) {
+  const keys=bindInput({width:640,height:480,canvas,virtual:{style:{}},getView:()=>view,push,skip:()=>false,active:()=>true,resume:()=>{},on:()=>{},codepage});
+  keys.key(true,'Char'+letter,letter);
+  keys.key(false,'Char'+letter,letter);
+  keys.key(true,'Backspace');keys.key(false,'Backspace');
+  assert.deepEqual(poll(),[{type:'keydown',vk,ch,scan:0},{type:'keyup',vk,scan:0},
+    {type:'keydown',vk:8,ch:8,scan:14},{type:'keyup',vk:8,scan:14}]);
+}
+// Polish AltGr is sometimes reported as Control+Alt. In particular
+// AltGr+L is a printable letter and AltGr+E must not skip the speech.
+{
+  const handlers={};
+  let skips=0;
+  bindInput({width:640,height:480,canvas,virtual:{style:{}},getView:()=>view,
+    push,skip:()=>{skips++;return true;},active:()=>true,resume:()=>{},
+    on:(target,type,fn)=>{if(target===window)handlers[type]=fn;},codepage:1250});
+  const press=(code,key,ctrlKey,altKey,graph)=>{
+    let prevented=false;
+    const event={code,key,ctrlKey,altKey,getModifierState:m=>m==='AltGraph'&&graph,
+      preventDefault(){prevented=true;}};
+    handlers.keydown(event);
+    if(prevented)handlers.keyup(event);
+    return poll()||[];
+  };
+  for (const [code,key,ch,scan] of [['KeyL','ł',179,38],['KeyE','ę',234,18],['KeyA','ą',185,30]]) {
+    for(const flags of [[true,true,true],[true,true,false],[false,true,true]]){
+      const vk=code.charCodeAt(3);
+      assert.deepEqual(press(code,key,...flags),[{type:'keydown',vk,ch,scan},{type:'keyup',vk,scan}]);
+    }
+  }
+  assert.equal(skips,0);
+  assert.deepEqual(press('KeyL','l',true,false,false),[]);
+  assert.deepEqual(press('KeyE','e',false,false,false),[]);
+  assert.equal(skips,1);
+}
+console.log('Polish AltGr, projection, rollover, drag, Cyrillic, Greek and Western key bytes, E, Square and touch skip edges passed.');

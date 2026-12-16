@@ -156,9 +156,16 @@ function address(r) {
   history.replaceState(null,'',url);
 }
 async function profileFor(r,signal) {
-  const profile=await json('content/'+r.id+'.json',signal);
-  if (profile.id!==r.id || profile.player_sha256!==r.player_sha256 || profile.language!==r.language)
+  const key=r.playerFix;
+  if (key && !/^[0-9a-f]{64}$/.test(key)) throw Error('Invalid controls for edition '+r.id);
+  const [profile,fix]=await Promise.all([
+    json('content/'+r.id+'.json',signal),
+    key ? json('content/controls/'+key+'.json',signal) : null,
+  ]);
+  if (profile.id!==r.id || profile.player_sha256!==r.player_sha256 || profile.language!==r.language ||
+      profile.playerFix!==key || (key && (fix?.player!==profile.player_sha256 || !Array.isArray(fix.pages))))
     throw Error('Edition mismatch ('+r.id+')');
+  if (fix) profile.playerPages=fix.pages;
   return profile;
 }
 async function launch(r) {

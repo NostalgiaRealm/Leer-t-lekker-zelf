@@ -55,6 +55,16 @@ export function installExtra(m, host) {
   m.api('MPR.DLL!WNetCloseEnum',1,()=>6);
   m.api('SHELL32.DLL!SHAppBarMessage',2,()=>0);
   const profile = new Map();
+  // Some releases read WIN.INI before converting authored wait labels.
+  // A period default turns the Dutch music rests from "0,03" into three
+  // seconds. Authorware also recognizes periods in mixed-language scripts.
+  const {language,issue} = host.profile || {};
+  if ((language==='nl' && [2,8].includes(issue)) ||
+      (language==='ru' && [6,41,49].includes(issue)) ||
+      (language==='it' && issue>=19 && issue<=58 && issue!==44)) {
+    profile.set('intl|sdecimal', ',');
+    profile.set('intl|sthousand', '.');
+  }
   // PRNT.U32 reads [windows] Device and Authorware's fallback reads device.
   // Both need the same case-insensitive WIN.INI device as PrintDlgA.
   const profileKey = (section, key) => ((section ? m.cstr(section) : '') + '|' + (key ? m.cstr(key) : '')).toLowerCase();

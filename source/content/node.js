@@ -1,10 +1,11 @@
 // Headless development adapter. Never resolve a Windows path on the host filesystem.
-import { closeSync, existsSync, fstatSync, mkdirSync, openSync, readFileSync,
+import { closeSync, existsSync, fstatSync, mkdirSync, openSync, readdirSync, readFileSync,
          readSync, renameSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkProfile, mountRelease } from './mount.js';
+import { saveFamily, importSaves, guestSave, persistSave, coalesceDeletes } from './saves.js';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 
@@ -50,19 +51,59 @@ export function readProfile(id, base = join(root, 'work/content')) {
   return profile;
 }
 
+// Separate from the file-range reader so packaged, isolated tests can
+// exercise exactly the same save semantics as the development adapter.
+export function nodeSaveStore(profile,saveDir) {
+  checkProfile(profile);
+  const group = saveFamily(profile);
+  const file = join(saveDir,group.key+'.json');
+  const read = path => JSON.parse(readFileSync(path,'utf8'));
+  const decode = entries => new Map(entries.map(([p,b]) => [p,Buffer.from(b,'base64')]));
+  const encode = map => [...map].map(([p,b]) => [p,Buffer.from(b).toString('base64')]);
+  function write(state) {
+    mkdirSync(saveDir, { recursive:true, mode:0o700 });
+    const tmp = file + '.' + process.pid + '.tmp';
+    writeFileSync(tmp,JSON.stringify(state),{mode:0o600});
+    renameSync(tmp,file);
+  }
+  let state;
+  if (existsSync(file)) state=read(file);
+  else {
+    const legacy = new Map();
+    if (existsSync(saveDir)) {
+      for (const item of readdirSync(saveDir,{withFileTypes:true})) {
+        if (!item.isFile() || !item.name.endsWith('.json')) continue;
+        const key = item.name.slice(0,-5);
+        if (group.accepts(key)) legacy.set(key,decode(read(join(saveDir,item.name))));
+      }
+    }
+    const {routes,banks} = importSaves(group,legacy);
+    state = {routes,banks:banks.map(encode)};
+    if (legacy.size) write(state);
+  }
+  const index = state.routes[group.saveKey] ?? 0;
+  const saves = new Map();
+  for (const [path,data] of decode(state.banks[index])) {
+    saves.set(path,guestSave(group,path,data));
+  }
+  function onPersist(path,data) {
+    if (existsSync(file)) state=read(file);
+    const files = decode(state.banks[index]);
+    if (data === null) files.delete(path);
+    else files.set(path,persistSave(group,path,files.get(path),data));
+    state.banks[index] = encode(files);
+    write(state);
+  }
+  return {saves,...coalesceDeletes(onPersist)};
+}
+
 export function mountNodeRelease(vfs, id, options = {}) {
   const profile = typeof id === 'number' ? readProfile(id, options.profileDir) : id;
   checkProfile(profile);
   const { guest = false, objectDir = join(root, 'original-game-decompiled/inputs/objects'),
           saveDir = join(process.env.XDG_DATA_HOME || join(homedir(), '.local/share'),
                          'learning-land', 'saves') } = options;
-  const file = join(saveDir, profile.saveKey + '.json');
-  const saves = new Map();
-  if (!guest && existsSync(file)) {
-    for (const [path, bytes] of JSON.parse(readFileSync(file, 'utf8'))) {
-      saves.set(path, Buffer.from(bytes, 'base64'));
-    }
-  }
+  const store = guest ? {} : nodeSaveStore(profile,saveDir);
   const descriptors = new Map();
   function readRange(f, offset, length) {
     let fd = descriptors.get(f.sha256);
@@ -88,18 +129,9 @@ export function mountNodeRelease(vfs, id, options = {}) {
     }
     return data;
   }
-  function onPersist(path, data) {
-    if (data === null) saves.delete(path);
-    else saves.set(path, Buffer.from(data));
-    mkdirSync(saveDir, { recursive: true, mode: 0o700 });
-    const text = JSON.stringify([...saves].map(([key, value]) => [key, value.toString('base64')]));
-    const tmp = file + '.' + process.pid + '.tmp';
-    writeFileSync(tmp, text, { mode: 0o600 });
-    renameSync(tmp, file);
-  }
-  const mount = mountRelease(vfs, profile, readRange, { ...options, saves, onPersist });
+  const mount = mountRelease(vfs, profile, readRange, { ...options, saves:store.saves, onPersist:store.onPersist });
   return { ...mount, close() {
-    try { mount.close(); }
+    try { mount.close(); store.close?.(); }
     finally {
       for (const fd of descriptors.values()) closeSync(fd);
       descriptors.clear();

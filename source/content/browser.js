@@ -1,5 +1,6 @@
 import { checkProfile, mountRelease } from './mount.js';
 import { packedReader } from './packed.js';
+import { saveFamily, importSaves, guestSave, persistSave, coalesceDeletes } from './saves.js';
 
 function objectReader(base) {
   const root = new URL(String(base).replace(/\/?$/, '/'), location.href);
@@ -25,7 +26,8 @@ function objectReader(base) {
   };
 }
 
-async function saveStore(key) {
+async function saveStore(profile) {
+  const group = saveFamily(profile);
   const db = await new Promise((resolve, reject) => {
     const open = indexedDB.open('learning-land-v1', 1);
     open.onupgradeneeded = () => open.result.createObjectStore('files');
@@ -33,16 +35,49 @@ async function saveStore(key) {
     open.onerror = () => reject(open.error);
   });
   const saves = new Map();
+  let key;
   try {
     await new Promise((resolve, reject) => {
-      const tx = db.transaction('files');
-      const req = tx.objectStore('files').openCursor(IDBKeyRange.bound([key, ''], [key, '\uffff']));
-      req.onsuccess = () => {
-        const cursor = req.result;
-        if (cursor) {
-          saves.set(cursor.key[1], cursor.value);
+      // The marker, imports and routes commit atomically. An empty shared
+      // roster after a deliberate deletion must never re-import a legacy slot.
+      const tx = db.transaction('files','readwrite');
+      const store = tx.objectStore('files');
+      const marker = [group.key,'routes'];
+      const bank = index => group.key + '-' + index;
+      function readBank(routes) {
+        key = bank(routes[group.saveKey] ?? 0);
+        const req = store.openCursor(IDBKeyRange.bound([key,''],[key,'\uffff']));
+        req.onsuccess = () => {
+          const cursor = req.result;
+          if (!cursor) return;
+          const path = cursor.key[1];
+          saves.set(path,guestSave(group,path,cursor.value));
           cursor.continue();
-        }
+        };
+      }
+      const init = store.get(marker);
+      init.onsuccess = () => {
+        if (init.result) return readBank(init.result);
+        const legacy = new Map();
+        const req = store.openCursor(IDBKeyRange.bound([group.prefix],[group.prefix+'\uffff']));
+        req.onsuccess = () => {
+          const cursor = req.result;
+          if (cursor) {
+            const [oldKey,path] = cursor.key;
+            if (group.accepts(oldKey)) {
+              if (!legacy.has(oldKey)) legacy.set(oldKey,new Map());
+              legacy.get(oldKey).set(path,cursor.value);
+            }
+            cursor.continue();
+          } else {
+            const {routes,banks} = importSaves(group,legacy);
+            banks.forEach((files,i) => {
+              for (const [path,data] of files) store.put(data,[bank(i),path]);
+            });
+            store.put(routes,marker);
+            readBank(routes);
+          }
+        };
       };
       tx.oncomplete = resolve;
       tx.onabort = () => reject(tx.error);
@@ -57,16 +92,21 @@ async function saveStore(key) {
     // synchronous Wasm game loop. Writes on this store are ordered by IndexedDB.
     const tx = db.transaction('files', 'readwrite');
     const store = tx.objectStore('files');
-    if (data === null) store.delete([key, path]);
-    else store.put(data, [key, path]);
+    const id = [key,path];
+    if (data === null) store.delete(id);
+    else {
+      const current = store.get(id);
+      current.onsuccess = () => store.put(persistSave(group,path,current.result,data),id);
+    }
     pending++;
     tx.oncomplete = tx.onabort = () => {
       failure ||= tx.error;
       if (--pending === 0) finish?.();
     };
-    tx.commit?.();
   }
-  return { saves, onPersist, async close() {
+  const updates = coalesceDeletes(onPersist);
+  return { saves, onPersist:updates.onPersist, async close() {
+    updates.close();
     db.close();
     if (pending) await new Promise(resolve => { finish = resolve; });
     if (failure) throw failure;
@@ -77,7 +117,7 @@ export async function prepareBrowserRelease(profile, options = {}) {
   checkProfile(profile);
   const {guest = false,objectBase} = options;
   const range = profile.packs ? await packedReader(profile,options.ahead) : objectReader(objectBase);
-  const store = guest ? null : await saveStore(profile.saveKey);
+  const store = guest ? null : await saveStore(profile);
   return vfs => {
     const mounted = mountRelease(vfs, profile, range, {
       ...options, saves: store?.saves, onPersist: store?.onPersist,

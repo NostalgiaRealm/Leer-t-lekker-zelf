@@ -193,6 +193,68 @@ SIGNATURES = {
 }
 
 
+def _frexp(ctx, c):
+    """cdecl frexp(double, int*) uses ST(0) for the returned fraction."""
+    c.get(0)
+    c.mem(F64_LOAD, 4)
+    c.gset(G_ST0)
+    c.i32(0)
+    c.set(L_ECX)
+    c.gget(G_ST0)
+    c.op(F64_ABS)
+    c.f64(0)
+    c.op(F64_GT)
+    c.gget(G_ST0)
+    c.op(F64_ABS)
+    c.f64(float('inf'))
+    c.op(F64_LT)
+    c.op(I32_AND)
+    c.if_()
+    # Normalize subnormal values before extracting the biased exponent.
+    c.gget(G_ST0)
+    c.op(F64_ABS)
+    c.f64(2.0 ** -1022)
+    c.op(F64_LT)
+    c.if_()
+    c.gget(G_ST0)
+    c.f64(2.0 ** 54)
+    c.op(F64_MUL)
+    c.gset(G_ST0)
+    c.i32(-54)
+    c.set(L_ECX)
+    c.end()
+    c.gget(G_ST0)
+    c.op(I64_REINTERPRET_F64)
+    c.i64(52)
+    c.op(I64_SHR_U)
+    c.op(I32_WRAP_I64)
+    c.i32(2047)
+    c.op(I32_AND)
+    c.i32(1022)
+    c.op(I32_SUB)
+    c.get(L_ECX)
+    c.op(I32_ADD)
+    c.set(L_ECX)
+    c.gget(G_ST0)
+    c.op(I64_REINTERPRET_F64)
+    c.i64(0x800fffffffffffff)
+    c.op(I64_AND)
+    c.i64(0x3fe0000000000000)
+    c.op(I64_OR)
+    c.op(F64_REINTERPRET_I64)
+    c.gset(G_ST0)
+    c.end()
+    c.get(0)
+    c.mem(I32_LOAD, 12)
+    c.get(L_ECX)
+    c.mem(I32_STORE)
+    c.get(0)
+    c.i32(4)
+    c.op(I32_ADD)
+    c.get(1)
+
+
+
 def _cdecl_math(name, nargs):
     """C math function with double arguments on the stack, result in ST(0) (G_ST0)."""
     def body(ctx, c):
@@ -201,7 +263,12 @@ def _cdecl_math(name, nargs):
         if nargs == 2:
             c.get(0)
             c.mem(F64_LOAD, 12)
-        c.call(ctx.rt[name])
+        if name == 'fabs':
+            c.op(F64_ABS)
+        elif name == 'sqrt':
+            c.op(F64_SQRT)
+        else:
+            c.call(ctx.rt[name])
         c.gset(G_ST0)
         c.get(0)
         c.i32(4)
@@ -267,6 +334,30 @@ def find_replacements(img, ghidra):
     out, eh, report = {}, set(), []
     for lo, hi in img.text_ranges:
         blob = bytes(img.mem[lo - img.base:hi - img.base])
+        # Flash Asset Xtra imports frame and x87 helpers through an
+        # FF 25 jump thunk. Its caller owns the stack and EBP update.
+        # Check the relocated IAT slot itself, independently of symbols.
+        for slot, imported in img.iat.items():
+            name = {'MSVCRT.DLL!_EH_PROLOG': '__EH_prolog', 'MSVCRT.DLL!_FTOL': '__ftol'}.get(imported.upper())
+            if name:
+                template = SIGNATURES[name][1]
+            elif imported.lower() == 'msvcrt.dll!frexp':
+                name = 'frexp'
+                template = {'body': _frexp, 'fpu': (0, 1)}
+            elif imported.lower() in ('msvcrt.dll!fabs', 'msvcrt.dll!sqrt', 'msvcrt.dll!pow'):
+                name = imported.split('!')[1].lower()
+                template = {'body': _cdecl_math(name, 2 if name == 'pow' else 1), 'fpu': (0, 1)}
+            else:
+                continue
+            signature = b'\xff\x25' + slot.to_bytes(4, 'little')
+            pos = blob.find(signature)
+            while pos != -1:
+                address = lo + pos
+                out[address] = dict(template, name='import_%s_%08x' % (name, address))
+                report.append((address, 'imported ' + name))
+                if name == '__EH_prolog':
+                    eh.add(address)
+                pos = blob.find(signature, pos + 1)
         for name, (sig, tmpl) in SIGNATURES.items():
             p = blob.find(sig)
             while p != -1:

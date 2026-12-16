@@ -42,7 +42,7 @@ export class Machine {
     this.vtables = new Map();
   }
 
-  async instantiate(wasm, codeMap) {
+  async instantiate(wasm, codeMap, useMaxMemory = false) {
     this.codeMap = codeMap;
     const env = this.env = {
       ...MATH,
@@ -67,6 +67,13 @@ export class Machine {
     this.gEdx = ex.g_edx;
     this.gSt0 = ex.g_st0;
     this.gCw = ex.g_cw;
+    // Grow once, before forming any typed views. Later growth would
+    // detach views held by the Win32 services and the side modules.
+    const limit = this.layout.MEM_MAX_PAGES;
+    if (useMaxMemory && limit && limit > this.layout.MEM_PAGES) {
+      ex.memory.grow(limit - this.layout.MEM_PAGES);
+      this.layout = { ...this.layout, MEM_PAGES: limit };
+    }
     const b = ex.memory.buffer;
     this.u8 = new Uint8Array(b);
     this.i8 = new Int8Array(b);

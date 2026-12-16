@@ -9,7 +9,13 @@ src=folder/'packs'
 dest=folder/'web-packs'
 dest.mkdir(exist_ok=True)
 original=json.loads((src/'full-index.json').read_bytes())
-index=read_index()
+# A resumable encoder cache may include obsolete or raw CD objects.
+# Require every entry from this build and check the direct block sizes.
+cache=read_index()
+required=original['locations'].keys() | original['shared'].keys()
+index={key:cache[key] for key in required}
+for key,row in original['locations'].items():
+    assert cache[key][2]==row[2:], 'Cache blocks changed: '+key
 packs=[]
 locations=original['locations']
 remap={}

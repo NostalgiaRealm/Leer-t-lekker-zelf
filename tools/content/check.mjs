@@ -70,7 +70,7 @@ function saves() {
   try {
     run(483, false, false, true);
     run(483, false, true, false);
-    run(484, false, false, false);
+    run(484, false, true, false);
     run(483, true, false, true);
     run(483, true, false, false);
     run(483, false, true, false);

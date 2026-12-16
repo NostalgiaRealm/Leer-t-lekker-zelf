@@ -82,12 +82,17 @@ export function bindInput({width:W,height:H,canvas,virtual,getView,push,skip,act
   for (const kind of ['pointerup','pointercancel','lostpointercapture']) on(canvas,kind,release);
   on(window,'keydown',e=>{
     if (held.has(e.code)) {e.preventDefault();return;}
-    if (!active() || e.metaKey || e.code==='F11' || e.code==='F12' || e.ctrlKey && ['KeyR','KeyL','KeyT','KeyW'].includes(e.code)) return;
+    // AltGr can arrive as Ctrl+Alt on Windows. Only accept that
+    // fallback when a layout actually supplied a non-ASCII character.
+    const altGraph=e.key?.length===1 && (e.getModifierState?.('AltGraph') ||
+      (e.ctrlKey && e.altKey && e.key.charCodeAt(0)>127));
+    if (!active() || e.metaKey || e.code==='F11' || e.code==='F12' ||
+        (e.ctrlKey && !altGraph && ['KeyR','KeyL','KeyT','KeyW'].includes(e.code))) return;
     if (e.target instanceof HTMLButtonElement && ['Enter','Space','Tab'].includes(e.code)) return;
     e.preventDefault();
     resume();
-    if (!e.repeat && e.code==='KeyE' && skip()) {held.add(e.code);return;}
-    const ch=e.ctrlKey?0:e.key.length===1?ansi.byte(e.key):({Enter:13,Escape:27,Backspace:8,Tab:9}[e.key]||0);
+    if (!e.repeat && !altGraph && e.code==='KeyE' && skip()) {held.add(e.code);return;}
+    const ch=e.ctrlKey && !altGraph?0:e.key.length===1?ansi.byte(e.key):({Enter:13,Escape:27,Backspace:8,Tab:9}[e.key]||0);
     push(4,keyOf(e),ch,scans[e.code]||0);
   });
   on(window,'keyup',e=>{
@@ -95,7 +100,12 @@ export function bindInput({width:W,height:H,canvas,virtual,getView,push,skip,act
     if (!active() || e.metaKey || e.target instanceof HTMLButtonElement) return;
     push(5,keyOf(e),0,scans[e.code]||0);
   });
-  return {reset,poll(time) {
+  function key(down,code,letter='') {
+    resume();
+    const ch=letter?ansi.byte(letter):({Space:32,Enter:13,Backspace:8}[code]||0);
+    push(down?4:5,keyOf({code,keyCode:ansi.upper(ch)}),down?ch:0,scans[code]||0);
+  }
+  return {reset,key,poll(time) {
     const gp=navigator.getGamepads?.()?.find?.(g=>g && g.connected && g.mapping==='standard');
     if (!gp) {
       if (pad.down) reset();
