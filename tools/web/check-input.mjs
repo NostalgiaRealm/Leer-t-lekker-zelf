@@ -100,4 +100,85 @@ for (const [codepage,letter,vk,ch] of [[1253,'π',208,240],[1252,'ñ',209,241],[
   assert.deepEqual(press('KeyE','e',false,false,false),[]);
   assert.equal(skips,1);
 }
-console.log('Polish AltGr, projection, rollover, drag, Cyrillic, Greek and Western key bytes, E, Square and touch skip edges passed.');
+// Use a deterministic clock for arrivals, delayed presses and cancellation.
+// Each poll below observes exactly what the worker would read.
+{
+  const timeSource=globalThis.performance,schedule=globalThis.setTimeout;
+  let time=100;
+  const timers=[];
+  function advance(ms) {
+    const until=time+ms;
+    while (timers.length && timers[0].due<=until) {
+      const job=timers.shift();
+      time=job.due;
+      job.fn();
+    }
+    time=until;
+  }
+  const pointer=(type,x=400,pointerType='mouse',button=0)=>dispatch(canvas,type,
+    {pointerType,pointerId:10,button,isPrimary:true,clientX:x,clientY:180});
+  const read=()=> (poll()||[]).map(e=>[e.type,e.x,e.y]);
+  try {
+    globalThis.performance={now:()=>time};
+    globalThis.setTimeout=(fn,ms)=>{
+      timers.push({fn,due:time+ms});
+      timers.sort((a,b)=>a.due-b.due);
+    };
+    dispatch(canvas,'pointerleave',{});
+    pointer('pointermove');
+    advance(10);
+    pointer('pointerdown');
+    pointer('pointerup');
+    pointer('lostpointercapture');
+    advance(54);
+    assert.deepEqual(read(),[['move',320,240],['move',320,240]]);
+    advance(1);
+    assert.deepEqual(read(),[['down',320,240]]);
+    advance(40);
+    assert.deepEqual(read(),[['up',320,240]]);
+
+    // An established hover needs no delay, even on a short click.
+    pointer('pointerdown');
+    pointer('pointerup');
+    assert.deepEqual(read(),[['move',320,240],['down',320,240],['up',320,240]]);
+
+    // A drag that starts before rollover retains its endpoint. A second
+    // click in the same interval gets its own target and ordered release.
+    pointer('pointerdown',430);
+    pointer('pointermove',460);
+    pointer('pointerup',460);
+    pointer('pointerdown',370);
+    pointer('pointerup',370);
+    advance(220);
+    assert.deepEqual(read(),[['move',360,240],['down',360,240],['move',400,240],
+      ['up',400,240],['move',280,240],['down',280,240],['up',280,240]]);
+
+    pointer('pointerdown',400,'pen');
+    advance(65);
+    assert.deepEqual(read(),[['move',320,240],['down',320,240]]);
+    pointer('pointerup',400,'pen');
+    pointer('pointermove',430,'pen');
+    advance(40);
+    assert.deepEqual(read(),[['up',320,240],['move',360,240]]);
+
+    for (const cancel of ['pointercancel','lostpointercapture','blur']) {
+      pointer('pointerdown',490);
+      if (cancel==='blur') dispatch(window,cancel,{});
+      else pointer(cancel,490);
+      const events=poll();
+      assert.equal(events.at(-1).type,'cancel');
+      advance(150);
+      assert.equal(poll(),null);
+    }
+    pointer('pointerdown',460,'mouse',2);
+    pointer('pointerup',460,'mouse',2);
+    assert.deepEqual(read(),[['move',400,240],['down',400,240],['up',400,240]]);
+    input.reset();
+    poll();
+  } finally {
+    globalThis.performance=timeSource;
+    globalThis.setTimeout=schedule;
+  }
+}
+
+console.log('Fast mouse, pen, cancellation, Polish AltGr, projection, rollover, drag, Cyrillic, Greek and Western key bytes, E, Square and touch skip edges passed.');

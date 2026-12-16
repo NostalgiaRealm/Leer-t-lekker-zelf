@@ -25,7 +25,7 @@ During testing for 1.1.2, all 541 editions produced a toolbar PDF in Chrome. Sep
 
 ## Verification
 
-Run `node tools/web/check-print.mjs` for colour, odd-width 4-bit bitmap and oversized-page checks. Use `node tools/web/check-print-regions.mjs` to check crops, nested documents, repeated printing and cancellation. Run `node tools/content/print-check.mjs work/release/1.1.2/runtime` to verify the original layout paths and image hashes. To exercise each release after [staging](runtime-data.md), run the local web server in one terminal and the browser test in another. Make Playwright available as `playwright` or set `PLAYWRIGHT_MODULE` to its module entry point. Set `CHROME` to a Chromium executable if needed.
+Run `node tools/web/check-print.mjs` for colour, odd-width 4-bit bitmap and oversized-page checks. Use `node tools/web/check-print-regions.mjs` to check crops, nested documents, repeated printing and cancellation. Run `node tools/content/print-check.mjs work/release/1.1.3/runtime` to verify the original layout paths and image hashes. To exercise each release after [staging](runtime-data.md), run the local web server in one terminal and the browser test in another. Make Playwright available as `playwright` or set `PLAYWRIGHT_MODULE` to its module entry point. Set `CHROME` to a Chromium executable if needed.
 
 ```sh
 STAGED=1 STAGED_WEB=1 PORT=8656 node tools/serve.mjs

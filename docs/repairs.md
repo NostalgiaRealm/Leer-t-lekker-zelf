@@ -63,7 +63,7 @@ Run the repair generator before encoding and assembling the game packs. After as
 
 The generator writes `work/oneclick/repairs/`. Its `content/` and `recomp/` directories contain the 51 replacement profiles and module bindings. Each entry in `repairs.json` reports the source IDs, changed file counts, player digests and launcher note. Each `provenance/<id>.json` maps a changed virtual path to its original source path and digest, plus the old digest for replacements. The digest list in `tools/content/repair_hashes.py` is checked against the two detailed damage reports when present.
 
-The 1.1.2 repair map records 12,456 added paths and 209 replacements across its 51 profiles. One file can supply multiple entries. After staging, `node tools/content/check-players.mjs work/release/1.1.2/runtime` verifies the raw and corrected player reads. Repeat with `1.1.2-web` for the HTTP layout.
+The 1.1.2 repair map records 12,456 added paths and 209 replacements across its 51 profiles. One file can supply multiple entries. After staging, `node tools/content/check-players.mjs work/release/1.1.3/runtime` verifies the raw and corrected player reads. Repeat with `1.1.2-web` for the HTTP layout.
 
 ## Earlier restoration checks
 

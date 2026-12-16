@@ -2,6 +2,14 @@
 
 Open the collection and choose a language and issue. Each colored tile starts its recommended edition in one step. The small stack beside a tile lists its other editions. Select any of them to play it. An information button on a single-edition issue opens its notes. The original interface, activities, voices and movies run inside the game frame. All required game data comes from the website or the offline app.
 
+## Quick clicks in 1.1.3
+
+In Dutch issue 1, start a new player and move to a letter as you press the mouse button. In 1.1.2 the letter could change colour without appearing in the name field or playing its sound. Authorware decides which object is active when it processes the movement. A press received in the same poll can arrive too soon.
+
+The input handler allows 65 ms for the pointer to settle, counting the time already spent at the target. An established hover needs no additional wait. A deferred press remains down for at least 40 ms. A second click received during that interval follows the first release. Loss of focus or cancellation clears pending work. Touch continues to skip active speech on contact.
+
+[Deterministic tests](../tools/web/check-input.mjs) cover the immediate and delayed paths, a short drag followed by a second target, pen input, cancellation, focus loss and right clicks. Run `node tools/web/check-input.mjs`. In a separate Chrome test using the same 13 timed mouse movements on each build, 1.1.2 accepted six presses. With the correction all 13 entered one A each and produced sound. The matching exercise also accepted its first card on both versions. These are deliberately fast inputs. The results describe those trials and do not estimate how often a player would encounter the problem.
+
 ## Using the launcher
 
 - Search by title, topic or exact issue number, including leading zeros. Search ignores accents. The browser remembers language changes. Home returns to the same page and search. With Guest off, compatible numbered games share a [local list of players](runtime-data.md#virtual-drives-saves-and-fonts). Check it before launching to play without saving. Closing waits for pending writes. A nonresponsive worker triggers an explicit warning after ten seconds.

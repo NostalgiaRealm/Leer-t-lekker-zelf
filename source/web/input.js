@@ -18,47 +18,70 @@ for (const [s,start] of [['1234567890',2],['QWERTYUIOP',16],['ASDFGHJKL',30],['Z
 
 export function bindInput({width:W,height:H,canvas,virtual,getView,push,skip,active,resume,on,codepage}) {
   const ansi=createAnsi(codepage);
-  let pointer=null;
+  let pointer=null,front=null,hover=null;
   const held=new Set();
   const pad={x:W/2,y:H/2,buttons:null,last:0,down:false};
   const hide=()=>{virtual.hidden=true;};
-  // Authorware resolves active hotspots in its mouse-move handler. Touch has no
-  // hover, so let it process the arrival before delivering the press. Retain
-  // capture and the newest drag coordinate even when a short tap already ended.
+  // The original player chooses its target on rollover. If a click and
+  // arrival are polled together it can highlight the letter but ignore the
+  // click. Only wait for the unused part of the rollover interval.
+  function move(pos) {
+    if (!hover || pos.x!==hover.x || pos.y!==hover.y) hover={...pos,since:performance.now()};
+    push(1,pos.x,pos.y);
+  }
+  function arrive(p) {
+    front=p;
+    if (p.touch) hover=null;
+    move(p.start);
+    const wait=p.button===0?65-(performance.now()-hover.since):0;
+    p.delayed=wait>0;
+    if (p.delayed) setTimeout(()=>press(p),Math.ceil(wait));
+    else press(p);
+  }
   function press(p) {
-    if (pointer!==p) return;
+    if (front!==p) return;
     p.down=performance.now();
     push(2,p.start.x,p.start.y,p.button);
-    if (p.latest) push(1,p.latest.x,p.latest.y);
+    if (p.latest) move(p.latest);
     if (p.end) releaseAt(p);
   }
   function releaseAt(p) {
-    if (pointer!==p) return;
-    const wait=p.touch?40-(performance.now()-p.down):0;
+    if (front!==p) return;
+    const wait=p.delayed?40-(performance.now()-p.down):0;
     if (wait>0) {setTimeout(()=>releaseAt(p),Math.ceil(wait));return;}
     push(3,p.end.x,p.end.y,p.button);
-    pointer=null;
+    if (p.end.x!==hover?.x || p.end.y!==hover?.y) hover=null;
+    if (p.next) arrive(p.next);
+    else {
+      front=pointer=null;
+      if (p.after) move(p.after);
+    }
   }
   const point=(e,drag)=>project(getView(),canvas.getBoundingClientRect(),e.clientX,e.clientY,drag);
   function reset() {
-    pointer=null;pad.down=false;held.clear();
+    pointer=front=hover=null;pad.down=false;held.clear();
     push(6);
   }
   on(window,'blur',reset);
+  on(canvas,'pointerleave',()=>{hover=null;});
   on(canvas,'contextmenu',e=>e.preventDefault());
   on(canvas,'pointerdown',e=>{
     e.preventDefault();
-    if (!active() || pointer || pad.down || !e.isPrimary) return;
+    if (!active() || (pointer && (!pointer.end || pointer.id!==e.pointerId)) || pad.down || !e.isPrimary) return;
     const pos=point(e,false);
     if (!pos) return;
     canvas.focus({preventScroll:true});
     canvas.setPointerCapture(e.pointerId);
     hide();resume();
     const touch=e.pointerType==='touch';
-    const p=pointer={id:e.pointerId,button:e.button,skip:touch && skip(),touch,start:pos};
-    if (pointer.skip) return;
-    push(1,pos.x,pos.y);
-    if (touch) setTimeout(()=>press(p),65);else press(p);
+    const p={id:e.pointerId,button:e.button,skip:touch && !pointer && skip(),touch,start:pos};
+    // A second fast click can start before the first release reaches the
+    // guest. Keep the two pairs in order without losing the second target.
+    const previous=pointer;
+    pointer=p;
+    if (p.skip) return;
+    if (previous) previous.next=p;
+    else arrive(p);
   });
   on(canvas,'pointermove',e=>{
     if (!active() || !e.isPrimary || pad.down || pointer?.skip ||
@@ -66,16 +89,16 @@ export function bindInput({width:W,height:H,canvas,virtual,getView,push,skip,act
     const pos=point(e,!!pointer);
     if (pos) {
       hide();
-      if (pointer?.end) return;
+      if (pointer?.end) {pointer.after=pos;return;}
       if (pointer && pointer.down===undefined) pointer.latest=pos;
-      else push(1,pos.x,pos.y);
+      else move(pos);
     }
   });
   function release(e) {
     if (pointer?.id!==e.pointerId) return;
     if (pointer.end) return; // lostpointercapture after a normal release
     if (pointer.skip) {pointer=null;return;}
-    if (e.type!=='pointerup') {pointer=null;push(6);return;}
+    if (e.type!=='pointerup') {reset();return;}
     pointer.end=point(e,true);
     if (pointer.down!==undefined) releaseAt(pointer);
   }
@@ -124,6 +147,7 @@ export function bindInput({width:W,height:H,canvas,virtual,getView,push,skip,act
       pad.x=Math.min(W-1,Math.max(0,pad.x+dx*dt*H*.75));
       pad.y=Math.min(H-1,Math.max(0,pad.y+dy*dt*H*.75));
       virtual.hidden=false;
+      hover=null;
       push(1,pad.x,pad.y);
     }
     if (!virtual.hidden) {
