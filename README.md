@@ -1,10 +1,12 @@
 # Learning Land · Leer ’t lekker zelf
 
-**Full functional parity testing is incomplete and paused: 3,993 of 4,963 planned replays have been compared with the original. The collection is not 100% checked.** This testing uses a development build, so it does not certify version 1.1.3.
+**Full functional parity testing is incomplete: 4,879 of 4,963 planned replays have been compared with the original and 84 have no result yet. The collection is not 100% checked.** The fixes found since version 1.1.3 are not in 1.1.3. They will arrive in a later release.
 
-- **Result on 16 December 2026:** 1,536 replays were identical, 1,559 differed only in timing and 898 differ in another way and still need review. The other 970 have no result yet.
-- **Found and fixed so far:** see the [1.1.2 activity fixes](docs/changes-1.1.2.md) and the [1.1.3 input fix](RELEASES.md).
-- **Still open:** the differences under review, the remaining replays and more comparisons with the Windows game under Wine.
+- **1.1.3 against the original, 17 December 2026:** 2,070 replays were identical, 1,769 differed only in timing and 1,040 differed in another way. Of the 84 without a result, 69 need an earlier save and 15 have no usable original run.
+- **The 1,040 differences:** 801 are intended repairs and 160 used recorded input that does not fit. 56 come from a fault in this port's Flash drawing in issues 16–18. 15 come from a scoring fault in the original issue 41 and 6 from endless loops in the original. The last two, in Spanish issue 17, matched after a gap in the test setup was fixed. Many were matched to a cause from traces and not retested one by one.
+- **Found and fixed, not yet released:** Flash drawing in issues 16–18, Tim's vote count in 41, the award order when leaving early, Jiggle's Help pieces in 50, 57 and 58, Milly's tenses in 44, the dictionary in 57, Milly's spelling in 58, Sue's exit in 28 and Milly's butterflies in 7. A test build with these fixes has been replayed, but its testing is not finished.
+- **Already released:** see the [1.1.2 activity fixes](docs/changes-1.1.2.md) and the [1.1.3 input fix](RELEASES.md).
+- **Still open:** replays that need an earlier save or new recorded input, routes that did not place their puzzle piece, comparisons with the Windows game under Wine, and browser, touch, print and memory checks of the new build.
 
 See [what was checked for the releases](docs/validation.md).
 
