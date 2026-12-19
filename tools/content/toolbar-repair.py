@@ -979,6 +979,294 @@ def banana_reset(data,index,root,pages,catch,help_icon,voice):
     pages[n]=p
 
 
+# The 57 dictionary round draws eight distinct indexes. Only the first
+# eight indexes were initialized even when the authored words, tabs,
+# voices and answer pictures continue through 11, 13 or 14. The Italian
+# edition already initializes an independent pool for each difficulty.
+DICTIONARY_POOL = {
+    'f85f150a33d63646561a125d4da8c0bd617b7457c50328ebffa97f9d28f30af5': (2558, 14),
+    '5806e3ba1c099cce4727781ab3b6be55a349d53d868aec1b3f03d618fe135cf1': (2583, 13),
+}
+
+
+def dictionary_pool(data, index, root, pages, icon, easy_count):
+    record = root[95 + 4*(icon//256)]
+    row = index[record]
+    require(row[1] == 37 and row[5] == 1, 'Expected dictionary properties')
+    page = pages.setdefault(record, bytearray(read_record(data, row)))
+    offsets = PROPERTIES.unpack_from(page)
+    slot = icon % 256
+    start, end = offsets[slot:slot+2]
+    props = page[start:end]
+    kind, length, size, words = struct.unpack_from('<4H', props)
+    require(kind == 1001 and length == size == len(props)-6, 'Unexpected dictionary expression')
+    code_at = 4 + words*4
+    ops = list(struct.iter_unpack('<HH', props[code_at:-2]))
+    require(props[-2:] == b'\0\0' and ops[-1] == (0, 0), 'Dictionary terminator')
+
+    def indexes(n):
+        return ([(9, 17), (25, 0)] +
+                [item for k in range(1, n+1) for item in ((3, k), (27, 0))] +
+                [(32, 0), (20, 0)])
+
+    # Retain both local word lists, the Level comparison and the two
+    # pickList assignments. Move mixList inside the branches. Destinations
+    # are instruction numbers, relative to the start of this expression.
+    require(ops[6:26] == indexes(8) and ops[-14:-10] == [(3, 1), (13, 7), (15, 0), (18, len(ops)-5)]
+            and ops[-6] == (19, len(ops)-1), 'Dictionary branch changed')
+    code = ops[:6] + ops[26:-11]
+    easy = ops[-10:-6] + indexes(easy_count)
+    hard = ops[-5:-1] + indexes(11)
+    code += [(18, len(code) + len(easy) + 2)] + easy
+    code += [(19, len(code) + len(hard) + 1)] + hard + [(0, 0)]
+    result = props[:code_at] + b''.join(struct.pack('<HH', *v) for v in code) + props[-2:]
+    growth = len(result) - len(props)
+    require(0 < growth <= len(page)-offsets[-1] and page[-growth:] == bytes(growth),
+            'No spare dictionary space')
+    struct.pack_into('<HH', result, 2, length + growth, size + growth)
+    updated = page[:start] + result + page[end:-growth]
+    PROPERTIES.pack_into(updated, 0, *(pos + (growth if i > slot else 0)
+                                       for i, pos in enumerate(offsets)))
+    pages[record] = updated
+
+
+
+PIPE_GUARDS = {
+    '165a2b0948dfeaed3f0c82471a9465e09d93fe143c8cecd6257881fb8a16c077': (6015, 1685),
+    '1b27cb1ad4c74dd739375414b3da8468492e551b9ad966ddb1d42227ea895000': (5865, 1676),
+    '4fc002e20d85e4d3c6f6ef5d2ebc201269955df041709e2a027a616f1e67f9f6': (5889, 1682),
+    '803222a1e2022f7cab0de691e1e6934d7b3eeb730a829bd985043f0fff164135': (5862, 1672),
+    '8807fefc5276dca0f821d309b4613d3947ba29cbb79f40df85d276691c98f2b2': (5889, 1682),
+    'a98a86663dccb58cfdfb586cefa6396aa3c53c6dd9af5ba3ac171503f564728d': (5730, 1638),
+    'b06d6c99e6e7afbcb17f4765efee8904a2cd32bd143432e0856e5491b95bec37': (9359, 1658),
+}
+
+
+def pipe_page(data, index, root, pages, first, button):
+    # Sue 28. Five pipe clicks and fifteen rollovers listen even during
+    # Quit, where playing a note can consume the answer to the dialog.
+    records = {}
+    for icon in range(first, first+20):
+        record = root[95+4*(icon//256)]
+        records.setdefault(record, []).append(icon%256)
+    changes = []
+    for record, icons in records.items():
+        row = index[record]
+        require(row[1] == 37 and row[5] == 1, 'Unexpected pipe page')
+        page = pages.setdefault(record, bytearray(read_record(data, row)))
+        original = len(page)
+        slots = list(PROPERTIES.unpack_from(page))
+        for icon in icons:
+            pos, end = slots[icon:icon+2]
+            fields = struct.unpack_from('<48H', page, pos)
+            require(end-pos >= 142 and fields[:5] == (1008,92,92,8,0)
+                    and fields[5:8] == fields[8:11] and fields[17] == 0
+                    and fields[18:21] == (8,12,3) and fields[22:28] == (13,7,15,0,16,9)
+                    and fields[28:31] == (8,18,3)
+                    and fields[32:] == (13,7,15,0,16,14,8,24,3,1,13,7,15,0,0,0),
+                    'Unexpected pipe predicate', icon)
+            # Replace the unused duplicate variable with Within@Quit.
+            # Keep all three existing comparisons and append AND NOT.
+            predicate = struct.pack('<54H', 1008,104,104,8,0,8304,0,button,
+                                    *fields[8:17],0,*fields[18:46],16,17,8,6,11,15,0,0)
+            # The engine caches eligibility. Subscribe the condition to
+            # entry and exit of this dialog as well as the three variables.
+            require(struct.unpack_from('<8H', page, pos+96) == (3008,42,0,0,0,0,2,0),
+                    'Unexpected pipe subscriptions', icon)
+            deps = (struct.pack('<8H', 3008,52,0,0,0,0,2,1) + page[pos+112:pos+142]
+                    + struct.pack('<5H', 16,button,25,0,0))
+            page[pos:pos+142] = predicate + deps
+            slots = [v + (22 if j>icon else 0) for j,v in enumerate(slots)]
+        PROPERTIES.pack_into(page, 0, *slots)
+        require(not any(page[max(original,slots[-1]):]), 'Active pipe page tail')
+        del page[max(original,slots[-1]):]
+        if len(page) != original:
+            info = header(data)
+            at = info['table'] + ((record-1)*30+12 if info['flags'] == -7 else (record-1)*10+4)
+            require(struct.unpack_from('<I', data, at)[0] == original, 'Unexpected pipe page size')
+            changes.append((at, struct.pack('<I', len(page))))
+    return changes
+
+
+# Milly 58. The 10-second TimeOut makes every object and vowel immovable
+# and plays a prompt even while the child is dragging. A release during
+# that prompt is never judged, so a correct answer is lost. The Italian
+# player (d5a74859b13f #2516, #2616) adds AND MouseDown = 0 and subscribes
+# the response to the mouse. Give both TimeOut maps the same guard and
+# keep each player's own ten seconds.
+# Jiggle Help in issues 11-17: the Voice Wait after the help voice waits for
+# a bare (MediaPlaying = 0), which never becomes true, so later drops are not
+# judged. Wait for the player's own help VoiceOver icon instead, as the
+# issue 5 and 7 players do: MediaPlaying@#<icon>("VoiceOver") = 0.
+HELP_WAITS = {
+    '183cfb909cbfbfa55994730a99b870b858cda3c04c69b7bddbbb4a0ac1f009a7': (16, (13232, 13249, 13266, 13283)),  # issue 11 VoiceOver17
+    '4643d88b4583d385797479dc43b9b64327016574cf902a90d80b7d5723bbda20': (15, (13296, 13313, 13330, 13347)),  # issue 11 VoiceOver
+    '521a2902a1aabcd1eab938de04e2f5082d9272ba63e3d6d2699b6f40fdecef3e': (15, (13290, 13307, 13324, 13341)),  # issue 11 VoiceOver
+    '5e29d4c585cf1d0abc488f4deff7e8986d2d4178709483bdc9cb86a627036085': (15, (13226, 13243, 13260, 13277)),  # issue 11 VoiceOver
+    '64de1f93ae752fd9cb736c60c673488cc3207158e7e386b3ac5f00010dc8897b': (15, (13301, 13318, 13335, 13352), 0),  # issue 11 VoiceOver
+    '6b90cf084157346568a199e5bd4b43b490e6b260ff046c2dde3a9b586d776c4e': (15, (13301, 13318, 13335, 13352)),  # issue 11 VoiceOver
+    '91595a0a9c35cdc0fdbdee8fa93a3c31f5ebdbdd47c3a1a4db86c4f75dfbaef5': (16, (13496, 13515, 13534, 13553)),  # issue 11 VoiceOver17
+    'ebe5127c168ee0d51de1ad7e26c30e7192fb6394001d2baaac9208ca68e6ef2f': (16, (12132, 12149, 12166, 12183)),  # issue 11 VoiceOver
+    '459e01e0456ae459ee4ad6c7832267875629e7bcf5f015ae9c9d37b1b0e1ff11': (15, (12646, 12663, 12680, 12697)),  # issue 12 VoiceOver
+    '4982f287f318b56a3b74125a72329a8c40254ff3d23453fec1b0cc1b15ee8d27': (15, (12656, 12673, 12690, 12707), 0),  # issue 12 VoiceOver
+    '8c37c5d628f8df2df96bc0d076d926e6497607040bf0c90759ea3d3236ac2207': (16, (12592, 12609, 12626, 12643)),  # issue 12 VoiceOver16
+    '8e9209ca5be64a411a40d1d86797779b1792808c36e9d43ded9cd67dbaedda24': (15, (12649, 12666, 12683, 12700)),  # issue 12 VoiceOver
+    'c8b65b3f055c6a18ba51500ec38b50eeee5496379c9f19af3031339bd85f948c': (15, (12573, 12590, 12607, 12624)),  # issue 12 VoiceOver
+    '249d0f3442c24dd5a0face7fda071d6027ac2f186b69dd5411caa9650c7da988': (17, (8850, 8867, 8884, 8901)),  # issue 13 VoiceOver
+    '3bbd72bb4a9996d72b6c50204e7f952e1e0fdbd5b0939c20a1c547f8bd1b8945': (16, (10782, 10799, 10816, 10833)),  # issue 13 VoiceOver
+    '9173d81d88efd11cc9fe4b3c159a578e1fb03f0b92508359e5d91d827dfa9343': (16, (10698, 10715, 10732, 10749)),  # issue 13 VoiceOver
+    '94bd03fb23f685eba1756278d75028aca46d7b0698276725fa4f33143c040b41': (17, (10055, 10072, 10089, 10106)),  # issue 13 VoiceOver8
+    'c3f14a39b1f5380958f805f02670566af17404d14f048fb17b0285f49bd6f029': (17, (10998, 11017, 11036, 11055)),  # issue 13 VoiceOver8
+    'dd985e5a0e50dd430d3dc71323057556c26c10afead9651eb0a036b8dab58a29': (16, (10800, 10817, 10834, 10851)),  # issue 13 VoiceOver
+    'f056867889ef5cad1d4c02b9a511fa068cc7403b476f5885f38e9462a0f1e60f': (16, (10785, 10802, 10819, 10836), 0),  # issue 13 VoiceOver
+    'f12f7f8b6323d1765a636300abc6161917efb9672b566093f36910b3f80f9995': (16, (10837, 10854, 10871, 10888)),  # issue 13 VoiceOver
+    '69eccdfd0011fc56d32fe06677b60f93422aba71215b21f0f32fa63d1a7b3678': (17, (15124, 15141, 15158, 15175)),  # issue 14 VoiceOver8
+    '7b74816a59465a45bcaa328e711fbc7f09c17563c94b1d772c873620dc4ef7a2': (16, (15046, 15063, 15080, 15097)),  # issue 14 VoiceOver
+    '7d25358fbee736db176899dcec7577d60b3b20aef49461be3755ce5afd89a362': (17, (16177, 16194, 16211, 16228)),  # issue 14 VoiceOver8
+    'a77bd5000974193e3ee3bb6c8dee4616868740b849a73bcd0289fac5896f99ef': (16, (15062, 15079, 15096, 15113), 0),  # issue 14 VoiceOver
+    'a8f4287c1ceef1e3b1849696451483e3363c7bf42ae3e0bb1e380e5f099f3a86': (17, (13394, 13411, 13428, 13445)),  # issue 14 VoiceOver
+    'e6c5d458e873acc97daf3fb69f9bb3c15bf32da90182aa1719cdbec0af83c521': (16, (15037, 15054, 15071, 15088)),  # issue 14 VoiceOver
+    'fe8341c82ee3a7a4509f71c4bec23b6843c4ed620c825d8aad2ea52633953655': (16, (15110, 15127, 15144, 15161)),  # issue 14 VoiceOver
+    '455995bd6aadb4b3b851afe59282a3599ed26fa7a31a3bd9d1faa7c5e641ddbc': (18, (9556, 9573, 9590, 9607)),  # issue 15 VoiceOver7
+    '8e349cc384f6b36e6dcbcdc4579b610ef5e9c7218b8872fe87cc360fda972391': (16, (9645, 9662, 9679, 9696)),  # issue 15 VoiceOver
+    '950af3e84d095fccc940e414cb84a96927ba8faef496f06299e976ad26c40020': (16, (9606, 9623, 9640, 9657)),  # issue 15 VoiceOver
+    '9c8799139ae96c92d25b9734d6db78649f865f81909d076c35d6b067aa73d4ac': (17, (11573, 11590, 11607, 11624)),  # issue 15 VoiceOver7
+    'a972cb77a90121f35d9d205abcccb0356b5b2a05534ee2be60f96caeb60e68a3': (16, (9613, 9630, 9647, 9664), 0),  # issue 15 VoiceOver
+    'bed7771a73da4b5729c838fae233b2811147b08c4b42d9a0963ea6a10d0a538d': (17, (9782, 9799, 9816, 9833)),  # issue 15 VoiceOver7
+    'e52b3cbb0ff9760e7c22bfebe6ba0d7f06ab050a74094e26e7a525338ebe229e': (16, (9609, 9626, 9643, 9660)),  # issue 15 VoiceOver
+    '4f4c36fbe5fdd65afe328a797410d1e89f50dd13748b7480dc98a8d8d94c4dfd': (17, (11925, 11942, 11959, 11976)),  # issue 16 VoiceOver
+    '633d3068a21e43385f036df063112ea48f316ab752edb4f3ecc780d27f53a39c': (16, (11608, 11625, 11642, 11659)),  # issue 16 VoiceOver
+    '79a432ff14c7b78c53343adc6e5520432a6266221b38502a3210e6137e4999f1': (17, (11877, 11894, 11911, 11928)),  # issue 16 VoiceOver7
+    'adaf47a87fb945baf603c4066c270f8eb503add51480668aa5c0bb5ff78183c4': (16, (11606, 11623, 11640, 11657)),  # issue 16 VoiceOver
+    'c708f44435d6d42ab67e8e2ad88aa94797d1ed21a2102beb030e5465a8037a88': (16, (11591, 11608, 11625, 11642)),  # issue 16 VoiceOver
+    'cf0d2fe9e09a9a3cf7f89036ea0ae634b490c70e6fc7368c17c4630a2895dfe5': (16, (11540, 11557, 11574, 11591)),  # issue 16 VoiceOver
+    '07863f56820eaec1ef7b75e2a44bb2844a472a7a48ed7a11639d3eecf33014c3': (16, (12309, 12326, 12343, 12360)),  # issue 17 VoiceOver
+    '5317c3e1f73a16bb6d99c402fa2501a371aee4ab416faf8bdcd140f220c4f3f2': (16, (12360, 12377, 12394, 12411)),  # issue 17 VoiceOver
+    '7644c81747156be394c344113501173c1d430268ea3f3d73f4e266822a2bbbae': (16, (12504, 12521, 12538, 12555)),  # issue 17 VoiceOver
+    '7d330467494cecfeb4c6987871b1cbf93d4ed8570210cc15895ffa8a2f62a6a3': (17, (12478, 12495, 12512, 12529)),  # issue 17 VoiceOver7
+    'ae5e4209baf0810d7abeac6a5691749825458bb14568c064c08c10283a430321': (16, (12910, 12927, 12944, 12961)),  # issue 17 VoiceOver
+}
+
+
+def help_wait(icon, voice, watched=None):
+    # Operand entry (MediaPlaying, icon 0), the same words in the source
+    # tokens, and the icon the response options watch for a media change
+    # (the wait itself, or none in the shorter option layout).
+    watched = icon if watched is None else watched
+    return [(icon, 1, 16, (8368, 0, 0), (8368, 0, voice)),
+            (icon, 1, 45, (8368, 0, 0), (8368, 0, voice)),
+            (icon, 1, 76, (64, 22, watched), (64, 22, voice))]
+
+
+MOUSE_GUARDS = {
+    '175e403df45c8e96ad14892489026c008f318103d085113c62930a68ae088b96': (2510, 2577),
+    '3d607af6449633589574fb4c3640747dcede86588d1d9755ec6a93c5b441a18e': (2529, 2596),
+    'f9d8af202c37b15252b5f53ef151de10153362e6487d2305e69d2ca919d4c897': (2510, 2577),
+}
+
+
+def mouse_page(data, index, root, pages, icons):
+    records = {}
+    for icon in icons:
+        records.setdefault(root[95+4*(icon//256)], []).append(icon%256)
+    changes = []
+    for record, slots_used in records.items():
+        row = index[record]
+        require(row[1] == 37 and row[5] == 1, 'Unexpected TimeOut page')
+        page = pages.setdefault(record, bytearray(read_record(data, row)))
+        original = len(page)
+        slots = list(PROPERTIES.unpack_from(page))
+        for icon in sorted(slots_used, reverse=True):
+            pos, end = slots[icon:icon+2]
+            old = bytes(page[pos:end])
+            # Header, condition (1011, 85 bytes), response options (3011)
+            # and the timer reset (1001). All four players carry the same bytes.
+            require(len(old) == 184 and old[:8] == struct.pack('<4H', 7, 4, 20, 728)
+                    and old[8:12] == struct.pack('<2H', 1011, 85), 'Unexpected TimeOut icon', icon)
+            expr = old[12:97]
+            require(struct.unpack_from('<3H', expr) == (85, 8, 60)
+                    and expr[6:30] == bytes.fromhex('382000000000382000000000') + expr[18:24] + bytes.fromhex('5e0c00000000')
+                    and expr[32:60] == bytes.fromhex('08000c000800180003000a000c0005000d0008000f00000000000000')
+                    and expr[60:] == bytes.fromhex('18382000000000180801185e0c000000001805113130110200'),
+                    'Unexpected TimeOut condition', icon)
+            # The pad byte after the odd-sized condition is not always zero.
+            require(old[98:102] == struct.pack('<2H', 3011, 32)
+                    and struct.unpack_from('<16H', old, 102) == (0, 0, 500, 0, 10, 0, 3, 500, 0, 0, 0, 1, 3166, 0, 0, 0),
+                    'Unexpected TimeOut options', icon)
+            # Append MouseDown (0x2055) to the operands, AND (MouseDown = 0)
+            # to the code and the same words to the source tokens.
+            guard = (struct.pack('<3H', 128, 9, 84) + expr[6:30] + bytes.fromhex('552000000000')
+                     + expr[32:56] + struct.pack('<12H', 16, 11, 8, 30, 3, 0, 13, 7, 15, 0, 0, 0)
+                     + expr[60:84] + bytes.fromhex('1920190d192019185520000000001807113011') + b'\0')
+            require(len(guard) == 128, 'TimeOut guard size')
+            # Response options: the Italian flags (74) and mouse subscription.
+            options = struct.pack('<2H21H', 3011, 42, 0, 0, 500, 0, 74, 0, 3, 500, 0, 0, 0, 1, 3166, 0, 0, 0, 6, 0, 0, 0, 0)
+            icon_bytes = old[:8] + struct.pack('<2H', 1011, 128) + guard + options + old[134:]
+            require(len(icon_bytes) == 236, 'TimeOut icon size')
+            page[pos:end] = icon_bytes
+            slots = [v + (52 if j > icon else 0) for j, v in enumerate(slots)]
+        PROPERTIES.pack_into(page, 0, *slots)
+        require(not any(page[max(original, slots[-1]):]), 'Active TimeOut page tail')
+        del page[max(original, slots[-1]):]
+        if len(page) != original:
+            info = header(data)
+            at = info['table'] + ((record-1)*30+12 if info['flags'] == -7 else (record-1)*10+4)
+            require(struct.unpack_from('<I', data, at)[0] == original, 'Unexpected TimeOut page size')
+            changes.append((at, struct.pack('<I', len(page))))
+    return changes
+
+
+BUTTERFLY_HINTS = {
+    '17116bf9e2518da5ff6541e23ad2cd7e1ad9d5fdab4d99e4e8ae8f75271fd029': 6151,
+    '1979d7a563db6b464e8de1b396b96ee76398639724f5f40199a175beed36a74b': 5000,
+    '647f0a6a4208279da70280d160f691e85e7bbc09f10eb67f198a2a7f03605583': 6098,
+    '73a1385a91efc7c9338f87e4753988367a3d699cb3c089a876767212bcf32200': 4969,
+    '77628f12428a9218076308029eb1ee997af32fe176eccf78ef9cbe468bb4f803': 4996,
+    'a192165235c9e37fe584e9c8f051884d39519571064cf35417fb6c44a158b412': 4969,
+    'deeb8267de557bca24bdc05fd93e7f1c4a2b3edac24729a1040641d7ca21320f': 4943,
+    'f580acecf61481ae5b0f4be6c51eb38a39572303a9ac35e74d9d9d2f96daa0e1': 5117,
+}
+
+
+def butterfly_hint(data, index, root, pages, icon):
+    # Help opens the available letters. On return, erase only those
+    # letters, keeping both a pending choice and completed pairs visible.
+    record = root[95+4*(icon//256)]
+    row = index[record]
+    require(row[1] == 37 and row[5] == 1, 'Unexpected butterfly page')
+    page = pages.setdefault(record, bytearray(read_record(data, row)))
+    start, end = PROPERTIES.unpack_from(page)[icon%256:icon%256+2]
+    require(end-start >= 956 and struct.unpack_from('<HH', page, start) == (1001,952)
+            and hashlib.sha256(page[start+4:start+956]).hexdigest()
+            == 'ae8673c624bd6b5123f04333826fc8c0ee2f610a60d6770d1c80b45bc1403249',
+            'Unexpected butterfly eraser')
+    # Share IconID and EraseIcon descriptors across all twelve checks.
+    # This leaves room for the original conditional opcodes without
+    # moving any following property, source table or packed record.
+    pc = 952 - 4*(12*8 + 1)
+    data = bytearray(struct.pack('<HHH', 952, pc//4, 0))
+
+    def store(value):
+        at = len(data)
+        data.extend(value)
+        return at
+
+    lookup = store(struct.pack('<HHH', 8380, 1, 0))
+    erase = store(struct.pack('<HH', 1, 31116))
+    steps = []
+    for i in range(12):
+        active = store(struct.pack('<HHH', 174+i, 0, 0))
+        value = store(struct.pack('<HHH', 154+i, 0, 0))
+        name = store(f'_{i+1}.bmp\0'.encode('ascii'))
+        steps.extend([(8,active), (18,(i+1)*8), (8,value), (2,name),
+                      (12,35), (21,lookup), (14,erase), (20,0)])
+    steps.append((0,0))
+    code = data.ljust(pc,b'\0') + b''.join(struct.pack('<HH', *s) for s in steps)
+    require(len(code) == 952, 'Butterfly expression overflow')
+    page[start+4:start+956] = code
+
+
+
 def overlay(digest, edits):
     data = (OBJECTS/digest[:2]/digest).read_bytes()
     require(hashlib.sha256(data).hexdigest() == digest, 'Unexpected player')
@@ -1000,6 +1288,8 @@ def overlay(digest, edits):
                 'Unexpected original field', ident)
         fmt.pack_into(page, pos, *after)
     lines = ['  ' + json.dumps(digest) + ': [']
+    if digest in DICTIONARY_POOL:
+        dictionary_pool(data, index, root, pages, *DICTIONARY_POOL[digest])
     if digest in PROFILE_W:
         at, patch = profile_w(data, index, pages, *PROFILE_W[digest])
         lines.append('    [%d, "%s"],' % (at, base64.b64encode(patch).decode()))
@@ -1021,6 +1311,14 @@ def overlay(digest, edits):
             lines.append('    [%d, "%s"],' % (at, base64.b64encode(patch).decode()))
     if digest in QUIT_GUARDS:
         for at, patch in guard_exit(data, index, root, pages, QUIT_GUARDS[digest]):
+            lines.append('    [%d, "%s"],' % (at, base64.b64encode(patch).decode()))
+    if digest in BUTTERFLY_HINTS:
+        butterfly_hint(data, index, root, pages, BUTTERFLY_HINTS[digest])
+    if digest in MOUSE_GUARDS:
+        for at, patch in mouse_page(data, index, root, pages, MOUSE_GUARDS[digest]):
+            lines.append('    [%d, "%s"],' % (at, base64.b64encode(patch).decode()))
+    if digest in PIPE_GUARDS:
+        for at, patch in pipe_page(data, index, root, pages, *PIPE_GUARDS[digest]):
             lines.append('    [%d, "%s"],' % (at, base64.b64encode(patch).decode()))
     for record, page in sorted(pages.items()):
         row = index[record]
@@ -2327,6 +2625,312 @@ KITCHEN_LAYERS = {
 }
 
 
+# On these discs the player can leave during the award animation or
+# narration. The player has already won at this point. Only reorder
+# siblings in that successful branch. Keep the same condition, flag,
+# puzzle piece, dialogue, animation and successor. Players must still place the
+# piece on the puzzle before it becomes part of the saved board.
+# Each row gives the predecessor and link offset, start of the delay,
+# first bookkeeping icon, award, successor and last icon of the delay.
+PRIZE_ORDER = {
+    '018ac6d1d966d424d51f2b2020f359105dbf98a6c015d7d818bfd4676d806edd': ((9579, 8, 9580, 9585, 9586, 9587, 9580),),
+    '034609ace8120324c55f296ad930bc9286d78fb2f1271e5fcecb2066e42ae420': ((4624, 8, 4625, 4648, 4648, 4649, 4647),),
+    '04a4bf7e3f92a30604a3291f1e29a580ae4256ac52a22039f7de565e14e02055': ((6650, 8, 6651, 6658, 6659, 6660, 6651), (8253, 8, 8254, 8262, 8262, 8263, 8261)),
+    '0503cb6105cf7710ae4cacfb62fb05a85ffb38fba2bdc4a64d1e91ffa1811028': ((3877, 8, 3878, 3884, 3885, 3886, 3878), (5935, 8, 5936, 5944, 5944, 5945, 5943), (8797, 8, 8798, 8804, 8804, 8805, 8799)),
+    '05e2925b2d8bbb25d15cb2f53bfe48c22e6367b9e8259f2b524386d2f988863c': ((6625, 8, 6626, 6633, 6633, 6634, 6626),),
+    '06b7288a997c3060168705e5693c93fc4ad57b6ce10b415c2c6f569ae32d2e66': ((7618, 8, 7619, 7625, 7625, 7626, 7620), (10988, 8, 10989, 10993, 10994, 10995, 10989)),
+    '07863f56820eaec1ef7b75e2a44bb2844a472a7a48ed7a11639d3eecf33014c3': ((4558, 8, 4559, 4565, 4566, 4567, 4559), (10576, 8, 10577, 10581, 10582, 10583, 10577)),
+    '078eab065657b4293dd7af8b51d92eb4ff688efc8e6905313c83a41a2c36c84c': ((7449, 8, 7450, 7451, 7452, 7453, 7450),),
+    '0b6f7cb3a145e1f80f8f48992dd628db5e02e8c26ca6e7e6875fdf8325791a88': ((3996, 8, 3997, 4005, 4005, 4006, 4004),),
+    '0c63d94bbd5291eef8b866d37985e6f4ac204a4a96af1bc0e094d91150c0e8f8': ((4109, 8, 4110, 4118, 4118, 4119, 4117),),
+    '0cbdf5d381de1b9d7861540f2a279782b0f71ab0cfb91ac287aca701af6c1534': ((6115, 8, 6116, 6122, 6123, 6124, 6117), (9024, 8, 9025, 9034, 9035, 9036, 9033), (10147, 8, 10148, 10156, 10157, 10158, 10155), (10567, 8, 10568, 10576, 10576, 10577, 10571)),
+    '0d5faa35f84309e031de55708dc13f7749cd6c8a7bea4e9bee6ab497a21b288f': ((9528, 6, 9529, 9534, 9534, 9535, 9533),),
+    '0f07efca9416a3cbbc40f87ffe1adcced7297d40ed36bb669214bb3ae1c973d5': ((5852, 8, 5853, 5861, 5861, 5862, 5860), (7547, 8, 7548, 7553, 7554, 7555, 7548)),
+    '0f24f453ad9dd0e2b282ca28be47a0ee66a858962e877a78e3cb175cc8c706e8': ((5146, 8, 5147, 5155, 5155, 5156, 5154), (7304, 8, 7305, 7310, 7310, 7311, 7305), (12308, 8, 12309, 12314, 12315, 12316, 12309)),
+    '1003f4abe9a6cc7d6071153508781f6bba1212154bd8d188c6309ee69cb043d3': ((8648, 8, 8649, 8656, 8656, 8657, 8649),),
+    '136b0be9a6f3fa90c794fd8a539f962f7b9c5d0711a34c765d0de55986b4da61': ((6403, 8, 6404, 6411, 6412, 6413, 6404), (7992, 8, 7993, 8001, 8001, 8002, 8000)),
+    '1439171d9a28d591736f7315113df7bccd24001ebf0d6edd6e8b8f94ef2cef3d': ((3578, 8, 3579, 3585, 3586, 3587, 3579), (6253, 8, 6254, 6260, 6260, 6261, 6255), (8817, 8, 8818, 8823, 8823, 8824, 8818)),
+    '15aa018a69611984bdea0396692908862763645b0eda77c35c767c1369da7602': ((4268, 8, 4269, 4275, 4275, 4276, 4270), (8405, 8, 8406, 8410, 8411, 8412, 8406)),
+    '15db992da3f865d05d2450c0c02a7b9cb2408d258162f0a54785e481d493feac': ((8560, 6, 8561, 8566, 8566, 8567, 8565),),
+    '165a2b0948dfeaed3f0c82471a9465e09d93fe143c8cecd6257881fb8a16c077': ((3762, 8, 3763, 3769, 3769, 3770, 3764), (4245, 8, 4246, 4253, 4254, 4255, 4246), (6152, 8, 6153, 6167, 6168, 6169, 6160)),
+    '17116bf9e2518da5ff6541e23ad2cd7e1ad9d5fdab4d99e4e8ae8f75271fd029': ((5111, 8, 5112, 5120, 5121, 5122, 5119),),
+    '17cd1421493b1d5a518a33c471cd9c218fb32d82900e65042886ca5a5789020d': ((8816, 8, 8817, 8824, 8824, 8825, 8817), (9230, 8, 9231, 9236, 9236, 9237, 9231)),
+    '183cfb909cbfbfa55994730a99b870b858cda3c04c69b7bddbbb4a0ac1f009a7': ((6854, 8, 6855, 6864, 6865, 6866, 6863), (10515, 8, 10516, 10519, 10519, 10520, 10518), (11893, 8, 11894, 11902, 11903, 11904, 11897), (11985, 8, 11986, 11993, 11994, 11995, 11988)),
+    '186dab75614abd9e28c22ff68e0fa2f8ea525fd77f776d71f47f27b755cb95bf': ((3717, 8, 3718, 3725, 3726, 3727, 3718), (6545, 8, 6546, 6552, 6552, 6553, 6547), (9110, 8, 9111, 9116, 9116, 9117, 9111)),
+    '1897cc57ea002aac70c2391209ffe044390765b87ab7fd1d85b9fa928fd1354f': ((3186, 8, 3187, 3193, 3194, 3195, 3187), (5092, 8, 5093, 5099, 5100, 5101, 5093)),
+    '18c7533bad36833e68cacb39fd9257284d79d32776a77422fd37fe93f4c382db': ((8627, 8, 8628, 8635, 8635, 8636, 8628),),
+    '1979d7a563db6b464e8de1b396b96ee76398639724f5f40199a175beed36a74b': ((3949, 8, 3950, 3958, 3959, 3960, 3957),),
+    '199d044b10ca7cb3e49f3d5df8fa378eb3663466714fbec388f200e95edd0c08': ((6912, 8, 6913, 6920, 6920, 6921, 6913),),
+    '1a10c7a85a13caf42acdd8c0a316a6b6fe6de3f3c1bd9d8405dc2c298072d7dd': ((3176, 8, 3177, 3183, 3184, 3185, 3177), (6960, 8, 6961, 6969, 6969, 6970, 6968), (8903, 8, 8904, 8910, 8910, 8911, 8905)),
+    '1b27cb1ad4c74dd739375414b3da8468492e551b9ad966ddb1d42227ea895000': ((3725, 8, 3726, 3732, 3732, 3733, 3727), (4177, 8, 4178, 4184, 4185, 4186, 4178), (5991, 8, 5992, 6004, 6005, 6006, 5998)),
+    '1c15fe061c79c1fb70b5548daaa4c957668fe2a52b158691b1a347c1e9322044': ((3090, 8, 3091, 3098, 3098, 3099, 3091),),
+    '1c2e61cfb6a7e0af88647901786a1418cb53adf31745f0e02f88feaacfa7b5d8': ((5097, 8, 5098, 5105, 5105, 5106, 5104), (7268, 8, 7269, 7274, 7274, 7275, 7269), (12428, 8, 12429, 12433, 12434, 12435, 12429)),
+    '1c63dc05a6ea64ad2b5cd2fcde9994f1cb2ab9141850e2911e6f7828e2ad61ee': ((7674, 8, 7675, 7682, 7682, 7683, 7675),),
+    '1d6e83b81cb2bd1f2a802212ae556b8f59dcdf3cf852d984d259bdef6f1e6fce': ((4622, 8, 4623, 4629, 4629, 4630, 4624),),
+    '1e54cbbdf6ceb697bd1c89618a39709adb2b4bef5046a2e44e58e773a71c1415': ((6335, 8, 6336, 6342, 6343, 6344, 6336), (10725, 8, 10726, 10734, 10734, 10735, 10733), (12680, 8, 12681, 12687, 12687, 12688, 12682)),
+    '1e7730a24e42f382a060b13247a2a002a56572654e8701defde99ebb09fa1986': ((7385, 8, 7386, 7387, 7388, 7389, 7386),),
+    '1ed398a99a4e1f5c4ffdc2523c486395e5c0b787f5cb689f1eae15ba5a0806ac': ((6307, 8, 6308, 6315, 6315, 6316, 6314), (9874, 8, 9875, 9881, 9881, 9882, 9876)),
+    '2005c5e503007e232c397526c7b830d7c96d1c9e806feb007d40c4b186b90cd4': ((6413, 8, 6414, 6421, 6421, 6422, 6420), (9965, 8, 9966, 9972, 9972, 9973, 9967)),
+    '20510981bc65d8dbaacc500aaace6c06d787f0534bbead70c67e3ebce66dd53f': ((4982, 8, 4983, 4989, 4990, 4991, 4984), (7889, 8, 7890, 7899, 7900, 7901, 7898), (9034, 8, 9035, 9043, 9044, 9045, 9042), (9449, 8, 9450, 9458, 9458, 9459, 9453)),
+    '21b6c63c5af6a0f783de5d536cfafc0aecdc080e841a9c7042a50e2b4e02b479': ((3382, 8, 3383, 3389, 3389, 3390, 3384), (3909, 8, 3910, 3916, 3917, 3918, 3910), (5852, 8, 5853, 5859, 5859, 5860, 5854)),
+    '222fb3f00d69e11ccbeec07d344723dc84ad6fac615c4bd500393d650c07d3c9': ((6087, 8, 6088, 6094, 6095, 6096, 6089), (9002, 8, 9003, 9012, 9013, 9014, 9011), (10148, 8, 10149, 10157, 10158, 10159, 10156), (10564, 8, 10565, 10573, 10573, 10574, 10568)),
+    '2238cc7563d17cf4c869cdc303574f58d31207be14086ef0a0cfbeb2dd0118b8': ((8380, 6, 8381, 8386, 8386, 8387, 8385),),
+    '228f113f252670cbe78713bfd2b2a9d3f4bc490a7c1c518ae78513c39ebcb179': ((6248, 8, 6249, 6255, 6255, 6256, 6250), (6746, 8, 6747, 6753, 6754, 6755, 6747), (8668, 8, 8669, 8675, 8675, 8676, 8670)),
+    '249d0f3442c24dd5a0face7fda071d6027ac2f186b69dd5411caa9650c7da988': ((6300, 8, 6301, 6306, 6306, 6307, 6301), (7308, 8, 7309, 7315, 7316, 7317, 7310), (7815, 8, 7816, 7820, 7820, 7821, 7817)),
+    '28b886d2946f0666a8f8ce3501bee44df076c4c4510b51b39a6462ae41d9b13a': ((6115, 8, 6116, 6122, 6123, 6124, 6117), (9024, 8, 9025, 9034, 9035, 9036, 9033), (10170, 8, 10171, 10179, 10180, 10181, 10178), (10586, 8, 10587, 10595, 10595, 10596, 10590)),
+    '295772e0c6a72116154f95fcf98f4269adb722cf6d1850270906eb874ccdd9ee': ((7380, 8, 7381, 7387, 7388, 7389, 7381), (8855, 8, 8856, 8860, 8861, 8862, 8856)),
+    '2a7c0e41458a1b77405d71e64ca6731d0323b743162118bfd072ffca3cc31d05': ((8996, 8, 8997, 9004, 9004, 9005, 8997),),
+    '2b83e79687f7d210bbdb2d2b92277f52fc45118e7d197f0e9f2acdb32e2c2170': ((6569, 8, 6570, 6578, 6578, 6579, 6577), (7095, 8, 7096, 7102, 7103, 7104, 7096), (8914, 8, 8915, 8931, 8931, 8932, 8930)),
+    '2c0465bdf7dd75f1839d9faaf633d9254f5ce825d01598503ac6b747d16aa764': ((6613, 8, 6614, 6621, 6621, 6622, 6620), (10159, 8, 10160, 10166, 10166, 10167, 10161)),
+    '2ce436a38bdb41f128ab63ca2f0fb9522efe85251b498dda4d6dd69086ceccb0': ((6519, 8, 6520, 6526, 6527, 6528, 6521), (7357, 8, 7358, 7365, 7366, 7367, 7364), (11870, 8, 11871, 11877, 11878, 11879, 11872)),
+    '2d732d4edbbae703b12ea1774445d718f5c04b576a573804f21b20f73111b687': ((4628, 8, 4629, 4652, 4652, 4653, 4651),),
+    '2dd27d3dae8688066aa0ba1c0ada0d7da0df5cc86b8bc2fd973a95688742c26b': ((6481, 8, 6482, 6488, 6489, 6490, 6483), (7320, 8, 7321, 7328, 7329, 7330, 7327), (11823, 8, 11824, 11830, 11831, 11832, 11825)),
+    '30f0a72a5bae73295f3c8d325eada93daed418cabbd50b17b125477fffd7da19': ((7384, 8, 7385, 7386, 7387, 7388, 7385),),
+    '314c9f7d709f5aca4a03bc839c5f8b5d829c5a6dc29e6d556c9a6469117abd55': ((4998, 8, 4999, 5005, 5006, 5007, 4999), (6881, 8, 6882, 6888, 6889, 6890, 6882)),
+    '3298eee17f3069f51510b3009c48acb24a7462210feeda4c57440d2ff047de9a': ((4572, 8, 4573, 4580, 4580, 4581, 4573),),
+    '32cae132589e9695eb0751555823dad08247562f3a7571f042eb82d1740bfd35': ((8201, 8, 8202, 8209, 8209, 8210, 8202),),
+    '34035ff3c91871571cbef4916d574c18ec3c1e87c107c60cbcdf27852fc88f1e': ((4959, 8, 4960, 4967, 4968, 4969, 4960), (7038, 8, 7039, 7046, 7047, 7048, 7039)),
+    '3425e9ec389bf6e56365165449d8d7799dab64f10b0400c44b3a853591682e34': ((6050, 8, 6051, 6059, 6059, 6060, 6058), (7724, 8, 7725, 7729, 7730, 7731, 7725)),
+    '349433b6137cfef00ca8a0bb4c1be7abb0b3ce682379682221d46ac68308af17': ((4632, 8, 4633, 4656, 4656, 4657, 4655),),
+    '358bf16e9253e0bc88d93c78fe5ab27a461370b191c6b2670ec95813200aca69': ((6703, 8, 6704, 6712, 6712, 6713, 6711), (7258, 8, 7259, 7266, 7267, 7268, 7259), (9075, 8, 9076, 9092, 9092, 9093, 9091)),
+    '3bbd72bb4a9996d72b6c50204e7f952e1e0fdbd5b0939c20a1c547f8bd1b8945': ((8236, 8, 8237, 8242, 8242, 8243, 8237), (9055, 8, 9056, 9062, 9063, 9064, 9057), (9737, 8, 9738, 9742, 9742, 9743, 9739)),
+    '3cfb6a062013747ff4f5f44b5a85339f39077b5a9da743ebcdcac8a073608201': ((3338, 8, 3339, 3345, 3346, 3347, 3339), (5524, 8, 5525, 5533, 5533, 5534, 5532)),
+    '3d9467a89d01aa41d83976f982e9f41569f1aeaea30352bc1e686ec80dbc1c60': ((8407, 8, 8408, 8415, 8415, 8416, 8408),),
+    '3f0bcfe9af9c4c5fd043d158e5742e5056b8db5cd29c6b8474267a2c1f44d667': ((4741, 8, 4742, 4765, 4765, 4766, 4764),),
+    '3f76476428072341a09a59b6781d50f5daf464b9f566f6f2cd9f43c1ea32e852': ((4257, 8, 4258, 4264, 4264, 4265, 4259), (8368, 8, 8369, 8373, 8374, 8375, 8369)),
+    '403b4f3c2d340a9ec52dbcac27b23c801d5bd3c49fcf8e9d60c7f5619f88960f': ((6515, 8, 6516, 6522, 6523, 6524, 6517), (7353, 8, 7354, 7361, 7362, 7363, 7360), (11686, 8, 11687, 11693, 11694, 11695, 11688)),
+    '4129c5a2a379fb988e5ed37cb839c00efac89eb9579b99494bf8fcdaa6a3ec02': ((4297, 8, 4298, 4303, 4303, 4304, 4298),),
+    '41934640bff78e5b4908ebe827c7e0d9f28ac08de76b87e00521fa701869e8c5': ((3003, 8, 3004, 3012, 3012, 3013, 3011), (4647, 8, 4648, 4652, 4653, 4654, 4648)),
+    '4288a2e0f27c2deb64cbe09602164328d24a59c3c28ab0dc5170690470ccfbf9': ((4981, 8, 4982, 4992, 4992, 4993, 4990), (5480, 8, 5481, 5487, 5488, 5489, 5481)),
+    '42b1dc8ef4967700e2d75b1ff2f5dc932ac3be786c6a8542436f55a257176407': ((9070, 8, 9071, 9078, 9078, 9079, 9071),),
+    '42f25cd6d1575a22013e7cfdd7a995941aa0b8d744a5d45b76b0d908e94fb69d': ((4770, 8, 4771, 4778, 4778, 4779, 4771), (5185, 8, 5186, 5191, 5191, 5192, 5186)),
+    '44a3649af3d61f5052151fe86efa23d72753461e8ee1da2664e050c036295756': ((4576, 8, 4577, 4584, 4584, 4585, 4577),),
+    '455995bd6aadb4b3b851afe59282a3599ed26fa7a31a3bd9d1faa7c5e641ddbc': ((4275, 8, 4276, 4281, 4281, 4282, 4276), (5394, 8, 5395, 5403, 5404, 5405, 5402), (7383, 8, 7384, 7391, 7391, 7392, 7390), (8325, 8, 8326, 8329, 8330, 8331, 8326)),
+    '456f0b78a19c7b2b67a5dd4fa19c11c44c87479c538f2ed5e2d6c30ab3381a41': ((3639, 8, 3640, 3647, 3647, 3648, 3646), (7174, 8, 7175, 7181, 7181, 7182, 7176)),
+    '459e01e0456ae459ee4ad6c7832267875629e7bcf5f015ae9c9d37b1b0e1ff11': ((11018, 8, 11019, 11027, 11028, 11040, 11026),),
+    '4643d88b4583d385797479dc43b9b64327016574cf902a90d80b7d5723bbda20': ((6926, 8, 6927, 6936, 6937, 6938, 6935), (10585, 8, 10586, 10589, 10589, 10590, 10588), (11962, 8, 11963, 11971, 11972, 11973, 11966), (12054, 8, 12055, 12062, 12063, 12064, 12057)),
+    '477a9d70b1de005376082c311d49a04d451ee7c1b3545dfea2f423d23686d598': ((8812, 8, 8813, 8820, 8820, 8821, 8813), (9226, 8, 9227, 9232, 9232, 9233, 9227)),
+    '48bdc338682963b357d5808dfc09c0ed56609ad766f4cf12a8ebc3d20541a4fb': ((5031, 8, 5032, 5040, 5040, 5041, 5039), (7290, 8, 7291, 7296, 7296, 7297, 7291), (12606, 8, 12607, 12612, 12613, 12614, 12607)),
+    '4982f287f318b56a3b74125a72329a8c40254ff3d23453fec1b0cc1b15ee8d27': ((11020, 8, 11021, 11029, 11030, 11042, 11028),),
+    '4b0e5e9de740ad22ec59e7673767eb6cbab69cfd5fd24f09db80f2d993650cb0': ((5490, 8, 5491, 5497, 5498, 5499, 5492), (6339, 8, 6340, 6347, 6348, 6349, 6346), (10820, 8, 10821, 10827, 10828, 10829, 10822)),
+    '4ce6eb552720fe7a1524313b855c6ac541ef94307e2fcd03863ff81ec6569cb5': ((6278, 8, 6279, 6286, 6287, 6288, 6279), (9074, 8, 9075, 9081, 9081, 9082, 9076), (11623, 8, 11624, 11629, 11629, 11630, 11624)),
+    '4f4c36fbe5fdd65afe328a797410d1e89f50dd13748b7480dc98a8d8d94c4dfd': ((5362, 8, 5363, 5370, 5370, 5371, 5369), (6594, 8, 6595, 6601, 6602, 6603, 6595), (10712, 8, 10713, 10717, 10717, 10718, 10714)),
+    '4fc002e20d85e4d3c6f6ef5d2ebc201269955df041709e2a027a616f1e67f9f6': ((3731, 8, 3732, 3738, 3738, 3739, 3733), (4183, 8, 4184, 4190, 4191, 4192, 4184), (6015, 8, 6016, 6028, 6029, 6030, 6022)),
+    '516ea22f2b46b2846a90c480da7dafe3b97b1764e4a39f969b1db954e2b2e4e4': ((4634, 8, 4635, 4658, 4658, 4659, 4657),),
+    '521a2902a1aabcd1eab938de04e2f5082d9272ba63e3d6d2699b6f40fdecef3e': ((6930, 8, 6931, 6940, 6941, 6942, 6939), (10588, 8, 10589, 10592, 10592, 10593, 10591), (11965, 8, 11966, 11974, 11975, 11976, 11969), (12057, 8, 12058, 12065, 12066, 12067, 12060)),
+    '52f1cc7554f03ecbee451c594df1d737829622ddee7de7bc9d78260db8436877': ((6894, 8, 6895, 6902, 6902, 6903, 6895),),
+    '5317c3e1f73a16bb6d99c402fa2501a371aee4ab416faf8bdcd140f220c4f3f2': ((4668, 8, 4669, 4675, 4676, 4677, 4669), (10627, 8, 10628, 10632, 10633, 10634, 10628)),
+    '537560d93d9211ee38d2bfc8d88af922f922dad668380024562d3e7d9bab8a27': ((7333, 8, 7334, 7344, 7344, 7345, 7342), (7846, 8, 7847, 7853, 7854, 7855, 7847)),
+    '5492d10450a7f2a205382bd64e467a215eb27aa8213e06018b320530d0b9507c': ((8434, 6, 8435, 8440, 8440, 8441, 8439),),
+    '555ffc600e8f1a0c002ad1ce9530a1b5242ad8926461ce4fdc4bac8a3aec040d': ((4292, 8, 4293, 4298, 4298, 4299, 4293),),
+    '573208af486dd622c4eeca40ea3c0f62fc7f3411d309f1c9af648430ec354b92': ((8556, 6, 8557, 8562, 8562, 8563, 8561),),
+    '5806e3ba1c099cce4727781ab3b6be55a349d53d868aec1b3f03d618fe135cf1': ((2315, 8, 2316, 2319, 2319, 2320, 2316),),
+    '59dd2849334663c77f5804e546cdc1164184e782fcba963f5c02fff54ab589d9': ((8015, 8, 8016, 8023, 8023, 8024, 8016),),
+    '5bb39c226c16053d31d6f97d806b5a328762509b65c73440f4d2ce0f4d7bb0ef': ((8434, 6, 8435, 8440, 8440, 8441, 8439),),
+    '5caaa10f0bb687cf23030453d14bd304ee06fae5f651880a664814c9a67d99da': ((7144, 8, 7145, 7151, 7152, 7153, 7145), (9225, 8, 9226, 9234, 9234, 9235, 9233), (12090, 8, 12091, 12097, 12097, 12098, 12092)),
+    '5d10331eca64f71532be56451f87b68786825d899d122fa8815835b18a27615b': ((7027, 8, 7028, 7036, 7036, 7037, 7035), (7527, 8, 7528, 7535, 7536, 7537, 7528), (10180, 8, 10181, 10187, 10187, 10188, 10182)),
+    '5e29d4c585cf1d0abc488f4deff7e8986d2d4178709483bdc9cb86a627036085': ((6856, 8, 6857, 6866, 6867, 6868, 6865), (10515, 8, 10516, 10519, 10519, 10520, 10518), (11892, 8, 11893, 11901, 11902, 11903, 11896), (11984, 8, 11985, 11992, 11993, 11994, 11987)),
+    '6241720894b8d46dbe11686b837d131dc6592a9e2cf1f7750e0aa6c7300a731f': ((8050, 8, 8051, 8058, 8058, 8059, 8051), (8681, 8, 8682, 8688, 8689, 8690, 8682)),
+    '62aa83b266d81d0f144ed7ea83233fddd6571a81dae89ddb1962cf68026e614e': ((9851, 8, 9852, 9860, 9861, 9862, 9859),),
+    '62bbd1d9f5b62f2efb9d4c372dab5dcca620daa08d73ae032e0023dd2f5fe6e3': ((6299, 8, 6300, 6305, 6305, 6306, 6300), (8079, 8, 8080, 8086, 8087, 8088, 8080), (9914, 8, 9915, 9919, 9920, 9921, 9915)),
+    '62ca972027b808948cd84159f14abdd1ec6c13e0c1082779a571399add057a2a': ((6396, 8, 6397, 6404, 6405, 6406, 6397), (11200, 8, 11201, 11209, 11209, 11210, 11208), (13163, 8, 13164, 13170, 13170, 13171, 13165)),
+    '633d3068a21e43385f036df063112ea48f316ab752edb4f3ecc780d27f53a39c': ((5420, 8, 5421, 5428, 5428, 5429, 5427), (6513, 8, 6514, 6520, 6521, 6522, 6514), (10389, 8, 10390, 10394, 10394, 10395, 10391)),
+    '63affd1800ec1a69e861ce09c339d43687fdb75c39fede45abbb9e063558cd6f': ((8547, 6, 8548, 8553, 8553, 8554, 8552),),
+    '644988ebe65a6b465fd191f24d3347235cc5b332c9273b222e09b5d724cebf1b': ((16476, 8, 16477, 16486, 16487, 16488, 16477),),
+    '647f0a6a4208279da70280d160f691e85e7bbc09f10eb67f198a2a7f03605583': ((5047, 8, 5048, 5056, 5057, 5058, 5055),),
+    '64be5969d783e85680c4628e23893b3271f646a6c17157351834738b1feb4b67': ((3572, 8, 3573, 3579, 3580, 3581, 3573), (6247, 8, 6248, 6254, 6254, 6255, 6249), (8811, 8, 8812, 8817, 8817, 8818, 8812)),
+    '64de1f93ae752fd9cb736c60c673488cc3207158e7e386b3ac5f00010dc8897b': ((6930, 8, 6931, 6940, 6941, 6942, 6939), (10590, 8, 10591, 10594, 10594, 10595, 10593), (11967, 8, 11968, 11976, 11977, 11978, 11971), (12059, 8, 12060, 12067, 12068, 12069, 12062)),
+    '64e6b2c7c6ca503d756f1f4ccfd7a739da74c4c2e41f649aba0b74e1057d78a2': ((7198, 8, 7199, 7206, 7206, 7207, 7199),),
+    '66d1d50bf85a698b5f7b805926022c295ed1a8d11b6b9f2939cecdf2a44800a0': ((5331, 8, 5332, 5338, 5338, 5339, 5333),),
+    '66f2f7b0e0ddf987387fc91c8019f634ea0461f98e9b99f81fa3ed000c11a2db': ((4677, 8, 4678, 4685, 4686, 4687, 4678), (9887, 8, 9888, 9893, 9894, 9895, 9888)),
+    '66f30536a70003fb8948b8d2b184605adcf28b1221b0cf474cf7c0083cc637d0': ((4272, 8, 4273, 4279, 4279, 4280, 4274), (8384, 8, 8385, 8389, 8390, 8391, 8385)),
+    '671a1b4bde1fd14454c393d9328606dbcf0c5c39c1dbf7434fd7c7139eb289df': ((4603, 8, 4604, 4620, 4620, 4621, 4619),),
+    '69eccdfd0011fc56d32fe06677b60f93422aba71215b21f0f32fa63d1a7b3678': ((5471, 8, 5472, 5479, 5480, 5481, 5473), (9789, 8, 9790, 9795, 9795, 9796, 9790), (12972, 8, 12973, 12980, 12980, 12981, 12979), (13882, 8, 13883, 13931, 13932, 13933, 13926)),
+    '6b0e2c65010a636e1799ee0bd2470cbb000f7e521edd02f20daae9a7d8096deb': ((4951, 8, 4952, 4959, 4960, 4961, 4952), (7043, 8, 7044, 7051, 7052, 7053, 7044)),
+    '6b5bf5952bd7ae56d124af54106703a33c611a4c06f8311c224906b9c704e9c8': ((3996, 8, 3997, 4005, 4005, 4006, 4004),),
+    '6b90cf084157346568a199e5bd4b43b490e6b260ff046c2dde3a9b586d776c4e': ((6931, 8, 6932, 6941, 6942, 6943, 6940), (10591, 8, 10592, 10595, 10595, 10596, 10594), (11970, 8, 11971, 11979, 11980, 11981, 11974), (12062, 8, 12063, 12070, 12071, 12072, 12065)),
+    '6c8dfc44df1ec0b9c7f913bd524aa8166b2d165b6cd114d881038ed545cbcdb7': ((4467, 8, 4468, 4476, 4476, 4477, 4475), (4975, 8, 4976, 4982, 4983, 4984, 4976), (6728, 8, 6729, 6745, 6745, 6746, 6744)),
+    '6dd8dda2eb82a50545e4354963fe2cf8e3f8749fa8f9f835a1eabab417552839': ((11337, 8, 11338, 11346, 11347, 11348, 11345),),
+    '6e2054a0e4ef152651b9d049516b7187e0437225689b158b249d5e50f537dc53': ((7438, 8, 7439, 7440, 7441, 7442, 7439),),
+    '6eb5165ba8d731e6a5e59c73510382e5745a9f61da1e48f1466950cd8dec2ba8': ((8150, 8, 8151, 8158, 8158, 8159, 8151),),
+    '6fac219ae2e253df56ebb286061aaa2b6a0023d903cb6b1a1fbf9dfd76219b91': ((6087, 8, 6088, 6094, 6095, 6096, 6089), (8753, 8, 8754, 8763, 8764, 8765, 8762), (9900, 8, 9901, 9909, 9910, 9911, 9908), (10317, 8, 10318, 10326, 10326, 10327, 10321)),
+    '73a1385a91efc7c9338f87e4753988367a3d699cb3c089a876767212bcf32200': ((3974, 8, 3975, 3983, 3984, 3985, 3982),),
+    '73a39f86fad7f96d094e15b990b77155a9a111aca72070df598ad3de4dcb06ec': ((4768, 8, 4769, 4791, 4791, 4792, 4790),),
+    '73aabf3fa82eecab1092fbaddedc010dd910524a8247fce1fe6d214fa0212f14': ((6511, 8, 6512, 6518, 6519, 6520, 6513), (7349, 8, 7350, 7357, 7358, 7359, 7356), (11862, 8, 11863, 11869, 11870, 11871, 11864)),
+    '740f7b186bae9d28258014a49288deb8786f5cb714db6f987af6a6613915a280': ((13656, 8, 13657, 13664, 13664, 13665, 13657),),
+    '75927fbfe896c9c0cf0683ffeeef21c8c826a6f0001843608dbaf86c7c4440cf': ((2674, 8, 2675, 2682, 2682, 2683, 2675),),
+    '7594bd6f56780897755c734acbe6015d9d8e3030e26d31cea57684b5d8f62571': ((6546, 8, 6547, 6553, 6554, 6555, 6547), (8089, 8, 8090, 8098, 8098, 8099, 8097)),
+    '761720558faccc48cd28f6ea17ec2bdca4d884a3b8247c4bd43b30c91037a503': ((3949, 8, 3950, 3957, 3957, 3958, 3950), (4583, 8, 4584, 4590, 4591, 4592, 4584)),
+    '7644c81747156be394c344113501173c1d430268ea3f3d73f4e266822a2bbbae': ((4672, 8, 4673, 4679, 4680, 4681, 4673), (10771, 8, 10772, 10776, 10777, 10778, 10772)),
+    '77628f12428a9218076308029eb1ee997af32fe176eccf78ef9cbe468bb4f803': ((3944, 8, 3945, 3953, 3954, 3955, 3952),),
+    '780cc0351df8dd41ff5f68797032fb91aa2eeff1dc070c1c2b1a9f23616858d7': ((6608, 8, 6609, 6616, 6616, 6617, 6615), (10154, 8, 10155, 10161, 10161, 10162, 10156)),
+    '791e53067b78d4d4da0f9ff4ec2b145549b1ea099e9c98dd32149ec1fb3f7cfd': ((8560, 6, 8561, 8566, 8566, 8567, 8565),),
+    '79a432ff14c7b78c53343adc6e5520432a6266221b38502a3210e6137e4999f1': ((5431, 8, 5432, 5439, 5439, 5440, 5438), (6599, 8, 6600, 6607, 6608, 6609, 6600), (10657, 8, 10658, 10662, 10662, 10663, 10659)),
+    '7ae8a8300c014de07d58d0b3a5bf9d1c5d762d4009152141bd6656327334279a': ((8019, 8, 8020, 8027, 8027, 8028, 8020),),
+    '7b74816a59465a45bcaa328e711fbc7f09c17563c94b1d772c873620dc4ef7a2': ((5559, 8, 5560, 5567, 5568, 5569, 5561), (9770, 8, 9771, 9776, 9776, 9777, 9771), (12901, 8, 12902, 12909, 12909, 12910, 12908), (13809, 8, 13810, 13858, 13859, 13860, 13853)),
+    '7b950ec5c84bd58998e4fecaef7b87207487ebedde6ee1b9238cad2b0ebe8e4e': ((5357, 8, 5358, 5364, 5365, 5366, 5358), (6936, 8, 6937, 6941, 6942, 6943, 6937)),
+    '7c3a15208875c5714da6b10943fdaa0d089d1144110fa7ebdd9192f9933cce02': ((7333, 8, 7334, 7344, 7344, 7345, 7342), (7846, 8, 7847, 7853, 7854, 7855, 7847)),
+    '7d25358fbee736db176899dcec7577d60b3b20aef49461be3755ce5afd89a362': ((5532, 8, 5533, 5540, 5541, 5542, 5534), (10424, 8, 10425, 10430, 10430, 10431, 10425), (14044, 8, 14045, 14052, 14052, 14053, 14051), (14955, 8, 14956, 15004, 15005, 15006, 14999)),
+    '7d330467494cecfeb4c6987871b1cbf93d4ed8570210cc15895ffa8a2f62a6a3': ((4607, 8, 4608, 4615, 4616, 4617, 4608), (10628, 8, 10629, 10634, 10635, 10636, 10629)),
+    '7dbc936562311ba61771f5714835ac674f8cf2305d3233d76fb6bcb60a5b1b8c': ((6460, 8, 6461, 6467, 6468, 6469, 6462), (7298, 8, 7299, 7306, 7307, 7308, 7305), (11811, 8, 11812, 11818, 11819, 11820, 11813)),
+    '7e15be3e3ea4ffda796af1d55278c4fc726bd616da5f4f297cd9136cde245ecd': ((6848, 8, 6849, 6857, 6857, 6858, 6856), (7376, 8, 7377, 7384, 7385, 7386, 7377), (10050, 8, 10051, 10057, 10057, 10058, 10052)),
+    '7e49427bbd305fa8128ca201416b25ccb8050f49b0c5634c367aa172d8f8e976': ((5953, 8, 5954, 5958, 5959, 5960, 5954),),
+    '7e7c8a08c8ee2ad7dba2b81fb0c860730eee47f2085ee688ce8c0e094e1bf949': ((8554, 8, 8555, 8562, 8562, 8563, 8555), (8969, 8, 8970, 8975, 8975, 8976, 8970)),
+    '803222a1e2022f7cab0de691e1e6934d7b3eeb730a829bd985043f0fff164135': ((3720, 8, 3721, 3727, 3727, 3728, 3722), (4174, 8, 4175, 4181, 4182, 4183, 4175), (5988, 8, 5989, 6001, 6002, 6003, 5995)),
+    '816e544e13136da37921da0da0b93deef7e34851979d84b3aed27d852fe20242': ((3565, 8, 3566, 3572, 3573, 3574, 3566), (6240, 8, 6241, 6247, 6247, 6248, 6242), (8804, 8, 8805, 8810, 8810, 8811, 8805)),
+    '868c66f20c49d839646fe29e1af4e55a9f20ae3c9df0fbd6c07369bfc1645758': ((7275, 8, 7276, 7283, 7284, 7285, 7276), (8833, 8, 8834, 8839, 8840, 8841, 8834)),
+    '86caac162ab90af3bee23d5cad644a0ff575b677dd67605af2610e73c5ce091e': ((7448, 8, 7449, 7450, 7451, 7452, 7449),),
+    '87bc008c1aeba9a66582af5c702b5ddf37ef0aa238894a0fe91bf8644419a5a4': ((6961, 8, 6962, 6969, 6970, 6971, 6962), (9246, 8, 9247, 9255, 9255, 9256, 9254), (12103, 8, 12104, 12110, 12110, 12111, 12105)),
+    '8807fefc5276dca0f821d309b4613d3947ba29cbb79f40df85d276691c98f2b2': ((3731, 8, 3732, 3738, 3738, 3739, 3733), (4183, 8, 4184, 4190, 4191, 4192, 4184), (6015, 8, 6016, 6028, 6029, 6030, 6022)),
+    '8819283bb906f70a43c37f3f6f5415cdca13622fe89d46f19b8fbfa29d9d1d68': ((6808, 8, 6809, 6817, 6817, 6818, 6816), (7298, 8, 7299, 7305, 7306, 7307, 7299), (9916, 8, 9917, 9923, 9923, 9924, 9918)),
+    '89cfd3299963bc653b0dbc155712295a7eb2696c951177e5bb5d1f5e41bb8270': ((3863, 8, 3864, 3872, 3872, 3873, 3871),),
+    '8b28ef5a47af8d225716d37909ead4d11d6d80754656ffca2d3362957973c34c': ((6996, 8, 6997, 7004, 7004, 7005, 6997),),
+    '8c37c5d628f8df2df96bc0d076d926e6497607040bf0c90759ea3d3236ac2207': ((10951, 8, 10952, 10960, 10961, 10973, 10959),),
+    '8e349cc384f6b36e6dcbcdc4579b610ef5e9c7218b8872fe87cc360fda972391': ((4366, 8, 4367, 4372, 4372, 4373, 4367), (5530, 8, 5531, 5539, 5540, 5541, 5538), (7555, 8, 7556, 7563, 7563, 7564, 7562), (8465, 8, 8466, 8469, 8470, 8471, 8466)),
+    '8e71a65f6afa181d68874accde8369b32e965fd6aa1a7e45a1e399ba0580a1f6': ((3754, 8, 3755, 3761, 3762, 3763, 3756), (5098, 8, 5099, 5107, 5108, 5109, 5106), (5884, 8, 5885, 5894, 5895, 5896, 5893), (6684, 8, 6685, 6688, 6688, 6689, 6687), (7613, 8, 7614, 7620, 7620, 7621, 7615)),
+    '8e9209ca5be64a411a40d1d86797779b1792808c36e9d43ded9cd67dbaedda24': ((11013, 8, 11014, 11022, 11023, 11035, 11021),),
+    '8edd8d485119e9898ed73584e1c4d344701597342878ef07c55bbdb3e146a40b': ((7909, 8, 7910, 7917, 7917, 7918, 7910),),
+    '9094fc2f9df9d788063781622fe7e6906163e499e9ad699b873420874ddaa115': ((4180, 8, 4181, 4189, 4189, 4190, 4188),),
+    '9120ea0bfedbe0128893a32428b38b2fcce00b2a567e97ecae7dbbef92488980': ((7520, 8, 7521, 7531, 7531, 7532, 7529), (8054, 8, 8055, 8062, 8063, 8064, 8055)),
+    '91595a0a9c35cdc0fdbdee8fa93a3c31f5ebdbdd47c3a1a4db86c4f75dfbaef5': ((6957, 8, 6958, 6967, 6968, 6969, 6966), (10771, 8, 10772, 10775, 10775, 10776, 10774), (12100, 8, 12101, 12108, 12109, 12110, 12103), (12190, 8, 12191, 12198, 12199, 12200, 12193)),
+    '9173d81d88efd11cc9fe4b3c159a578e1fb03f0b92508359e5d91d827dfa9343': ((8152, 8, 8153, 8158, 8158, 8159, 8153), (8971, 8, 8972, 8978, 8979, 8980, 8973), (9653, 8, 9654, 9658, 9658, 9659, 9655)),
+    '91db161a1d1c38872376695c3401029b5d2c7fd9ff353b21699ac3e5590ced59': ((8551, 6, 8552, 8557, 8557, 8558, 8556),),
+    '92496d298d8f480f144f9131c0630fdf3a8a3bfce9ce4f324f6e0ee3281e6320': ((8992, 8, 8993, 9000, 9000, 9001, 8993),),
+    '9414630795a4a2ac05f3e4cbc4be39fad287fb90e5d87344c41670a074a090c6': ((6250, 8, 6251, 6257, 6257, 6258, 6252), (6741, 8, 6742, 6748, 6749, 6750, 6742), (8663, 8, 8664, 8670, 8670, 8671, 8665)),
+    '9414839ac698ef9316eeb39f147a796246be91484fb5a251aab78e27ba0ecb19': ((4193, 8, 4194, 4199, 4199, 4200, 4194), (5922, 8, 5923, 5929, 5930, 5931, 5923), (7748, 8, 7749, 7753, 7754, 7755, 7749)),
+    '94310ebbedfce3edfe388b951c55cb528c15829982f33029443a50106987fedf': ((2706, 8, 2707, 2714, 2714, 2715, 2707),),
+    '944d697413ffed1bd72952eb61c3416277473e7e17233cfc61e964805824b897': ((6160, 8, 6161, 6166, 6166, 6167, 6161), (7940, 8, 7941, 7947, 7948, 7949, 7941), (9775, 8, 9776, 9780, 9781, 9782, 9776)),
+    '94bd03fb23f685eba1756278d75028aca46d7b0698276725fa4f33143c040b41': ((7504, 8, 7505, 7510, 7510, 7511, 7505), (8324, 8, 8325, 8331, 8332, 8333, 8326), (9007, 8, 9008, 9012, 9012, 9013, 9009)),
+    '94cbf8f5031fc37f6fcefe15b7d3b6bf16cadb99542b936676b2390aa99dfdf1': ((7428, 8, 7429, 7430, 7431, 7432, 7429),),
+    '94df14b8eb0e3db25d973d38f43e09d60e5c0afd96a0b952424fbd9570cf8c7a': ((8892, 8, 8893, 8900, 8900, 8901, 8893), (9307, 8, 9308, 9313, 9313, 9314, 9308)),
+    '950af3e84d095fccc940e414cb84a96927ba8faef496f06299e976ad26c40020': ((4363, 8, 4364, 4369, 4369, 4370, 4364), (5527, 8, 5528, 5536, 5537, 5538, 5535), (7552, 8, 7553, 7560, 7560, 7561, 7559), (8462, 8, 8463, 8466, 8467, 8468, 8463)),
+    '9653f53801892e3c7dc831d3586f75b5a8363ebd2bf0b51786d9f65061f52a80': ((8551, 6, 8552, 8557, 8557, 8558, 8556),),
+    '965ceb070d01189fe4ade2b7dca27bcd9ce6e1c0437f9e8f5d6d8852b5708fe1': ((8099, 8, 8100, 8107, 8107, 8108, 8100), (8777, 8, 8778, 8785, 8786, 8787, 8778)),
+    '99458a86bccddc18c7ee82899e00e360ec786535a6d928787005c0eff8eb7d70': ((6054, 8, 6055, 6063, 6063, 6064, 6062), (7719, 8, 7720, 7724, 7725, 7726, 7720)),
+    '9b1efacb6856fbc0c68b24b4e368c7c86fab5ce53ead783ef58fb2437c64a69e': ((6204, 8, 6205, 6210, 6210, 6211, 6205), (8201, 8, 8202, 8209, 8210, 8211, 8202), (10165, 8, 10166, 10171, 10172, 10173, 10166)),
+    '9bb18364c4cffd8c365f19f9180fd50d2066207be8b34930844bb7fc5a37a680': ((3622, 8, 3623, 3630, 3630, 3631, 3623),),
+    '9c8799139ae96c92d25b9734d6db78649f865f81909d076c35d6b067aa73d4ac': ((6267, 8, 6268, 6273, 6273, 6274, 6268), (7399, 8, 7400, 7408, 7409, 7410, 7407), (9422, 8, 9423, 9430, 9430, 9431, 9429), (10355, 8, 10356, 10359, 10360, 10361, 10356)),
+    '9c89ec3a20e288f7000fe5a0c6717292e073f375596766ffe621ba1fc218843d': ((7414, 8, 7415, 7421, 7421, 7422, 7416), (10791, 8, 10792, 10796, 10797, 10798, 10792)),
+    '9e1261f16decd44b6c15bc9f0c513ea6cc65cd74586730ddedc9e6a9bbe6a9b2': ((7005, 8, 7006, 7014, 7014, 7015, 7013), (7494, 8, 7495, 7501, 7502, 7503, 7495), (10109, 8, 10110, 10116, 10116, 10117, 10111)),
+    '9fe9f8fb976fd6a7b979c1122e5208b9a3e572b594af74d38bdeb4b426e5a25a': ((7411, 8, 7412, 7413, 7414, 7415, 7412),),
+    'a06732f74efb65196c41724329d508634671e1ae3a026d4519273418e48f9337': ((5855, 8, 5856, 5863, 5863, 5864, 5856),),
+    'a192165235c9e37fe584e9c8f051884d39519571064cf35417fb6c44a158b412': ((3974, 8, 3975, 3983, 3984, 3985, 3982),),
+    'a1cf71f29bd11079a836da240ebd27598b0c9afa85b3915fc1515c94899ae3a4': ((7351, 8, 7352, 7359, 7359, 7360, 7358), (8514, 8, 8515, 8522, 8523, 8524, 8515), (12636, 8, 12637, 12641, 12641, 12642, 12638)),
+    'a21cc4250203343c3f7c916f88497ac210774dd63aca17e1875f9fd3fb7dc9cd': ((4998, 8, 4999, 5005, 5006, 5007, 4999), (6881, 8, 6882, 6888, 6889, 6890, 6882)),
+    'a294da0d197914d2ae70e7ecc1b352cdfd5cae8d6335fcd62f86f3668004dbd7': ((6157, 8, 6158, 6165, 6166, 6167, 6158), (10960, 8, 10961, 10969, 10969, 10970, 10968), (12923, 8, 12924, 12930, 12930, 12931, 12925)),
+    'a38122f9ee4c67955d200bca0874182c2524b222c101c2480bc324ac23351c3e': ((6302, 8, 6303, 6308, 6308, 6309, 6303), (8082, 8, 8083, 8089, 8090, 8091, 8083), (9917, 8, 9918, 9922, 9923, 9924, 9918)),
+    'a4fdf3eee0bf8cc63af2a809c0d01c90c87c926475ef61bb674c9c11ad73fc28': ((3206, 8, 3207, 3214, 3214, 3215, 3213), (5312, 8, 5313, 5318, 5318, 5319, 5313), (10215, 8, 10216, 10220, 10221, 10222, 10216)),
+    'a5fb92bb684f252a3c2a1e505f6b243619c7adadb9638e50f945f82f96dfdb54': ((17535, 8, 17536, 17545, 17546, 17547, 17536),),
+    'a62db06c23a040a92493f7213a134e1e056cd063453e6efee7f709383846b31f': ((4850, 8, 4851, 4857, 4858, 4859, 4852), (6158, 8, 6159, 6167, 6168, 6169, 6166), (6948, 8, 6949, 6958, 6959, 6960, 6957), (7762, 8, 7763, 7775, 7775, 7776, 7774), (8707, 8, 8708, 8714, 8714, 8715, 8709)),
+    'a77bd5000974193e3ee3bb6c8dee4616868740b849a73bcd0289fac5896f99ef': ((5569, 8, 5570, 5577, 5578, 5579, 5571), (9782, 8, 9783, 9788, 9788, 9789, 9783), (12913, 8, 12914, 12921, 12921, 12922, 12920), (13821, 8, 13822, 13870, 13871, 13872, 13865)),
+    'a88635d8f054a253a0f974fb9b7ec1a817042f66527a507fa740d1c6ad022176': ((6116, 8, 6117, 6123, 6124, 6125, 6118), (9025, 8, 9026, 9035, 9036, 9037, 9034), (10171, 8, 10172, 10180, 10181, 10182, 10179), (10587, 8, 10588, 10596, 10596, 10597, 10591)),
+    'a8f4287c1ceef1e3b1849696451483e3363c7bf42ae3e0bb1e380e5f099f3a86': ((3922, 8, 3923, 3930, 3931, 3932, 3924), (8120, 8, 8121, 8126, 8126, 8127, 8121), (11237, 8, 11238, 11245, 11245, 11246, 11244), (12174, 8, 12175, 12223, 12224, 12225, 12218)),
+    'a91a42ccf990c9ccee11faf319cf7f37703a9854d70da25ffdfd6bfa4f5b9d03': ((6808, 8, 6809, 6817, 6817, 6818, 6816), (7298, 8, 7299, 7305, 7306, 7307, 7299), (9916, 8, 9917, 9923, 9923, 9924, 9918)),
+    'a972cb77a90121f35d9d205abcccb0356b5b2a05534ee2be60f96caeb60e68a3': ((4363, 8, 4364, 4369, 4369, 4370, 4364), (5527, 8, 5528, 5536, 5537, 5538, 5535), (7552, 8, 7553, 7560, 7560, 7561, 7559), (8462, 8, 8463, 8466, 8467, 8468, 8463)),
+    'a98a86663dccb58cfdfb586cefa6396aa3c53c6dd9af5ba3ac171503f564728d': ((3626, 8, 3627, 3633, 3633, 3634, 3628), (4058, 8, 4059, 4065, 4066, 4067, 4059), (5850, 8, 5851, 5863, 5864, 5865, 5857)),
+    'a99abc28cdab82346a7ad80d558913af1f4a2551c9b13756f34716c26ad17b2a': ((5121, 8, 5122, 5128, 5129, 5130, 5123), (6465, 8, 6466, 6474, 6475, 6476, 6473), (7248, 8, 7249, 7258, 7259, 7260, 7257), (8082, 8, 8083, 8095, 8095, 8096, 8094), (9057, 8, 9058, 9064, 9064, 9065, 9059)),
+    'a9dbce85b1585ea5dc53122f4accc8cbf8627178cfac58e4d6a02372bedfdfe0': ((4779, 8, 4780, 4786, 4786, 4787, 4781), (8202, 8, 8203, 8207, 8208, 8209, 8203)),
+    'aa817393248535097c243e2b0a77922ed8faf2e322469172dbffc79661a8bc6f': ((16328, 8, 16329, 16338, 16339, 16340, 16329),),
+    'ab8b4fca6099a04236c7dd642d5ad0f8984e20b8af16f37d4070e0ff3d31a065': ((17514, 8, 17515, 17524, 17525, 17526, 17515),),
+    'ac5e71ad3b473332135ed2bf225f000c89736580b9f3d975806ccb4c0db6885d': ((6100, 8, 6101, 6109, 6109, 6110, 6108), (7797, 8, 7798, 7803, 7804, 7805, 7798)),
+    'acfaed3b0d1bd81c18ef476364840422859dd275c799b3732d107ed4140b6074': ((7517, 8, 7518, 7528, 7528, 7529, 7526), (8030, 8, 8031, 8037, 8038, 8039, 8031)),
+    'adaf47a87fb945baf603c4066c270f8eb503add51480668aa5c0bb5ff78183c4': ((5418, 8, 5419, 5426, 5426, 5427, 5425), (6511, 8, 6512, 6518, 6519, 6520, 6512), (10387, 8, 10388, 10392, 10392, 10393, 10389)),
+    'ae479b16fd305b2eea2b669c81c6ee7b2321f4c6ff59f9f6f43ce9b1b9d09554': ((5098, 8, 5099, 5106, 5106, 5107, 5105), (7271, 8, 7272, 7277, 7277, 7278, 7272), (12409, 8, 12410, 12414, 12415, 12416, 12410)),
+    'ae5e4209baf0810d7abeac6a5691749825458bb14568c064c08c10283a430321': ((4672, 8, 4673, 4679, 4680, 4681, 4673), (11185, 8, 11186, 11190, 11191, 11192, 11186)),
+    'b06d6c99e6e7afbcb17f4765efee8904a2cd32bd143432e0856e5491b95bec37': ((6640, 8, 6641, 6647, 6647, 6648, 6642), (7572, 8, 7573, 7580, 7581, 7582, 7573), (9496, 8, 9497, 9511, 9512, 9513, 9504)),
+    'b11ced01e1deccc5281d5c41e6eab07e99505aca7514c195ed3869afd992a146': ((7002, 8, 7003, 7011, 7011, 7012, 7010), (7491, 8, 7492, 7498, 7499, 7500, 7492), (10109, 8, 10110, 10116, 10116, 10117, 10111)),
+    'b11d8a46771cd7d0578074933a2c6c4ee0f7d538f7212c0456eb93bae947d2e0': ((4820, 8, 4821, 4827, 4827, 4828, 4822), (9896, 8, 9897, 9901, 9902, 9903, 9897)),
+    'b1d14d27da546b4a8f92c214286547ec55fb5480ddc28aecf9ba13ad5c5d1f20': ((6243, 8, 6244, 6250, 6250, 6251, 6245), (6772, 8, 6773, 6780, 6781, 6782, 6773), (8726, 8, 8727, 8733, 8733, 8734, 8728)),
+    'b25e9e699e473086572602ad97cce7a96235dcdea22fd9f7c83f8858fcf82187': ((8189, 8, 8190, 8197, 8197, 8198, 8190),),
+    'b4dfa73b6d7c4bdf74f8993372a3a261875abc8519767a5868b4024f0ce146a6': ((7402, 8, 7403, 7413, 7413, 7414, 7411), (7953, 8, 7954, 7961, 7962, 7963, 7954)),
+    'b50e3fb25ce22b7f47c5bf53c21b9889885b2a5fe3d9b987d7b77af2f8228289': ((7437, 8, 7438, 7444, 7444, 7445, 7439), (10875, 8, 10876, 10881, 10882, 10883, 10876)),
+    'b55620f5a5083eaf07302637daf94ae7faa8bfb26c4646e68f8420e427be9d1c': ((8046, 8, 8047, 8054, 8054, 8055, 8047), (8677, 8, 8678, 8684, 8685, 8686, 8678)),
+    'b5a927ab4e8f7937de922dc9db751fe9b5b20f4f743c39dad205240c53fa328b': ((7415, 8, 7416, 7417, 7418, 7419, 7416),),
+    'ba810db516ff2fc181426585652ac288596552125196ca598a945dcfabe7f699': ((8146, 8, 8147, 8154, 8154, 8155, 8147),),
+    'ba8b0528f44e756958e0cd8f3f37eb2c6032a3a4c37f4c49c844ae7c7cc6a6fe': ((7224, 8, 7225, 7232, 7233, 7234, 7225), (9504, 8, 9505, 9513, 9513, 9514, 9512), (12370, 8, 12371, 12377, 12377, 12378, 12372)),
+    'baadcc3cd71607f68d671399c4f1e33bc7b942305db982416bda80d3db85bab1': ((9875, 8, 9876, 9881, 9882, 9883, 9876),),
+    'bba17a715f0aa31445ceef37eb0676c8d367e89b19530f3501bb066ce3e94eae': ((7766, 8, 7767, 7774, 7774, 7775, 7767), (8445, 8, 8446, 8453, 8454, 8455, 8446)),
+    'bccc5f974524ad13377ba9ed2eeae287b978ec6513c1b734e0386ec1c16217f7': ((3506, 8, 3507, 3513, 3514, 3515, 3507), (6345, 8, 6346, 6352, 6352, 6353, 6347), (8900, 8, 8901, 8906, 8906, 8907, 8901)),
+    'bdd119b9922796abd2d2d115064161faf4c0637fca58743836b37591590f83e6': ((7614, 8, 7615, 7621, 7621, 7622, 7616), (10989, 8, 10990, 10994, 10995, 10996, 10990)),
+    'bed1f8fb584fcf5da075a37a972a1898337fa3c924c1648af4a324c00c32b184': ((6340, 8, 6341, 6347, 6348, 6349, 6341), (10712, 8, 10713, 10721, 10721, 10722, 10720), (12667, 8, 12668, 12674, 12674, 12675, 12669)),
+    'bed7771a73da4b5729c838fae233b2811147b08c4b42d9a0963ea6a10d0a538d': ((4394, 8, 4395, 4400, 4400, 4401, 4395), (5559, 8, 5560, 5568, 5569, 5570, 5567), (7585, 8, 7586, 7593, 7593, 7594, 7592), (8526, 8, 8527, 8530, 8531, 8532, 8527)),
+    'bfad7096c83966a70649268b17065cef54e884eb23381b82f2e53d8e6ee76507': ((6737, 8, 6738, 6746, 6746, 6747, 6745), (7264, 8, 7265, 7271, 7272, 7273, 7265), (9053, 8, 9054, 9070, 9070, 9071, 9069)),
+    'c0ce7823a97b4be7242d8dc0ea2001cb1553741d2cf56e216ce38715349af428': ((4878, 8, 4879, 4885, 4886, 4887, 4880), (7790, 8, 7791, 7800, 7801, 7802, 7799), (8862, 8, 8863, 8871, 8872, 8873, 8870), (9289, 8, 9290, 9298, 9298, 9299, 9293)),
+    'c247522f704ff56d52ddfdc5979969777215601d9f875ae8e14534374c36295b': ((17586, 8, 17587, 17596, 17597, 17598, 17587),),
+    'c3d2ead47bc44bc2f0ce93e89730f08b8feb6830c5ce0ce737ff72b461914cdb': ((3991, 8, 3992, 4000, 4000, 4001, 3999),),
+    'c3f14a39b1f5380958f805f02670566af17404d14f048fb17b0285f49bd6f029': ((8435, 8, 8436, 8441, 8441, 8442, 8436), (9438, 8, 9439, 9445, 9446, 9447, 9440), (9949, 8, 9950, 9956, 9956, 9957, 9951)),
+    'c6f12a38af508d669b6ff331d1ba3bd1ba3a4ab139a6fb0b38d2c25c02492464': ((6205, 8, 6206, 6210, 6211, 6212, 6206),),
+    'c708f44435d6d42ab67e8e2ad88aa94797d1ed21a2102beb030e5465a8037a88': ((5420, 8, 5421, 5428, 5428, 5429, 5427), (6495, 8, 6496, 6502, 6503, 6504, 6496), (10372, 8, 10373, 10377, 10377, 10378, 10374)),
+    'c74878ab74f5d1c42ecd8350842064ea7b4446231b3523019934ae076134563c': ((7463, 8, 7464, 7470, 7470, 7471, 7465),),
+    'c8b65b3f055c6a18ba51500ec38b50eeee5496379c9f19af3031339bd85f948c': ((10937, 8, 10938, 10946, 10947, 10959, 10945),),
+    'ca6b63271543263bf403f44963634f2f95aeea66b58b52742be4fe5d3a662ed7': ((7582, 8, 7583, 7589, 7589, 7590, 7584), (11011, 8, 11012, 11017, 11018, 11019, 11012)),
+    'cb39051822773b72d35e2fedf21478de3c9aae93a498d7558026226bb76d7371': ((7453, 8, 7454, 7461, 7462, 7463, 7454), (9025, 8, 9026, 9031, 9032, 9033, 9026)),
+    'cb9e48c74db1748d520606538d979777333c8aa7717a940c1c77e2c446ce8dcf': ((7513, 8, 7514, 7524, 7524, 7525, 7522), (8026, 8, 8027, 8033, 8034, 8035, 8027)),
+    'cc64b418b772948c8758c2284e1bd20fd5ff789ad1a6ab50601c48bf99ddeb0e': ((9008, 8, 9009, 9016, 9016, 9017, 9009),),
+    'cd82b31438baa793d9e83ee75baa2ac6b96683c6b6881b5457d628d811c3bf28': ((13386, 8, 13387, 13394, 13394, 13395, 13387),),
+    'cea603d49287f07365e023f8fc7a64b50295ca3c7c0c315777bab1fee9e42269': ((6040, 8, 6041, 6047, 6047, 6048, 6042), (6545, 8, 6546, 6552, 6553, 6554, 6546), (8467, 8, 8468, 8474, 8474, 8475, 8469)),
+    'cf0d2fe9e09a9a3cf7f89036ea0ae634b490c70e6fc7368c17c4630a2895dfe5': ((5413, 8, 5414, 5421, 5421, 5422, 5420), (6503, 8, 6504, 6510, 6511, 6512, 6504), (10326, 8, 10327, 10331, 10331, 10332, 10328)),
+    'd02e513c5093edab897d9efd5456234469c67bdb2516351452e7481e1981ba5d': ((6331, 8, 6332, 6337, 6337, 6338, 6332), (8001, 8, 8002, 8009, 8010, 8011, 8002), (9901, 8, 9902, 9907, 9908, 9909, 9902)),
+    'd30cc9046a301d03dc552e797d927fd91544625bd1fcb2c968686eae1a848e84': ((2223, 8, 2224, 2227, 2227, 2228, 2224),),
+    'd51edd06180c29acb8e9a4e5d1e122dd097ee6fad1489657a562ebf042f4a5a3': ((2710, 8, 2711, 2718, 2718, 2719, 2711),),
+    'd5a7a262ee3d6b868760bd4165136ef4804193c1b6161468a3ae7966d39e33a3': ((7385, 8, 7386, 7387, 7388, 7389, 7386),),
+    'd6035bad5d9941337e7a494312882ec8756ef65db7f23b8973e654d622dbc6db': ((7386, 8, 7387, 7393, 7394, 7395, 7387), (8861, 8, 8862, 8866, 8867, 8868, 8862)),
+    'd757530af246b2cd2fd016e3a4e6fb2d43639e9474a0748281548fb076b40e2b': ((6819, 8, 6820, 6826, 6826, 6827, 6821), (11055, 8, 11056, 11061, 11062, 11063, 11056)),
+    'd763937eecca2691e1a11d8e6abbb85ba92092c4149abbe5f6b8b7824107207f': ((4624, 8, 4625, 4631, 4631, 4632, 4626),),
+    'dc917267ad02d29e8342a272982fc1074e9e5ae4d7e58c4f56d14ea8328d2c06': ((4897, 8, 4898, 4904, 4905, 4906, 4899), (6204, 8, 6205, 6213, 6214, 6215, 6212), (6992, 8, 6993, 7002, 7003, 7004, 7001), (8757, 8, 8758, 8764, 8764, 8765, 8759)),
+    'dd508bfc263e80ee865a47795ed2816cd5ed9b03ca7635af65809bf4a64d59fc': ((6692, 8, 6693, 6699, 6699, 6700, 6694), (10815, 8, 10816, 10821, 10822, 10823, 10816)),
+    'dd6feacbd83e2477944adeea6179b79b36b0a2d43b799861853d88b585a9334f': ((7430, 8, 7431, 7437, 7437, 7438, 7432),),
+    'dd985e5a0e50dd430d3dc71323057556c26c10afead9651eb0a036b8dab58a29': ((8262, 8, 8263, 8268, 8268, 8269, 8263), (9081, 8, 9082, 9088, 9089, 9090, 9083), (9763, 8, 9764, 9768, 9768, 9769, 9765)),
+    'deeb8267de557bca24bdc05fd93e7f1c4a2b3edac24729a1040641d7ca21320f': ((3955, 8, 3956, 3964, 3965, 3966, 3963),),
+    'dfbdaee4df84116179eea97689cf3f69c8dba1b9a923e6d8bb463cf9b72768ed': ((13651, 8, 13652, 13659, 13659, 13660, 13652),),
+    'e0bef66b1d67cb0f2efe94dba37d17aeb952d58303b08d073dc1b3502b803852': ((4897, 8, 4898, 4904, 4905, 4906, 4899), (6269, 8, 6270, 6279, 6280, 6281, 6278), (7078, 8, 7079, 7088, 7089, 7090, 7087), (8823, 8, 8824, 8830, 8830, 8831, 8825)),
+    'e0d5b88d272af0262da3f94d81ddf94d7358cacb0243b4c6e1d257ee97a74162': ((17564, 8, 17565, 17574, 17575, 17576, 17565),),
+    'e1d1f5784605ecf628b310e34bf693227342956f578232e9dec22fe5332b230a': ((2778, 8, 2779, 2786, 2786, 2787, 2785), (4951, 8, 4952, 4957, 4957, 4958, 4952), (10093, 8, 10094, 10098, 10099, 10100, 10094)),
+    'e4998f89fe4d717500fa618e53089ccd4e914201bb46b3c2bd428629b574e183': ((7242, 8, 7243, 7249, 7250, 7251, 7243), (8715, 8, 8716, 8720, 8721, 8722, 8716)),
+    'e521ddb4b80e35d6058b75be308cbc1575b6dd74c93e4eac5a8af602db4ee945': ((6077, 8, 6078, 6084, 6084, 6085, 6079), (6624, 8, 6625, 6632, 6633, 6634, 6625), (8582, 8, 8583, 8589, 8589, 8590, 8584)),
+    'e52b3cbb0ff9760e7c22bfebe6ba0d7f06ab050a74094e26e7a525338ebe229e': ((4359, 8, 4360, 4365, 4365, 4366, 4360), (5523, 8, 5524, 5532, 5533, 5534, 5531), (7548, 8, 7549, 7556, 7556, 7557, 7555), (8458, 8, 8459, 8462, 8463, 8464, 8459)),
+    'e5cc289cd60291c106512250ec3b023d9bbe1eb58558959d1d924f51a10195bd': ((4497, 8, 4498, 4505, 4505, 4506, 4498),),
+    'e69ed8bd1dc903c1ef54969a3ee1ade32e27b23097fb5da2dced02258412c3ce': ((6847, 8, 6848, 6855, 6855, 6856, 6848),),
+    'e6c5d458e873acc97daf3fb69f9bb3c15bf32da90182aa1719cdbec0af83c521': ((5564, 8, 5565, 5572, 5573, 5574, 5566), (9766, 8, 9767, 9772, 9772, 9773, 9767), (12891, 8, 12892, 12899, 12899, 12900, 12898), (13798, 8, 13799, 13847, 13848, 13849, 13842)),
+    'e7ead31395ef3e66afb49984aa26e29863465d89c727810d5e7dc517d6fe80ab': ((16328, 8, 16329, 16338, 16339, 16340, 16329),),
+    'e81579b111c2395922f75c2c60ac34abcf39cc6df0353521a160cacce5676311': ((2971, 8, 2972, 2978, 2979, 2980, 2972), (8974, 8, 8975, 8979, 8980, 8981, 8975)),
+    'e863e82d40f3002068517257c1131307737514266f3fd70d34dc1cca51314765': ((4271, 8, 4272, 4278, 4278, 4279, 4273), (8276, 8, 8277, 8281, 8282, 8283, 8277)),
+    'e897189f9f598af504ebfc5d1932c88c5738d1076b1589bc92203ed03c0b026e': ((4098, 8, 4099, 4107, 4107, 4108, 4106), (4563, 8, 4564, 4570, 4571, 4572, 4564), (7153, 8, 7154, 7160, 7160, 7161, 7155)),
+    'e901aa23be508d6b37a560912371e7f7406e9d8514f35c83325793fb54f33c17': ((6553, 8, 6554, 6560, 6561, 6562, 6555), (7385, 8, 7386, 7393, 7394, 7395, 7392), (11872, 8, 11873, 11879, 11880, 11881, 11874)),
+    'e911f50258a925697a1d0ebd62d517902f3aafb558d64a0c603b97af674ce89b': ((4312, 8, 4313, 4318, 4318, 4319, 4313),),
+    'eaf1e7d5be9d04e7990d74adb166b04264b20a6b5d7f8e2c02dc25d916cd0176': ((4826, 8, 4827, 4833, 4834, 4835, 4828), (6133, 8, 6134, 6142, 6143, 6144, 6141), (6921, 8, 6922, 6931, 6932, 6933, 6930), (7734, 8, 7735, 7747, 7747, 7748, 7746), (8678, 8, 8679, 8685, 8685, 8686, 8680)),
+    'eb0ea4e69575785847b1000d5285c4d486c8729aab001553ec711884379cb51a': ((7414, 8, 7415, 7421, 7421, 7422, 7416), (10791, 8, 10792, 10796, 10797, 10798, 10792)),
+    'eb976ec0c11a33395d44b98c3a7ee2649b6270490b2da22e089fae7b81fca616': ((4994, 8, 4995, 5001, 5002, 5003, 4995), (6877, 8, 6878, 6884, 6885, 6886, 6878)),
+    'ebe5127c168ee0d51de1ad7e26c30e7192fb6394001d2baaac9208ca68e6ef2f': ((5632, 8, 5633, 5642, 5643, 5644, 5641), (9472, 8, 9473, 9476, 9476, 9477, 9475), (10757, 8, 10758, 10765, 10766, 10767, 10760), (10847, 8, 10848, 10855, 10856, 10857, 10850)),
+    'ec5af1550387b7f96cf771a6d878a647dc3de912ca7e3d5a02231f63e1e5c36b': ((16510, 8, 16511, 16520, 16521, 16522, 16511),),
+    'ed1d8092e1fe7bf50d87b9a4bf11735ecee3bc68a462d21510e3551be53ed9ec': ((6587, 8, 6588, 6596, 6596, 6597, 6595), (7142, 8, 7143, 7150, 7151, 7152, 7143), (9055, 8, 9056, 9072, 9072, 9073, 9071)),
+    'f056867889ef5cad1d4c02b9a511fa068cc7403b476f5885f38e9462a0f1e60f': ((8239, 8, 8240, 8245, 8245, 8246, 8240), (9058, 8, 9059, 9065, 9066, 9067, 9060), (9740, 8, 9741, 9745, 9745, 9746, 9742)),
+    'f12f7f8b6323d1765a636300abc6161917efb9672b566093f36910b3f80f9995': ((8291, 8, 8292, 8297, 8297, 8298, 8292), (9110, 8, 9111, 9117, 9118, 9119, 9112), (9792, 8, 9793, 9797, 9797, 9798, 9794)),
+    'f360e508bda3f58740abad4fde0510af9ccf15dbf2a5517705119f2736684fd4': ((6637, 8, 6638, 6645, 6645, 6646, 6644), (10053, 8, 10054, 10060, 10060, 10061, 10055)),
+    'f580acecf61481ae5b0f4be6c51eb38a39572303a9ac35e74d9d9d2f96daa0e1': ((4060, 8, 4061, 4069, 4070, 4071, 4068),),
+    'f5e7d9ace3ef8b76faeb33f52dab7d01e72ba1c7b96e04792fe3bfecb62888cc': ((4877, 8, 4878, 4884, 4885, 4886, 4878), (6760, 8, 6761, 6767, 6768, 6769, 6761)),
+    'f6d84ecb28471cef476f483c7de86aa2aa6a8241d53e79a023d2dcc8a2c454df': ((9420, 8, 9421, 9428, 9428, 9429, 9421),),
+    'f7037b2af746d44587c13ccc81bccef0f3855b30d84fa5f1a1389b206f06da54': ((9789, 8, 9790, 9794, 9795, 9796, 9790),),
+    'f85f150a33d63646561a125d4da8c0bd617b7457c50328ebffa97f9d28f30af5': ((2291, 8, 2292, 2295, 2295, 2296, 2292),),
+    'fad98d88f3fac81f1103b0a0d7cce76b212aa1a4d6e878232ed9a31f13d3d905': ((16407, 8, 16408, 16417, 16418, 16419, 16408),),
+    'fae72ccedbe584787cf26c062a0457686a3075e41245193816e76d3fec13e4e7': ((6531, 8, 6532, 6538, 6539, 6540, 6532), (8074, 8, 8075, 8083, 8083, 8084, 8082)),
+    'fdceb8550ff30bc91b9b977364e516df538672db6c54f6fd03d42513b75db2e0': ((6569, 8, 6570, 6578, 6578, 6579, 6577), (7095, 8, 7096, 7102, 7103, 7104, 7096), (8914, 8, 8915, 8931, 8931, 8932, 8930)),
+    'fe8341c82ee3a7a4509f71c4bec23b6843c4ed620c825d8aad2ea52633953655': ((5473, 8, 5474, 5481, 5482, 5483, 5475), (9781, 8, 9782, 9787, 9787, 9788, 9782), (12964, 8, 12965, 12972, 12972, 12973, 12971), (13871, 8, 13872, 13920, 13921, 13922, 13915)),
+    'fecefdaca71980e4ef5fbf928c3839e348885f4d23a79dd6b8b63dacff2b12c8': ((6087, 8, 6088, 6094, 6095, 6096, 6089), (9002, 8, 9003, 9012, 9013, 9014, 9011), (10148, 8, 10149, 10157, 10158, 10159, 10156), (10564, 8, 10565, 10573, 10573, 10574, 10568)),
+    'fefdb059bc725b02a6e84a5f233d8e69bfc157ca615479d4b497e66abec829a3': ((6302, 8, 6303, 6308, 6308, 6309, 6303), (8082, 8, 8083, 8089, 8090, 8091, 8083), (9916, 8, 9917, 9921, 9922, 9923, 9917)),
+}
+
+MILLY_4_PRIZE = {
+    '11223078dd122edcbd7e22d3b6ea0d900ffcb6dc2b1af3209a50e389241670ac': (7179, 7600),
+    '365897cc13bb0d6228384d7e5d17104746ae34d645fc94eb1af0420f2714eb72': (7129, 7548),
+    '69540d32cdd7f0e19beeedbef37312d8c1d669bee2dc4570d171dc182a022fcb': (7187, 7599),
+    '8639ced936d962ce787407af8d87de0c4025c5656fefe7422aeb82c77af4ac8c': (7173, 7594),
+    '8bfd93bad713cdd02eebb494a12efa36db55d69a35fe89f4c77a6eb13037fd53': (7187, 7608),
+    '9ec94c938ae75c2931fd005fd04deb23665daa36d0d5a00e61fd24c2b75fe661': (7163, 7560),
+    'af731f47ece9622378e7e10396c1d1ae1773b1c88d04a80917aa67771e3fad38': (7169, 7590),
+}
+
+
 def generate():
     lines = ['// Generated by tools/content/toolbar-repair.py. Changes apply to matching players on read.',
              'export const beachSound = ' + json.dumps(beach_sound()) + ';',
@@ -2338,6 +2942,22 @@ def generate():
     def add(digest, edits):
         pending.setdefault(digest, []).extend(edits)
 
+    # Picture seven in the tense game has different Easy and Hard voice
+    # sets. The middle Hard choice should use its own present-tense clip,
+    # between 0730 and 0750. Leave the Easy 0500 and the scoring rules alone.
+    for digest, icon in {
+        '50e06f0f6ebf1107135b37c8d148dc456e7f345641def112fe98d0df6b0f8e96': 3224,
+        '81c6435ccda32be30f3571a9cd23f1c340c6fad67b381d071bd8ecc6fd74f27f': 3207,
+        '4f8e2e5e26af876235fae021d8df346c25cc03d25e63909ecf7ac3329df76c95': 7417,
+        'e00670e468f5296065cd24e1e40a2109c93157f76a1f6ce4aa66791e65da43d3': 3211,
+        '24fb3f259083c0f86ecd0a092e1d7c1ed60f2887471e77f1074f12e97668738b': 3238,
+    }.items():
+        add(digest, [(icon, 1, 266, struct.unpack('<2h', b'0500'), struct.unpack('<2h', b'0740'))])
+    # Greek picture four shows Mimis covering his eyes. The CD repeats
+    # picture eight's group outing in both modes. Keep the two rows distinct.
+    add('81c6435ccda32be30f3571a9cd23f1c340c6fad67b381d071bd8ecc6fd74f27f', [
+        (3207, 1, 132, struct.unpack('<15h', b'0520\x000530\x000540\x000760\x000770\x000780\x00'),
+                       struct.unpack('<15h', b'0400\x000410\x000420\x000640\x000650\x000660\x00'))])
     add(ISSUE_1, ISSUE_1_EDITS)
     add(ISSUE_3_RU, ISSUE_3_RU_EDITS)
     # Russian issue 10 leaves one column of the scene and toolbar
@@ -2936,6 +3556,16 @@ def generate():
     for key, icons in KITCHEN_LAYERS.items():
         add(key, [(icon, 1, offset, (1111,), (111,))
                   for icon, offset in zip(icons, (332, 276, 236))])
+    # Milly's third dictionary interlude repeats 1190/1200 instead
+    # of its own 1210/1220 joke. Reuse local title strings for both
+    # voice icons. Leave the first and second alternatives unchanged.
+    for digest, first, old, target in [
+        ('f85f150a33d63646561a125d4da8c0bd617b7457c50328ebffa97f9d28f30af5', 2935, 16782, 6015),
+        ('5806e3ba1c099cce4727781ab3b6be55a349d53d868aec1b3f03d618fe135cf1', 2951, 16552, 5980),
+    ]:
+        add(digest, [(first+i*3, 0, 0, (old+i*5,), (target+i*5,)) for i in range(2)])
+    for key in DICTIONARY_POOL:
+        add(key, [])
     for key, icon in ISSUE_47_KEYS.items():
         add(key, sentence_limit(icon))
     for key, ids in TIM_FIELDS.items():
@@ -2954,6 +3584,17 @@ def generate():
         add(key, bind_voice(*args))
     for key, groups in UNBOUND_VOICES.items():
         add(key, unbound_voices(groups))
+    # Dutch 4 catalogue, 'Not got this issue': 0070 and 0080 play IconID
+    # without a destination and wait on bare MediaPlaying. Bind both and
+    # their waits to the catalogue's Y_VoiceOver (13129), byte for byte as
+    # the Dutch issue 1 catalogue binds them to its Y_VoiceOver (7948).
+    add('69540d32cdd7f0e19beeedbef37312d8c1d669bee2dc4570d171dc182a022fcb', [
+        edit for play, wait in ((13847, 13850), (13853, 13856)) for edit in (
+            (play, 1, 68, (0,), (13129,)),
+            (wait, 1, 20, (0,), (13129,)),
+            (wait, 1, 49, (0,), (13129,)),
+            (wait, 1, 60, (-3328,), (9472,)),
+            (wait, 1, 80, (0, 1), (13129, 25)))])
     for key, buttons in HELP_PANELS.items():
         add(key, help_panels(buttons))
     # Portuguese Tim 57 closes the printer after five seconds instead
@@ -3010,6 +3651,100 @@ def generate():
     # to player selection. Star still starts a fresh deletion request.
     for digest, (_, _, ident, old, target) in PROFILE_MENU.items():
         add(digest, [(ident, 1, 20, (old,), (target,))])
+    # Dutch issue 58, set kussen. The prompt has one missing vowel.
+    # A second drop target reused the position and letter from the last
+    # word, accepting the i from ketting in place of the required u.
+    add('175e403df45c8e96ad14892489026c008f318103d085113c62930a68ae088b96', [
+        (2958, 1, 32, (9, 6, 3, 2, 32, 0), (9, 6, 3, 1, 32, 0)),
+    ])
+    # Milly 58. Count each filled slot once, even when two copies of
+    # a vowel are draggable. After a successful placement retire that
+    # target until the next word initializes its coordinates. Every
+    # evaluation assigns its own result on both success and failure.
+    # Reuse the redundant clearing assignment. Italian has its own guards.
+    for digest, wins in {
+        '175e403df45c8e96ad14892489026c008f318103d085113c62930a68ae088b96': (2586, 2596, 2602),
+        '3d607af6449633589574fb4c3640747dcede86588d1d9755ec6a93c5b441a18e': (2605, 2615, 2621),
+        'f9d8af202c37b15252b5f53ef151de10153362e6487d2305e69d2ca919d4c897': (2586, 2596, 2602),
+    }.items():
+        for slot, icon in enumerate(wins):
+            add(digest, [(icon, 1, 28, (3158,), (3153 + slot,)),
+                         (icon, 1, 64, (9, 24, 3, 0, 32, 0), (9, 24, 3, -1024, 32, 0))])
+    # Milly 7. The twelfth butterfly checked the first butterfly when
+    # showing and hiding letters. Bind its condition and its change
+    # notification to slot 12 in both the tutorial and game sequences.
+    for digest, icons in {
+        '17116bf9e2518da5ff6541e23ad2cd7e1ad9d5fdab4d99e4e8ae8f75271fd029': (6064, 6090, 6121, 6147, 6179, 6205, 6530, 6556, 6587, 6613, 6646, 6672),
+        '1979d7a563db6b464e8de1b396b96ee76398639724f5f40199a175beed36a74b': (4913, 4939, 4970, 4996, 5028, 5054, 5379, 5405, 5436, 5462, 5495, 5521),
+        '647f0a6a4208279da70280d160f691e85e7bbc09f10eb67f198a2a7f03605583': (6011, 6037, 6068, 6094, 6126, 6152, 6477, 6503, 6534, 6560, 6593, 6619),
+        '73a1385a91efc7c9338f87e4753988367a3d699cb3c089a876767212bcf32200': (4882, 4908, 4939, 4965, 4997, 5023, 5346, 5372, 5403, 5429, 5462, 5488),
+        '77628f12428a9218076308029eb1ee997af32fe176eccf78ef9cbe468bb4f803': (4909, 4935, 4966, 4992, 5024, 5050, 5375, 5401, 5432, 5458, 5491, 5517),
+        'a192165235c9e37fe584e9c8f051884d39519571064cf35417fb6c44a158b412': (4882, 4908, 4939, 4965, 4997, 5023, 5346, 5372, 5403, 5429, 5462, 5488),
+        'deeb8267de557bca24bdc05fd93e7f1c4a2b3edac24729a1040641d7ca21320f': (4856, 4882, 4913, 4939, 4971, 4997, 5320, 5346, 5377, 5403, 5436, 5462),
+        'f580acecf61481ae5b0f4be6c51eb38a39572303a9ac35e74d9d9d2f96daa0e1': (5030, 5056, 5087, 5113, 5145, 5171, 5496, 5522, 5553, 5579, 5612, 5638),
+    }.items():
+        for icon in icons:
+            add(digest, [(icon, 1, 10, (52, 0, 0, 174), (63, 0, 0, 185)),
+                         (icon, 1, 50, (174,), (185,))])
+    # Jiggle, pending Milly piece. The Help recording plays but its
+    # completion test watches an invalid icon. Wait on this player's
+    # VoiceOver and subscribe to its completion like the other pieces.
+    for digest, (wait, voice) in {
+        '175e403df45c8e96ad14892489026c008f318103d085113c62930a68ae088b96': (6684, 16),
+        '1c63dc05a6ea64ad2b5cd2fcde9994f1cb2ab9141850e2911e6f7828e2ad61ee': (11384, 17),
+        '22339ba7e5e73ae6a2d89d40f395c7a7a367cb0f79af9157900f87e2b23e3065': (9658, 16),
+        '25e2ba089315de8235635e90f4a39984183885957d375092dec5e10ed28759be': (4920, 16),
+        '39fd0fd9443e880dbbe8750b4add92183f901a71317aee952d2fd2baf11d4ddb': (6458, 16),
+        '3d607af6449633589574fb4c3640747dcede86588d1d9755ec6a93c5b441a18e': (6754, 17),
+        '40d3699b5e3cf088c5c94ca2589e8f8e1d71b92ace65c6677e90ed7531fa3d1d': (4970, 17),
+        '4129c5a2a379fb988e5ed37cb839c00efac89eb9579b99494bf8fcdaa6a3ec02': (5214, 16),
+        '456949514b5e5c64afc684b860de1221d8f8ea52219c92c64dea65c51d696b65': (6488, 17),
+        '4b4a2191bf4196ad3fa531e8a9973de631ade7c5f9bfe7d39b1da4ec95f79db5': (9659, 16),
+        '555ffc600e8f1a0c002ad1ce9530a1b5242ad8926461ce4fdc4bac8a3aec040d': (5209, 16),
+        '5806e3ba1c099cce4727781ab3b6be55a349d53d868aec1b3f03d618fe135cf1': (5677, 17),
+        '59dd2849334663c77f5804e546cdc1164184e782fcba963f5c02fff54ab589d9': (11718, 16),
+        '6108946f23d9d7448f797d104063a99120e72a33c0245acb6464e69fcd06acf4': (4920, 16),
+        '6f744cc2e2a89cedef363cb1d1153a61f2c9a13171f5328cd6715f02ffa1d4fa': (5040, 17),
+        '7ae8a8300c014de07d58d0b3a5bf9d1c5d762d4009152141bd6656327334279a': (11727, 16),
+        '9041286dc7787efe3f5a36656b8883d7ac73237ae15bd8aa86cad4e6b14ee360': (6712, 17),
+        '907b12232c56e65f32858885c17508fe7c5ddb93138ec5941103034399b1144b': (9319, 17),
+        '9580957560d5595eefc77dbcfad0723a775f941fea695575346d7647e67a1e98': (5152, 17),
+        '9bb18364c4cffd8c365f19f9180fd50d2066207be8b34930844bb7fc5a37a680': (7353, 17),
+        'b07a51614c7ec0045d1e062e0bf8d7173fb83f6f40174fae1f9d99f7ec07ce3d': (9664, 17),
+        'b0dd030a9bf073b5eb66c7feecefad822653210537e6d9da19a4c177e3da6f31': (4967, 17),
+        'b25e9e699e473086572602ad97cce7a96235dcdea22fd9f7c83f8858fcf82187': (11913, 17),
+        'c043c72d80292ea359de8de274b7f3252ec4b8a065d9c4b9fe85a7c2e1247bc5': (9136, 17),
+        'd30cc9046a301d03dc552e797d927fd91544625bd1fcb2c968686eae1a848e84': (5688, 17),
+        'd5a74859b13f9c5786e1fd1cda0997ebf40bd169c96ba2a321b81e56f7acf4a7': (6843, 17),
+        'd67a81c5743b916806f87c8f2dffd4f265fd4fb00383243f75fc03b8f15a477a': (9455, 16),
+        'd726b3f2b63fc02327d5bbfe22c7e678538bf10a220cd49fea218fb8c3960525': (9427, 16),
+        'e911f50258a925697a1d0ebd62d517902f3aafb558d64a0c603b97af674ce89b': (5231, 17),
+        'e9566159d1a5ab2b10d6d93e55f3eb89653eb69ff869fb807dcd340fcad0a63e': (5047, 17),
+        'f85f150a33d63646561a125d4da8c0bd617b7457c50328ebffa97f9d28f30af5': (5662, 16),
+        'f9d8af202c37b15252b5f53ef151de10153362e6487d2305e69d2ca919d4c897': (6662, 16),
+    }.items():
+        add(digest, bind_voice(voice, [], [wait], 74))
+    for digest, paths in PRIZE_ORDER.items():
+        for pointer, field, start, first, award, following, end in paths:
+            add(digest, [(pointer, 0, field, (start,), (first,)),
+                         (award, 0, 6, (following,), (start,)),
+                         (end, 0, 6, (first,), (following,))])
+    # Milly 4 puts the same two calculations in a separate map.
+    # Its sole caller is the first win, which plays 0570. Transfer the
+    # pair intact to that branch, leaving the animation and save in place.
+    for digest, (win, helper) in MILLY_4_PRIZE.items():
+        flag = helper + 1
+        award = helper + 2
+        add(digest, [(win, 0, 8, (win + 1,), (flag,)),
+                     (helper, 0, 8, (flag,), (helper + 3,)),
+                     (flag, 0, 4, (helper,), (win,)),
+                     (award, 0, 4, (helper, helper + 3), (win, win + 1))])
+    for digest in PIPE_GUARDS:
+        add(digest, [])
+    for digest, (voice, icons, *watched) in HELP_WAITS.items():
+        add(digest, [edit for icon in icons for edit in help_wait(icon, voice, *watched)])
+    for digest in MOUSE_GUARDS:
+        add(digest, [])
     for digest, edits in pending.items():
         lines.extend(overlay(digest, edits))
     lines.append('};')

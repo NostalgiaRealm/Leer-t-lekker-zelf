@@ -463,6 +463,11 @@ def flag_effect(i):
             return (0, 0, None)
         return (0, 0, 'varshift')  # may leave flags alone: partial
     if mn in ('shld', 'shrd'):
+        # A nonzero immediate count defines CF (last bit shifted out), ZF, SF and PF. Fixed-point code such as
+        # `imul; shrd eax,edx,16; adc eax,0` (Flash rasteriser) rounds with that CF.
+        o = i.ops[2]
+        if o.type == X86_OP_IMM:
+            return (0, FALL, None) if o.imm & 31 else (0, 0, None)
         return (0, 0, 'varshift')
     if mn in ('imul', 'mul', 'div', 'idiv'):
         return (0, FALL, None)

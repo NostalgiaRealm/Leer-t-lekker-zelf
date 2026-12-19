@@ -21,6 +21,47 @@ export function checkProfile(profile) {
   }
 }
 
+// Greek issue 44 ships English future-tense lines for the fourth picture.
+// The Greek present lines describe the right action. Insert the same actor's
+// "θα" from 0360 between "δεν" and the verb. Both joins are at zero crossings.
+// These three CD recordings are mono 22050 Hz signed PCM with 44-byte headers.
+function greekFuture(vfs, profile, readers) {
+  function voice(number, hash) {
+    const path = 'D:\\AUDIO\\M44_' + number + '.WAV';
+    const file = profile.files.find(f => f.path.toUpperCase() === path);
+    if (file?.sha256 !== hash) throw new Error('Unexpected Greek prompt ' + number);
+    return file;
+  }
+  const word = voice('0360','41212474512784bcfc5faf9e45b8443d7d69808f88d4c3030e0dca7e1b535743');
+  const start = 28118, end = 35201, gap = 550;
+  const extra = (end - start + gap) * 2;
+  function insert(target, base, sample) {
+    const size = base.size + extra;
+    let data;
+    vfs.mount(target.path, size, {
+      read(pos, count, dst, off = 0) {
+        if (!data) {
+          const buf = new Uint8Array(size);
+          const cut = 44 + 2 * sample;
+          const source = readers.get(base.sha256);
+          source.read(0, cut, buf);
+          readers.get(word.sha256).read(44 + 2 * start, 2 * (end - start), buf, cut);
+          source.read(cut, base.size - cut, buf, cut + extra);
+          const header = new DataView(buf.buffer);
+          header.setUint32(4, size - 8, true);
+          header.setUint32(40, size - 44, true);
+          data = buf;
+        }
+        dst.set(data.subarray(pos, pos + count), off);
+      },
+    });
+  }
+  insert(voice('0420','5dd0f55d66093d7de8b3017540c984f7e9183ef05bd8ac6a2fd34f58d67d8560'),
+         voice('0410','dc7898a78f9172c424da9895c172f4e0ea9bb762498961c03dffe00367137f18'),32905);
+  insert(voice('0660','0fcf39757b6df37976110c361ed3e883c947abf41334601d5bc942e8f9b22514'),
+         voice('0650','a94bf2fb159c8bc1ebf4120573470a1337f804a0b4e4f8b2c7168f5bb3cef982'),35835);
+}
+
 export function mountRelease(vfs, profile, readRange, options = {}) {
   checkProfile(profile);
   const { guest = false, saves = [], onPersist = null,
@@ -40,6 +81,9 @@ export function mountRelease(vfs, profile, readRange, options = {}) {
     }
     vfs.mount(file.path, file.size, reader);
   }
+  if (profile.player_sha256 === '81c6435ccda32be30f3571a9cd23f1c340c6fad67b381d071bd8ecc6fd74f27f')
+    greekFuture(vfs, profile, readers);
+
   // The standalone Dutch kitchen asks for 0371 when selecting the
   // microwave. The collection script requests 0372 for the same item.
   // Both pressings contain only the identical 0372 recording.

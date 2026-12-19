@@ -50,6 +50,10 @@ The mPrint library uses the Delphi calling convention. The translator returns th
 
 The compiler now follows additional one-byte return callbacks in the GIF modules, indexed jump targets in Flash and helper calls that create exception frames. The translator handles more packed-integer comparisons, shifts and saturation operations used by the image library. Runtime checks exercised the GIF card game, Flash scenes and the issue 36 worksheet after these changes. The collection build still handles 477 PE inputs and 126 translations. The staged game uses 124 images and 25,720 module bindings after the [edition-specific repairs](repairs.md). The two separate utilities stay outside the runtime.
 
+## Compiler fixes in 1.1.4
+
+SHLD and SHRD with a nonzero immediate count now define CF, ZF, SF, PF and OF; the translator previously treated them as leaving the flags untouched, so FlashAst's fixed-point multiply (`imul; shrd eax,edx,16; adc eax,0` at `0x6a21376c`) rounded with the stale carry of the IMUL and shifted Flash edges by one unit in issues 16–18. [test_shxd.py](../tools/recomp/test_shxd.py) checks 338 carry cases against x86 semantics; the fix changes only the three FlashAst images, and the list-maximum correction in [lift.py](../tools/recomp/lift.py) ([test_extrema.py](../tools/recomp/test_extrema.py)) changes four player images. See [the 1.1.4 release notes](../RELEASES.md).
+
 ## Read the evidence
 
 Each `images/<id>/game.addresses.tsv` row gives the preferred and linked virtual addresses, local table slot, Wasm index, source line, status, callers and any translation problem. For an active module, add its `tableBase` to the local slot. Inspect the corresponding `report.json` and use `modules.tsv` to find the binding for a particular release. `coverage.json` and `summary.json` aggregate static results. `checks.json` records instantiation, dispatch, alias, overlay, import and isolated fill tests.

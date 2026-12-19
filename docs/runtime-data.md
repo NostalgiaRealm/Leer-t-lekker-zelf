@@ -97,7 +97,7 @@ The 1.1.2 staging check mapped 552,245 virtual paths totaling 126,339,717,322 lo
 
 ```sh
 node tools/desktop/stage.mjs
-stage=work/release/1.1.3
+stage=work/release/1.1.4
 node tools/packs/verify.mjs "$stage" work/oneclick/verified.json
 node tools/content/check-players.mjs "$stage/runtime" > work/oneclick/players.json
 node tools/content/print-check.mjs "$stage/runtime"
@@ -131,8 +131,8 @@ python -B tools/packs/web.py
 python -B tools/packs/trim.py --web
 python -B tools/packs/startup.py --web
 node tools/desktop/stage.mjs --web
-stage=work/release/1.1.3-web
-node tools/packs/compare.mjs work/release/1.1.3 "$stage"
+stage=work/release/1.1.4-web
+node tools/packs/compare.mjs work/release/1.1.4 "$stage"
 node tools/packs/verify.mjs "$stage" work/oneclick/web-verified.json
 node tools/content/check-players.mjs "$stage/runtime" > work/oneclick/web-players.json
 python -B tools/packs/probe.py "$stage" --out work/oneclick/web-probe

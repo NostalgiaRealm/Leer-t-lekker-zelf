@@ -18,6 +18,24 @@ INT_MIN = 0x80000000
 INT_MAX = 0x7FFFFFFF
 
 
+# Older Authorware Min(list) and Max(list) fetch a tagged 16-byte value
+# at ESP+32 but compare the payload as a double regardless of its tag.
+# Match the full list loop through the initial copy, in either operand
+# order. Later players convert the temporary to real before comparing.
+_LIST_EXTREMA = frozenset(bytes.fromhex(s + '8b6c24248d5424208d4c24108b0289018b4208') for s in (
+    '8bc68d4c24204e51508bcfffd3dd442422dc5c2412dfe0f6c401741f',
+    '8bc68d4c24204e51508bcfffd3dd442412dc5c2422dfe0f6c401741f',
+    '8bc68d4c24204e51508bcfffd3dd442412dc5c2422dfe0f6c441751f',
+    '8bc38d4c24204b51508bcfffd6dd442422dc5c2412dfe0f6c441751f',
+))
+
+
+def list_extremum(image, address):
+    start = address - image.base - 13
+    return start >= 0 and bytes(image.mem[start:start + 47]) in _LIST_EXTREMA
+
+
+
 class FnLifter:
     def __init__(self, ctx, fn):
         self.ctx = ctx          # ModuleContext from build.py
@@ -1558,6 +1576,16 @@ class FnLifter:
             return
         o = i.ops[0] if i.ops else None
         if mn == 'fld':
+            if o.size == 8 and o.base == X86_REG_ESP and list_extremum(self.rec.img, i.addr):
+                # Convert the local copy of a signed integer, leaving its
+                # list entry, the comparison flags and native tie rule intact.
+                c.get(L_ESP); c.mem(I32_LOAD8_U, 0x21)
+                c.i32(1); c.op(I32_EQ); c.if_()
+                c.get(L_ESP)
+                c.get(L_ESP); c.mem(I32_LOAD, 0x22)
+                c.op(F64_CONVERT_I32_S); c.mem(F64_STORE, 0x22)
+                c.get(L_ESP); c.i32(2); c.mem(I32_STORE8, 0x21)
+                c.end()
             if o.size == 10:
                 self.ea_full(o)
                 c.call(rt['fld80'])
@@ -2258,6 +2286,42 @@ class FnLifter:
         c.op(I32_OR)
         c.set(L_TR)
         self.wr_tea(d, L_TR)
+        if live and n.type == X86_OP_IMM:
+            # Flags of a nonzero immediate count (recompile.flag_effect reports them only then).
+            if not self.fn.mode_b:
+                raise Unsupported('shld/shrd flags in mode A at %08x' % i.addr)
+            if live & FZ:
+                c.get(L_TR)
+                c.op(I32_EQZ)
+                c.set(L_ZF)
+            if live & FS:
+                c.get(L_TR)
+                c.i32(0)
+                c.op(I32_LT_S)
+                c.set(L_SF)
+            if live & FP:
+                c.get(L_TR)
+                c.i32(0xFF)
+                c.op(I32_AND, I32_POPCNT)
+                c.i32(1)
+                c.op(I32_AND, I32_EQZ)
+                c.set(L_PF)
+            if live & FC:
+                # Last bit shifted out of the destination.
+                c.get(L_TA)
+                c.i32((n.imm & 31) - 1 if mn == 'shrd' else 32 - (n.imm & 31))
+                c.op(I32_SHR_U)
+                c.i32(1)
+                c.op(I32_AND)
+                c.set(L_CF)
+            if live & FO:
+                # Defined for a count of one: the sign changed.
+                c.get(L_TR)
+                c.get(L_TA)
+                c.op(I32_XOR)
+                c.i32(31)
+                c.op(I32_SHR_U)
+                c.set(L_OF)
         c.end()
 
     def bit_test(self, i, mn, live):

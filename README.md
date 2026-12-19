@@ -1,16 +1,35 @@
 # Learning Land · Leer ’t lekker zelf
 
-**Full functional parity testing is incomplete: 4,879 of 4,963 planned replays have been compared with the original and 84 have no result yet. The collection is not 100% checked.** The fixes found since version 1.1.3 are not in 1.1.3. They will arrive in a later release.
+**Full functional parity testing has been run for version 1.1.4.** Every activity in all 541 editions was reached. The game was compared with the original program in 4,879 replays, 69 save-dependent replays and 480 puzzle placement routes. Native runs of the original under Wine served as an independent check. Every difference found was fixed, traced to a deliberate repair of the original, or is listed as open below.
 
-- **1.1.3 against the original, 17 December 2026:** 2,070 replays were identical, 1,769 differed only in timing and 1,040 differed in another way. Of the 84 without a result, 69 need an earlier save and 15 have no usable original run.
-- **The 1,040 differences:** 801 are intended repairs and 160 used recorded input that does not fit. 56 come from a fault in this port's Flash drawing in issues 16–18. 15 come from a scoring fault in the original issue 41 and 6 from endless loops in the original. The last two, in Spanish issue 17, matched after a gap in the test setup was fixed. Many were matched to a cause from traces and not retested one by one.
-- **Found and fixed, not yet released:** Flash drawing in issues 16–18, Tim's vote count in 41, the award order when leaving early, Jiggle's Help pieces in 50, 57 and 58, Milly's tenses in 44, the dictionary in 57, Milly's spelling in 58, Sue's exit in 28 and Milly's butterflies in 7. A test build with these fixes has been replayed, but its testing is not finished.
-- **Already released:** see the [1.1.2 activity fixes](docs/changes-1.1.2.md) and the [1.1.3 input fix](RELEASES.md).
-- **Still open:** replays that need an earlier save or new recorded input, routes that did not place their puzzle piece, comparisons with the Windows game under Wine, and browser, touch, print and memory checks of the new build.
+- **Fixed in 1.1.4:**
+  - Faults inherited from the original:
+    - A Jiggle puzzle that stopped accepting pieces after Help in issues 11–17 (83 editions).
+    - Milly 58 losing a correct drop made during the reminder prompt.
+    - A silent Dutch catalogue line, restored in 86 Dutch editions.
+    - Tim's vote count in issue 41.
+    - Help and award issues in 7, 28, 44, 50, 57 and 58.
+  - Port fault: Flash drawing in issues 16–18.
+  - Each fix has a regression check and was retested.
+- **Checked:**
+  - Saves, progress and relaunch.
+  - Puzzle placement.
+  - Hub Help waits.
+  - Printing: all 541 toolbar PDFs and every in-game print command.
+  - Worksheet text in Chrome.
+  - Memory through repeated play and the ending.
+  - Browser, touch and mobile: all 541 choices, touch play, skipping, screen geometry and switching editions passed in Chrome on the final build.
+- **Not run:**
+  - 364 planned repeat runs under Wine (owner's decision).
+  - Two rarely reached waits, Tim 57 print help and Dutch edition 415, which share their structure with tested ones.
+  - Real Windows or macOS hardware, a physical printer, touch hardware or a microphone.
+  - Damaged original discs (edition 315, English 472–482) were compared using repaired copies.
+  - One Dutch catalogue line has only English recordings and stays silent.
+  - Still open: three residual image samples whose media cause was not traced, one Jiggle 36 pixel case, and Italian issue 57 ignoring Home while an unplaced piece wanders (the same on the original).
 
 See [what was checked for the releases](docs/validation.md).
 
-[Play in your browser](https://games.nostalgiarealm.com/leertlekkerzelf/) · [Ready to Play](https://www.nostalgiarealm.com/ready-to-play/) · [GitHub downloads](https://github.com/NostalgiaRealm/Leer-t-lekker-zelf/releases) · [GitLab downloads](https://gitlab.com/Nostalgia_Realm/Leer-t-lekker-zelf/-/releases) · [What changed in 1.1.3](RELEASES.md)
+[Play in your browser](https://games.nostalgiarealm.com/leertlekkerzelf/) · [Ready to Play](https://www.nostalgiarealm.com/ready-to-play/) · [GitHub downloads](https://github.com/NostalgiaRealm/Leer-t-lekker-zelf/releases) · [GitLab downloads](https://gitlab.com/Nostalgia_Realm/Leer-t-lekker-zelf/-/releases) · [What changed in 1.1.4](RELEASES.md)
 
 Choose a language and search De Agostini’s educational CD-ROM series by issue number, local title or English topic. Click a tile to play the recommended edition or use the stack beside it to choose another copy. The website loads the game automatically. You can play without a disc, account or desktop download.
 

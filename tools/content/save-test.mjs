@@ -79,6 +79,32 @@ async function exercise({seed,verify,open},profiles) {
     }
     assert(dec(original)===player('Ada','014b|'),'unchanged original bytes');
   }
+  // Jiggle finds a complete character by searching for two consecutive
+  // markers. Merging or reopening a split pair must retain both awards.
+  for (const id of [539,540]) {
+    const group=saves.saveFamily(profiles[id]), [slot]=group.paths;
+    const bank=row=>enc(player('Ada','',['0',row]));
+    const other=id===539?'58a|58a|':'57a|57a|';
+    for (const character of 'abcd') {
+      const marker=group.issue+character+'|';
+      for (const prefix of ['', '0']) {
+        const first=prefix+marker+other, full=prefix+marker+marker+other;
+        const split=bank(first+marker);
+        const expected=player('Ada','',id===539?['0',full]:[full]);
+        const joined=saves.persistSave(group,slot,bank(first),bank(marker+marker));
+        assert(dec(joined)===dec(bank(full)),'join earned pair '+first);
+        assert(dec(saves.persistSave(group,slot,joined,split))===dec(joined),'stable pair '+first);
+        assert(dec(saves.guestSave(group,slot,split))===expected,'read split pair '+first);
+        assert(dec(saves.guestSave(group,slot,bank(first)))===player('Ada','',
+          id===539?['0',first]:[first]),'single marker preserved '+first);
+        const entries=[[profiles[539].saveKey,new Map([[slot,bank(first)]])],
+          [profiles[540].saveKey,new Map([[slot,bank(marker+marker)]])]];
+        const {banks:[merged]}=saves.importSaves(group,new Map(entries));
+        assert(dec(merged.get(slot))===dec(bank(full)),'import pair '+first);
+        assert(dec(split)===dec(bank(first+marker)),'original bytes unchanged '+first);
+      }
+    }
+  }
   // First issue has two distinct same-name, same-badge players. The first
   // player's second issue log belongs in slot 1, never in the lookalike's slot.
   const legacy=[

@@ -41,6 +41,25 @@ function raw(bytes) {
   return String.fromCharCode(...bytes);
 }
 const bytes = s => Uint8Array.from(s, c => c.charCodeAt(0));
+// The last two puzzles search the save for adjacent markers such as
+// "58c|58c". A merge can leave another character between two earned pieces.
+// Preserve the first occurrence, all counts, and the optional initial zero.
+function groupPairs(row) {
+  if (!/5[78][a-d]\|/.test(row)) return row;
+  const prefix = row.startsWith('0') ? '0' : '';
+  const tokens = row.slice(prefix.length,-1).split('|');
+  const counts = new Map();
+  for (const token of tokens) {
+    if (/^5[78][a-d]$/.test(token)) counts.set(token,(counts.get(token) || 0)+1);
+  }
+  let result = prefix;
+  for (const token of tokens) {
+    result += (token+'|').repeat(counts.get(token) ?? 1);
+    if (counts.has(token)) counts.set(token,0);
+  }
+  return result;
+}
+
 function lines(data) {
   const text = raw(data);
   if (!text?.endsWith('\r\n')) return null;
@@ -50,6 +69,7 @@ function lines(data) {
   // token directly to "0", producing e.g. "014b|". Leave unknown layouts
   // out of migration merges so two malformed records keep distinct slots.
   if (rows.slice(2).some(row => !/^0?(?:(?:[1-9]|[1-4]\d|5[0-8])[a-d]\|)*$/.test(row))) return null;
+  for (let i=2;i<rows.length;i++) rows[i] = groupPairs(rows[i]);
   return rows;
 }
 const encode = rows => bytes(rows.join('\r\n') + '\r\n');
@@ -82,7 +102,8 @@ function stored(group,issue,data) {
 export function guestSave(group,path,data) {
   if (!group.shared || path === group.paths[6]) return data;
   const rows = lines(data);
-  if (!rows || rows.length === 15) return data;
+  if (!rows) return data;
+  if (rows.length === 15) return encode(rows);
   const {issue} = group;
   if (skips53(group,issue)) rows.splice(15,1);
   else if (issue <= 52) rows.length = 15;
@@ -90,8 +111,7 @@ export function guestSave(group,path,data) {
   return encode(rows);
 }
 
-// Preserve order and repeated markers. #58 looks for "58a|58a|" to
-// distinguish completing the activity twice from only completing it once.
+// Retain the greater multiplicity of each marker across the two records.
 function combine(left,right,pieces=false) {
   if (!left || left === '0') return right || left;
   if (!right || right === '0' || left === right) return left;
@@ -106,11 +126,9 @@ function combine(left,right,pieces=false) {
   for (const token of right.split('|')) {
     if (!token || token === '0') continue;
     if (counts.get(token)) counts.set(token,counts.get(token)-1);
-    else if (pieces && token === '58a' && right.includes('58a|58a|') && left.includes('58a|'))
-      left = left.replace('58a|','58a|58a|');
     else left += (left.endsWith('|') ? '' : '|') + token + '|';
   }
-  return prefix+left;
+  return pieces ? groupPairs(prefix+left) : left;
 }
 function mergePlayer(existing,incoming) {
   const a = lines(existing), b = lines(incoming);

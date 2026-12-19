@@ -1,8 +1,8 @@
 {
   "files": {
     "docs/recompiler.md": [
-      8874,
-      "d002394743d03fe8888d66582dcd5648078e90fb513e4d00a0c6fc039a347af2"
+      9574,
+      "7523552f5444fb7d3346e43e37c8b5057d7db87b9e8bfc33fd21ff5df1eaf141"
     ],
     "docs/source-restore.md": [
       7595,
@@ -257,8 +257,8 @@
       "2225bffe2e00e739dfc17bee1c4ea42346f5f8bf67c05cffca84652120956294"
     ],
     "tools/public-source/TOOLS.txt": [
-      2640,
-      "af97aeb9e1a9aa3e5a054ef7de31de756de118cc94ff72d8650be86e1276baf0"
+      2695,
+      "38ae36993f0132f3c65fa4602acaf9ff8222a2cd4dcd4abc53df6f2d7ddd5003"
     ],
     "tools/public-source/check.py": [
       5216,
@@ -305,20 +305,28 @@
       "794dcc1a8df7ae6a3cd30b7d7927a7d3a79b43b4e1d8698acd441aa6439d7cf5"
     ],
     "tools/recomp/lift.py": [
-      87287,
-      "8748e7183dfb8983260a3eba206011b2acefdd7e27aed3b8419cd9a2e4f0d4e2"
+      89956,
+      "f6d3035fb1d778a107560a66d094f0fc625ca82bf9860cd06ec8ed72679f81c8"
     ],
     "tools/recomp/link.py": [
       10595,
       "0fe70b0050d4bde57ce26aeba40611f0e794b91e9ba95ec6262aab7084230e04"
     ],
     "tools/recomp/recompile.py": [
-      60518,
-      "0883eeff96593d765d88095b9987381c7dfbe15cd2c8c50da536b260dcea72e1"
+      60835,
+      "01d6a8d827a582035cdfa2bbd5b334fc3c7092bec33f1871d62bdf41bb1caa85"
     ],
     "tools/recomp/replacements.py": [
       13991,
       "1f4578d8ca12d61da329fd4082d3d67134204868011609430747d48c706161a0"
+    ],
+    "tools/recomp/test_extrema.py": [
+      2724,
+      "86dd98823a38f25696f8769677ece7428749e7ab1ccee84bbfac0f3fb674460d"
+    ],
+    "tools/recomp/test_shxd.py": [
+      3578,
+      "4fa9d1519c0bcd152daf5eaf639f2bb29c1314b99534b71f2062b8f5430da13f"
     ],
     "tools/recomp/wasmgen.py": [
       10763,

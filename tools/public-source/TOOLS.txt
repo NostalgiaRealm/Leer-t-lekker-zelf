@@ -64,6 +64,8 @@ tools/recomp/build.py
 tools/recomp/check.mjs
 tools/recomp/collection.py
 tools/recomp/lift.py
+tools/recomp/test_extrema.py
+tools/recomp/test_shxd.py
 tools/recomp/link.py
 tools/recomp/recompile.py
 tools/recomp/replacements.py

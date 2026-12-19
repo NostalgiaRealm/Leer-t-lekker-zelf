@@ -30,6 +30,27 @@ AUDIO = {0, 204, 276, 409, 416}
 PUZZLE = {412:411, 419:418}
 DIFFERENCES = {362, 486}
 DUCK = {335, 504}
+# The Dutch catalogue's 'not got this issue' line (YCD_0070) is missing on
+# most discs. Take it from a Dutch disc whose general catalogue prompts
+# (YCD_0000-0299 apart from 0070/0080) contain every prompt of the target
+# byte for byte, so the recording set is proven. All such discs carry the
+# same Dutch take. YCD_0080 has no Dutch recording: the issue 1 and 43-58
+# takes are English, so it stays missing.
+CATALOGUE_LINE = '02bc24f6ce534bedfba2dd835c9e4cf50603c3e8bae95eff8418f7fca7e6c735'
+CATALOGUE_PROMPTS = {
+    # donor 321
+    324:321, 325:321, 326:321, 327:321, 328:321, 329:321, 330:321, 331:321, 332:321, 333:321,
+    334:321, 335:321, 336:321, 337:321, 362:321, 372:321, 373:321, 374:321, 375:321, 376:321,
+    377:321, 484:321, 486:321, 487:321, 488:321, 489:321, 490:321, 491:321, 492:321, 493:321,
+    494:321, 495:321, 496:321, 497:321, 498:321, 499:321, 500:321, 501:321, 502:321, 503:321,
+    504:321, 505:321, 506:321,
+    # donor 355
+    322:355, 323:355, 338:355, 339:355, 340:355, 341:355, 343:355, 344:355, 345:355, 346:355,
+    347:355, 348:355, 349:355, 350:355, 351:355, 352:355, 353:355, 354:355, 366:355, 367:355,
+    368:355, 369:355, 507:355, 508:355, 509:355, 510:355, 511:355, 512:355, 513:355, 514:355,
+    515:355, 516:355, 517:355, 518:355, 519:355, 520:355, 522:355, 523:355, 524:355, 535:355,
+    536:355, 537:355, 538:355,
+}
 SPANISH_MILLY = {56, 83}
 DUTCH_NINE = {492}
 REPLAY_CUE = {
@@ -45,7 +66,7 @@ O_ALTERNATE = {
     'pt-PT': '790ac04b4c5805d8a6d170714530b4c932d87288ab796605d4d475e7ea7e237d',
 }
 PRINT = {34:65, 122:65, 391:65, 392:65, 262:266, 263:266, 264:266, 381:266}
-ISSUES = sorted(set(COMPLETE) | set(PRINT) | AUDIO | set(PUZZLE) | LETTERS_M_O | DIFFERENCES | DUCK | SPANISH_MILLY | DUTCH_NINE | {395, 475, 476})
+ISSUES = sorted(set(COMPLETE) | set(CATALOGUE_PROMPTS) | set(PRINT) | AUDIO | set(PUZZLE) | LETTERS_M_O | DIFFERENCES | DUCK | SPANISH_MILLY | DUTCH_NINE | {395, 475, 476})
 EXCEPTIONS = {76,92,96,104,315,521,*range(472,483)}
 
 
@@ -384,6 +405,8 @@ def compose(i, damaged):
         p['native'][original] = profile(68)['native'][donor]
         put(68,f)
         note = 'Damaged WMF viewer restored from another Spanish issue 24 disc.'
+    elif i in CATALOGUE_PROMPTS:
+        note = ''
     else:
         for key, f in files(i).items():
             if f['sha256'] not in damaged:
@@ -407,13 +430,29 @@ def compose(i, damaged):
         else:
             note = 'One damaged shared recording restored from another Portuguese disc.'
 
+    if i in CATALOGUE_PROMPTS:
+        j = CATALOGUE_PROMPTS[i]
+        key = r'D:\AUDIO\YCD_0070.WAV'
+        def prompts(fs):
+            return {k: f['sha256'] for k, f in fs.items()
+                    if re.fullmatch(r'D:\\AUDIO\\YCD_0[0-2]\d\d\.WAV', k) and k[-8:-4] not in ('0070', '0080')}
+        own = prompts(target)
+        require(src['language'] == profile(j)['language'] == 'nl' and len(own) >= 22 and key not in target and
+                all(prompts(files(j)).get(k) == h for k, h in own.items()), 'Different catalogue prompts', i, j)
+        require(files(j)[key]['sha256'] == CATALOGUE_LINE, 'Unexpected catalogue line', i, j)
+        put(j, files(j)[key])
+        note = ' '.join(x for x in (note, 'The catalogue line for issues not owned uses the Dutch recording.') if x)
     require(added or changed, 'No changes', i)
     p['files'] = sorted(target.values(), key=lambda f:f['path'].upper())
     p['bytes'] = sum(f['size'] for f in p['files'])
-    for field in ('alternate','launchWarning','inventoryReason'):
-        p.pop(field,None)
-    p.update(launchable=True, status='review' if mixed else 'indexed',
-             notes=[note] + (src['notes'] if i in PRINT else []))
+    if all(k[-12:] == 'YCD_0070.WAV' for k in {**added, **changed}):
+        # Only the catalogue line changed: keep the profile's own state.
+        p['notes'] = src.get('notes', []) + [note]
+    else:
+        for field in ('alternate','launchWarning','inventoryReason'):
+            p.pop(field,None)
+        p.update(launchable=True, status='review' if mixed else 'indexed',
+                 notes=[note] + (src['notes'] if i in PRINT else []))
     require(p['id']==i and p['saveKey']==src['saveKey'] and p['language']==src['language'], 'Identity drift')
     m['release'] = i
     require(all(f['sha256'] not in damaged for f in p['files']), 'Residual damage', i)
