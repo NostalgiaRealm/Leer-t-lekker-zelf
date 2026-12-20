@@ -2,6 +2,12 @@
 
 The public checkout builds the browser client and the same desktop runtime from verified local media. Start with [how to play](README.md), [the source recipe](docs/runtime-data.md) and [original research](original-game-decompiled/LLM_GUIDE.md). Keep generated files under `work/`. Preserve originals, saves and analysis inputs separately.
 
+## Public source builds and independent hosting
+
+For each release, verify a fresh clone of the public GitHub tag can build a playable browser export and personal Windows, Linux and macOS packages using its documented public inputs. Keep the GitLab mirror equivalent. Include the required runtime assets, dependency locks, packaging configuration and restoration steps. Check large inputs by hash. Document any missing public inputs or unverified platforms. Keep personal packaging independent of maintainer credentials, signing and upload steps.
+
+Document how to serve the complete browser export on a separate website. Record the output directory, base path and required MIME types, HTTPS, ranges, headers and cache settings. Test the export from a separate origin with a clean profile through a real gameplay action with sound and save/reopen where supported. Verify the same files are served without depending on the maintainer’s site or original CD. Link the build commands, hosting steps and evidence from README.md and the release notes. [Shared porting rule](/home/rick/Documents/Work/Ports/preferences/source-builds-and-self-hosting.md)
+
 ## Working order
 
 - Read the [edition matrix](docs/coverage.md) and [startup evidence](evidence/startups.json) before changing a profile. 541 entries represent 335 language and issue keys including Christmas, through Dutch 58. Deliver every game with all required files. Keep all 541 entries selectable. The [repair ledger](docs/repairs.md) describes the mixed-language clips and helper files. See the matrix for absent and damaged media. Languages, topics and issue numbers are independent labels.
