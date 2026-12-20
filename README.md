@@ -1,6 +1,6 @@
 # Learning Land · Leer ’t lekker zelf
 
-**Full functional parity testing has been run for version 1.1.4.** Every activity in all 541 editions was reached. The game was compared with the original program in 4,879 replays, 69 save-dependent replays and 480 puzzle placement routes. Native runs of the original under Wine served as an independent check. Every difference found was fixed, traced to a deliberate repair of the original, or is listed as open below.
+Tested for version 1.1.4: every activity in all 541 editions was reached. The game was compared with the original program in 4,879 replays, 69 save-dependent replays and 480 puzzle placement routes. Native runs of the original under Wine served as an independent check. Every difference found was fixed, traced to a deliberate repair of the original, or is listed as open below.
 
 - **Fixed in 1.1.4:**
   - Faults inherited from the original:
