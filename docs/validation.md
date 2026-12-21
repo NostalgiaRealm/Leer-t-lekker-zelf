@@ -1,5 +1,33 @@
 # Live checks and limits
 
+## What the 1.1.6 tests cover
+
+1.1.6 changes only the desktop shell (`tools/desktop/shell/main.mjs`). The toolbar's fullscreen request is now allowed, and the window is redrawn after size and fullscreen changes under Wine. The browser and desktop runtime trees are byte-identical to 1.1.5 apart from the version field in `content/catalog.json`. Testing followed the reduced release scope, so full functional parity was not rerun.
+
+| Check | Configuration | Result |
+| --- | --- | --- |
+| Desktop shell policy | `node tools/desktop/check-permissions.mjs` | Only `fullscreen` is granted. The Wine redraw is off for Windows without Wine, Linux and macOS |
+| Toolbar fullscreen, Escape, F11, typing in fullscreen, sound | Windows ZIP in a fresh Wine prefix (Xvfb, 1280 × 900); Linux ZIP under headless KWin with Xwayland | Passed on both. The toolbar entered fullscreen at 1280 × 900 with the stage filling the screen. Escape and F11 off returned to the window. Letters typed in fullscreen were entered, sound was recorded and there were no exceptions. Up to 1.1.5 the toolbar button did nothing on both |
+| Visible desktop after size changes | Windows ZIP under Wine, root-window captures 0.5–12 s after each change | Picture present at every step: mean brightness 98.4 windowed, 110.5 in fullscreen, 98.4 from 0.5 to 12 s after Escape and 98.3 after F11 off. In the first 1.1.6 build without the redraw it was 0.8 |
+| Package trial | Windows (fresh Wine prefix) and Linux ZIPs, offline, Dutch issue 1: three letter-game deals with one wrong answer, puzzle, drawing printed to PDF, Home, relaunch with saved player | PASS on both. Print comparison lines identical to 1.1.5 |
+| macOS ZIPs | `verify-macos-signatures.py`, `verify-mac-resources.py` | Passed for mac-x64 and mac-arm64: 9 resource seals, 2,051 resource hashes, 1,812 sealed runtime files. Ad hoc signature, not notarized, not run on macOS hardware |
+| Startup sweep, 541 editions | Web and desktop layouts, `tools/packs/probe.py` | 541 of 541 each |
+| Busy server | Chromium, `tools/web/check-limit.mjs`, cold start of 150 requests, limit 30 per 10 s | All seven cases passed: 429, 429 with `Retry-After`, 503 with a date, refusals while loading and during play, and a server without ranges |
+| Controller vibration | Original players' imports | The original has no joystick or vibration code (no joystick, DirectInput or XInput imports in any of the 143 native images), so the port adds none |
+
+### Upgrade from 1.1.5 to 1.1.6
+
+The local HTTPS staging server from the 1.1.5 rehearsal switched from the 1.1.5 tree to a 1.1.6 tree. The 1.1.6 tree was made the way the live server does it: a hard-linked copy with only the changed file replaced, so unchanged files keep their dates and ETags. Each page's received catalogue version identified old and new.
+
+| Case | Chromium | Firefox |
+| --- | --- | --- |
+| Returning player (1.1.5 profile, browser closed across the switch) | Passed: 1.1.6 catalogue, language, player and settings kept, puzzle restored; 1.16 MB transferred | Passed; 8.99 MB transferred, because Firefox does not revalidate cached ranges |
+| Open tab mid-play across the switch, then relaunch and reload | Passed: catalogue 1.1.5 then 1.1.6, saves unchanged | Passed |
+| Idle 1.1.5 chooser across the switch, then launch | Passed | Passed |
+| New player on 1.1.6 | Passed | Passed |
+
+No page errors, worker errors or wrong pack ranges in any case, and every response after the switch came from the 1.1.6 tree.
+
 ## What the 1.1.5 tests cover
 
 1.1.5 changes only the browser's network layer: the shared download gate in `source/content/net.js`, its notice, the launcher loader `web/boot.js` and the worker restart. The game data packs, profiles and compiled modules are byte-identical to 1.1.4. Testing followed the reduced release scope, so full functional parity testing was not repeated. The host was heavily loaded by other projects during these runs, so the timings show magnitudes only.

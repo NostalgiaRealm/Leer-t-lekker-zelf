@@ -1,27 +1,27 @@
-# Learning Land 1.1.5
+# Learning Land 1.1.6
 
 [Play in your browser](https://games.nostalgiarealm.com/leertlekkerzelf/) · [Ready to Play](https://www.nostalgiarealm.com/ready-to-play/)
 
 Choose your language and click an issue. The game loads automatically. The optional desktop apps include the entire collection for offline play.
 
-This release makes the browser game cope with a busy web server, and lets anyone build and host the game from this source. The activities, game data and saves are the same as in 1.1.4. Your existing progress carries over automatically.
+This release fixes fullscreen in the desktop apps. The browser game, the activities, game data and saves are the same as in 1.1.5. Your existing progress carries over automatically.
 
 | Where | What changed |
 | --- | --- |
-| Busy server | When the server answers "too many requests" (HTTP 429) or "unavailable" (HTTP 503), the game waits and tries again instead of stopping. It follows the server's `Retry-After` time, or else waits 1, 2, 4, 8, 16 and then 30 seconds. All downloads share one pause, so the game does not keep knocking. A small notice says it is waiting for the server. If a file still fails, the notice names it and offers Retry, and the game continues where it was. |
-| Starting up | The launcher's own files and the game's worker are also retried after a refusal, instead of showing "The game worker could not start". |
-| Build it yourself | A tagged checkout builds the same browser game and the four desktop downloads with [one documented tool](docs/building.md). The game data comes from 23 numbered parts attached to this release on GitHub, each checked by SHA-256. You do not need the discs, an account or the maintainer's files. |
-| Host it yourself | [The hosting guide](docs/hosting.md) lists the folder, MIME types, headers, range and cache settings for serving the game on another website, and how many requests a visit makes. |
+| Desktop apps: fullscreen button | The toolbar's fullscreen button now works in the Windows, Linux and macOS apps. Up to 1.1.5 the app refused the request, so the button did nothing. F11 worked and still does. Escape or the button returns to the window. |
+| Desktop app under Wine | After entering or leaving fullscreen, or resizing the window, the game area could stay black until the game drew something new. The app now redraws the window after each change. This only applies when the Windows app runs under Wine. |
+| Build it yourself | The game data has not changed, so 1.1.6 builds from the same 23 data parts, attached to the [v1.1.5 release](https://github.com/NostalgiaRealm/Leer-t-lekker-zelf/releases/tag/v1.1.5). [Build steps](docs/building.md). |
 
 ## What was tested
 
-- **Played through:** Dutch issue 1 from a fresh profile with real input in Chromium, Firefox and WebKit, and with touch in Android Chrome. The run included a wrong and a correct answer, Help, the reward, Home, and a relaunch with progress and settings kept.
+- **Desktop fullscreen:** the Windows ZIP in a fresh Wine prefix and the Linux ZIP under a KWin window manager. Tested the toolbar button, Escape, F11 on and off, typing in fullscreen and sound. Under Wine, the visible desktop was also captured at each step and up to 12 seconds afterwards.
+- **Desktop packages:** each ZIP was built from a fresh clone of this tag using the published data parts. The Windows (fresh Wine prefix) and Linux ZIPs were played offline in Dutch issue 1: name entry, three rounds of the letter game with one wrong answer, the puzzle piece, a drawing printed to PDF, Home, and a relaunch that restored the saved player. The two macOS ZIPs passed the static signature and resource checks.
 - **Smoke-loaded:** all 541 editions, in both the web and desktop layouts.
-- **Checked:** saves and awards, printing to PDF, skipping, fullscreen, resizing and rotation, memory headroom, the [busy-server cases](evidence/request-limits.json), the [upgrade from 1.1.4](docs/validation.md#upgrade-from-114-to-115) with open tabs and returning players, and each desktop ZIP to its first screen (Windows in a fresh Wine prefix).
-- **Built from public inputs:** a fresh clone of this tag rebuilt the browser game and all four desktop ZIPs from the published data parts. That browser build was then played from a separate website origin.
-- **Not tested:** real Windows or macOS hardware, real phones and a physical printer. In headless WebKit under heavy load, a mouse click occasionally failed to enter a letter, as it did on 1.1.4. The cause is open. See [the 1.1.5 test record](docs/validation.md#what-the-115-tests-cover).
+- **Website:** the [upgrade from 1.1.5](docs/validation.md#upgrade-from-115-to-116) with a returning player, an open tab and an idle tab in Chromium and Firefox, and the seven [busy-server cases](docs/validation.md#what-the-116-tests-cover).
+- **Not repeated:** the played-through Dutch issue 1 run in Chromium, Firefox, WebKit and Android Chrome. The browser game's files are byte-identical to 1.1.5 apart from the version number in the catalogue, so [the 1.1.5 results](https://github.com/NostalgiaRealm/Leer-t-lekker-zelf/releases/tag/v1.1.5) apply.
+- **Not tested:** real Windows or macOS hardware, fullscreen in the macOS apps, real phones and a physical printer. In headless browsers with a starved CPU, a mouse click on the name screen occasionally fails to enter a letter, as it did in 1.1.4 and 1.1.5. The cause is still open.
 
-Full functional parity testing was not repeated for 1.1.5, because the game data and compiled players are byte-identical to 1.1.4. The 1.1.4 comparison with the original program still applies to the activities.
+**Full functional parity testing was not run for 1.1.6.** The game data and compiled players are byte-identical to 1.1.4, whose comparison with the original program still applies to the activities.
 
 - The launcher includes 541 editions, covering 335 language and issue combinations and all 58 Dutch issues.
-- [What changed in 1.1.4](https://github.com/NostalgiaRealm/Leer-t-lekker-zelf/releases/tag/v1.1.4).
+- [What changed in 1.1.5](https://github.com/NostalgiaRealm/Leer-t-lekker-zelf/releases/tag/v1.1.5).
