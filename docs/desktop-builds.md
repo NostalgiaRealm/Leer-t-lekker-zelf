@@ -23,6 +23,7 @@ Use Linux x64, Node 24, npm, Python 3.11 or later, ImageMagick, GNU coreutils an
 npm ci --prefix tools/desktop --ignore-scripts --no-audit --no-fund
 node tools/desktop/stage.mjs
 node tools/desktop/check-protocol.mjs
+node tools/desktop/check-permissions.mjs
 node tools/desktop/build.mjs
 python3 -B tools/desktop/verify.py --manifest
 ```

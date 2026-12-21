@@ -10,7 +10,7 @@ A tagged checkout of this repository builds the same browser game and desktop do
 ## Build steps
 
 ```sh
-git clone --branch v1.1.5 https://github.com/NostalgiaRealm/Leer-t-lekker-zelf.git
+git clone --branch v1.1.6 https://github.com/NostalgiaRealm/Leer-t-lekker-zelf.git
 cd Leer-t-lekker-zelf
 node tools/public-build/build.mjs restore
 node tools/public-build/build.mjs stage --web
@@ -20,6 +20,8 @@ node tools/public-build/build.mjs desktop linux-x64
 ```
 
 The GitLab mirror (`https://gitlab.com/Nostalgia_Realm/Leer-t-lekker-zelf.git`) has the same tag and builds the same way. Its data parts are downloaded from the GitHub release.
+
+The game data has not changed since 1.1.5, so 1.1.6 uses the same 23 parts. [inputs.json](../tools/public-build/inputs.json) points to them on the v1.1.5 release, and `stage` writes the new version only into the catalogue's version field.
 
 1. `restore` downloads the 23 parts listed in [inputs.json](../tools/public-build/inputs.json) from the matching GitHub release, one at a time, and checks each part's SHA-256. It then unpacks 2,336 game files into `work/public-build/blobs/` and checks each file's SHA-256. It resumes an interrupted download, waits when the server answers 429 or 503 and deletes each part once unpacked. To use parts you downloaded yourself, put them in one folder and add `--parts FOLDER`. `LEARNING_LAND_DATA_URL` selects a mirror, and `LEARNING_LAND_INPUTS` moves the data folder.
 2. `stage --web` writes the complete browser game to `dist/web/runtime/` and its manifest to `dist/web/runtime.json`. Serve that folder as described in [hosting](hosting.md).

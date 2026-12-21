@@ -117,6 +117,11 @@ async function savePdf(window,dialog,pdf,filename) {
   return 'saved';
 }
 
+// Deny every permission except fullscreen. Electron routes the toolbar's
+// requestFullscreen() through the permission handler, and a blanket denial left
+// that button without effect in every desktop package up to 1.1.5 (F11 worked).
+export const allowPermission = permission => permission==='fullscreen';
+
 export function printHandler(window,dialog) {
   const contents=window.webContents;
   let busy=false;
@@ -210,8 +215,8 @@ function handleClose(window) {
 
 async function start() {
   const ses=session.defaultSession;
-  ses.setPermissionRequestHandler((_contents,_permission,done)=>done(false));
-  ses.setPermissionCheckHandler(()=>false);
+  ses.setPermissionRequestHandler((_contents,permission,done)=>done(allowPermission(permission)));
+  ses.setPermissionCheckHandler((_contents,permission)=>allowPermission(permission));
   protocol.handle(scheme,request=>desktopResponse(root,request));
   const window = new BrowserWindow({
     title, width:1120,height:800,minWidth:480,minHeight:400,show:false,
