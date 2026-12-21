@@ -2,6 +2,7 @@
 // Preload only the selected issue's measured startup ranges. Further reads
 // fetch the exact frame span from the same immutable pack on web and desktop.
 import {addresses,decoder,unpackRanges} from './blocks.js';
+import {gatedFetch,gatedXhr} from './net.js';
 
 const urlFor=hash=>new URL('packs/'+hash+'.llp',import.meta.url).href;
 const range=(at,n)=>'bytes='+at+'-'+(at+n-1);
@@ -30,7 +31,7 @@ export function readAhead(profile,signal) {
       let result=-1;
       try {
         const url=urlFor(hash);
-        const res=await fetch(url,{headers:{Range:range(at,n)},signal});
+        const res=await gatedFetch(url,{headers:{Range:range(at,n)},signal},{quiet:true});
         if(res.status!==206 || res.url!==url || res.headers.get('Content-Range')!==expected(job,at,n)) {
           await res.body?.cancel();continue;
         }
@@ -54,7 +55,7 @@ export async function packedReader(profile,planned) {
       pos+=n;
     });
   }
-  const module=fetch(new URL('../web/codecs/blocks.wasm',import.meta.url))
+  const module=gatedFetch(new URL('../web/codecs/blocks.wasm',import.meta.url))
     .then(async r=>{
       if(!r.ok) throw Error('Could not load the game data decoder');
       return WebAssembly.compile(await r.arrayBuffer());
@@ -67,7 +68,7 @@ export async function packedReader(profile,planned) {
       if(!Number.isSafeInteger(at)||!Number.isSafeInteger(n)||at<0||n<=0||at+n>size||n>2**20)throw Error('Invalid startup extent');
       const url=urlFor(hash);
       try {
-        const res=await fetch(url,{headers:{Range:range(at,n)}});
+        const res=await gatedFetch(url,{headers:{Range:range(at,n)}},{quiet:true});
         if(res.status!==206 || res.headers.get('Content-Range')!==expected({size},at,n)){
           await res.body?.cancel();continue;
         }
@@ -88,18 +89,13 @@ export async function packedReader(profile,planned) {
       if(Atomics.load(planned.flags,ready.index)===1)return ready.data.subarray(at-ready.at,at-ready.at+n);
     }
     const url=urlFor(spec.hash);
-    for(let i=0;i<2;++i){
-      const xhr=new XMLHttpRequest();
-      xhr.open('GET',url,false);
-      xhr.responseType='arraybuffer';
-      xhr.setRequestHeader('Range',range(at,n));
-      try { xhr.send(); } catch(err) { if(!i)continue;throw err; }
-      if(xhr.status===206 && xhr.response?.byteLength===n &&
-         xhr.getResponseHeader('Content-Range')===expected(spec,at,n) && xhr.responseURL===url) {
-        return new Uint8Array(xhr.response);
-      }
-      if(i)throw Error('Incomplete game data for '+profile.title+' (HTTP '+xhr.status+')');
-    }
+    // A range host answers 206 with the exact interval. A host that ignores
+    // ranges sends the whole immutable pack with 200; take the interval from it.
+    const exact=xhr=>xhr.status===206 && xhr.response?.byteLength===n &&
+      xhr.getResponseHeader('Content-Range')===expected(spec,at,n) && xhr.responseURL===url;
+    const whole=xhr=>xhr.status===200 && xhr.response?.byteLength===spec.size && xhr.responseURL===url;
+    const xhr=gatedXhr(url,{setup:x=>x.setRequestHeader('Range',range(at,n)),accept:x=>exact(x)||whole(x)});
+    return exact(xhr)?new Uint8Array(xhr.response):new Uint8Array(xhr.response,at,n).slice();
   }
   return unpackRanges(map,decoder(compiled),request);
 }

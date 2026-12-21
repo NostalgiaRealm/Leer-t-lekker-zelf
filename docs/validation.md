@@ -1,5 +1,33 @@
 # Live checks and limits
 
+## What the 1.1.5 tests cover
+
+1.1.5 changes only the browser's network layer: the shared download gate in `source/content/net.js`, its notice, the launcher loader `web/boot.js` and the worker restart. The game data packs, profiles and compiled modules are byte-identical to 1.1.4. Testing followed the reduced release scope, so full functional parity testing was not repeated. The host was heavily loaded by other projects during these runs, so the timings show magnitudes only.
+
+| Check | Configuration | Result |
+| --- | --- | --- |
+| Startup sweep, 541 editions | Web and desktop layouts, `tools/packs/probe.py` | 541 of 541 each: picture, sound, input, no blocking dialog |
+| Awards, toolbar repairs, players, list extrema | `toolbar-repair.py --check`, `test_prizes.py`, `check-players.mjs` (both layouts), `test_extrema.py` | Passed: 616 award paths, 272 memory checks |
+| Dutch issue 1 played through | Chromium, Firefox, WebKit, fresh profiles, real mouse input | Passed: wrong and correct answer, Help with sound, reward placed, Home, relaunch with name, language and piece kept |
+| Skip, fullscreen and resize | Chromium, Firefox, WebKit | Passed in Chromium and Firefox. In WebKit under heavy load, one click on the name screen was occasionally not entered (6 of 10 runs in the first series). An interleaved series on identical servers gave 1 of 6 runs on 1.1.4 and 0 of 6 on 1.1.5. Zero-delay clicks were entered in both browsers. The cause is open and not specific to 1.1.5 |
+| Android Chrome | Emulator, Chrome 124, touch, 8× CPU throttle, 4 Mbit/s | Passed: touch play to the reward, seven orientation and size changes during play with aligned touch, no reload |
+| Memory | Chromium, issue 1 | Minimum headroom 77.2 MB, peak 11.5 MB (1.1.4 on the same route: 77.5 MB, 11.2 MB). Android: 76.8 MB and 11.9 MB |
+| Printing | Chromium, PDF only | Toolbar A4 landscape and Sue's in-game certificate A4 portrait, matching the documented digest; play continued after closing |
+| Busy server | Chromium, `tools/web/check-limit.mjs` | See [the request-limit record](../evidence/request-limits.json): 429 and 503 limits, refusals while loading and during play, and a server without ranges all passed on 1.1.5, while 1.1.4 stopped with an error |
+
+### Upgrade from 1.1.4 to 1.1.5
+
+A local HTTPS staging server repeated the live site's headers: `no-cache`, COOP/COEP/CORP, mtime-based ETags, single ranges with `If-Range`, and gzip on code. It switched the served folder from 1.1.4 to 1.1.5 by an atomic rename. Each case used its own browser profile with the normal disk cache. Chromium 145 and Firefox 159 passed all four cases with no page, worker or console errors:
+
+| Case | Result |
+| --- | --- |
+| New player on 1.1.5 | Name, badge, playground, puzzle and Home; the player was saved |
+| Returning player from 1.1.4 | The plain address opened 1.1.5. The language, saved player and settings were unchanged, and the saved slot restored with an identical puzzle |
+| 1.1.4 tab open during the switch | The running game kept playing with ranges from the new packs and saved at Home. A relaunch in the old page and a reload both restored the slot |
+| 1.1.4 launcher idle during the switch | Starting an issue loaded the 1.1.5 player and played the route |
+
+After the switch no cached 1.1.4 copy of a changed file was used, every 206 response matched its requested range, and no pack was sent whole. A returning profile downloaded about 5.5 MB of unchanged files again, because their modification times, and therefore their ETags, differed between the two folders. The deployment keeps the previous modification time for byte-identical files to avoid this. WebKit and progress newly earned after the switch were not part of this rehearsal. The live switch is checked during each release.
+
 ## What the 1.1.2 tests cover
 
 The results below combine local runs on successive development builds on 15 and 16 December 2026. Targeted reruns checked the fixes. The totals combine those runs with earlier successful checks. Coverage of the final packages is separate.

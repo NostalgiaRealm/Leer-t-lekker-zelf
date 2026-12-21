@@ -1,0 +1,566 @@
+{
+ "schema": 1,
+ "tool": "tools/web/check-limit.mjs",
+ "server": "tools/serve.mjs with LIMIT, LIMIT_STATUS, LIMIT_RETRY_AFTER, LIMIT_CONTROL, NO_RANGES",
+ "browser": "Playwright 1.65 Chromium, fresh profile, loopback",
+ "note": "1.1.4 runs are the comparison: 1.1.4 stopped with an error dialog under the same limit. Every 206 pack body was compared byte for byte with the runtime file. Desktop builds read files in-process and are not affected.",
+ "requests": {
+  "coldStartToNameScreen": 150,
+  "launcher": 28
+ },
+ "runs": {
+  "count-114": {
+   "version": "1.1.4",
+   "scenario": "Cold start of Dutch issue 1 (release 483) and a second issue (484), no limit",
+   "passed": true,
+   "seconds": 60,
+   "refusedByType": {},
+   "packRangesCompared": 82,
+   "mismatches": 0,
+   "wholePacks": 0,
+   "milestones": {
+    "chooser": {
+     "requests": 11,
+     "refused": 0,
+     "seconds": 0.2
+    },
+    "name": {
+     "requests": 146,
+     "refused": 0,
+     "seconds": 18.1
+    },
+    "badge": {
+     "requests": 149,
+     "refused": 0,
+     "seconds": 24.0
+    },
+    "playground": {
+     "requests": 173,
+     "refused": 0,
+     "seconds": 35.9
+    },
+    "difficulty": {
+     "requests": 188,
+     "refused": 0,
+     "seconds": 43.4
+    },
+    "matching": {
+     "requests": 207,
+     "refused": 0,
+     "seconds": 54.0
+    },
+    "first-card": {
+     "requests": 208,
+     "refused": 0,
+     "seconds": 55.9
+    },
+    "returned": {
+     "requests": 209,
+     "refused": 0,
+     "seconds": 56.0
+    },
+    "issue-2-started": {
+     "requests": 118,
+     "refused": 0,
+     "seconds": 59.9
+    }
+   },
+   "notices": [],
+   "errors": []
+  },
+  "count-115": {
+   "version": "1.1.5",
+   "scenario": "Cold start of Dutch issue 1 (release 483) and a second issue (484), no limit",
+   "passed": true,
+   "seconds": 60,
+   "refusedByType": {},
+   "packRangesCompared": 83,
+   "mismatches": 0,
+   "wholePacks": 0,
+   "milestones": {
+    "chooser": {
+     "requests": 28,
+     "refused": 0,
+     "seconds": 0.3
+    },
+    "name": {
+     "requests": 150,
+     "refused": 0,
+     "seconds": 18.4
+    },
+    "badge": {
+     "requests": 153,
+     "refused": 0,
+     "seconds": 24.2
+    },
+    "playground": {
+     "requests": 177,
+     "refused": 0,
+     "seconds": 36.1
+    },
+    "difficulty": {
+     "requests": 193,
+     "refused": 0,
+     "seconds": 43.7
+    },
+    "matching": {
+     "requests": 212,
+     "refused": 0,
+     "seconds": 54.3
+    },
+    "first-card": {
+     "requests": 213,
+     "refused": 0,
+     "seconds": 56.2
+    },
+    "returned": {
+     "requests": 214,
+     "refused": 0,
+     "seconds": 56.4
+    },
+    "issue-2-started": {
+     "requests": 119,
+     "refused": 0,
+     "seconds": 60.3
+    }
+   },
+   "notices": [],
+   "errors": []
+  },
+  "limit429-114": {
+   "version": "1.1.4",
+   "scenario": "Limit of 30 requests per 10 s, HTTP 429 without Retry-After",
+   "passed": false,
+   "seconds": 0,
+   "refusedByType": {
+    "content/.js": 1,
+    "web/.svg": 1
+   },
+   "packRangesCompared": 0,
+   "mismatches": 0,
+   "wholePacks": 0,
+   "milestones": {
+    "chooser": {
+     "requests": 11,
+     "refused": 0,
+     "seconds": 0.1
+    }
+   },
+   "notices": [],
+   "errors": [
+    "Error: Error dialog: In de speeltuin\nThe game worker could not start."
+   ]
+  },
+  "limit429-115": {
+   "version": "1.1.5",
+   "scenario": "Limit of 30 requests per 10 s, HTTP 429 without Retry-After",
+   "passed": true,
+   "seconds": 133,
+   "refusedByType": {
+    "web/.svg": 1,
+    "web/.js": 4,
+    "4c4550366a811e53/.bin": 4,
+    "codecs/.wasm": 4,
+    "9cb4c733aef1c491/.wasm": 4,
+    "9cb4c733aef1c491/.bin": 4,
+    "9a1b2c065df02e46/.wasm": 4,
+    "9a1b2c065df02e46/.bin": 4,
+    "874d7495ae169089/.wasm": 4,
+    "874d7495ae169089/.bin": 4,
+    "005cd3242d87fc45/.wasm": 4,
+    "005cd3242d87fc45/.bin": 4,
+    "packs/.llp": 9,
+    "a3a0f90acf62598b/.wasm": 4,
+    "a3a0f90acf62598b/.bin": 4,
+    "eb9bef7aa68f7a65/.wasm": 4,
+    "eb9bef7aa68f7a65/.bin": 4,
+    "3400f3922561a119/.wasm": 3,
+    "3400f3922561a119/.bin": 3,
+    "5e076eb4248a08c3/.wasm": 3,
+    "5e076eb4248a08c3/.bin": 3,
+    "09143700bb9f243d/.wasm": 4,
+    "09143700bb9f243d/.bin": 4,
+    "eb0107f70dbd1b52/.wasm": 3,
+    "eb0107f70dbd1b52/.bin": 3,
+    "1a01cc3b2a622d9f/.wasm": 3,
+    "1a01cc3b2a622d9f/.bin": 3,
+    "5dfe470548d34ad1/.wasm": 3,
+    "5dfe470548d34ad1/.bin": 3
+   },
+   "packRangesCompared": 77,
+   "mismatches": 0,
+   "wholePacks": 0,
+   "milestones": {
+    "chooser": {
+     "requests": 28,
+     "refused": 0,
+     "seconds": 0.1
+    },
+    "name": {
+     "requests": 260,
+     "refused": 106,
+     "seconds": 92.8
+    },
+    "badge": {
+     "requests": 263,
+     "refused": 106,
+     "seconds": 98.5
+    },
+    "playground": {
+     "requests": 287,
+     "refused": 106,
+     "seconds": 110.5
+    },
+    "difficulty": {
+     "requests": 302,
+     "refused": 106,
+     "seconds": 118.0
+    },
+    "matching": {
+     "requests": 323,
+     "refused": 108,
+     "seconds": 131.4
+    },
+    "first-card": {
+     "requests": 324,
+     "refused": 108,
+     "seconds": 133.3
+    },
+    "returned": {
+     "requests": 325,
+     "refused": 108,
+     "seconds": 133.5
+    }
+   },
+   "notices": [
+    "Wachten op de server…"
+   ],
+   "errors": []
+  },
+  "limit429ra-115": {
+   "version": "1.1.5",
+   "scenario": "Limit of 30 requests per 10 s, HTTP 429 with Retry-After: 2",
+   "passed": true,
+   "seconds": 116,
+   "refusedByType": {
+    "web/.svg": 1,
+    "web/.js": 4,
+    "4c4550366a811e53/.bin": 5,
+    "codecs/.wasm": 5,
+    "9cb4c733aef1c491/.wasm": 5,
+    "9cb4c733aef1c491/.bin": 5,
+    "9a1b2c065df02e46/.wasm": 5,
+    "9a1b2c065df02e46/.bin": 5,
+    "874d7495ae169089/.wasm": 5,
+    "874d7495ae169089/.bin": 5,
+    "005cd3242d87fc45/.wasm": 5,
+    "005cd3242d87fc45/.bin": 5,
+    "packs/.llp": 10,
+    "a3a0f90acf62598b/.wasm": 5,
+    "a3a0f90acf62598b/.bin": 5,
+    "eb9bef7aa68f7a65/.wasm": 5,
+    "eb9bef7aa68f7a65/.bin": 5,
+    "5e076eb4248a08c3/.wasm": 5,
+    "5e076eb4248a08c3/.bin": 5,
+    "3400f3922561a119/.wasm": 4,
+    "3400f3922561a119/.bin": 4,
+    "09143700bb9f243d/.wasm": 5,
+    "09143700bb9f243d/.bin": 5,
+    "1a01cc3b2a622d9f/.wasm": 4,
+    "1a01cc3b2a622d9f/.bin": 4,
+    "5dfe470548d34ad1/.wasm": 4,
+    "5dfe470548d34ad1/.bin": 4,
+    "eb0107f70dbd1b52/.wasm": 4,
+    "eb0107f70dbd1b52/.bin": 4
+   },
+   "packRangesCompared": 78,
+   "mismatches": 0,
+   "wholePacks": 0,
+   "milestones": {
+    "chooser": {
+     "requests": 28,
+     "refused": 0,
+     "seconds": 0.2
+    },
+    "name": {
+     "requests": 289,
+     "refused": 135,
+     "seconds": 73.9
+    },
+    "badge": {
+     "requests": 292,
+     "refused": 135,
+     "seconds": 79.9
+    },
+    "playground": {
+     "requests": 316,
+     "refused": 135,
+     "seconds": 91.7
+    },
+    "difficulty": {
+     "requests": 332,
+     "refused": 135,
+     "seconds": 99.2
+    },
+    "matching": {
+     "requests": 353,
+     "refused": 137,
+     "seconds": 113.7
+    },
+    "first-card": {
+     "requests": 354,
+     "refused": 137,
+     "seconds": 115.5
+    },
+    "returned": {
+     "requests": 355,
+     "refused": 137,
+     "seconds": 115.7
+    }
+   },
+   "notices": [
+    "Wachten op de server…"
+   ],
+   "errors": []
+  },
+  "limit503date-115": {
+   "version": "1.1.5",
+   "scenario": "Limit of 30 requests per 10 s, HTTP 503 with Retry-After as an HTTP date 3 s ahead",
+   "passed": true,
+   "seconds": 116,
+   "refusedByType": {
+    "web/.svg": 1,
+    "web/.js": 4,
+    "4c4550366a811e53/.bin": 4,
+    "codecs/.wasm": 4,
+    "9cb4c733aef1c491/.wasm": 4,
+    "9cb4c733aef1c491/.bin": 4,
+    "9a1b2c065df02e46/.wasm": 4,
+    "9a1b2c065df02e46/.bin": 4,
+    "874d7495ae169089/.wasm": 4,
+    "874d7495ae169089/.bin": 4,
+    "005cd3242d87fc45/.wasm": 4,
+    "005cd3242d87fc45/.bin": 4,
+    "packs/.llp": 9,
+    "a3a0f90acf62598b/.wasm": 4,
+    "a3a0f90acf62598b/.bin": 4,
+    "5e076eb4248a08c3/.wasm": 3,
+    "5e076eb4248a08c3/.bin": 3,
+    "eb9bef7aa68f7a65/.wasm": 3,
+    "eb9bef7aa68f7a65/.bin": 3,
+    "3400f3922561a119/.wasm": 3,
+    "3400f3922561a119/.bin": 3,
+    "09143700bb9f243d/.wasm": 4,
+    "09143700bb9f243d/.bin": 4,
+    "eb0107f70dbd1b52/.wasm": 4,
+    "eb0107f70dbd1b52/.bin": 4,
+    "1a01cc3b2a622d9f/.wasm": 3,
+    "1a01cc3b2a622d9f/.bin": 3,
+    "5dfe470548d34ad1/.wasm": 3,
+    "5dfe470548d34ad1/.bin": 3
+   },
+   "packRangesCompared": 73,
+   "mismatches": 0,
+   "wholePacks": 0,
+   "milestones": {
+    "chooser": {
+     "requests": 28,
+     "refused": 0,
+     "seconds": 0.2
+    },
+    "name": {
+     "requests": 260,
+     "refused": 106,
+     "seconds": 79.8
+    },
+    "badge": {
+     "requests": 263,
+     "refused": 106,
+     "seconds": 85.5
+    },
+    "playground": {
+     "requests": 287,
+     "refused": 106,
+     "seconds": 97.3
+    },
+    "difficulty": {
+     "requests": 303,
+     "refused": 106,
+     "seconds": 104.8
+    },
+    "matching": {
+     "requests": 319,
+     "refused": 108,
+     "seconds": 113.8
+    },
+    "first-card": {
+     "requests": 320,
+     "refused": 108,
+     "seconds": 115.7
+    },
+    "returned": {
+     "requests": 321,
+     "refused": 108,
+     "seconds": 115.9
+    }
+   },
+   "notices": [
+    "Wachten op de server…"
+   ],
+   "errors": []
+  },
+  "noranges-115": {
+   "version": "1.1.5",
+   "scenario": "Server ignores Range headers and sends whole packs",
+   "passed": true,
+   "seconds": 70,
+   "refusedByType": {},
+   "packRangesCompared": 0,
+   "mismatches": 0,
+   "wholePacks": 25,
+   "milestones": {
+    "chooser": {
+     "requests": 28,
+     "refused": 0,
+     "seconds": 0.3
+    },
+    "name": {
+     "requests": 166,
+     "refused": 0,
+     "seconds": 70.3
+    }
+   },
+   "notices": [],
+   "errors": []
+  },
+  "refuse-launch-115": {
+   "version": "1.1.5",
+   "scenario": "Every request refused (429) while the issue loads; the player presses Retry after the server reopens",
+   "passed": true,
+   "seconds": 177,
+   "refusedByType": {
+    "content/.json": 7,
+    "controls/.json": 8,
+    "web/.svg": 2
+   },
+   "packRangesCompared": 73,
+   "mismatches": 0,
+   "wholePacks": 0,
+   "milestones": {
+    "chooser": {
+     "requests": 28,
+     "refused": 0,
+     "seconds": 0.2
+    },
+    "launch-failed": {
+     "requests": 46,
+     "refused": 18,
+     "seconds": 91.9
+    },
+    "name": {
+     "requests": 168,
+     "refused": 18,
+     "seconds": 138.7
+    },
+    "badge": {
+     "requests": 171,
+     "refused": 18,
+     "seconds": 144.5
+    },
+    "playground": {
+     "requests": 195,
+     "refused": 18,
+     "seconds": 156.3
+    },
+    "difficulty": {
+     "requests": 211,
+     "refused": 18,
+     "seconds": 163.9
+    },
+    "matching": {
+     "requests": 230,
+     "refused": 18,
+     "seconds": 174.6
+    },
+    "first-card": {
+     "requests": 231,
+     "refused": 18,
+     "seconds": 176.4
+    },
+    "returned": {
+     "requests": 232,
+     "refused": 18,
+     "seconds": 176.6
+    }
+   },
+   "notices": [
+    "In de speeltuin\ncontent/controls/1ed43c175784e24a40d4910535431ce4c83a9361bee2a51b97568ed08c7b9fcd.json kon niet worden gedownload (HTTP 429)."
+   ],
+   "errors": []
+  },
+  "refuse-play-115": {
+   "version": "1.1.5",
+   "scenario": "Every request refused (429) during play; the player presses the notice's Retry after the server reopens",
+   "passed": true,
+   "seconds": 143,
+   "refusedByType": {
+    "packs/.llp": 8
+   },
+   "packRangesCompared": 72,
+   "mismatches": 0,
+   "wholePacks": 0,
+   "milestones": {
+    "chooser": {
+     "requests": 28,
+     "refused": 0,
+     "seconds": 0.2
+    },
+    "name": {
+     "requests": 150,
+     "refused": 0,
+     "seconds": 17.9
+    },
+    "badge": {
+     "requests": 153,
+     "refused": 0,
+     "seconds": 23.7
+    },
+    "playground": {
+     "requests": 177,
+     "refused": 0,
+     "seconds": 35.7
+    },
+    "play-failed": {
+     "requests": 185,
+     "refused": 8,
+     "seconds": 127.0
+    },
+    "difficulty": {
+     "requests": 200,
+     "refused": 8,
+     "seconds": 129.8
+    },
+    "matching": {
+     "requests": 219,
+     "refused": 8,
+     "seconds": 140.5
+    },
+    "first-card": {
+     "requests": 220,
+     "refused": 8,
+     "seconds": 142.3
+    },
+    "returned": {
+     "requests": 221,
+     "refused": 8,
+     "seconds": 142.6
+    }
+   },
+   "notices": [
+    "Wachten op de server…",
+    "content/packs/704c0802d2375774014a1b867c152927a3d1e99cb23a9d6737d95737f0497da3.llp kon niet worden gedownload (HTTP 429). Opnieuw"
+   ],
+   "errors": []
+  }
+ }
+}

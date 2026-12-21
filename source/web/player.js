@@ -5,6 +5,8 @@ import { stageSize } from '../host/stage.js';
 import { CTRL,allocate,fit,requestSkip,wake,writer } from './protocol.js';
 import { bindInput } from './input.js';
 import { mediaOutput } from './media.js';
+import { gateBuffer, WAITS, ATTEMPTS } from '../content/net.js';
+import { showNet } from './netstatus.js';
 
 const $=id=>document.getElementById(id);
 function label(button,name) {
@@ -20,7 +22,7 @@ export function play({profile,objectBase,context,t,debug,guest,done}) {
   src.width=W;src.height=H;
   const srcCtx=src.getContext('2d',{alpha:false});
   const image=srcCtx.createImageData(W,H),words=new Uint32Array(image.data.buffer);
-  const worker=new Worker(new URL('./worker.js',import.meta.url),{type:'module'});
+  let worker=new Worker(new URL('./worker.js',import.meta.url),{type:'module'}),workerLoads=1,workerHeard=false;
   const av=mediaOutput(context,W,H), abort=new AbortController(),cursorImages=new Map();
   const plan=readAhead(profile,abort.signal);
   const on=(el,type,callback)=>el.addEventListener(type,callback,{signal:abort.signal});
@@ -143,6 +145,7 @@ export function play({profile,objectBase,context,t,debug,guest,done}) {
       const last={log:[...log],timings:[...timings],lastError:error?.message||null,stats};
       window.__game={...last,state:()=>({running:false})};
     }
+    showNet(t,{state:'ok'});
     done(error);
   }
   function leave() {
@@ -185,6 +188,7 @@ export function play({profile,objectBase,context,t,debug,guest,done}) {
       case 'running':plan?.start();started=true;setPause();canvas.focus();break;
       case 'loading':if (!firstDraw) $('loading').textContent=t.loading+' '+msg.n+' / '+msg.total;break;
       case 'stats':stats=msg.stats;break;
+      case 'net':showNet(t,msg);break;
       case 'exit':finish();break;
       case 'crash':if (debug) console.error(msg.stack);finish(new Error(msg.message));break;
       case 'caret':caret=msg.rect;caretStart=performance.now();dirty=true;break;
@@ -208,8 +212,31 @@ export function play({profile,objectBase,context,t,debug,guest,done}) {
         break;
     }
   }
-  on(worker,'message',e=>{try {handle(e.data);} catch (err) {finish(err);}});
-  on(worker,'error',e=>finish(new Error(e.message||'The game worker could not start.')));
+  // A busy server can refuse one of the worker's own module files. The browser
+  // reports that only as a worker error before the worker says anything. Start
+  // a fresh worker (which loads its files again) after a pause, like the gate.
+  function listen(w) {
+    on(w,'message',e=>{
+      if (!workerHeard && workerLoads>1) showNet(t,{state:'ok'});
+      workerHeard=true;
+      try {handle(e.data);} catch (err) {finish(err);}
+    });
+    on(w,'error',e=>{
+      if (!workerHeard && !closing && workerLoads<ATTEMPTS) {
+        e.preventDefault?.();
+        w.terminate();
+        showNet(t,{state:'waiting'});
+        setTimeout(()=>{
+          if (closing) return;
+          worker=new Worker(new URL('./worker.js',import.meta.url),{type:'module'});
+          workerLoads++;listen(worker);start();
+        },WAITS[Math.min(workerLoads-1,WAITS.length-1)]*1000);
+        return;
+      }
+      finish(new Error(e.message||'The game worker could not start.'));
+    });
+  }
+  listen(worker);
   on(document,'visibilitychange',()=>{hidden=document.hidden;setPause();});
   on(document,'fullscreenchange',layout);
   on(window,'resize',layout);
@@ -244,5 +271,6 @@ export function play({profile,objectBase,context,t,debug,guest,done}) {
   let settings=[];
   if (!guest) try {settings=JSON.parse(localStorage.getItem(settingsKey)||'[]');}catch{}
   renderId=requestAnimationFrame(draw);
-  worker.postMessage({t:'start',...shared,ahead:plan?.buffers,profile,objectBase,settings,guest,debug});
+  const start=()=>worker.postMessage({t:'start',...shared,ahead:plan?.buffers,gate:gateBuffer(),profile,objectBase,settings,guest,debug});
+  start();
 }

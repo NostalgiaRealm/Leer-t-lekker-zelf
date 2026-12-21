@@ -1,35 +1,15 @@
 # Learning Land · Leer ’t lekker zelf
 
-Tested for version 1.1.4: every activity in all 541 editions was reached. The game was compared with the original program in 4,879 replays, 69 save-dependent replays and 480 puzzle placement routes. Native runs of the original under Wine served as an independent check. Every difference found was fixed, traced to a deliberate repair of the original, or is listed as open below.
+**Full functional parity testing was not run for 1.1.5.** This release changes only how the browser game downloads its files, so the 1.1.5 tests cover the changed parts plus a representative sample of play:
 
-- **Fixed in 1.1.4:**
-  - Faults inherited from the original:
-    - A Jiggle puzzle that stopped accepting pieces after Help in issues 11–17 (83 editions).
-    - Milly 58 losing a correct drop made during the reminder prompt.
-    - A silent Dutch catalogue line, restored in 86 Dutch editions.
-    - Tim's vote count in issue 41.
-    - Help and award issues in 7, 28, 44, 50, 57 and 58.
-  - Port fault: Flash drawing in issues 16–18.
-  - Each fix has a regression check and was retested.
-- **Checked:**
-  - Saves, progress and relaunch.
-  - Puzzle placement.
-  - Hub Help waits.
-  - Printing: all 541 toolbar PDFs and every in-game print command.
-  - Worksheet text in Chrome.
-  - Memory through repeated play and the ending.
-  - Browser, touch and mobile: all 541 choices, touch play, skipping, screen geometry and switching editions passed in Chrome on the final build.
-- **Not run:**
-  - 364 planned repeat runs under Wine (owner's decision).
-  - Two rarely reached waits, Tim 57 print help and Dutch edition 415, which share their structure with tested ones.
-  - Real Windows or macOS hardware, a physical printer, touch hardware or a microphone.
-  - Damaged original discs (edition 315, English 472–482) were compared using repaired copies.
-  - One Dutch catalogue line has only English recordings and stays silent.
-  - Still open: three residual image samples whose media cause was not traced, one Jiggle 36 pixel case, and Italian issue 57 ignoring Home while an unplaced piece wanders (the same on the original).
+- **Played through:** Dutch issue 1 from a fresh profile with real mouse input in Chromium, Firefox and WebKit. One activity was completed with a wrong and a correct answer, Help and the reward; after Home and a relaunch, progress and settings were kept. Touch play of the same issue passed in Android Chrome, in both orientations and while resizing.
+- **Smoke-loaded:** all 541 editions started with picture, sound and input in both the web and desktop layouts.
+- **Checked:** saves and awards, toolbar and in-game printing to PDF, skipping, fullscreen and resizing, memory headroom, [busy-server handling](evidence/request-limits.json) and the [upgrade from 1.1.4](docs/validation.md#upgrade-from-114-to-115). Each desktop ZIP was built from a fresh clone of the release tag with the public data parts and started to its first screen, Windows in a fresh Wine prefix. The browser build from that clone was played from a separate origin.
+- **Not tested:** real Windows or macOS hardware, real phones, a physical printer and audible output on a real device. In headless WebKit under heavy load, a mouse click occasionally failed to enter a letter. 1.1.4 behaves the same, and the cause is open.
 
-See [what was checked for the releases](docs/validation.md).
+The game data and compiled players are byte-identical to 1.1.4. For 1.1.4, every activity in all 541 editions was compared with the original program in 4,879 replays, 69 save-dependent replays and 480 puzzle placement routes. Every difference found was fixed, traced to a deliberate repair of the original, or is listed as open in [the 1.1.4 notes](https://github.com/NostalgiaRealm/Leer-t-lekker-zelf/releases/tag/v1.1.4).
 
-[Play in your browser](https://games.nostalgiarealm.com/leertlekkerzelf/) · [Ready to Play](https://www.nostalgiarealm.com/ready-to-play/) · [GitHub downloads](https://github.com/NostalgiaRealm/Leer-t-lekker-zelf/releases) · [GitLab downloads](https://gitlab.com/Nostalgia_Realm/Leer-t-lekker-zelf/-/releases) · [What changed in 1.1.4](RELEASES.md)
+[Play in your browser](https://games.nostalgiarealm.com/leertlekkerzelf/) · [Ready to Play](https://www.nostalgiarealm.com/ready-to-play/) · [GitHub downloads](https://github.com/NostalgiaRealm/Leer-t-lekker-zelf/releases) · [GitLab downloads](https://gitlab.com/Nostalgia_Realm/Leer-t-lekker-zelf/-/releases) · [What changed in 1.1.5](RELEASES.md) · [Build it yourself](docs/building.md) · [Host it yourself](docs/hosting.md)
 
 Choose a language and search De Agostini’s educational CD-ROM series by issue number, local title or English topic. Click a tile to play the recommended edition or use the stack beside it to choose another copy. The website loads the game automatically. You can play without a disc, account or desktop download.
 
@@ -73,7 +53,8 @@ These checks span several development builds. Individual questions, random combi
 
 The browser and desktop hosts run the original Authorware interpreter, translated from x86 to WebAssembly at build time. The runtime includes the issue programs, data, speech, fonts, video and resources. The browser requests ranges for the selected game. The desktop app reads the same game files from a more compact layout on disk.
 
-- [Storage and verification](docs/storage.md) · [Build the complete runtime](docs/runtime-data.md) and [restore private research](docs/source-restore.md)
+- [Build the game from this source](docs/building.md) with public, hash-checked data parts, and [host the browser game on your own site](docs/hosting.md)
+- [Storage and verification](docs/storage.md) · [Rebuild the data from the discs](docs/runtime-data.md) and [restore private research](docs/source-restore.md)
 - [Native compiler, addresses, coverage and unresolved code](docs/recompiler.md)
 - [Web runtime and testing](docs/frontend.md) and [desktop build and Wine instructions](docs/desktop-builds.md)
 - [Research guide](original-game-decompiled/LLM_GUIDE.md) and [release procedure](docs/publishing.md)

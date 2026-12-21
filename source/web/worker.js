@@ -4,6 +4,7 @@ import { createGame } from '../host/runtime.js';
 import { prepareBrowserRelease } from '../content/browser.js';
 import { stageSize } from '../host/stage.js';
 import { CTRL, reader, wake, consumeSkip, printRgba } from './protocol.js';
+import { gatedFetch, gatedXhr, joinGate, onGate, checkGate, waitedMs } from '../content/net.js';
 
 const post=(msg,transfer=[])=>self.postMessage(msg,transfer);
 const log=s=>post({t:'log',s:String(s)});
@@ -61,7 +62,7 @@ const text = {
 };
 
 async function resource(base,suffix,kind) {
-  const response=await fetch(new URL(suffix,base));
+  const response=await gatedFetch(new URL(suffix,base));
   if (!response.ok) throw Error(suffix+' HTTP '+response.status);
   if (kind==='wasm') {
     if (response.headers.get('Content-Type')?.split(';')[0]==='application/wasm')
@@ -76,6 +77,11 @@ async function start(init) {
   const ctrl=new Int32Array(init.ctrl), ring=new Int32Array(init.ring);
   const pixels=new Uint8Array(init.pixels), palette=new Uint32Array(init.palette);
   const settings=new Map(init.settings), poll=reader(ctrl,ring);
+  // Share the page's download gate. A refusing server pauses the game clock
+  // like the pause button, and Home still ends a read that is waiting.
+  joinGate(init.gate);
+  onGate(report=>post({t:'net',...report}));
+  checkGate(()=>{if (Atomics.load(ctrl,CTRL.STOP)) throw stop;});
   const token=()=>Atomics.load(ctrl,CTRL.TALK);
   const base=new URL('../recomp/',import.meta.url), dir=init.profile.id+'/';
   const moduleUrl=path=>{
@@ -91,11 +97,7 @@ async function start(init) {
       return loaded;
     }
     if (path.endsWith('.wasm')) {requested.add(path);post({t:'loading',n:requested.size,total:meta.modules.length});}
-    const xhr=new XMLHttpRequest();
-    xhr.open('GET',moduleUrl(path),false);
-    xhr.responseType='arraybuffer';
-    xhr.send();
-    if (xhr.status!==200) throw Error(path+' HTTP '+xhr.status);
+    const xhr=gatedXhr(moduleUrl(path),{accept:x=>x.status===200});
     return new Uint8Array(xhr.response);
   };
   const meta=await resource(base,dir+'game.meta.json','json');
@@ -136,7 +138,7 @@ async function start(init) {
     preparePlugins()
   ]);
   let origin=performance.now(), idleMs=0, statsAt=-Infinity, game, media;
-  const nowMs=()=>performance.now()-origin;
+  const nowMs=()=>performance.now()-origin-waitedMs();
   const guard=()=>{
     if (Atomics.load(ctrl,CTRL.PAUSED)) {
       const t=performance.now();
@@ -245,7 +247,7 @@ async function start(init) {
       options:{skip:true,readModule},mount:vfs=>(media=mount(vfs)) });
     if (game.host.unbound.length) log('unbound imports: '+game.host.unbound.join(' '));
     if (init.debug) self.game=game;
-    origin=performance.now();
+    origin=performance.now()-waitedMs();
     guard();
     post({t:'running'});
     code=game.run();

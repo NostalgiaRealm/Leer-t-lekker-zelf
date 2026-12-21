@@ -1,6 +1,7 @@
 // Puts the recompiled player together with its host services. The platform object supplies
 // what differs between the browser worker and the Node test runner: clock, blocking waits,
 // file readers, screen buffers, input queue, audio sink, text rasteriser, persistence.
+import { attachModules } from '../recomp/modules.js';
 import { Machine, GameExit } from './machine.js';
 import { installKernel32, GAME_DIR } from './kernel32.js';
 import { installGdi32 } from './gdi32.js';
@@ -95,7 +96,6 @@ export async function createGame({ wasm, meta, codeMap, platform, mount, options
   };
   m.onUnimplemented = (name) => { throw new Error('Host function not implemented: ' + name); };
   if (meta.modules[0].wasm) {
-    const { attachModules } = await import('../recomp/modules.js');
     host.activate = attachModules(m, options.readModule || platform.readModule);
   }
   installKernel32(m, host);

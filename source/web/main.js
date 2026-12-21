@@ -1,4 +1,10 @@
 import { languages,translateNote,audioCaveat } from './languages.js';
+import { gatedFetch,onGate } from '../content/net.js';
+import { showNet } from './netstatus.js';
+// Static, so the launcher loads every page module up front. Chromium never
+// refetches a dynamic import that a busy server refused once.
+import { play } from './player.js';
+import { prepareCodecs } from './codecs.js';
 
 const $=id=>document.getElementById(id);
 const query=new URLSearchParams(location.search);
@@ -26,7 +32,7 @@ const button=(cls,text,click)=>{
   return node;
 };
 async function json(url,signal) {
-  const res=await fetch(url,{signal});
+  const res=await gatedFetch(url,{signal});
   if (!res.ok) throw Error(url+' HTTP '+res.status);
   return res.json();
 }
@@ -192,7 +198,8 @@ async function launch(r) {
     card?.focus({preventScroll:true});
     if (error) {
       console.error(error);
-      report([title(r),error.message||String(error)].join('\n'),()=>launch(r));
+      const text=error.file?t.download.replace('{file}',error.file).replace('{status}',String(error.status||'—')):error.message||String(error);
+      report([title(r),text].join('\n'),()=>launch(r));
     }
   };
   const cancel=()=>done();
@@ -216,7 +223,7 @@ async function launch(r) {
     unlock();
     $('unlock').addEventListener('click',unlock,{signal});
     context.addEventListener('statechange',()=>{if (context.state==='running') $('unlock').hidden=true;},{signal});
-    const [profile,{play},{prepareCodecs}]=await Promise.all([profileFor(r,signal),import('./player.js'),import('./codecs.js')]);
+    const profile=await profileFor(r,signal);
     if (signal.aborted) return;
     await prepareCodecs(profile);
     if (signal.aborted) return;
@@ -264,6 +271,8 @@ async function init() {
   }
 }
 $('dismissError').onclick=()=>$('failure').close();
+// Page downloads that run out of attempts end in the normal error dialog.
+onGate(r=>showNet(t||languages[navigator.language.split('-')[0]]||languages.en,r.state==='failed'?{state:'ok'}:r));
 init().catch(e=>{
   console.error(e);
   t=languages[navigator.language.split('-')[0]]||languages.en;

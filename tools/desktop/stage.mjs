@@ -46,7 +46,7 @@ function copy(file) {
 }
 function runtimeSources() {
   copy('index.html');
-  for (const name of ['ansi','blocks','browser','saves','fonts','mount','packed','print-files']) copy('content/'+name+'.js');
+  for (const name of ['ansi','blocks','browser','saves','fonts','mount','net','packed','print-files']) copy('content/'+name+'.js');
   // Individual releases need only their own corrections. Keep one copy
   // per patch set and load it in parallel with the selected CD map.
   write('content/toolbar-pages.js',

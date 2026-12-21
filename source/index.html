@@ -8,7 +8,7 @@
   <link rel="icon" href="web/icon.svg">
   <link rel="preload" href="web/Comfortaa-Bold.otf" as="font" type="font/otf" crossorigin>
   <link rel="stylesheet" href="web/style.css">
-  <script type="module" src="web/main.js"></script>
+  <script type="module" src="web/boot.js"></script>
 </head>
 <body>
   <main id="chooser">
@@ -68,6 +68,7 @@
       <span></span>
     </button>
   </div>
+  <button id="netwait" aria-live="polite" hidden></button>
   <dialog id="message" aria-labelledby="caption">
     <h2 id="caption"></h2><p id="body"></p><div id="answers"></div>
   </dialog>

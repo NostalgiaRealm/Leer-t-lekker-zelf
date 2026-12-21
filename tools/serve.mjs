@@ -8,9 +8,45 @@ import {network} from './web/network.mjs';
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const port=Number(process.env.PORT||process.argv[2]||8641);
 const builds=path.join(root,'work/recomp');
-const stage=process.env.STAGED==='1'?path.join(root,'work/release',JSON.parse(fs.readFileSync(path.join(root,'package.json'))).version+(process.env.STAGED_WEB==='1'?'-web':''),'runtime'):null;
+// RUNTIME=dist/web/runtime serves a public build (docs/building.md).
+const stage=process.env.RUNTIME?path.resolve(process.env.RUNTIME):process.env.STAGED==='1'?path.join(root,'work/release',JSON.parse(fs.readFileSync(path.join(root,'package.json'))).version+(process.env.STAGED_WEB==='1'?'-web':''),'runtime'):null;
 const net=network({cache:process.env.CACHE==='1',mbps:Number(process.env.MBPS||0),latencyMs:Number(process.env.LATENCY_MS||0)});
 const allowed=stage?null:new Set(fs.readFileSync(path.join(root,'work/content/objects.txt'),'utf8').trim().split(/\s+/));
+// Simulated request limit for the local test only (docs/hosting.md#request-limits).
+// LIMIT=requests per LIMIT_WINDOW seconds (default 10), LIMIT_STATUS=429|503,
+// LIMIT_RETRY_AFTER=seconds, date:seconds (HTTP date) or empty for none.
+// LIMIT_CONTROL=1 adds /__limit/{stats,refuse,open,reset} on loopback.
+const limit={max:Number(process.env.LIMIT||0),window:Number(process.env.LIMIT_WINDOW||10)*1000,
+  status:Number(process.env.LIMIT_STATUS||429),retry:process.env.LIMIT_RETRY_AFTER??'',
+  control:process.env.LIMIT_CONTROL==='1',refuseAll:false,hits:[],requests:0,refused:0,log:[]};
+function limited(req,res,url){
+  if(limit.control&&url.startsWith('/__limit/')){
+    const action=url.slice(9);
+    if(action==='refuse')limit.refuseAll=true;
+    else if(action==='open')limit.refuseAll=false;
+    else if(action==='reset'){limit.requests=0;limit.refused=0;limit.log=[];limit.hits=[];}
+    else if(action!=='stats'){res.writeHead(404);res.end();return true;}
+    res.setHeader('Content-Type','application/json');
+    res.writeHead(200);
+    res.end(JSON.stringify({requests:limit.requests,refused:limit.refused,refuseAll:limit.refuseAll,log:limit.log}));
+    return true;
+  }
+  if(!limit.max&&!limit.refuseAll&&!limit.control)return false;
+  const now=Date.now();
+  limit.requests++;
+  limit.hits=limit.hits.filter(t=>now-t<limit.window);
+  const refuse=limit.refuseAll||(limit.max&&limit.hits.length>=limit.max);
+  limit.log.push([now,url,req.headers.range||'',refuse?limit.status:0]);
+  if(!refuse){limit.hits.push(now);return false;}
+  limit.refused++;
+  const r=limit.retry;
+  if(r.startsWith('date:'))res.setHeader('Retry-After',new Date(now+Number(r.slice(5))*1000).toUTCString());
+  else if(r)res.setHeader('Retry-After',r);
+  res.setHeader('Content-Type','text/html; charset=utf-8');
+  res.writeHead(limit.status);
+  res.end('<!doctype html><title>Too many requests</title>');
+  return true;
+}
 const types={json:'application/json',html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',wasm:'application/wasm',png:'image/png',svg:'image/svg+xml',woff2:'font/woff2',otf:'font/otf',txt:'text/plain; charset=utf-8',ico:'image/x-icon'};
 function compiled(){
   let list=[];
@@ -68,6 +104,7 @@ function serve(req,res){
   if(!['localhost','127.0.0.1'].includes((req.headers.host||'').split(':')[0]))return finish(403);
   let url;
   try {url=decodeURIComponent(req.url.split('?')[0]);} catch{return finish(400);}
+  if(limited(req,res,url))return;
   if(url==='/dev.json'){
     res.setHeader('Content-Type','application/json');
     return finish(200,JSON.stringify(stage?{}:{objectBase:'/objects/',compiled:compiled()}));
@@ -78,7 +115,8 @@ function serve(req,res){
   const size=info.size;
   if(net.revalidated?.(req,res,url,info))return finish(304);
   let start=0,end=size-1;
-  const range=req.headers.range;
+  // NO_RANGES=1 imitates a host without range support (local test only).
+  const range=process.env.NO_RANGES==='1'?null:req.headers.range;
   res.setHeader('Accept-Ranges','bytes');
   if(range){
     const match=/^bytes=(\d*)-(\d*)$/i.exec(range);
