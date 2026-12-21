@@ -1,6 +1,6 @@
 # Host the browser game on your own website
 
-The browser game is a folder of static files. [Build it](building.md) with `node tools/public-build/build.mjs stage --web` and upload the whole of `dist/web/runtime/` to your web server. It contains the launcher, all 541 editions, the WebAssembly modules, the worker scripts and all game data, about 40 GB in 1,841 files. It needs no database, server code or connection to the maintainer's site.
+The browser game is a folder of static files. [Build it](building.md) with `node tools/public-build/build.mjs stage --web` and upload the whole of `dist/web/runtime/` to your web server. It contains the launcher, all 541 editions, the WebAssembly modules, the worker scripts and all game data, about 40 GB in 1,842 files. It needs no database, server code or connection to the maintainer's site.
 
 ## Where to put it
 
