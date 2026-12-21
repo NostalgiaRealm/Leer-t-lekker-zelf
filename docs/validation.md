@@ -13,6 +13,9 @@
 | Android Chrome | Emulator, Chrome 124, touch, 8× CPU throttle, 4 Mbit/s | Passed: touch play to the reward, seven orientation and size changes during play with aligned touch, no reload |
 | Memory | Chromium, issue 1 | Minimum headroom 77.2 MB, peak 11.5 MB (1.1.4 on the same route: 77.5 MB, 11.2 MB). Android: 76.8 MB and 11.9 MB |
 | Printing | Chromium, PDF only | Toolbar A4 landscape and Sue's in-game certificate A4 portrait, matching the documented digest; play continued after closing |
+| Public build | Fresh clone of the release commit, `tools/public-build/build.mjs` with the 23 data parts | Restored 2,336 files by SHA-256; browser and desktop trees identical to the tested release trees; four ZIPs built without credentials |
+| Desktop packages | Windows ZIP in a fresh Wine prefix and the Linux ZIP, offline, isolated display and audio | Both passed: name typed, three Milly boards with one deliberate mistake, puzzle solved, screen and worksheet PDFs, reopen restored. The macOS ZIPs passed the static signature and resource checks |
+| Separate-origin hosting | The nginx example from [the hosting guide](hosting.md) in a container, HTTPS, fresh Chromium and Firefox profiles | Passed: headers, MIME types, ranges and redirect as documented; Dutch issue 1 played with sound and its progress kept after reopening |
 | Busy server | Chromium, `tools/web/check-limit.mjs` | See [the request-limit record](../evidence/request-limits.json): 429 and 503 limits, refusals while loading and during play, and a server without ranges all passed on 1.1.5, while 1.1.4 stopped with an error |
 
 ### Upgrade from 1.1.4 to 1.1.5

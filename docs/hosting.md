@@ -6,6 +6,8 @@ The browser game is a folder of static files. [Build it](building.md) with `node
 
 Upload the contents of `runtime/` to the root of a domain or to any subdirectory, for example `https://example.org/learningland/`. All game paths are relative, so no base path setting is needed. Redirect the subdirectory without a trailing slash to the one with it.
 
+The web server must be able to read every file. A build made with a restrictive umask has private files; run `chmod -R a+rX dist/web/runtime` before uploading, or make sure your upload tool sets readable permissions.
+
 Upload each new version as a complete folder. Switch to it in one step, for example by renaming the folders or changing a symbolic link. Never mix files from two versions. The data packs in `content/packs/` are named by their SHA-256 and can be shared between versions.
 
 ## Server settings
