@@ -122,6 +122,10 @@ async function savePdf(window,dialog,pdf,filename) {
 // that button without effect in every desktop package up to 1.1.5 (F11 worked).
 export const allowPermission = permission => permission==='fullscreen';
 
+// Wine sets both variables for the programs it starts; Windows itself never does.
+export const underWine = (platform=process.platform,env=process.env) =>
+  platform==='win32' && !!env.WINELOADER && !!env.WINECONFIGDIR;
+
 export function printHandler(window,dialog) {
   const contents=window.webContents;
   let busy=false;
@@ -237,6 +241,16 @@ async function start() {
     {role:'about'},{type:'separator'},...actions,
   ]}]));
   if (!mac) {window.setAutoHideMenuBar(true);window.setMenuBarVisibility(false);}
+  // Under Wine, Chromium's output can keep showing a black window after a size or
+  // fullscreen change until the page draws again (a still game screen does not), as
+  // F11 already showed in 1.1.5. Repaint a few times after each change. Wine only:
+  // both variables are set for programs started by Wine and never on Windows itself.
+  if (underWine()) {
+    const repaint=()=>{for (const ms of [50,250,750,1500,3000])
+      setTimeout(()=>{if (!contents.isDestroyed()) contents.invalidate();},ms).unref();};
+    for (const event of ['resize','enter-full-screen','leave-full-screen','enter-html-full-screen','leave-html-full-screen'])
+      window.on(event,repaint);
+  }
   handleClose(window);
   window.once('ready-to-show',()=>window.show());
   await window.loadURL(target);
