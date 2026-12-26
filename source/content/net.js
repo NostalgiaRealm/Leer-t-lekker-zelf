@@ -88,6 +88,49 @@ export async function gatedFetch(url,init={},{name=label(url),tries=ATTEMPTS,qui
     }
   }
 }
+// A reader returns this when a good answer ended early.
+export const SHORT=Symbol('short');
+// A whole file, as read(response) makes of its body. A body that ends early
+// waits like a refusal and is asked again past the browser's cache, which may
+// have kept it. The browser reports nothing if the server announced no length.
+export async function gatedBody(url,read,init={}) {
+  const name=label(url);
+  for (let attempt=0;;attempt++) {
+    const res=await gatedFetch(url,attempt?{...init,cache:'reload'}:init,{name});
+    if (!res.ok) throw Error(name+' HTTP '+res.status);
+    let body=SHORT;
+    try {body=await read(res);}
+    catch (err) {if (init.signal?.aborted || !(err instanceof TypeError)) throw err;}
+    if (body!==SHORT) {
+      if (attempt) reporter({state:'ok',name});
+      return body;
+    }
+    if (attempt+1>=ATTEMPTS) {
+      reporter({state:'failed',name,status:res.status});
+      throw new DownloadError(name,res.status);
+    }
+    const seconds=WAITS[Math.min(attempt,WAITS.length-1)];
+    pauseFor(seconds);
+    reporter({state:'waiting',name,status:res.status,seconds});
+  }
+}
+// whole(bytes): false when part of a file of unknown length is missing.
+export const readBytes=whole=>async res=>{
+  const data=await res.arrayBuffer();
+  if (!res.headers.get('Content-Encoding') && data.byteLength<Number(res.headers.get('Content-Length'))) return SHORT;
+  return whole && !whole(new Uint8Array(data))?SHORT:data;
+};
+export async function readJson(res) {
+  const text=await res.text();
+  try {return JSON.parse(text);} catch {return SHORT;}
+}
+// Never compile while the program arrives (compileStreaming). Firefox gives no
+// answer at all when it ends early.
+export async function readProgram(res) {
+  const data=await res.arrayBuffer();
+  try {return await WebAssembly.compile(data);}
+  catch (err) {if (err instanceof WebAssembly.CompileError) return SHORT;throw err;}
+}
 function block(ms) {
   const begin=performance.now();
   for (let left=ms;left>0;left=ms-(performance.now()-begin)) {

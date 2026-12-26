@@ -2,7 +2,7 @@
 // Preload only the selected issue's measured startup ranges. Further reads
 // fetch the exact frame span from the same immutable pack on web and desktop.
 import {addresses,decoder,unpackRanges} from './blocks.js';
-import {gatedFetch,gatedXhr} from './net.js';
+import {gatedBody,gatedFetch,gatedXhr,readProgram} from './net.js';
 
 const urlFor=hash=>new URL('packs/'+hash+'.llp',import.meta.url).href;
 const range=(at,n)=>'bytes='+at+'-'+(at+n-1);
@@ -55,11 +55,7 @@ export async function packedReader(profile,planned) {
       pos+=n;
     });
   }
-  const module=gatedFetch(new URL('../web/codecs/blocks.wasm',import.meta.url))
-    .then(async r=>{
-      if(!r.ok) throw Error('Could not load the game data decoder');
-      return WebAssembly.compile(await r.arrayBuffer());
-    });
+  const module=gatedBody(new URL('../web/codecs/blocks.wasm',import.meta.url),readProgram);
   const hot=[...(profile.startup||[])];
   async function prepare(){
     while(hot.length) {

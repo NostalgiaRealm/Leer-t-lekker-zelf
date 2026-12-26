@@ -1,5 +1,5 @@
 import { languages,translateNote,audioCaveat } from './languages.js';
-import { gatedFetch,onGate } from '../content/net.js';
+import { gatedBody,readJson,onGate } from '../content/net.js';
 import { showNet } from './netstatus.js';
 // Static, so the launcher loads every page module up front. Chromium never
 // refetches a dynamic import that a busy server refused once.
@@ -31,11 +31,7 @@ const button=(cls,text,click)=>{
   node.onclick=click;
   return node;
 };
-async function json(url,signal) {
-  const res=await gatedFetch(url,{signal});
-  if (!res.ok) throw Error(url+' HTTP '+res.status);
-  return res.json();
-}
+const json=(url,signal)=>gatedBody(url,readJson,{signal});
 function chooseLanguage(next) {
   lang=next;
   t=languages[next];

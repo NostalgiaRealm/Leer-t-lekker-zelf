@@ -4,7 +4,7 @@ import { createGame } from '../host/runtime.js';
 import { prepareBrowserRelease } from '../content/browser.js';
 import { stageSize } from '../host/stage.js';
 import { CTRL, reader, wake, consumeSkip, printRgba } from './protocol.js';
-import { gatedFetch, gatedXhr, joinGate, onGate, checkGate, waitedMs } from '../content/net.js';
+import { gatedBody, readBytes, readJson, readProgram, gatedXhr, joinGate, onGate, checkGate, waitedMs } from '../content/net.js';
 
 const post=(msg,transfer=[])=>self.postMessage(msg,transfer);
 const log=s=>post({t:'log',s:String(s)});
@@ -61,16 +61,13 @@ const text = {
   },
 };
 
-async function resource(base,suffix,kind) {
-  const response=await gatedFetch(new URL(suffix,base));
-  if (!response.ok) throw Error(suffix+' HTTP '+response.status);
-  if (kind==='wasm') {
-    if (response.headers.get('Content-Type')?.split(';')[0]==='application/wasm')
-      return WebAssembly.compileStreaming(response);
-    return WebAssembly.compile(await response.arrayBuffer());
-  }
-  return response[kind]();
-}
+const resource=(base,suffix,read)=>gatedBody(new URL(suffix,base),read);
+// A code map (address, table index) ends with one of the module's last two
+// table entries. One that ended early does not.
+const wholeMap=count=>map=>{
+  if (!map.length || map.length%8) return false;
+  return !count || new DataView(map.buffer,map.byteOffset).getUint32(map.length-4,true)>=count-2;
+};
 
 async function start(init) {
   const {width:W,height:H}=stageSize(init.profile.id);
@@ -97,15 +94,17 @@ async function start(init) {
       return loaded;
     }
     if (path.endsWith('.wasm')) {requested.add(path);post({t:'loading',n:requested.size,total:meta.modules.length});}
-    const xhr=gatedXhr(moduleUrl(path),{accept:x=>x.status===200});
+    const mod=meta.modules.find(m=>m.codeMap===path);
+    const whole=path.endsWith('.wasm')?WebAssembly.validate:mod?wholeMap(mod.tableCount):()=>true;
+    const xhr=gatedXhr(moduleUrl(path),{accept:x=>x.status===200 && whole(new Uint8Array(x.response))});
     return new Uint8Array(xhr.response);
   };
-  const meta=await resource(base,dir+'game.meta.json','json');
+  const meta=await resource(base,dir+'game.meta.json',readJson);
   const player=meta.modules[0];
   const playerPath=player.wasm??dir+'game.wasm';
   const playerUrl=moduleUrl(playerPath);
   requested.add(playerPath);
-  const executable=resource(base,playerUrl,'wasm');
+  const executable=resource(base,playerUrl,readProgram);
   // A verified, staged edition loads the plug-ins in its own XTRAS directory
   // on startup. Overlap their network round trips. The original LoadLibrary
   // still controls activation, relocation, DllMain and order of all effects.
@@ -117,8 +116,8 @@ async function start(init) {
       while (queue.length) {
         const mod=queue.shift();
         try {
-          const [image,map]=await Promise.all([mod.wasm,mod.codeMap].map(path=>resource(base,moduleUrl(path),'arrayBuffer')));
-          const binary=await WebAssembly.compile(image);
+          const [binary,map]=await Promise.all([resource(base,moduleUrl(mod.wasm),readProgram),
+            resource(base,moduleUrl(mod.codeMap),readBytes(wholeMap(mod.tableCount)))]);
           prefetched.set(mod.wasm,binary);
           prefetched.set(mod.codeMap,new Uint8Array(map));
           requested.add(mod.wasm);
@@ -133,7 +132,7 @@ async function start(init) {
   }
   const [wasm,codeMap,mount]=await Promise.all([
     executable,
-    resource(base,moduleUrl(player.codeMap??dir+'game.codemap.bin'),'arrayBuffer'),
+    resource(base,moduleUrl(player.codeMap??dir+'game.codemap.bin'),readBytes(wholeMap(player.tableCount))),
     prepareBrowserRelease(init.profile,{ahead:init.ahead,objectBase:init.objectBase,guest:init.guest}),
     preparePlugins()
   ]);

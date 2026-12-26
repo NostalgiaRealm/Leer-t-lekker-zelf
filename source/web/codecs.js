@@ -1,6 +1,6 @@
 // Optional and independently replaceable FFmpeg build. Only these two regional intro
 // movies require it. See tools/web/build-codecs.sh and codecs/NOTICE.txt.
-import { gatedFetch } from '../content/net.js';
+import { gatedBody,readProgram } from '../content/net.js';
 const legacy=new Set([
   '1dded6c5af2b71b3c0ff11337752db72a3dfbeb4d9aa927437fd73dd53b9ac3e',
   'be0dc81dae158e60b4b34a54f9b7bf011cd9fd22bf9a70c7d012db1525360dd8'
@@ -9,11 +9,7 @@ let module;
 export async function loadCodecs(bytes) {
   if (module) return;
   if (bytes) module=await WebAssembly.compile(bytes);
-  else {
-    const response=await gatedFetch(new URL('./codecs/legacy-avi.wasm',import.meta.url));
-    if (!response.ok) throw Error('Legacy AVI decoder HTTP '+response.status);
-    module=await WebAssembly.compile(await response.arrayBuffer());
-  }
+  else module=await gatedBody(new URL('./codecs/legacy-avi.wasm',import.meta.url),readProgram);
 }
 export function prepareCodecs(profile) {
   if (profile.files.some(f=>legacy.has(f.sha256))) return loadCodecs();
