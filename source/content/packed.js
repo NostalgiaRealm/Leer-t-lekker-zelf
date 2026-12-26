@@ -91,9 +91,11 @@ export async function packedReader(profile,planned) {
     const url=urlFor(spec.hash);
     // A range host answers 206 with the exact interval. A host that ignores
     // ranges sends the whole immutable pack with 200; take the interval from it.
+    // A repeated request has an addition to its address (net.js, askAgain).
+    const same=xhr=>xhr.responseURL.replace(/[?&]retry=\w+$/,'')===url;
     const exact=xhr=>xhr.status===206 && xhr.response?.byteLength===n &&
-      xhr.getResponseHeader('Content-Range')===expected(spec,at,n) && xhr.responseURL===url;
-    const whole=xhr=>xhr.status===200 && xhr.response?.byteLength===spec.size && xhr.responseURL===url;
+      xhr.getResponseHeader('Content-Range')===expected(spec,at,n) && same(xhr);
+    const whole=xhr=>xhr.status===200 && xhr.response?.byteLength===spec.size && same(xhr);
     const xhr=gatedXhr(url,{setup:x=>x.setRequestHeader('Range',range(at,n)),accept:x=>exact(x)||whole(x)});
     return exact(xhr)?new Uint8Array(xhr.response):new Uint8Array(xhr.response,at,n).slice();
   }

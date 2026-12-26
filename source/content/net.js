@@ -96,15 +96,21 @@ function block(ms) {
   }
   waited+=performance.now()-begin;
 }
+/**
+ * The address for asking again after a short answer: a synchronous request cannot pass the cache in every browser
+ * (WebKit and Firefox may hand back the short body they kept), another address does. Servers ignore the addition.
+ */
+const askAgain = (url) => `${url}${String(url).includes('?') ? '&' : '?'}retry=${Date.now().toString(36)}`;
+
 // Synchronous reads in the game worker. accept(xhr) decides whether a
 // non-refused response is usable. After the attempts run out the read waits
 // for the player's Retry instead of failing, so the game keeps its progress.
 export function gatedXhr(url,{setup,accept,name=label(url)}={}) {
-  for (let attempt=0;;) {
+  for (let attempt=0,again=false;;again=true) {
     const left=remaining();
     if (left>0) block(left);
     const xhr=new XMLHttpRequest();
-    xhr.open('GET',url,false);
+    xhr.open('GET',again?askAgain(url):url,false);
     xhr.responseType='arraybuffer';
     setup?.(xhr);
     let status=0;
