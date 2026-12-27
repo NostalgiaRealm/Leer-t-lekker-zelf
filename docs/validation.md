@@ -1,5 +1,21 @@
 # Live checks and limits
 
+## What the 1.1.7 tests cover
+
+1.1.7 changes only the download code: `source/content/net.js`, `source/content/packed.js`, `source/web/codecs.js`, `source/web/main.js` and `source/web/worker.js`. The game data packs, profiles and compiled modules are byte-identical to 1.1.6 apart from the version field in `content/catalog.json`.
+
+- **Symptom:** a program that ended early was compiled while it arrived. Firefox never answered then, so the game stayed on the loading screen. A synchronous read that ended early was asked for again at the same address, and WebKit and Firefox could answer that from their cache with the short body.
+- **Correction:** programs are read whole and then compiled. Lists that do not parse and files shorter than announced are asked for again after 1 to 30 seconds, or as long as `Retry-After` asks. A repeated synchronous read uses another address.
+
+| Check | Configuration | Result |
+| --- | --- | --- |
+| Download functions, first one or three answers cut | `node tools/check-short-answers.mjs` in Chromium, Firefox and WebKit | Passed |
+| Every whole start-up data file, first answer cut in half | Chromium, Firefox and WebKit, local server | The game asked again by itself and started |
+| The same files, connection broken | Chromium and Firefox | The game asked again by itself and started |
+| The same files, refused with 429 or 503 | Chromium | The game asked again by itself and started |
+
+Not repeated: play-throughs, Android and the startup sweep of all 541 editions. The results of the desktop starts and the website update from 1.1.6 are added here after the release.
+
 ## What the 1.1.6 tests cover
 
 1.1.6 changes only the desktop shell (`tools/desktop/shell/main.mjs`). The toolbar's fullscreen request is now allowed, and the window is redrawn after size and fullscreen changes under Wine. The browser and desktop runtime trees are byte-identical to 1.1.5 apart from the version field in `content/catalog.json`. Testing followed the reduced release scope, so full functional parity was not rerun.

@@ -1,16 +1,14 @@
 # Learning Land · Leer ’t lekker zelf
 
-**Full functional parity testing was not run for 1.1.6.** This release fixes fullscreen in the desktop apps and changes nothing else, so the 1.1.6 tests cover the desktop changes plus a representative sample of play:
+**Full functional parity testing was not run for 1.1.7.** This release changes how the game loads: when a download ends early or the connection breaks, it waits and asks again by itself. The game data and the activities are the same as in 1.1.6.
 
-- **Desktop:** the Windows ZIP in a fresh Wine prefix and the Linux ZIP under a window manager. Tested the toolbar fullscreen button, Escape, F11, typing in fullscreen and sound. Both ZIPs were then played offline in Dutch issue 1: three letter-game rounds with one wrong answer, the puzzle, a drawing printed to PDF, and a relaunch that restored the saved player. The macOS ZIPs passed static signature and resource checks.
-- **Smoke-loaded:** all 541 editions started with picture, sound and input in both the web and desktop layouts.
-- **Website:** the [upgrade from 1.1.5](docs/validation.md#upgrade-from-115-to-116) with returning players and open tabs in Chromium and Firefox, and the [busy-server cases](docs/validation.md#what-the-116-tests-cover).
-- **Carried over from 1.1.5:** the played-through Dutch issue 1 run with real input in Chromium, Firefox and WebKit, and with touch in Android Chrome. That run covered a wrong and a correct answer, Help, the reward, and a relaunch with progress and settings kept. The browser files are byte-identical to 1.1.5 apart from the catalogue's version number.
-- **Not tested:** real Windows or macOS hardware, fullscreen in the macOS apps, real phones, a physical printer and audible output on a real device. In headless browsers with a starved CPU, a mouse click on the name screen occasionally fails to enter a letter, as in 1.1.4 and 1.1.5. The cause is open.
+- **For 1.1.7:** the first download of every whole start-up data file was cut in half, broken off or refused by a local server. The game asked for each again by itself and started. Cut downloads were tested in Chromium, Firefox and WebKit, broken connections in Chromium and Firefox, refusals (429 and 503) in Chromium.
+- **Not repeated:** play-throughs, Android and the start of all 541 editions. The [1.1.6 results](docs/validation.md#what-the-116-tests-cover) apply to the unchanged game data.
+- **Not tested:** real Windows or macOS hardware, the macOS apps beyond signature and resource checks, real phones and a physical printer. In headless browsers with a starved CPU, a mouse click on the name screen occasionally fails to enter a letter, as in 1.1.4 to 1.1.6. The cause is open.
 
 The game data and compiled players are byte-identical to 1.1.4. For 1.1.4, every activity in all 541 editions was compared with the original program in 4,879 replays, 69 save-dependent replays and 480 puzzle placement routes. Every difference found was fixed, traced to a deliberate repair of the original, or is listed as open in [the 1.1.4 notes](https://github.com/NostalgiaRealm/Leer-t-lekker-zelf/releases/tag/v1.1.4).
 
-[Play in your browser](https://games.nostalgiarealm.com/leertlekkerzelf/) · [Ready to Play](https://www.nostalgiarealm.com/ready-to-play/) · [GitHub downloads](https://github.com/NostalgiaRealm/Leer-t-lekker-zelf/releases) · [GitLab downloads](https://gitlab.com/Nostalgia_Realm/Leer-t-lekker-zelf/-/releases) · [What changed in 1.1.5](RELEASES.md) · [Build it yourself](docs/building.md) · [Host it yourself](docs/hosting.md)
+[Play in your browser](https://games.nostalgiarealm.com/leertlekkerzelf/) · [Ready to Play](https://www.nostalgiarealm.com/ready-to-play/) · [GitHub downloads](https://github.com/NostalgiaRealm/Leer-t-lekker-zelf/releases) · [GitLab downloads](https://gitlab.com/Nostalgia_Realm/Leer-t-lekker-zelf/-/releases) · [What changed in 1.1.7](RELEASES.md) · [Build it yourself](docs/building.md) · [Host it yourself](docs/hosting.md)
 
 Choose a language and search De Agostini’s educational CD-ROM series by issue number, local title or English topic. Click a tile to play the recommended edition or use the stack beside it to choose another copy. The website loads the game automatically. You can play without a disc, account or desktop download.
 
