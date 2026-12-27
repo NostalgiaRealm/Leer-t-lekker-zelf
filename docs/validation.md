@@ -14,7 +14,18 @@
 | The same files, connection broken | Chromium and Firefox | The game asked again by itself and started |
 | The same files, refused with 429 or 503 | Chromium | The game asked again by itself and started |
 
-Not repeated: play-throughs, Android and the startup sweep of all 541 editions. The results of the desktop starts and the website update from 1.1.6 are added here after the release.
+Not repeated: play-throughs, Android and the startup sweep of all 541 editions. Results of 27 December 2026, the day of the release:
+
+| Check | Configuration | Result |
+| --- | --- | --- |
+| Four desktop ZIPs | SHA-256 here and on the game server; public samples at four places in each file | Match |
+| Windows ZIP | Wine, fresh prefix | Launcher, then the name screen of the first Dutch issue, with sound |
+| Linux ZIP | X11 virtual display | The same. The first run did not start, because the test announced Wayland without a Wayland display |
+| Website update from 1.1.6 | Local HTTPS server, Chromium and Firefox: returning player, open tab, idle tab, new player | Passed, saves and language kept |
+| Live website | 1,739 files compared in full, 103 data packs by samples, 404 and 416 answers | Match |
+| Live start | Installed Chrome, new player, first Dutch issue | Name screen, no errors |
+
+Not tested: the Mac apps beyond their signature and resource checks, native Windows, WebKit for the website update, and a returning player or open tab during the live switch. The fresh public build and the full public download of the ZIPs were not repeated for 1.1.7. The 1.1.5 downloads are no longer hosted; those of 1.1.6 are.
 
 ## What the 1.1.6 tests cover
 
